@@ -26,7 +26,6 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { MEMBERSHIP_PRICE } from "@/config/constants";
 
 const PaymentFormSchema = z.object({
 	paymentMethod: z.string(),
@@ -61,7 +60,6 @@ export function PaymentForm({
 			userId,
 			paymentMethod: data.paymentMethod,
 			description: data.description,
-			amount: MEMBERSHIP_PRICE * 100, // 40 euro
 			slug: `VLM-${yearOnSale}`,
 			note: data.note,
 		});

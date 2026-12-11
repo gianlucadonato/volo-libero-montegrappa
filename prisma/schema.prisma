@@ -159,6 +159,8 @@ model Membership {
   name            String    @unique
   year            Int
   slug            String?
+  // Unused since checkout finds the price by lookup key (lib/stripe.ts):
+  // kept for the past rows, to drop with an expand/contract migration.
   stripeProductId String?   @map(name: "stripe_product_id")
   stripePriceId   String?   @map(name: "stripe_price_id")
   validFrom       DateTime? @map(name: "valid_from")

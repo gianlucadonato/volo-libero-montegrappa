@@ -1,5 +1,3 @@
-export const MEMBERSHIP_PRICE = 40;
-
 // XC task maps, QR codes and .tsk/.xctsk files live in a public S3 bucket, not
 // in public/: they are ~116 MB and would ship inside every Docker image.
 // Hardcoded rather than read from `env` because qrCodeUrlForTask() runs in

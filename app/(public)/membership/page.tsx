@@ -2,12 +2,14 @@ import { getTranslations } from "next-intl/server";
 import getUserMembership from "@/actions/getUserMembership";
 import PurchaseMembershipCard from "@/components/PurchaseMembershipCard";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { logger } from "@/lib/logger";
 import {
 	membershipSalesOpen,
 	membershipYearOnSale,
 } from "@/lib/membership-sale";
 import { requireOnboardedUser } from "@/lib/onboarding";
 import { getSessionUser } from "@/lib/session";
+import { type MembershipPrice, membershipPriceForDisplay } from "@/lib/stripe";
 
 export const metadata = constructMetadata({
 	title: `Membership - ${siteConfig.name}`,
@@ -23,6 +25,7 @@ export default async function MembershipPage() {
 	if (user) await requireOnboardedUser("/membership");
 	const year = membershipYearOnSale();
 	const membership = await getUserMembership({ userId: user?.id, year });
+	const price = await loadPrice();
 
 	return (
 		<div>
@@ -48,9 +51,24 @@ export default async function MembershipPage() {
 						membership={membership}
 						year={year}
 						salesOpen={membershipSalesOpen()}
+						price={price}
 					/>
 				</div>
 			</div>
 		</div>
 	);
+}
+
+/** The price comes from Stripe: if Stripe fails, the page still renders without it. */
+async function loadPrice(): Promise<MembershipPrice | null> {
+	try {
+		const price = await membershipPriceForDisplay();
+		if (!price) {
+			logger.error("membership page: no active Stripe membership price");
+		}
+		return price;
+	} catch (err) {
+		logger.error({ err }, "membership page: loading the Stripe price failed");
+		return null;
+	}
 }

@@ -1670,5 +1670,8 @@
 		"request_description": "Per continuare devi confermare il tuo indirizzo email <strong>{email}</strong>. Clicca il pulsante qui sotto e ti invieremo un link.",
 		"request_description_no_email": "Per continuare devi confermare il tuo indirizzo email. Inseriscilo qui sotto e ti invieremo un link.",
 		"send": "Invia il link di conferma"
+	},
+	"StripeCheckout": {
+		"submit_message": "Iscrizione al club per l'anno {year}."
 	}
 }

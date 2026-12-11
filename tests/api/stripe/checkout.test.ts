@@ -5,6 +5,24 @@ vi.mock("next/headers", () => ({
 	headers: vi.fn().mockResolvedValue(new Headers()),
 }));
 vi.mock("server-only", () => ({}));
+// Outside a request next-intl has no config: translate from the real messages.
+vi.mock("next-intl/server", async () => {
+	const { createTranslator } = await import("next-intl");
+	return {
+		getTranslations: async ({
+			locale,
+			namespace,
+		}: {
+			locale: "it" | "en" | "de";
+			namespace: string;
+		}) =>
+			createTranslator({
+				locale,
+				namespace,
+				messages: (await import(`@/messages/${locale}.json`)).default,
+			}),
+	};
+});
 const env = vi.hoisted(() => ({
 	NEXT_PUBLIC_APP_URL: "https://club.example",
 	MEMBERSHIP_YEAR_ON_SALE: 2027,
@@ -25,13 +43,18 @@ vi.mock("@/lib/prisma", () => ({
 	},
 }));
 vi.mock("@/lib/stripe", () => ({
-	stripe: { checkout: { sessions: { create: vi.fn() } } },
+	stripe: {
+		checkout: { sessions: { create: vi.fn() } },
+		prices: { list: vi.fn() },
+	},
+	MEMBERSHIP_PRICE_LOOKUP_KEY: "vlm_membership",
+	findMembershipPrice: vi.fn(),
 }));
 
 import { POST } from "@/app/api/stripe/checkout/route";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { stripe } from "@/lib/stripe";
+import { findMembershipPrice, stripe } from "@/lib/stripe";
 
 const getSession = auth.api.getSession as unknown as ReturnType<typeof vi.fn>;
 const db = prisma as unknown as {
@@ -41,6 +64,8 @@ const db = prisma as unknown as {
 const createSession = stripe.checkout.sessions.create as unknown as ReturnType<
 	typeof vi.fn
 >;
+
+const findPrice = findMembershipPrice as unknown as ReturnType<typeof vi.fn>;
 
 const request = () =>
 	new Request("http://localhost/api/stripe/checkout", {
@@ -54,7 +79,12 @@ beforeEach(() => {
 	db.membership.findFirst.mockResolvedValue({
 		id: "m27",
 		slug: "VLM27",
-		stripePriceId: "price_27",
+		year: 2027,
+	});
+	findPrice.mockResolvedValue({
+		id: "price_vlm",
+		unitAmount: 4000,
+		currency: "eur",
 	});
 	db.userMembership.findUnique.mockResolvedValue(null);
 	createSession.mockResolvedValue({
@@ -111,11 +141,27 @@ describe("POST /api/stripe/checkout", () => {
 		expect(createSession).not.toHaveBeenCalled();
 	});
 
-	it("fails clearly when the membership on sale has no Stripe price", async () => {
-		db.membership.findFirst.mockResolvedValue({
-			id: "m27",
-			stripePriceId: null,
+	it("charges the price found by the lookup key, naming the year", async () => {
+		await POST(request());
+		expect(findPrice).toHaveBeenCalled();
+		expect(createSession.mock.calls[0][0]).toMatchObject({
+			line_items: [{ price: "price_vlm", quantity: 1 }],
+			custom_text: {
+				submit: { message: "Iscrizione al club per l'anno 2027." },
+			},
+			payment_intent_data: { description: "Membership 2027" },
 		});
+	});
+
+	it("fails clearly when there is no membership for the year on sale", async () => {
+		db.membership.findFirst.mockResolvedValue(null);
+		const response = await POST(request());
+		expect(response.status).toBe(500);
+		expect(createSession).not.toHaveBeenCalled();
+	});
+
+	it("fails clearly when no active Stripe price has the lookup key", async () => {
+		findPrice.mockResolvedValue(null);
 		const response = await POST(request());
 		expect(response.status).toBe(500);
 		expect(createSession).not.toHaveBeenCalled();

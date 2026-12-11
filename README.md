@@ -112,7 +112,7 @@ messages/{it,en}.json  UI strings
 content/pages/       static legal pages (Markdoc)
 prisma/              schema, migrations, generated client (import from @/prisma/generated)
 scripts/             one-off and yearly maintenance scripts
-config/constants.ts  MEMBERSHIP_PRICE and other constants
+config/constants.ts  public asset URLs and other constants
 proxy.ts             Next 16 middleware: auth gating and CORS
 ```
 
@@ -309,16 +309,23 @@ does not need yearly edits.
 
 The year on sale is the `MEMBERSHIP_YEAR_ON_SALE` env var, so registrations
 open on the day you choose. Get everything below **ready before** you switch
-it: without the `membership` row and its Stripe price, checkout fails. To stop
-sales of the old year in the meantime, set `MEMBERSHIP_SALES_OPEN=false`: the
-membership page then says registrations are closed and checkout refuses.
+it: without the `membership` row, checkout fails. To stop sales of the old
+year in the meantime, set `MEMBERSHIP_SALES_OPEN=false`: the membership page
+then says registrations are closed and checkout refuses.
 Example for 2027:
 
-1. **Stripe price**. In the Stripe dashboard, create the product/price for
-   the 2027 membership (or a new price on the existing product). The customer
-   sees the product name at checkout. Note the `prod_…` and `price_…` ids.
-   Check live vs. test mode: the ids must come from the same mode as
-   `STRIPE_API_KEY` in production.
+1. **Stripe price**: nothing to do unless the fee changes. One product and
+   one price serve every year. Checkout finds the price by its **lookup key**
+   `vlm_membership`, never by id (ids differ between test and live mode), and
+   shows the year itself. The amount on the site and of admin-recorded
+   payments is read from the same price. To change the fee:
+   1. In **test mode**, add a new price to the membership product and move
+      the `vlm_membership` lookup key to it (Stripe's "transfer lookup key"
+      option; a key belongs to one price per mode). Try it on preview.
+   2. Do the same in **live mode**, then archive the old price.
+
+   The site caches the price it shows for up to 5 minutes; checkout always
+   reads it fresh.
 2. **`membership` row**. Add one row for the new year with
    `pnpm prod db:studio` (Prisma Studio fills in the `id`). Checkout and manual payments look it
    up by `year`, and fail without it.
@@ -328,7 +335,7 @@ Example for 2027:
    | `name` | `Club Volo Libero Montegrappa 2027` (must be unique) |
    | `year` | `2027` |
    | `slug` | follow the previous year's pattern (e.g. `VLM26` → `VLM27`); stored on every payment |
-   | `stripe_product_id` / `stripe_price_id` | from step 1 |
+   | `stripe_product_id` / `stripe_price_id` | leave empty: unused, the price comes from the lookup key |
    | `valid_from` / `valid_until` | e.g. `2026-12-15` / `2027-12-31 23:59:59`; copied onto members added by an admin |
 
 3. **Flycard coupons**. Every new member is assigned a coupon code for the
@@ -351,14 +358,11 @@ Example for 2027:
    eye on how many are left (unassigned 2027 rows in
    `pnpm prod db:studio`, filtering `coupon` by `year` and empty `user_id`).
 4. **Code**, only if something changed:
-   - `MEMBERSHIP_PRICE` in `config/constants.ts`, if the fee changes. It is
-     the price **shown** on the site and the amount of admin-recorded
-     payments, so it must match the Stripe price.
    - `messages/it.json` and `messages/en.json`, section
      `PurchaseMembershipCard.info.news`: the Flycard promotion terms (price,
      dates), if the agreement with the Consorzio changes. The rest of the
      membership copy takes the year from `membershipYearOnSale()` and the
-     price from `MEMBERSHIP_PRICE`.
+     price from Stripe.
    - `FLYCARD_DESCRIPTION` (`"Flycard Vivere il Grappa 2025"`), hard-coded in
      `components/membership/MembershipCards.tsx`,
      `actions/getMembershipVerification.ts` and
