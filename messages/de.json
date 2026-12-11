@@ -351,7 +351,8 @@
 	"PurchaseButton": {
 		"submit": "JETZT BEZAHLEN",
 		"redirecting_to_checkout": "Weiterleitung zur Kasse...",
-		"checkout_error": "Die Zahlung konnte nicht gestartet werden. Bitte versuche es in ein paar Minuten erneut."
+		"checkout_error": "Die Zahlung konnte nicht gestartet werden. Bitte versuche es in ein paar Minuten erneut.",
+		"already_member": "Du bist für dieses Jahr bereits Mitglied."
 	},
 	"MembershipsTable": {
 		"valid": "Gültig",
@@ -370,7 +371,11 @@
 		"title": "Zahlung erfolgreich!",
 		"description": "Danke, dass du dem Club Montegrappa beigetreten bist!",
 		"description_2": "Du erhältst in Kürze eine Bestätigungs-E-Mail.",
-		"view_cards_action": "Deine Mitgliedschaft ansehen"
+		"view_cards_action": "Deine Mitgliedschaft ansehen",
+		"pending_title": "Zahlung wird bearbeitet",
+		"pending_description": "Deine Zahlung ist noch nicht bestätigt. Du erhältst eine E-Mail, sobald deine Mitgliedschaft aktiv ist.",
+		"already_member_note": "Du warst für dieses Jahr bereits Mitglied: Der Club erstattet dir diese Zahlung.",
+		"coupon_pending": "Die Flycard-Rabattcodes sind aufgebraucht: Der Club schickt dir deinen so bald wie möglich."
 	},
 	"ProfilePage": {
 		"member_from": "Mitglied seit",

@@ -18,8 +18,16 @@ export type MembershipPaymentInput = Omit<
 export type GrantResult =
 	/** New member: payment, membership and coupon written, email sent. */
 	| { status: "granted"; payment: Payment; couponCode: string | null }
-	/** This Checkout Session was already recorded: nothing written again. */
-	| { status: "already_processed"; payment: Payment; couponCode: string | null }
+	/**
+	 * This Checkout Session was already recorded: nothing written again.
+	 * `duplicate` when it was recorded as `already_member` (refund needed).
+	 */
+	| {
+			status: "already_processed";
+			payment: Payment;
+			couponCode: string | null;
+			duplicate: boolean;
+	  }
 	/** Paid, but already a member for that year: payment kept for a refund. */
 	| { status: "already_member"; payment: Payment; couponCode: string | null };
 
@@ -84,6 +92,7 @@ export async function grantMembership({
 						status: "already_processed" as const,
 						payment: existing,
 						couponCode: await findCouponCode(tx, userId, membership.year),
+						duplicate: await isDuplicate(tx, existing),
 						membership,
 					};
 				}
@@ -152,6 +161,7 @@ export async function grantMembership({
 				status: "already_processed",
 				payment,
 				couponCode: await findCouponCode(prisma, userId, membership.year),
+				duplicate: await isDuplicate(prisma, payment),
 			};
 		}
 		throw error;
@@ -213,6 +223,23 @@ async function claimCoupon(
 		)
 		RETURNING code`;
 	return claimed[0]?.code ?? null;
+}
+
+/**
+ * Whether a recorded payment came after another one for the same membership,
+ * i.e. it was kept as `already_member`. Grants for a user are serialised and
+ * the granting payment is written first, so the earliest one is the grant.
+ */
+async function isDuplicate(
+	db: Tx | typeof prisma,
+	payment: Payment,
+): Promise<boolean> {
+	const first = await db.payment.findFirst({
+		where: { userId: payment.userId, product: payment.product },
+		orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+		select: { id: true },
+	});
+	return Boolean(first && first.id !== payment.id);
 }
 
 async function findCouponCode(
