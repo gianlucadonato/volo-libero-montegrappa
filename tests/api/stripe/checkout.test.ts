@@ -25,13 +25,18 @@ vi.mock("@/lib/prisma", () => ({
 	},
 }));
 vi.mock("@/lib/stripe", () => ({
-	stripe: { checkout: { sessions: { create: vi.fn() } } },
+	stripe: {
+		checkout: { sessions: { create: vi.fn() } },
+		prices: { list: vi.fn() },
+	},
+	membershipPriceLookupKey: (year: number) => `vlm_membership_${year}`,
+	findMembershipPriceId: vi.fn(),
 }));
 
 import { POST } from "@/app/api/stripe/checkout/route";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { stripe } from "@/lib/stripe";
+import { findMembershipPriceId, stripe } from "@/lib/stripe";
 
 const getSession = auth.api.getSession as unknown as ReturnType<typeof vi.fn>;
 const db = prisma as unknown as {
@@ -41,6 +46,8 @@ const db = prisma as unknown as {
 const createSession = stripe.checkout.sessions.create as unknown as ReturnType<
 	typeof vi.fn
 >;
+
+const findPrice = findMembershipPriceId as unknown as ReturnType<typeof vi.fn>;
 
 const request = () =>
 	new Request("http://localhost/api/stripe/checkout", {
@@ -54,8 +61,9 @@ beforeEach(() => {
 	db.membership.findFirst.mockResolvedValue({
 		id: "m27",
 		slug: "VLM27",
-		stripePriceId: "price_27",
+		year: 2027,
 	});
+	findPrice.mockResolvedValue("price_27");
 	db.userMembership.findUnique.mockResolvedValue(null);
 	createSession.mockResolvedValue({
 		id: "cs_1",
@@ -111,11 +119,23 @@ describe("POST /api/stripe/checkout", () => {
 		expect(createSession).not.toHaveBeenCalled();
 	});
 
-	it("fails clearly when the membership on sale has no Stripe price", async () => {
-		db.membership.findFirst.mockResolvedValue({
-			id: "m27",
-			stripePriceId: null,
+	it("charges the price found by the lookup key of the year on sale", async () => {
+		await POST(request());
+		expect(findPrice).toHaveBeenCalledWith(2027);
+		expect(createSession.mock.calls[0][0]).toMatchObject({
+			line_items: [{ price: "price_27", quantity: 1 }],
 		});
+	});
+
+	it("fails clearly when there is no membership for the year on sale", async () => {
+		db.membership.findFirst.mockResolvedValue(null);
+		const response = await POST(request());
+		expect(response.status).toBe(500);
+		expect(createSession).not.toHaveBeenCalled();
+	});
+
+	it("fails clearly when no active Stripe price has the lookup key", async () => {
+		findPrice.mockResolvedValue(null);
 		const response = await POST(request());
 		expect(response.status).toBe(500);
 		expect(createSession).not.toHaveBeenCalled();
