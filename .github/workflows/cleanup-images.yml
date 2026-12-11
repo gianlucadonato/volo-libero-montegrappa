@@ -1,0 +1,54 @@
+# Deletes old container images from GHCR so the package does not grow forever.
+#
+# Every build pushes a ~350MB image (see build-image.yml), so the registry
+# keeps one per commit to main or preview unless something prunes it.
+#
+# What survives:
+# - `latest` and `preview`, the tags Dokploy pulls, always.
+# - The newest KEEP_TAGGED tagged images, production `sha-*` and preview
+#   `preview-sha-*` together: the rollback targets.
+# What goes:
+# - Older tagged images, and untagged ones (images whose tag moved on).
+#
+# Why dataaxiom/ghcr-cleanup-action and not actions/delete-package-versions:
+# buildx pushes each image as an index plus untagged child manifests (the
+# platform image and its provenance attestation). A plain "delete untagged"
+# removes those children and breaks the tagged image; this action knows
+# which untagged manifests belong to a kept image and leaves them alone.
+#
+# Run it by hand with "dry run" checked to see what it would delete.
+name: Clean up old images
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list what would be deleted
+        type: boolean
+        default: true
+
+concurrency:
+  group: cleanup-images
+  cancel-in-progress: false
+
+env:
+  KEEP_TAGGED: 10
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          package: ${{ github.event.repository.name }}
+          exclude-tags: latest,preview
+          keep-n-tagged: ${{ env.KEEP_TAGGED }}
+          delete-untagged: true
+          validate: true
+          # Scheduled runs have no inputs, so they really delete.
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
