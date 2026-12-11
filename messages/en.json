@@ -315,7 +315,8 @@
 	},
 	"PurchaseButton": {
 		"submit": "PAY NOW",
-		"redirecting_to_checkout": "Redirecting to checkout..."
+		"redirecting_to_checkout": "Redirecting to checkout...",
+		"checkout_error": "We couldn't start the payment. Please try again in a few minutes."
 	},
 	"MembershipsTable": {
 		"valid": "Valid",
