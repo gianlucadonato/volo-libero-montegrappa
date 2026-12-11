@@ -3,7 +3,7 @@
 import { AlertCircle, CalendarClock, Landmark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,8 +15,8 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { MEMBERSHIP_PRICE } from "@/config/constants";
 import { useAuthHref } from "@/hooks/use-auth-href";
+import type { MembershipPrice } from "@/lib/stripe";
 import type { UserMembership } from "@/prisma/generated/client";
 
 import type { SessionUser } from "@/types";
@@ -28,6 +28,7 @@ export default function PurchaseMembershipCard({
 	membership,
 	year,
 	salesOpen,
+	price,
 }: {
 	user?: SessionUser;
 	membership: UserMembership | null;
@@ -35,11 +36,21 @@ export default function PurchaseMembershipCard({
 	year: number;
 	/** `MEMBERSHIP_SALES_OPEN`: without it, the page informs but sells nothing. */
 	salesOpen: boolean;
+	/** The Stripe membership price; null when it could not be loaded. */
+	price: MembershipPrice | null;
 }) {
 	const t = useTranslations("PurchaseMembershipCard");
 	// Signing up or logging in from here returns to the membership page, where
 	// the purchase the user came for is waiting.
 	const { loginHref, signupHref } = useAuthHref();
+	const format = useFormatter();
+	const priceLabel = price
+		? format.number(price.unitAmount / 100, {
+				style: "currency",
+				currency: price.currency.toUpperCase(),
+				maximumFractionDigits: price.unitAmount % 100 === 0 ? 0 : 2,
+			})
+		: null;
 
 	const features = [
 		{ title: t("membership_club", { year }) },
@@ -146,7 +157,7 @@ export default function PurchaseMembershipCard({
 				<div className="my-4 flex justify-center gap-4">
 					<PricingCard
 						features={features}
-						price={MEMBERSHIP_PRICE}
+						price={priceLabel}
 						year={year}
 						selected={true}
 					/>
@@ -216,8 +227,11 @@ export default function PurchaseMembershipCard({
 														<br />
 														<strong>Causale:</strong> Iscrizione socio {year} -
 														[Nome Cognome] <br />
-														<strong>Importo:</strong> {MEMBERSHIP_PRICE}
-														&euro; <br />
+														{priceLabel && (
+															<>
+																<strong>Importo:</strong> {priceLabel} <br />
+															</>
+														)}
 													</code>
 													​​​​
 												</li>

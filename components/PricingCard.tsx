@@ -15,7 +15,8 @@ export default function PricingCard({
 	onClick,
 }: {
 	features: { title: string; info?: boolean }[];
-	price: number;
+	/** Formatted with its currency; null when the price is not available. */
+	price: string | null;
 	year: number;
 	selected?: boolean;
 	onClick?: () => void;
@@ -60,7 +61,7 @@ export default function PricingCard({
 					<div>
 						<h2 className="mb-2 text-center">{t("membership_price")}</h2>
 						<div className="flex items-baseline justify-center">
-							<span className="text-5xl font-bold">{price}&euro;</span>
+							<span className="text-5xl font-bold">{price ?? "–"}</span>
 						</div>
 					</div>
 					<div className="mt-6">

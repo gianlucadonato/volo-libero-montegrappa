@@ -8,20 +8,22 @@ vi.mock("stripe", () => ({
 	}),
 }));
 
-import { findMembershipPriceId, membershipPriceLookupKey } from "@/lib/stripe";
+import { findMembershipPrice, membershipPriceForDisplay } from "@/lib/stripe";
 
 beforeEach(() => list.mockReset());
 
 describe("membership price lookup", () => {
-	it("names the key after the year", () => {
-		expect(membershipPriceLookupKey(2027)).toBe("vlm_membership_2027");
-	});
-
-	it("asks Stripe for the active price with the year's lookup key", async () => {
-		list.mockResolvedValue({ data: [{ id: "price_27" }] });
-		await expect(findMembershipPriceId(2027)).resolves.toBe("price_27");
+	it("asks Stripe for the active price with the membership lookup key", async () => {
+		list.mockResolvedValue({
+			data: [{ id: "price_vlm", unit_amount: 4000, currency: "eur" }],
+		});
+		await expect(findMembershipPrice()).resolves.toEqual({
+			id: "price_vlm",
+			unitAmount: 4000,
+			currency: "eur",
+		});
 		expect(list).toHaveBeenCalledWith({
-			lookup_keys: ["vlm_membership_2027"],
+			lookup_keys: ["vlm_membership"],
 			active: true,
 			limit: 1,
 		});
@@ -29,6 +31,22 @@ describe("membership price lookup", () => {
 
 	it("returns null when no price has the key", async () => {
 		list.mockResolvedValue({ data: [] });
-		await expect(findMembershipPriceId(2027)).resolves.toBeNull();
+		await expect(findMembershipPrice()).resolves.toBeNull();
+	});
+
+	it("returns null for a price with no fixed amount", async () => {
+		list.mockResolvedValue({
+			data: [{ id: "price_x", unit_amount: null, currency: "eur" }],
+		});
+		await expect(findMembershipPrice()).resolves.toBeNull();
+	});
+
+	it("caches the price shown on the site", async () => {
+		list.mockResolvedValue({
+			data: [{ id: "price_vlm", unit_amount: 4000, currency: "eur" }],
+		});
+		await membershipPriceForDisplay();
+		await membershipPriceForDisplay();
+		expect(list).toHaveBeenCalledTimes(1);
 	});
 });

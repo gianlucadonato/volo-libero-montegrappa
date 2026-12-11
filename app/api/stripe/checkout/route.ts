@@ -1,9 +1,11 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
+import { getTranslations } from "next-intl/server";
 import type Stripe from "stripe";
 import { auth } from "@/auth";
 import { env } from "@/env";
 import { ONBOARDING_ERRORS } from "@/helpers/onboarding";
+import { defaultLocale, locales } from "@/i18n/config";
 import { logger } from "@/lib/logger";
 import {
 	membershipSalesOpen,
@@ -12,8 +14,8 @@ import {
 import { getOnboardingStatus } from "@/lib/onboarding";
 import { prisma } from "@/lib/prisma";
 import {
-	findMembershipPriceId,
-	membershipPriceLookupKey,
+	findMembershipPrice,
+	MEMBERSHIP_PRICE_LOOKUP_KEY,
 	stripe,
 } from "@/lib/stripe";
 
@@ -46,6 +48,10 @@ export const POST = async (req: Request) => {
 	try {
 		const data = await req.json();
 		const locale = data.locale;
+		const t = await getTranslations({
+			locale: locales.includes(locale) ? locale : defaultLocale,
+			namespace: "StripeCheckout",
+		});
 
 		const membership = await prisma.membership.findFirst({
 			where: { year: membershipYearOnSale() },
@@ -78,13 +84,13 @@ export const POST = async (req: Request) => {
 
 		// Found by lookup key, not by a stored id: price ids differ between
 		// Stripe test and live mode, so a stored one only works in one of them.
-		const priceId = await findMembershipPriceId(membership.year);
-		if (!priceId) {
+		const price = await findMembershipPrice();
+		if (!price) {
 			log.error(
 				{
 					userId: session.user.id,
 					membershipId: membership.id,
-					lookupKey: membershipPriceLookupKey(membership.year),
+					lookupKey: MEMBERSHIP_PRICE_LOOKUP_KEY,
 				},
 				"no active Stripe price with the membership lookup key",
 			);
@@ -95,11 +101,20 @@ export const POST = async (req: Request) => {
 			await stripe.checkout.sessions.create({
 				line_items: [
 					{
-						price: priceId,
+						price: price.id,
 						quantity: 1,
 					},
 				],
 				mode: "payment",
+				// The product and price serve every year, so the year is shown here.
+				custom_text: {
+					submit: {
+						message: t("submit_message", { year: membership.year }),
+					},
+				},
+				payment_intent_data: {
+					description: `Membership ${membership.year}`,
+				},
 				// The success page fulfils the session itself, so it needs its id.
 				success_url: `${env.NEXT_PUBLIC_APP_URL}/membership/success?session_id={CHECKOUT_SESSION_ID}`,
 				cancel_url: `${env.NEXT_PUBLIC_APP_URL}/membership`,

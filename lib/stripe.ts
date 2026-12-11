@@ -19,22 +19,50 @@ export function chargeMethod(charge: Stripe.Charge): string | null {
 }
 
 /**
- * The lookup key of a year's membership price. Price ids differ between test
- * and live mode ("Copy to live mode" makes new ones), the lookup key does not:
- * set the same key on the price in both modes and the code finds it in either.
+ * The lookup key of the membership price. Price ids differ between test and
+ * live mode ("Copy to live mode" makes new ones), the lookup key does not: the
+ * price carries the same key in both modes and the code finds it in either.
+ * It holds for every year: a new price is needed only when the fee changes,
+ * and the key is then moved to it.
  */
-export function membershipPriceLookupKey(year: number): string {
-	return `vlm_membership_${year}`;
-}
+export const MEMBERSHIP_PRICE_LOOKUP_KEY = "vlm_membership";
 
-/** The id of the active price for a year's membership, or null when there is none. */
-export async function findMembershipPriceId(
-	year: number,
-): Promise<string | null> {
+export type MembershipPrice = {
+	id: string;
+	/** In the smallest currency unit (cents), as Stripe gives it. */
+	unitAmount: number;
+	currency: string;
+};
+
+/** The active membership price, or null when no price carries the key. */
+export async function findMembershipPrice(): Promise<MembershipPrice | null> {
 	const prices = await stripe.prices.list({
-		lookup_keys: [membershipPriceLookupKey(year)],
+		lookup_keys: [MEMBERSHIP_PRICE_LOOKUP_KEY],
 		active: true,
 		limit: 1,
 	});
-	return prices.data[0]?.id ?? null;
+	const price = prices.data[0];
+	if (!price || price.unit_amount == null) return null;
+	return {
+		id: price.id,
+		unitAmount: price.unit_amount,
+		currency: price.currency,
+	};
+}
+
+const DISPLAY_TTL_MS = 5 * 60 * 1000;
+let displayCache: { at: number; price: MembershipPrice | null } | null = null;
+
+/**
+ * The membership price for showing on the site, cached for a few minutes so
+ * every page view does not call Stripe. Anything that charges uses
+ * `findMembershipPrice()`, which is always fresh.
+ */
+export async function membershipPriceForDisplay(): Promise<MembershipPrice | null> {
+	if (displayCache && Date.now() - displayCache.at < DISPLAY_TTL_MS) {
+		return displayCache.price;
+	}
+	const price = await findMembershipPrice();
+	displayCache = { at: Date.now(), price };
+	return price;
 }

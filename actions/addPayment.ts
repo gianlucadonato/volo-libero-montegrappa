@@ -10,12 +10,12 @@ import {
 import { membershipYearOnSale } from "@/lib/membership-sale";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
+import { findMembershipPrice } from "@/lib/stripe";
 
 const PaymentSchema = z.object({
 	userId: z.string(),
 	paymentMethod: z.string(),
 	description: z.string(),
-	amount: z.number(),
 	slug: z.string(),
 	note: z.string().optional(),
 });
@@ -57,6 +57,14 @@ export default async function addPayment(data: FormData) {
 			return { error: true, message: "membership_already_exists" };
 		}
 
+		// A bank transfer or cash pays the same fee as a card, so the amount is
+		// the Stripe membership price, read here rather than trusted from the form.
+		const price = await findMembershipPrice();
+		if (!price) {
+			log.error("addPayment: no active Stripe membership price");
+			return { error: true, message: "membership_price_not_found" };
+		}
+
 		// The same grant as a card payment: payment, membership and coupon in
 		// one transaction, then the confirmation email.
 		const { payment } = await grantMembership({
@@ -64,7 +72,7 @@ export default async function addPayment(data: FormData) {
 			membershipId: membership.id,
 			payment: {
 				paymentMethod: data.paymentMethod,
-				amount: data.amount,
+				amount: price.unitAmount,
 				slug: data.slug,
 				description: data.description,
 				note: data.note,

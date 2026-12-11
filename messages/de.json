@@ -1674,5 +1674,8 @@
 		"request_description": "Um fortzufahren, bestätige bitte deine E-Mail-Adresse <strong>{email}</strong>. Klicke auf die Schaltfläche unten und wir schicken dir einen Link.",
 		"request_description_no_email": "Um fortzufahren, bestätige bitte deine E-Mail-Adresse. Gib sie unten ein und wir schicken dir einen Link.",
 		"send": "Bestätigungslink senden"
+	},
+	"StripeCheckout": {
+		"submit_message": "Clubmitgliedschaft für das Jahr {year}."
 	}
 }

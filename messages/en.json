@@ -1625,5 +1625,8 @@
 		"request_description": "To continue, please confirm your email address <strong>{email}</strong>. Click the button below and we will send you a link.",
 		"request_description_no_email": "To continue, please confirm your email address. Enter it below and we will send you a link.",
 		"send": "Send the confirmation link"
+	},
+	"StripeCheckout": {
+		"submit_message": "Club membership for {year}."
 	}
 }

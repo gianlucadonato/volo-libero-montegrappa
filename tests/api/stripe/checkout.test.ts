@@ -5,6 +5,24 @@ vi.mock("next/headers", () => ({
 	headers: vi.fn().mockResolvedValue(new Headers()),
 }));
 vi.mock("server-only", () => ({}));
+// Outside a request next-intl has no config: translate from the real messages.
+vi.mock("next-intl/server", async () => {
+	const { createTranslator } = await import("next-intl");
+	return {
+		getTranslations: async ({
+			locale,
+			namespace,
+		}: {
+			locale: "it" | "en" | "de";
+			namespace: string;
+		}) =>
+			createTranslator({
+				locale,
+				namespace,
+				messages: (await import(`@/messages/${locale}.json`)).default,
+			}),
+	};
+});
 const env = vi.hoisted(() => ({
 	NEXT_PUBLIC_APP_URL: "https://club.example",
 	MEMBERSHIP_YEAR_ON_SALE: 2027,
@@ -29,14 +47,14 @@ vi.mock("@/lib/stripe", () => ({
 		checkout: { sessions: { create: vi.fn() } },
 		prices: { list: vi.fn() },
 	},
-	membershipPriceLookupKey: (year: number) => `vlm_membership_${year}`,
-	findMembershipPriceId: vi.fn(),
+	MEMBERSHIP_PRICE_LOOKUP_KEY: "vlm_membership",
+	findMembershipPrice: vi.fn(),
 }));
 
 import { POST } from "@/app/api/stripe/checkout/route";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { findMembershipPriceId, stripe } from "@/lib/stripe";
+import { findMembershipPrice, stripe } from "@/lib/stripe";
 
 const getSession = auth.api.getSession as unknown as ReturnType<typeof vi.fn>;
 const db = prisma as unknown as {
@@ -47,7 +65,7 @@ const createSession = stripe.checkout.sessions.create as unknown as ReturnType<
 	typeof vi.fn
 >;
 
-const findPrice = findMembershipPriceId as unknown as ReturnType<typeof vi.fn>;
+const findPrice = findMembershipPrice as unknown as ReturnType<typeof vi.fn>;
 
 const request = () =>
 	new Request("http://localhost/api/stripe/checkout", {
@@ -63,7 +81,11 @@ beforeEach(() => {
 		slug: "VLM27",
 		year: 2027,
 	});
-	findPrice.mockResolvedValue("price_27");
+	findPrice.mockResolvedValue({
+		id: "price_vlm",
+		unitAmount: 4000,
+		currency: "eur",
+	});
 	db.userMembership.findUnique.mockResolvedValue(null);
 	createSession.mockResolvedValue({
 		id: "cs_1",
@@ -119,11 +141,15 @@ describe("POST /api/stripe/checkout", () => {
 		expect(createSession).not.toHaveBeenCalled();
 	});
 
-	it("charges the price found by the lookup key of the year on sale", async () => {
+	it("charges the price found by the lookup key, naming the year", async () => {
 		await POST(request());
-		expect(findPrice).toHaveBeenCalledWith(2027);
+		expect(findPrice).toHaveBeenCalled();
 		expect(createSession.mock.calls[0][0]).toMatchObject({
-			line_items: [{ price: "price_27", quantity: 1 }],
+			line_items: [{ price: "price_vlm", quantity: 1 }],
+			custom_text: {
+				submit: { message: "Iscrizione al club per l'anno 2027." },
+			},
+			payment_intent_data: { description: "Membership 2027" },
 		});
 	});
 
