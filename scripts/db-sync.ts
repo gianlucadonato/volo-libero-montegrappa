@@ -10,6 +10,11 @@
  * tunnel (scripts/tunnel.ts), so the database never has to be exposed:
  *   DB_SYNC_FROM=postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db
  *
+ * Either variable may instead name another variable that holds the URL, so the
+ * URLs already in .env can be reused without copying them:
+ *   DB_SYNC_FROM=PROD_DATABASE_URL
+ *   DB_SYNC_TO=DATABASE_URL
+ *
  * Run via `pnpm db:sync` (append flags after it).
  *
  * Flags:
@@ -45,8 +50,27 @@ function getFlagValue(name: string): string | undefined {
 	return value && !value.startsWith("--") ? value : undefined;
 }
 
-const DB_SYNC_FROM = process.env.DB_SYNC_FROM;
-const DB_SYNC_TO = process.env.DB_SYNC_TO;
+/**
+ * Reads DB_SYNC_FROM / DB_SYNC_TO. The value is either a connection URL or the
+ * name of another variable that holds one (`DB_SYNC_FROM=PROD_DATABASE_URL`):
+ * neither `tsx --env-file` nor dotenv expand `${VAR}` references in .env, so
+ * this is the only way to reuse a URL that is already defined there.
+ */
+function readDbUrl(name: "DB_SYNC_FROM" | "DB_SYNC_TO"): string | undefined {
+	const value = process.env[name];
+	if (!value || !/^[A-Z][A-Z0-9_]*$/.test(value)) return value;
+	const referenced = process.env[value];
+	if (!referenced) {
+		console.error(
+			`\n❌  ERROR: ${name}=${value} refers to ${value}, which is not set.`,
+		);
+		process.exit(1);
+	}
+	return referenced;
+}
+
+const DB_SYNC_FROM = readDbUrl("DB_SYNC_FROM");
+const DB_SYNC_TO = readDbUrl("DB_SYNC_TO");
 const SAVE_DUMP = process.argv.includes("--saveDump");
 const ONLY_DUMP = process.argv.includes("--onlyDump");
 const FROM_DUMP_FILE = getFlagValue("--fromDumpFile");
