@@ -73,12 +73,44 @@ describe("fulfillCheckout", () => {
 		});
 	});
 
-	it("grants nothing while a delayed payment is still pending", async () => {
+	it("grants nothing while a delayed payment is still processing", async () => {
 		retrieve.mockResolvedValue(
-			session({ payment_status: "unpaid", payment_intent: null }),
+			session({
+				status: "complete",
+				payment_status: "unpaid",
+				payment_intent: { id: "pi_1", status: "processing" },
+			}),
 		);
-		expect(await fulfillCheckout("cs_1")).toEqual({ status: "unpaid" });
+		expect(await fulfillCheckout("cs_1")).toEqual({ status: "pending" });
 		expect(grant).not.toHaveBeenCalled();
+	});
+
+	it("does not call an open, expired or failed session pending", async () => {
+		for (const overrides of [
+			{ status: "open", payment_intent: null },
+			{ status: "expired", payment_intent: null },
+			{
+				status: "complete",
+				payment_intent: { id: "pi_1", status: "requires_payment_method" },
+			},
+		]) {
+			retrieve.mockResolvedValue(
+				session({ payment_status: "unpaid", ...overrides }),
+			);
+			expect(await fulfillCheckout("cs_1")).toEqual({ status: "unpaid" });
+		}
+		expect(grant).not.toHaveBeenCalled();
+	});
+
+	it("leaves another user's session alone, before granting anything", async () => {
+		retrieve.mockResolvedValue(session());
+		expect(await fulfillCheckout("cs_1", { forUserId: "u2" })).toEqual({
+			status: "other_user",
+		});
+		expect(grant).not.toHaveBeenCalled();
+		expect(await fulfillCheckout("cs_1", { forUserId: "u1" })).toEqual({
+			status: "granted",
+		});
 	});
 
 	it("ignores a session that is not a membership purchase", async () => {

@@ -13,7 +13,7 @@ const db = vi.hoisted(() => ({
 	$transaction: vi.fn(),
 	$queryRaw: vi.fn(),
 	membership: { findUniqueOrThrow: vi.fn() },
-	payment: { findUnique: vi.fn(), create: vi.fn() },
+	payment: { findUnique: vi.fn(), findFirst: vi.fn(), create: vi.fn() },
 	userMembership: { findUnique: vi.fn(), create: vi.fn() },
 	coupon: { findFirst: vi.fn() },
 	user: { findUniqueOrThrow: vi.fn() },
@@ -66,6 +66,7 @@ beforeEach(() => {
 	db.membership.findUniqueOrThrow.mockResolvedValue(membership);
 	db.payment.findUnique.mockResolvedValue(null);
 	db.payment.create.mockResolvedValue(payment);
+	db.payment.findFirst.mockResolvedValue({ id: payment.id });
 	db.userMembership.findUnique.mockResolvedValue(null);
 	db.coupon.findFirst.mockResolvedValue(null);
 	db.user.findUniqueOrThrow.mockResolvedValue({ id: "u1" });
@@ -112,10 +113,29 @@ describe("grantMembership", () => {
 			membershipId: "m27",
 			payment: card,
 		});
-		expect(result.status).toBe("already_processed");
+		expect(result).toMatchObject({
+			status: "already_processed",
+			duplicate: false,
+		});
 		expect(db.payment.create).not.toHaveBeenCalled();
 		expect(db.userMembership.create).not.toHaveBeenCalled();
 		expect(sendEmail).not.toHaveBeenCalled();
+	});
+
+	it("still flags a duplicate payment as such when its session comes back", async () => {
+		// The webhook recorded it as already_member; the success page, or a
+		// reload of it, must still say a refund is coming.
+		db.payment.findUnique.mockResolvedValue({ id: "p2", userId: "u1" });
+		db.payment.findFirst.mockResolvedValue({ id: "p1" });
+		const result = await grantMembership({
+			userId: "u1",
+			membershipId: "m27",
+			payment: card,
+		});
+		expect(result).toMatchObject({
+			status: "already_processed",
+			duplicate: true,
+		});
 	});
 
 	it("keeps a card payment from an existing member, for a refund", async () => {

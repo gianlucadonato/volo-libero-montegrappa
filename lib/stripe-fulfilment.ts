@@ -7,10 +7,14 @@ import { stripe } from "@/lib/stripe";
 
 export type FulfilResult =
 	| GrantResult
-	/** Not paid (yet): a delayed method still pending, or never completed. */
+	/** Completed with a delayed method (SEPA, bank transfer) still processing. */
+	| { status: "pending" }
+	/** Not paid: still open, expired, or a delayed payment that failed. */
 	| { status: "unpaid" }
 	/** Not a membership checkout: no user or membership in its metadata. */
-	| { status: "not_membership" };
+	| { status: "not_membership" }
+	/** The session belongs to someone other than `forUserId`: nothing done. */
+	| { status: "other_user" };
 
 /**
  * Turns a paid Checkout Session into a membership. Safe to call any number of
@@ -25,6 +29,7 @@ export type FulfilResult =
  */
 export async function fulfillCheckout(
 	sessionId: string,
+	{ forUserId }: { forUserId?: string } = {},
 ): Promise<FulfilResult> {
 	const log = logger.child({ checkoutSessionId: sessionId });
 	const session = await stripe.checkout.sessions.retrieve(sessionId, {
@@ -39,15 +44,29 @@ export async function fulfillCheckout(
 		log.warn("stripe: checkout session is not a membership purchase");
 		return { status: "not_membership" };
 	}
-	if (session.payment_status !== "paid") {
-		log.info(
-			{ userId, paymentStatus: session.payment_status },
-			"stripe: checkout session not paid yet, nothing granted",
-		);
-		return { status: "unpaid" };
+	// The success page passes the logged-in user: someone else's session is
+	// left to the webhook, and its state is not shown.
+	if (forUserId && forUserId !== userId) {
+		log.warn({ userId, forUserId }, "stripe: checkout session of another user");
+		return { status: "other_user" };
 	}
 
 	const paymentIntent = session.payment_intent as Stripe.PaymentIntent | null;
+	if (session.payment_status !== "paid") {
+		const pending =
+			session.status === "complete" && paymentIntent?.status === "processing";
+		log.info(
+			{
+				userId,
+				sessionStatus: session.status,
+				paymentStatus: session.payment_status,
+				paymentIntentStatus: paymentIntent?.status,
+			},
+			"stripe: checkout session not paid, nothing granted",
+		);
+		return { status: pending ? "pending" : "unpaid" };
+	}
+
 	const charge = paymentIntent?.latest_charge as Stripe.Charge | null;
 
 	return grantMembership({

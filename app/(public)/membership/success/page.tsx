@@ -51,7 +51,7 @@ export default async function MembershipSuccessPage({
 
 	let result: FulfilResult;
 	try {
-		result = await fulfillCheckout(sessionId);
+		result = await fulfillCheckout(sessionId, { forUserId: user.id });
 	} catch (error) {
 		// An unknown session id, or Stripe unreachable: the webhook still
 		// fulfils a real payment, and the membership page shows it.
@@ -62,21 +62,29 @@ export default async function MembershipSuccessPage({
 		redirect("/membership");
 	}
 
-	if (result.status === "not_membership") redirect("/membership");
-	if (result.status !== "unpaid" && result.payment.userId !== user.id) {
+	// Someone else's session, or one that was never paid (abandoned, expired,
+	// failed): nothing to confirm. The membership page shows the real state.
+	if (
+		result.status === "not_membership" ||
+		result.status === "other_user" ||
+		result.status === "unpaid"
+	) {
 		redirect("/membership");
 	}
+	// A payment from someone who was already a member, now or on an earlier
+	// visit to this page: it will be refunded.
+	const alreadyMember =
+		result.status === "already_member" ||
+		(result.status === "already_processed" && result.duplicate);
 
 	return (
 		<div className="font-mono">
 			<div className="container mb-6">
-				{result.status === "unpaid" ? (
+				{result.status === "pending" ? (
 					<PaymentPendingCard />
 				) : (
 					<>
-						<PurchaseSuccessCard
-							alreadyMember={result.status === "already_member"}
-						/>
+						<PurchaseSuccessCard alreadyMember={alreadyMember} />
 						<CouponCodeCard couponCode={result.couponCode} />
 					</>
 				)}
