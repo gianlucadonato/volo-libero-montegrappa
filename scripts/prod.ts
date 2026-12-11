@@ -13,6 +13,10 @@
  * local DATABASE_URL back, and your local setup is untouched.
  *
  * Asks for confirmation first; --yes skips it (e.g. in a script you've already checked).
+ *
+ * `pnpm preview <script>` is the same command aimed at the preview environment's
+ * database (PREVIEW_DATABASE_URL, a plain Neon URL), e.g. `pnpm preview db:deploy`
+ * after pushing a branch with a new migration to `preview`.
  */
 import { spawn } from "node:child_process";
 import { confirm } from "@inquirer/prompts";
@@ -28,11 +32,21 @@ const BLOCKED = [
 	"db:sync",
 	"db:migrate",
 	"prod",
+	"preview",
 ];
+
+const TARGETS = {
+	production: { command: "prod", urlVar: "PROD_DATABASE_URL" },
+	preview: { command: "preview", urlVar: "PREVIEW_DATABASE_URL" },
+} as const;
 
 const args = process.argv.slice(2);
 const yes = args.includes("--yes");
-const [script, ...rest] = args.filter((arg) => arg !== "--yes");
+const targetName = args.includes("--target=preview") ? "preview" : "production";
+const { command, urlVar } = TARGETS[targetName];
+const [script, ...rest] = args.filter(
+	(arg) => arg !== "--yes" && !arg.startsWith("--target="),
+);
 const fail = (message: string): never => {
 	console.error(`\n✗ ${message}`);
 	process.exit(1);
@@ -41,15 +55,15 @@ const fail = (message: string): never => {
 async function main() {
 	if (!script) {
 		fail(
-			"Usage: pnpm prod <script> [args...]   e.g. pnpm prod tsx scripts/newXcEdition.ts",
+			`Usage: pnpm ${command} <script> [args...]   e.g. pnpm ${command} tsx scripts/newXcEdition.ts`,
 		);
 	}
 	if (BLOCKED.includes(script)) {
-		fail(`"${script}" can't run against production with pnpm prod`);
+		fail(`"${script}" can't run against ${targetName} with pnpm ${command}`);
 	}
-	const url = process.env.PROD_DATABASE_URL;
+	const url = process.env[urlVar];
 	if (!url) {
-		fail("PROD_DATABASE_URL is not set in .env (see the README)");
+		fail(`${urlVar} is not set in .env (see the README)`);
 		return;
 	}
 
@@ -60,12 +74,12 @@ async function main() {
 	const ok =
 		yes ||
 		(await confirm({
-			message: "Run it against PRODUCTION?",
+			message: `Run it against ${targetName.toUpperCase()}?`,
 			default: false,
 		}).catch(() => false));
 	if (!ok) fail("aborted");
 
-	const target = await openTarget(url, "production");
+	const target = await openTarget(url, targetName);
 	// Ctrl+C reaches the child too. Outlive it, so the tunnel is still closed below.
 	const ignore = () => {};
 	process.on("SIGINT", ignore);

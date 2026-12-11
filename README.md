@@ -54,7 +54,7 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 
 | Variable | Purpose |
 | --- | --- |
-| `VLM_ENV` | App environment (`development` / `production`). Use this, not `NODE_ENV` |
+| `VLM_ENV` | App environment (`development` / `preview` / `production`). Use this, not `NODE_ENV` |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Auth |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required by `env.ts` but not used by any code (leftover of the old Google login); any value works |
@@ -91,6 +91,7 @@ pnpm db:sync           # copy a database into another (e.g. production → local
 pnpm gen:api-client    # regenerate public/openapi.json and types/api-client.d.ts
 pnpm tsx scripts/<file>.ts   # run a one-off script with .env loaded
 pnpm prod <script> [args]    # run any of the above against production (see below)
+pnpm preview <script> [args] # the same against the preview environment
 ```
 
 Git hooks (Husky): **pre-commit** runs Biome on staged files, **pre-push** runs
@@ -169,8 +170,43 @@ Setup, once:
   PROD_DATABASE_URL="postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db"
   ```
 
+  and `PREVIEW_DATABASE_URL` for `pnpm preview` (a plain Neon URL, no tunnel).
+
 `pnpm db:sync` accepts the same `ssh:` form in `DB_SYNC_FROM` / `DB_SYNC_TO`,
 e.g. to copy production into your local database.
+
+### Preview environment
+
+A second, persistent copy of the app runs at
+<https://preview.vololiberomontegrappa.it> for testing, in the `preview`
+environment of the Dokploy project. It runs Stripe in **test mode** and
+`VLM_ENV=preview`, so every email goes to the developer's address and Telegram
+announcements are off (no `TELEGRAM_*` variables).
+
+Its database is the `preview` branch of a Neon project in Frankfurt: empty,
+never a copy of production, since Neon is a third party and member data must
+not go there. Use the direct connection string, not the `-pooler` one: Prisma
+migrations do not work through the pooler.
+
+To deploy a branch there, push it to `preview`:
+
+```bash
+git push --force origin my-branch:preview
+```
+
+`build-image.yml` builds it on GitHub Actions with the preview URL baked in,
+pushes the `preview` and `preview-sha-<commit>` tags, and calls the preview
+app's Dokploy webhook. You can also run the workflow by hand from any branch
+(Actions → Build and push image → Run workflow): every branch except `main`
+deploys to preview. Dokploy's own "Preview Deployments" feature stays off: it
+builds on the server.
+
+Migrations are not applied automatically there either. Run
+`pnpm preview db:deploy` (reads `PREVIEW_DATABASE_URL` from `.env`) after
+deploying a branch with a new migration. Stripe test cards: `4242 4242 4242 4242`, any future date and CVC.
+
+GitHub settings it needs: variable `PREVIEW_APP_URL`, secret
+`DOKPLOY_PREVIEW_WEBHOOK_URL`.
 
 If a deploy silently does nothing after the pull, check
 `docker service ps --no-trunc <service>` on the server: the Dokploy UI does not

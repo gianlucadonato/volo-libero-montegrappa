@@ -24,6 +24,7 @@
 		"db:seed:xc-progress": "pnpm tsx scripts/seedXcProgress.ts",
 		"db:sync": "pnpm tsx scripts/db-sync.ts",
 		"prod": "pnpm tsx scripts/prod.ts",
+		"preview": "pnpm tsx scripts/prod.ts --target=preview",
 		"infra:up": "docker compose -f docker/docker-compose.postgres.yml up -d",
 		"infra:down": "docker compose -f docker/docker-compose.postgres.yml down",
 		"tsx": "tsx --env-file=.env",
