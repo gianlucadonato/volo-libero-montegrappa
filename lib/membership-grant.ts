@@ -26,6 +26,18 @@ export type GrantResult =
 type Tx = Prisma.TransactionClient;
 
 /**
+ * A payment recorded by hand for a membership the user already holds. Thrown
+ * inside the transaction, so nothing is written: unlike a card payment, there
+ * is no money to keep track of for a refund.
+ */
+export class MembershipAlreadyHeldError extends Error {
+	constructor() {
+		super("membership_already_exists");
+		this.name = "MembershipAlreadyHeldError";
+	}
+}
+
+/**
  * Grants a membership against a payment. The one place that does it, for the
  * Stripe flow (`fulfillCheckout`) and for payments an admin records by hand.
  *
@@ -34,6 +46,10 @@ type Tx = Prisma.TransactionClient;
  * recorded once: a second run, from a Stripe retry or from the success page
  * racing the webhook, finds it (or collides on the unique index) and returns
  * `already_processed` without writing or emailing again.
+ *
+ * Grants for the same user run one at a time (the user row is locked), so two
+ * different payments landing together cannot both see "not a member yet": the
+ * second one finds the membership and becomes `already_member`.
  *
  * The year and the validity come from the membership that was paid for, never
  * from the year currently on sale, which may have moved on by the time a
@@ -54,6 +70,7 @@ export async function grantMembership({
 	let result: GrantResult & { membership: Membership };
 	try {
 		result = await prisma.$transaction(async (tx) => {
+			await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
 			const membership = await tx.membership.findUniqueOrThrow({
 				where: { id: membershipId },
 			});
@@ -72,6 +89,12 @@ export async function grantMembership({
 				}
 			}
 
+			const held = await tx.userMembership.findUnique({
+				where: { userId_membershipId: { userId, membershipId } },
+			});
+			// Recorded by hand: refuse rather than record a second payment.
+			if (held && !sessionId) throw new MembershipAlreadyHeldError();
+
 			const payment = await tx.payment.create({
 				data: {
 					description: `Tesseramento VLM ${membership.year}`,
@@ -81,10 +104,8 @@ export async function grantMembership({
 				},
 			});
 
-			const held = await tx.userMembership.findUnique({
-				where: { userId_membershipId: { userId, membershipId } },
-			});
 			if (held) {
+				// Paid by card: keep the payment, it has to be refunded.
 				return {
 					status: "already_member" as const,
 					payment,
@@ -116,10 +137,14 @@ export async function grantMembership({
 		});
 	} catch (error) {
 		// Two runs for the same session at once: the other one won the insert.
-		if (sessionId && isUniqueViolation(error)) {
-			const payment = await prisma.payment.findUniqueOrThrow({
-				where: { stripeCheckoutSessionId: sessionId },
-			});
+		// Any other unique violation is rethrown, for the caller to retry.
+		const payment =
+			sessionId && isUniqueViolation(error)
+				? await prisma.payment.findUnique({
+						where: { stripeCheckoutSessionId: sessionId },
+					})
+				: null;
+		if (payment) {
 			const membership = await prisma.membership.findUniqueOrThrow({
 				where: { id: membershipId },
 			});

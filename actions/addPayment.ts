@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { NEXT_YEAR } from "@/config/constants";
 import { logger } from "@/lib/logger";
-import { grantMembership } from "@/lib/membership-grant";
+import {
+	grantMembership,
+	MembershipAlreadyHeldError,
+} from "@/lib/membership-grant";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 
@@ -43,8 +46,8 @@ export default async function addPayment(data: FormData) {
 			return { error: true, message: "membership_not_found" };
 		}
 
-		// Checked before anything is written: unlike a card payment, an admin
-		// can simply not record a second one.
+		// Checked up front for a quick answer; grantMembership checks again
+		// inside its transaction, in case a card payment lands in between.
 		const held = await prisma.userMembership.findUnique({
 			where: {
 				userId_membershipId: { userId: user.id, membershipId: membership.id },
@@ -72,6 +75,9 @@ export default async function addPayment(data: FormData) {
 		revalidatePath("/admin");
 		return { success: true, payment };
 	} catch (error) {
+		if (error instanceof MembershipAlreadyHeldError) {
+			return { error: true, message: "membership_already_exists" };
+		}
 		log.error({ err: error }, "addPayment action failed");
 		return { error: true, message: (error as Error).message };
 	}
