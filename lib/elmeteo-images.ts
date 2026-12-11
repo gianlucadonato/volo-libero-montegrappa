@@ -139,7 +139,11 @@ export function selectExpiredCacheDirs(
 export async function pruneElmeteoCache(keptFolders: string[]) {
 	let cacheDirs: string[];
 	try {
-		const entries = await readdir(cacheRoot, { withFileTypes: true });
+		// A runtime cache volume, not part of the build: without the comment
+		// Turbopack traces the whole project into the standalone output.
+		const entries = await readdir(/*turbopackIgnore: true*/ cacheRoot, {
+			withFileTypes: true,
+		});
 		cacheDirs = entries
 			.filter((entry) => entry.isDirectory())
 			.map((entry) => entry.name);

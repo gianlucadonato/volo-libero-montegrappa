@@ -68,11 +68,9 @@ jobs:
           restore-keys: |
             next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
-      # The same build as the Dockerfile — webpack, not the `pnpm build`
-      # default (Turbopack's standalone output is broken, see the Dockerfile)
-      # — with the same placeholders for the server env that env.ts validates.
-      # Keep both in sync.
-      - run: pnpm exec next build --webpack
+      # The same build as the Dockerfile (Turbopack), with the same
+      # placeholders for the server env that env.ts validates. Keep both in sync.
+      - run: pnpm exec next build
         env:
           NEXT_TELEMETRY_DISABLED: 1
           NODE_OPTIONS: --max-old-space-size=4096
