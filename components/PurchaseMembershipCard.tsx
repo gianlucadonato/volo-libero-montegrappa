@@ -15,7 +15,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { MEMBERSHIP_PRICE, NEXT_YEAR } from "@/config/constants";
+import { MEMBERSHIP_PRICE } from "@/config/constants";
 import { useAuthHref } from "@/hooks/use-auth-href";
 import type { UserMembership } from "@/prisma/generated/client";
 
@@ -26,9 +26,12 @@ import PurchaseButton from "./PurchaseButton";
 export default function PurchaseMembershipCard({
 	user,
 	membership,
+	year,
 }: {
 	user?: SessionUser;
 	membership: UserMembership | null;
+	/** The membership year on sale. */
+	year: number;
 }) {
 	const t = useTranslations("PurchaseMembershipCard");
 	// Signing up or logging in from here returns to the membership page, where
@@ -36,8 +39,8 @@ export default function PurchaseMembershipCard({
 	const { loginHref, signupHref } = useAuthHref();
 
 	const features = [
-		{ title: t("membership_club", { NEXT_YEAR }) },
-		{ title: t("membership_flycard", { NEXT_YEAR }), info: true },
+		{ title: t("membership_club", { NEXT_YEAR: year }) },
+		{ title: t("membership_flycard", { NEXT_YEAR: year }), info: true },
 	];
 
 	return (
@@ -52,7 +55,7 @@ export default function PurchaseMembershipCard({
 					/>
 				</div>
 				<CardTitle className="text-center text-2xl font-bold">
-					{t("membership")} {NEXT_YEAR}
+					{t("membership")} {year}
 				</CardTitle>
 			</CardHeader>
 			<CardContent>
@@ -62,7 +65,7 @@ export default function PurchaseMembershipCard({
 					</h3>
 					<div>
 						{t.rich("info.membership.description", {
-							NEXT_YEAR,
+							NEXT_YEAR: year,
 							strong: (chunks) => <strong>{chunks}</strong>,
 							br: () => <br />,
 							link1: (chunks) => (
@@ -100,7 +103,7 @@ export default function PurchaseMembershipCard({
 					</div>
 					<div className="mt-4">
 						<h3 className="scroll-m-20 text-lg font-semibold tracking-tight">
-							{t("info.news.title", { NEXT_YEAR })}
+							{t("info.news.title", { NEXT_YEAR: year })}
 						</h3>
 						<div>
 							{t.rich("info.news.description", {
@@ -136,6 +139,7 @@ export default function PurchaseMembershipCard({
 					<PricingCard
 						features={features}
 						price={MEMBERSHIP_PRICE}
+						year={year}
 						selected={true}
 					/>
 				</div>
@@ -147,7 +151,7 @@ export default function PurchaseMembershipCard({
 									<AlertCircle className="size-4" />
 									<AlertTitle>{t("alert_title")}</AlertTitle>
 									<AlertDescription>
-										{t("alert_description", { NEXT_YEAR })}
+										{t("alert_description", { NEXT_YEAR: year })}
 									</AlertDescription>
 								</Alert>
 							</div>
@@ -193,8 +197,8 @@ export default function PurchaseMembershipCard({
 														Grappa <br />
 														<strong>IBAN:</strong> IT78B0859061490000900030664{" "}
 														<br />
-														<strong>Causale:</strong> Iscrizione socio{" "}
-														{NEXT_YEAR} - [Nome Cognome] <br />
+														<strong>Causale:</strong> Iscrizione socio {year} -
+														[Nome Cognome] <br />
 														<strong>Importo:</strong> {MEMBERSHIP_PRICE}&euro;{" "}
 														<br />
 													</code>

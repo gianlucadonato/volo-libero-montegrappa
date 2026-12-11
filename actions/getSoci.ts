@@ -1,17 +1,21 @@
+import { validMembershipWhere } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 import { UserSchema } from "@/schemas";
 
-export default async function getSoci(year: number) {
-	const userMemberships = await prisma.userMembership.findMany({
-		where: { year },
-		include: { user: true },
-		orderBy: { user: { lastName: "asc" } },
+/** Everyone holding a membership valid right now, once each. */
+export default async function getSoci() {
+	const where = validMembershipWhere();
+	const users = await prisma.user.findMany({
+		where: { memberships: { some: where } },
+		include: {
+			memberships: { where, orderBy: { createdAt: "desc" }, take: 1 },
+		},
+		orderBy: { lastName: "asc" },
 	});
-	const soci = userMemberships.map((p) =>
+	return users.map(({ memberships, ...user }) =>
 		UserSchema.parse({
-			...p.user,
-			registeredAt: p.createdAt.toISOString(),
+			...user,
+			registeredAt: memberships[0].createdAt.toISOString(),
 		}),
 	);
-	return soci;
 }

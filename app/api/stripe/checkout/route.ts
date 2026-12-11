@@ -2,10 +2,10 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { auth } from "@/auth";
-import { NEXT_YEAR } from "@/config/constants";
 import { env } from "@/env";
 import { ONBOARDING_ERRORS } from "@/helpers/onboarding";
 import { logger } from "@/lib/logger";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { metrics } from "@/lib/metrics";
 import { getOnboardingStatus } from "@/lib/onboarding";
 import { prisma } from "@/lib/prisma";
@@ -53,7 +53,7 @@ export const POST = async (req: Request) => {
 		const locale = data.locale;
 
 		const membership = await prisma.membership.findFirst({
-			where: { year: NEXT_YEAR },
+			where: { year: membershipYearOnSale() },
 		});
 		if (!membership?.stripePriceId) {
 			log.error(

@@ -60,6 +60,7 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required by `env.ts` but not used by any code (leftover of the old Google login); any value works |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
 | `STRIPE_API_KEY`, `STRIPE_API_SECRET`, `STRIPE_WEBHOOK_SECRET` | Membership payments |
+| `MEMBERSHIP_YEAR_ON_SALE` | The membership year on sale, e.g. `2027`; changed by hand when registrations open (see the yearly checklist) |
 | `ELMETEO_API_TOKEN` | ElMeteo uploader / cleanup endpoint |
 | `NEXT_PUBLIC_APP_URL` | Public base URL (also used by Stripe redirects) |
 
@@ -112,7 +113,7 @@ messages/{it,en}.json  UI strings
 content/pages/       static legal pages (Markdoc)
 prisma/              schema, migrations, generated client (import from @/prisma/generated)
 scripts/             one-off and yearly maintenance scripts
-config/constants.ts  NEXT_YEAR, MEMBERSHIP_PRICE and other constants
+config/constants.ts  MEMBERSHIP_PRICE and other constants
 proxy.ts             Next 16 middleware: auth gating and CORS
 ```
 
@@ -233,11 +234,15 @@ date:
 | | Runs | Named after | Turns over | Code |
 | --- | --- | --- | --- | --- |
 | **XC season** | 1 Oct – 30 Sep | the year it ends in (1 Oct 2026 – 30 Sep 2027 = **2027**) | 1 October, **automatically** | `xcSeasonYear()` in `lib/xc-season.ts` |
-| **Membership year** | 15 Dec – 15 Dec | the year it mostly covers (from 15 Dec 2026 = **2027**) | when you bump `NEXT_YEAR` **by hand** | `NEXT_YEAR` in `config/constants.ts` |
+| **Membership year** | 1 Jan – 31 Dec, on sale from when registrations open | the year it covers | when you set `MEMBERSHIP_YEAR_ON_SALE`, **by hand** | `membershipYearOnSale()` in `lib/membership-sale.ts` |
 
-Payments and memberships are grouped into membership years in the admin stats
-by `lib/season.ts`. That cutoff (15 December) is automatic. What `NEXT_YEAR`
-controls is which year is **on sale** and who counts as a **current member**.
+The admin stats group memberships and payments by the year they are for
+(`user_membership.year`, `payment.year`), not by date, so a payment made in
+December for next year counts in next year. Who counts as a **current
+member** is a separate question: whoever holds a membership valid today, so
+last year's members stay members until their card expires on 31 December, and
+whoever renews early counts at once (`isMembershipValid` in
+`lib/membership-year.ts`). It does not depend on the year on sale.
 
 Calendar at a glance (example for 2027):
 
@@ -247,7 +252,7 @@ Calendar at a glance (example for 2027):
 | **30 Sep – 1 Oct 2026** | Create the XC 2027 edition (script) |
 | October 2026 | Hand out the XC 2026 certificates at the social dinner |
 | Early December 2026 | Prepare the 2027 membership: Stripe price, `membership` row, Flycard coupons, texts |
-| **15 December 2026** | Bump `NEXT_YEAR` to 2027 and deploy: 2027 memberships go on sale |
+| **When registrations open** (mid-December) | Set `MEMBERSHIP_YEAR_ON_SALE=2027` and redeploy: check that the purchase works |
 
 ### XC Montegrappa: new season (by 1 October)
 
@@ -300,10 +305,12 @@ shows no tasks and enrollment fails with 404.**
 Copy in `messages/*.json` describes the season without hard-coded years, so it
 does not need yearly edits.
 
-### Membership: new year (by 15 December)
+### Membership: new year (when registrations open)
 
-Everything keyed on `NEXT_YEAR` switches at once when it is bumped, so do the
-preparation **first** and bump last. Example for 2027:
+The year on sale is the `MEMBERSHIP_YEAR_ON_SALE` env var, so registrations
+open on the day you choose. Get everything below **ready before** you switch
+it: without the `membership` row and its Stripe price, checkout fails.
+Example for 2027:
 
 1. **Stripe price**. In the Stripe dashboard, create the product/price for
    the 2027 membership (or a new price on the existing product). The customer
@@ -335,33 +342,33 @@ preparation **first** and bump last. Example for 2027:
    FROM unnest(ARRAY['CODE1', 'CODE2' /* … */]) AS code;
    ```
 
-   If the coupons run out, an online payment still succeeds, but **no
-   confirmation email is sent**. A payment added by an admin fails with
-   "Coupon not found!" **after** the payment and membership rows have already
-   been written. Keep an eye on how many are left (unassigned 2027 rows in
+   If the coupons run out, payments still succeed (online and by an admin):
+   the confirmation email and the success page tell the member the club will
+   send the code, and a `membership: no Flycard coupon left to assign`
+   warning is logged. Send those codes by hand once you have new ones. Keep an
+   eye on how many are left (unassigned 2027 rows in
    `pnpm prod db:studio`, filtering `coupon` by `year` and empty `user_id`).
-4. **Code** (one PR, merged on the opening day):
-   - `config/constants.ts`: `NEXT_YEAR = 2027`. Also update
-     `MEMBERSHIP_PRICE` if the fee changes. It is the price **shown** on the
-     site and the amount of admin-recorded payments, so it must match the
-     Stripe price.
+4. **Code**, only if something changed:
+   - `MEMBERSHIP_PRICE` in `config/constants.ts`, if the fee changes. It is
+     the price **shown** on the site and the amount of admin-recorded
+     payments, so it must match the Stripe price.
    - `messages/it.json` and `messages/en.json`, section
      `PurchaseMembershipCard.info.news`: the Flycard promotion terms (price,
      dates), if the agreement with the Consorzio changes. The rest of the
-     membership copy takes the year from `NEXT_YEAR` and the price from
-     `MEMBERSHIP_PRICE`.
+     membership copy takes the year from `membershipYearOnSale()` and the
+     price from `MEMBERSHIP_PRICE`.
    - `FLYCARD_DESCRIPTION` (`"Flycard Vivere il Grappa 2025"`), hard-coded in
      `components/membership/MembershipCards.tsx`,
      `actions/getMembershipVerification.ts` and
      `components/MembershipsTable.tsx`. It hides Flycard rows from the
      membership lists. Update it if Flycard rows with a new description are
      created.
-5. **Deploy on 15 December**. From that moment:
+5. **Open registrations**: in Dokploy, set `MEMBERSHIP_YEAR_ON_SALE=2027` on
+   the production app and redeploy (an env change, no rebuild). From then:
    - the site sells 2027 memberships;
-   - "current member" (`helpers/isSocio.ts`) means "has a 2027 membership".
-     Members who have not renewed yet **drop out** of the members list
-     (`/soci`) and lose access to members-only event registration right
-     away, even though their 2026 card is valid until 31 December.
+   - 2026 members stay members (`/soci`, members-only events, the live map,
+     the QR verification) until their card expires on 31 December, and
+     whoever renews counts as a 2027 member at once.
 6. **Check**: buy a membership end to end (test mode, or a real one you then
    refund). The payment, the 2027 `user_membership` row and the coupon
    assignment should all appear, and the confirmation email with the coupon

@@ -1,4 +1,4 @@
-import { NEXT_YEAR } from "@/config/constants";
+import { isMembershipValid } from "@/lib/membership-year";
 import type { UserWithMemberships } from "@/types";
 
 /**
@@ -17,5 +17,5 @@ import type { UserWithMemberships } from "@/types";
  */
 export function isSocio(user: UserWithMemberships | null) {
 	if (!user) return false;
-	return user.memberships.some((membership) => membership.year === NEXT_YEAR);
+	return user.memberships.some((membership) => isMembershipValid(membership));
 }

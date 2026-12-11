@@ -101,6 +101,7 @@ RUN --mount=type=secret,id=posthog_personal_api_key,env=POSTHOG_PERSONAL_API_KEY
 	STRIPE_API_KEY=build-placeholder \
 	STRIPE_API_SECRET=build-placeholder \
 	STRIPE_WEBHOOK_SECRET=build-placeholder \
+	MEMBERSHIP_YEAR_ON_SALE=2026 \
 	ELMETEO_API_TOKEN=build-placeholder \
 	SKIP_NEXT_TYPECHECK=1 \
 	pnpm exec next build

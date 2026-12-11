@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { NEXT_YEAR } from "@/config/constants";
 import { logger } from "@/lib/logger";
 import {
 	grantMembership,
 	MembershipAlreadyHeldError,
 } from "@/lib/membership-grant";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 
@@ -40,7 +40,7 @@ export default async function addPayment(data: FormData) {
 		}
 
 		const membership = await prisma.membership.findFirst({
-			where: { year: NEXT_YEAR },
+			where: { year: membershipYearOnSale() },
 		});
 		if (!membership) {
 			return { error: true, message: "membership_not_found" };

@@ -34,9 +34,12 @@ const STATUS_BADGE: Record<
 export default function UsersDataTableColumns({
 	setOpen,
 	setDialogUser,
+	yearOnSale,
 }: {
 	setOpen: (open: boolean) => void;
 	setDialogUser: (user: UserWithMemberships) => void;
+	/** The membership year on sale, which a recorded payment is for. */
+	yearOnSale: number;
 }) {
 	const t = useTranslations("UsersDataTable");
 
@@ -217,7 +220,9 @@ export default function UsersDataTableColumns({
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
 							<DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
-							{!isSocio(user) && (
+							{/* Not "is a member": a 2026 member renewing in December
+							    still needs a 2027 payment recorded. */}
+							{!user.memberships.some((m) => m.year === yearOnSale) && (
 								<DropdownMenuItem
 									onClick={() => {
 										setOpen(true);

@@ -1,4 +1,3 @@
-export const NEXT_YEAR = 2026;
 export const MEMBERSHIP_PRICE = 40;
 
 // XC task maps, QR codes and .tsk/.xctsk files live in a public S3 bucket, not

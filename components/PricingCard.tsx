@@ -5,17 +5,18 @@ import { Check, Info, Plus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { NEXT_YEAR } from "@/config/constants";
 import { cn } from "@/lib/utils";
 
 export default function PricingCard({
 	features,
 	price,
+	year,
 	selected,
 	onClick,
 }: {
 	features: { title: string; info?: boolean }[];
 	price: number;
+	year: number;
 	selected?: boolean;
 	onClick?: () => void;
 }) {
@@ -42,7 +43,7 @@ export default function PricingCard({
 						transition={{ duration: 1 }}
 					>
 						<div className="rounded-l-3xl rounded-r-xl bg-green-700 px-4 py-1.5 pb-12 pl-6 text-sm font-medium text-white">
-							{t("selected", { NEXT_YEAR })}
+							{t("selected", { NEXT_YEAR: year })}
 						</div>
 					</motion.div>
 				)}

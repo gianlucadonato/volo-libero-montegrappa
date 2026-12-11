@@ -1,7 +1,7 @@
 // An XC Montegrappa season runs from 1 October to 30 September of the following
 // year and is named after the year it ends in: season 2027 is 1 Oct 2026 – 30 Sep
 // 2027, and its XcEdition has id 2027. This is unrelated to the membership year
-// (NEXT_YEAR), which turns over in mid-December.
+// (`membershipYearOnSale()` in lib/membership-sale.ts), which is set by hand.
 //
 // Boundaries are in UTC, like the IGC flight dates they are compared against.
 // Pure and dependency-free so client components can import it too.
