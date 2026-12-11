@@ -3,7 +3,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { logger } from "@/lib/logger";
 import { type GrantResult, grantMembership } from "@/lib/membership-grant";
-import { stripe } from "@/lib/stripe";
+import { chargeMethod, stripe } from "@/lib/stripe";
 
 export type FulfilResult =
 	| GrantResult
@@ -83,13 +83,4 @@ export async function fulfillCheckout(
 			stripeReceiptUrl: charge?.receipt_url ?? null,
 		},
 	});
-}
-
-/** The wallet when there is one (apple_pay, google_pay...), else the method type. */
-export function chargeMethod(charge: Stripe.Charge): string | null {
-	return (
-		charge.payment_method_details?.card?.wallet?.type ??
-		charge.payment_method_details?.type ??
-		null
-	);
 }

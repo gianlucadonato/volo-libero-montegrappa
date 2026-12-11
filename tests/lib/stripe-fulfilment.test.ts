@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/stripe", () => ({
+vi.mock("@/env", () => ({ env: { STRIPE_API_SECRET: "sk_test_x" } }));
+// The real chargeMethod, a mocked API client.
+vi.mock("@/lib/stripe", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@/lib/stripe")>()),
 	stripe: { checkout: { sessions: { retrieve: vi.fn() } } },
 }));
 vi.mock("@/lib/membership-grant", () => ({ grantMembership: vi.fn() }));
