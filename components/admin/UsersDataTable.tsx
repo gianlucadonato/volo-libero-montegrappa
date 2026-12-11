@@ -84,7 +84,11 @@ export default function UsersDataTable({
 		null,
 	);
 
-	const columns = UsersDataTableColumns({ setOpen, setDialogUser });
+	const columns = UsersDataTableColumns({
+		setOpen,
+		setDialogUser,
+		yearOnSale,
+	});
 
 	const table = useTable({
 		features: dataTableFeatures,

@@ -262,7 +262,7 @@ export type PaymentGroupByOutputType = {
   amount: number
   slug: string
   description: string | null
-  year: number
+  year: number | null
   product: string | null
   note: string | null
   stripePaymentMethod: string | null
@@ -305,7 +305,7 @@ export type PaymentWhereInput = {
   amount?: Prisma.IntFilter<"Payment"> | number
   slug?: Prisma.StringFilter<"Payment"> | string
   description?: Prisma.StringNullableFilter<"Payment"> | string | null
-  year?: Prisma.IntFilter<"Payment"> | number
+  year?: Prisma.IntNullableFilter<"Payment"> | number | null
   product?: Prisma.StringNullableFilter<"Payment"> | string | null
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripePaymentMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -327,7 +327,7 @@ export type PaymentOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  year?: Prisma.SortOrder
+  year?: Prisma.SortOrderInput | Prisma.SortOrder
   product?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   stripePaymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -353,7 +353,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.IntFilter<"Payment"> | number
   slug?: Prisma.StringFilter<"Payment"> | string
   description?: Prisma.StringNullableFilter<"Payment"> | string | null
-  year?: Prisma.IntFilter<"Payment"> | number
+  year?: Prisma.IntNullableFilter<"Payment"> | number | null
   product?: Prisma.StringNullableFilter<"Payment"> | string | null
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripePaymentMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -374,7 +374,7 @@ export type PaymentOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  year?: Prisma.SortOrder
+  year?: Prisma.SortOrderInput | Prisma.SortOrder
   product?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   stripePaymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -402,7 +402,7 @@ export type PaymentScalarWhereWithAggregatesInput = {
   amount?: Prisma.IntWithAggregatesFilter<"Payment"> | number
   slug?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
-  year?: Prisma.IntWithAggregatesFilter<"Payment"> | number
+  year?: Prisma.IntNullableWithAggregatesFilter<"Payment"> | number | null
   product?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   stripePaymentMethod?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
@@ -421,7 +421,7 @@ export type PaymentCreateInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -442,7 +442,7 @@ export type PaymentUncheckedCreateInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -461,7 +461,7 @@ export type PaymentUpdateInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -482,7 +482,7 @@ export type PaymentUncheckedUpdateInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -502,7 +502,7 @@ export type PaymentCreateManyInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -521,7 +521,7 @@ export type PaymentUpdateManyMutationInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -540,7 +540,7 @@ export type PaymentUncheckedUpdateManyInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -717,13 +717,21 @@ export type PaymentUncheckedUpdateManyWithoutCreatorNestedInput = {
   deleteMany?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type PaymentCreateWithoutUserInput = {
   id?: string
   paymentMethod: string
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -742,7 +750,7 @@ export type PaymentUncheckedCreateWithoutUserInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -771,7 +779,7 @@ export type PaymentCreateWithoutCreatorInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -791,7 +799,7 @@ export type PaymentUncheckedCreateWithoutCreatorInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -839,7 +847,7 @@ export type PaymentScalarWhereInput = {
   amount?: Prisma.IntFilter<"Payment"> | number
   slug?: Prisma.StringFilter<"Payment"> | string
   description?: Prisma.StringNullableFilter<"Payment"> | string | null
-  year?: Prisma.IntFilter<"Payment"> | number
+  year?: Prisma.IntNullableFilter<"Payment"> | number | null
   product?: Prisma.StringNullableFilter<"Payment"> | string | null
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripePaymentMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -874,7 +882,7 @@ export type PaymentCreateManyUserInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -894,7 +902,7 @@ export type PaymentCreateManyCreatorInput = {
   amount: number
   slug: string
   description?: string | null
-  year: number
+  year?: number | null
   product?: string | null
   note?: string | null
   stripePaymentMethod?: string | null
@@ -912,7 +920,7 @@ export type PaymentUpdateWithoutUserInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -931,7 +939,7 @@ export type PaymentUncheckedUpdateWithoutUserInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -950,7 +958,7 @@ export type PaymentUncheckedUpdateManyWithoutUserInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -969,7 +977,7 @@ export type PaymentUpdateWithoutCreatorInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -989,7 +997,7 @@ export type PaymentUncheckedUpdateWithoutCreatorInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1008,7 +1016,7 @@ export type PaymentUncheckedUpdateManyWithoutCreatorInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  year?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1137,8 +1145,9 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string | null
     /**
      * The membership year this payment is for (the admin dashboard groups by it).
+     * Nullable only until migration payment_year_not_null runs.
      */
-    year: number
+    year: number | null
     product: string | null
     note: string | null
     stripePaymentMethod: string | null

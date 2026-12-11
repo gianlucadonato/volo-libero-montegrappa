@@ -21,7 +21,7 @@ export default async function getAdminYears(): Promise<number[]> {
 
 	const years = new Set<number>([membershipYearOnSale()]);
 	for (const { year } of [...membershipYears, ...paymentYears]) {
-		years.add(year);
+		if (year !== null) years.add(year);
 	}
 	return [...years].sort((a, b) => b - a);
 }

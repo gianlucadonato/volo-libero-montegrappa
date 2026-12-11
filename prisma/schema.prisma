@@ -179,7 +179,8 @@ model Payment {
   slug                    String
   description             String?
   /// The membership year this payment is for (the admin dashboard groups by it).
-  year                    Int
+  /// Nullable only until migration payment_year_not_null runs.
+  year                    Int?
   product                 String?
   note                    String?
   stripePaymentMethod     String?  @map(name: "stripe_payment_method")
