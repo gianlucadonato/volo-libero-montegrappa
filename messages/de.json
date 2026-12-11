@@ -239,7 +239,6 @@
 		"already_have_account": "Du hast schon ein Konto? Anmelden",
 		"join_the_club": "DEM VEREIN BEITRETEN!",
 		"membership": "Mitgliedschaft",
-		"membership_description": "Mitgliedschaft im Club Montegrappa {NEXT_YEAR}",
 		"signup": "Registrieren"
 	},
 	"SignupForm": {
@@ -305,11 +304,6 @@
 		"email_consent_description": "Ich bin damit einverstanden, E-Mails vom Verein zu erhalten",
 		"email_consent": "E-Mail-Zustimmung"
 	},
-	"UpgradeCard": {
-		"become_member": "Mitglied werden!",
-		"membership_description": "Tritt dem Club Montegrappa bei und nimm an unseren Aktivitäten teil!",
-		"join_the_club": "Dem Verein beitreten"
-	},
 	"MembershipPage": {
 		"join_the_club": "DEM VEREIN BEITRETEN!",
 		"join_the_club_subtext": "Werde Mitglied oder verlängere deine Vereinsmitgliedschaft!",
@@ -317,29 +311,28 @@
 	},
 	"PurchaseMembershipCard": {
 		"membership": "Mitgliedschaft",
-		"membership_description": "Mitgliedschaft im Club Montegrappa für das Jahr {NEXT_YEAR} (30€)",
 		"or": "oder",
 		"pay_with_bank_transfer": "Per Banküberweisung bezahlen",
-		"membership_club": "Vereinsmitgliedschaft {NEXT_YEAR}",
-		"membership_flycard": "Gutschein FlyCard {NEXT_YEAR}",
+		"membership_club": "Vereinsmitgliedschaft {year}",
+		"membership_flycard": "Gutschein FlyCard {year}",
 		"alert_title": "Achtung!",
-		"alert_description": "Du bist bereits Mitglied für das Jahr {NEXT_YEAR}. Es ist nicht möglich, mehr als eine Mitgliedschaft pro Jahr zu erwerben!",
+		"alert_description": "Du bist bereits Mitglied für das Jahr {year}. Es ist nicht möglich, mehr als eine Mitgliedschaft pro Jahr zu erwerben!",
 		"PricingCard": {
-			"selected": "Mitgliedschaft {NEXT_YEAR}",
+			"selected": "Mitgliedschaft {year}",
 			"membership_price": "Mitgliedsbeitrag",
 			"includes": "Beinhaltet"
 		},
 		"info": {
 			"membership": {
 				"title": "MITGLIEDSCHAFT",
-				"description": "Ab <strong>1. Januar {NEXT_YEAR}</strong> sind die Anmeldungen für den Club Volo Libero Montegrappa geöffnet. <br></br>Um dich anzumelden, musst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich) und mit der Zahlung des Mitgliedsbeitrags fortfahren. Bereits registrierte Benutzer können sich direkt <link2>in ihr Konto einloggen</link2> und ihre Mitgliedschaft verlängern."
+				"description": "Die Anmeldungen für den Club Volo Libero Montegrappa für <strong>{year}</strong> sind geöffnet. <br></br>Um dich anzumelden, musst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich) und mit der Zahlung des Mitgliedsbeitrags fortfahren. Bereits registrierte Benutzer können sich direkt <link2>in ihr Konto einloggen</link2> und ihre Mitgliedschaft verlängern."
 			},
 			"flycard": {
 				"title": "FLYCARD",
 				"description": "Um im Monte Grappa-Gebiet unter Nutzung der vom Tourismuskonsortium <i>Vivere il Grappa</i> verwalteten Einrichtungen (Startplätze und Landeplätze) zu fliegen, benötigst du die <strong>Flycard</strong>, die gemäß den auf der offiziellen Website des Konsortiums angegebenen Modalitäten und Kosten erworben werden kann: <link1>https://flycard.vivereilgrappa.it</link1>"
 			},
 			"news": {
-				"title": "NEUIGKEITEN FÜR {NEXT_YEAR}",
+				"title": "NEUIGKEITEN FÜR {year}",
 				"description": "Dank einer exklusiven Kooperationsvereinbarung, die Mitgliedern des Club Volo Libero Montegrappa vorbehalten ist, gibt es eine Aktion zum Kauf der <strong>Jahres-Flycard zum ermäßigten Preis von 10€</strong>. Die Flycard ist <strong>nicht</strong> im Mitgliedsbeitrag enthalten.<br></br><br></br> <span>So funktioniert es:</span> <br></br> Vom <strong>1. Januar bis 1. März</strong> erhältst du nach Abschluss deiner Vereinsanmeldung einen <strong>Aktionscode</strong> zum Kauf der Flycard zum für Mitglieder reservierten Aktionspreis. <br></br> Der Code ist persönlich und einzigartig, kann nur einmal verwendet werden und ist nicht an Dritte übertragbar. Der Code wird dir per E-Mail nach Abschluss der Zahlung zugesandt und bleibt immer in deinem reservierten Bereich auf der Website verfügbar."
 			},
 			"important": {
