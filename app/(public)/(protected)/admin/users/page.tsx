@@ -3,6 +3,7 @@ import getUsers from "@/actions/getUsers";
 import UsersList from "@/components/admin/UsersList";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 
 export const metadata = constructMetadata({
 	title: `Users - ${siteConfig.name}`,
@@ -19,7 +20,7 @@ export default async function AdminUsersPage() {
 				text={t("header_description")}
 			/>
 			<div className="mt-4 flex flex-col gap-5">
-				<UsersList data={allUsers} />
+				<UsersList data={allUsers} yearOnSale={membershipYearOnSale()} />
 			</div>
 		</div>
 	);

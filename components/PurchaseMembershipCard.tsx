@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/dialog";
 import { MEMBERSHIP_PRICE } from "@/config/constants";
 import { useAuthHref } from "@/hooks/use-auth-href";
-import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserMembership } from "@/prisma/generated/client";
 
 import type { SessionUser } from "@/types";
@@ -27,12 +26,14 @@ import PurchaseButton from "./PurchaseButton";
 export default function PurchaseMembershipCard({
 	user,
 	membership,
+	year,
 }: {
 	user?: SessionUser;
 	membership: UserMembership | null;
+	/** The membership year on sale. */
+	year: number;
 }) {
 	const t = useTranslations("PurchaseMembershipCard");
-	const year = membershipYearOnSale();
 	// Signing up or logging in from here returns to the membership page, where
 	// the purchase the user came for is waiting.
 	const { loginHref, signupHref } = useAuthHref();
@@ -138,6 +139,7 @@ export default function PurchaseMembershipCard({
 					<PricingCard
 						features={features}
 						price={MEMBERSHIP_PRICE}
+						year={year}
 						selected={true}
 					/>
 				</div>

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import getUserDetails from "@/actions/getUserDetails";
 import ProfileView from "@/components/ProfileView";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 
 export const metadata = constructMetadata({
 	title: `Profilo - ${siteConfig.name}`,
@@ -30,7 +31,7 @@ export default async function ProfilePage() {
 				</div>
 			</div>
 			<div className="container mx-auto my-10 max-w-6xl">
-				<ProfileView user={user} />
+				<ProfileView user={user} yearOnSale={membershipYearOnSale()} />
 			</div>
 		</div>
 	);

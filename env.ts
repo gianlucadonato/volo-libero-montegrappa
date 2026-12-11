@@ -16,6 +16,9 @@ export const env = createEnv({
 		STRIPE_API_KEY: z.string().min(1),
 		STRIPE_API_SECRET: z.string().min(1),
 		STRIPE_WEBHOOK_SECRET: z.string().min(1),
+		// The membership year on sale (checkout, membership page, admin forms).
+		// Set it to the next year when registrations open; see the README.
+		MEMBERSHIP_YEAR_ON_SALE: z.coerce.number().int().min(2025).max(2100),
 		AWS_REGION: z.string().optional(),
 		AWS_ACCESS_KEY_ID: z.string().optional(),
 		AWS_SECRET_ACCESS_KEY: z.string().optional(),
@@ -80,6 +83,7 @@ export const env = createEnv({
 		STRIPE_API_KEY: process.env.STRIPE_API_KEY,
 		STRIPE_API_SECRET: process.env.STRIPE_API_SECRET,
 		STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+		MEMBERSHIP_YEAR_ON_SALE: process.env.MEMBERSHIP_YEAR_ON_SALE,
 		AWS_REGION: process.env.AWS_REGION,
 		AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
 		AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,

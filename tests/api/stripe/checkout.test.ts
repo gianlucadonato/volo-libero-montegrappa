@@ -4,8 +4,12 @@ vi.mock("@/auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 vi.mock("next/headers", () => ({
 	headers: vi.fn().mockResolvedValue(new Headers()),
 }));
+vi.mock("server-only", () => ({}));
 vi.mock("@/env", () => ({
-	env: { NEXT_PUBLIC_APP_URL: "https://club.example" },
+	env: {
+		NEXT_PUBLIC_APP_URL: "https://club.example",
+		MEMBERSHIP_YEAR_ON_SALE: 2027,
+	},
 }));
 vi.mock("@/lib/onboarding", () => ({
 	getOnboardingStatus: vi.fn().mockResolvedValue("complete"),
@@ -77,6 +81,13 @@ describe("POST /api/stripe/checkout", () => {
 			success_url:
 				"https://club.example/membership/success?session_id={CHECKOUT_SESSION_ID}",
 			metadata: { userId: "u1", membershipId: "m27", slug: "VLM27" },
+		});
+	});
+
+	it("sells the year set in MEMBERSHIP_YEAR_ON_SALE", async () => {
+		await POST(request());
+		expect(db.membership.findFirst).toHaveBeenCalledWith({
+			where: { year: 2027 },
 		});
 	});
 

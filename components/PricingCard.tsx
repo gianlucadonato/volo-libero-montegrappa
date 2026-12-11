@@ -5,22 +5,22 @@ import { Check, Info, Plus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { membershipYearOnSale } from "@/lib/membership-year";
 import { cn } from "@/lib/utils";
 
 export default function PricingCard({
 	features,
 	price,
+	year,
 	selected,
 	onClick,
 }: {
 	features: { title: string; info?: boolean }[];
 	price: number;
+	year: number;
 	selected?: boolean;
 	onClick?: () => void;
 }) {
 	const t = useTranslations("PurchaseMembershipCard.PricingCard");
-	const year = membershipYearOnSale();
 	return (
 		<div className="col-span-1 mt-12">
 			<div className="z-1 relative flex h-full flex-col text-start">

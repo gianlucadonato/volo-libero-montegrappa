@@ -53,7 +53,7 @@ describe("isSocio", () => {
 		expect(isSocio(null)).toBe(false);
 	});
 
-	describe("once the next year is on sale (15 December)", () => {
+	describe("once the next year is on sale", () => {
 		it("keeps last year's members until their card expires on 31 December", () => {
 			vi.setSystemTime(new Date("2026-12-20T10:00:00Z"));
 			expect(isSocio(user("USER", [card(2026)]))).toBe(true);

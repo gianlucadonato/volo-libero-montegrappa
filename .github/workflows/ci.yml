@@ -85,4 +85,5 @@ jobs:
           STRIPE_API_KEY: build-placeholder
           STRIPE_API_SECRET: build-placeholder
           STRIPE_WEBHOOK_SECRET: build-placeholder
+          MEMBERSHIP_YEAR_ON_SALE: "2026"
           ELMETEO_API_TOKEN: build-placeholder

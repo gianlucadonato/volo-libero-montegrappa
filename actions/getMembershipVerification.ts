@@ -1,4 +1,5 @@
-import { isMembershipValid, membershipYearOnSale } from "@/lib/membership-year";
+import { membershipYearOnSale } from "@/lib/membership-sale";
+import { isMembershipValid } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 
 const FLYCARD_DESCRIPTION = "Flycard Vivere il Grappa 2025";
@@ -48,8 +49,8 @@ export default async function getMembershipVerification(
 		(m) => m.description !== FLYCARD_DESCRIPTION,
 	);
 
-	// The newest membership valid today. From 15 December that can be last
-	// year's card, still valid until 31 December, or an early renewal.
+	// The newest membership valid today. Once the next year is on sale that can
+	// be last year's card, still valid until 31 December, or an early renewal.
 	const current = memberships.find((m) => isMembershipValid(m));
 	const isActive = Boolean(current);
 

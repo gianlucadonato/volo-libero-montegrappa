@@ -12,8 +12,8 @@ import { DashboardHeader } from "@/components/dashboard/header";
 import InfoCard from "@/components/dashboard/info-card";
 import { YearSelect } from "@/components/dashboard/year-select";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { groupPaymentsByDay } from "@/lib/payments";
-import { currentSeason, seasonRange } from "@/lib/season";
 import { getSessionUser } from "@/lib/session";
 
 export const metadata = constructMetadata({
@@ -33,19 +33,18 @@ export default async function AdminPage({
 	if (!user || user.role !== "ADMIN") redirect("/login");
 
 	const years = await getAdminYears();
-	// A missing, malformed or unknown year falls back to the season in progress
+	// A missing, malformed or unknown year falls back to the year on sale
 	// rather than failing: a dashboard reached from a stale link should still
 	// show something true.
 	const requested = YearSchema.safeParse((await searchParams).year);
 	const year =
 		requested.success && years.includes(requested.data)
 			? requested.data
-			: currentSeason();
+			: membershipYearOnSale();
 
-	const { start, end } = seasonRange(year);
 	const [stats, payments] = await Promise.all([
 		getAdminYearStats(year),
-		getPayments({ start, end }),
+		getPayments({ year }),
 	]);
 
 	const paymentsByType = payments.reduce<Record<string, number>>(

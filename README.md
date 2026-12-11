@@ -60,6 +60,7 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required by `env.ts` but not used by any code (leftover of the old Google login); any value works |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
 | `STRIPE_API_KEY`, `STRIPE_API_SECRET`, `STRIPE_WEBHOOK_SECRET` | Membership payments |
+| `MEMBERSHIP_YEAR_ON_SALE` | The membership year on sale, e.g. `2027`; changed by hand when registrations open (see the yearly checklist) |
 | `ELMETEO_API_TOKEN` | ElMeteo uploader / cleanup endpoint |
 | `NEXT_PUBLIC_APP_URL` | Public base URL (also used by Stripe redirects) |
 
@@ -233,13 +234,15 @@ date:
 | | Runs | Named after | Turns over | Code |
 | --- | --- | --- | --- | --- |
 | **XC season** | 1 Oct – 30 Sep | the year it ends in (1 Oct 2026 – 30 Sep 2027 = **2027**) | 1 October, **automatically** | `xcSeasonYear()` in `lib/xc-season.ts` |
-| **Membership year** | 15 Dec – 15 Dec | the year it mostly covers (from 15 Dec 2026 = **2027**) | 15 December, **automatically** | `membershipYearOnSale()` in `lib/membership-year.ts` |
+| **Membership year** | 1 Jan – 31 Dec, on sale from when registrations open | the year it covers | when you set `MEMBERSHIP_YEAR_ON_SALE`, **by hand** | `membershipYearOnSale()` in `lib/membership-sale.ts` |
 
-Payments and memberships are grouped into membership years in the admin stats
-by `lib/season.ts`, and the year **on sale** follows the same cutoff. Who
-counts as a **current member** is a separate question: whoever holds a
-membership valid today, so last year's members stay members until their card
-expires on 31 December (`isMembershipValid` in `lib/membership-year.ts`).
+The admin stats group memberships and payments by the year they are for
+(`user_membership.year`, `payment.year`), not by date, so a payment made in
+December for next year counts in next year. Who counts as a **current
+member** is a separate question: whoever holds a membership valid today, so
+last year's members stay members until their card expires on 31 December, and
+whoever renews early counts at once (`isMembershipValid` in
+`lib/membership-year.ts`). It does not depend on the year on sale.
 
 Calendar at a glance (example for 2027):
 
@@ -249,7 +252,7 @@ Calendar at a glance (example for 2027):
 | **30 Sep – 1 Oct 2026** | Create the XC 2027 edition (script) |
 | October 2026 | Hand out the XC 2026 certificates at the social dinner |
 | Early December 2026 | Prepare the 2027 membership: Stripe price, `membership` row, Flycard coupons, texts |
-| **15 December 2026** | 2027 memberships go on sale by themselves: check that the purchase works |
+| **When registrations open** (mid-December) | Set `MEMBERSHIP_YEAR_ON_SALE=2027` and redeploy: check that the purchase works |
 
 ### XC Montegrappa: new season (by 1 October)
 
@@ -302,11 +305,12 @@ shows no tasks and enrollment fails with 404.**
 Copy in `messages/*.json` describes the season without hard-coded years, so it
 does not need yearly edits.
 
-### Membership: new year (by 15 December)
+### Membership: new year (when registrations open)
 
-The site starts selling the new year on 15 December at 00:00 UTC by itself,
-so everything below must be **ready before that**: without the `membership`
-row and its Stripe price, checkout fails. Example for 2027:
+The year on sale is the `MEMBERSHIP_YEAR_ON_SALE` env var, so registrations
+open on the day you choose. Get everything below **ready before** you switch
+it: without the `membership` row and its Stripe price, checkout fails.
+Example for 2027:
 
 1. **Stripe price**. In the Stripe dashboard, create the product/price for
    the 2027 membership (or a new price on the existing product). The customer
@@ -359,7 +363,8 @@ row and its Stripe price, checkout fails. Example for 2027:
      `components/MembershipsTable.tsx`. It hides Flycard rows from the
      membership lists. Update it if Flycard rows with a new description are
      created.
-5. **15 December**, with no deploy:
+5. **Open registrations**: in Dokploy, set `MEMBERSHIP_YEAR_ON_SALE=2027` on
+   the production app and redeploy (an env change, no rebuild). From then:
    - the site sells 2027 memberships;
    - 2026 members stay members (`/soci`, members-only events, the live map,
      the QR verification) until their card expires on 31 December, and

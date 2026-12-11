@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import getUserMembership from "@/actions/getUserMembership";
 import PurchaseMembershipCard from "@/components/PurchaseMembershipCard";
 import { constructMetadata, siteConfig } from "@/config/site";
-import { membershipYearOnSale } from "@/lib/membership-year";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { requireOnboardedUser } from "@/lib/onboarding";
 import { getSessionUser } from "@/lib/session";
 
@@ -18,10 +18,8 @@ export default async function MembershipPage() {
 	// can only buy with a verified email and a complete profile, so finish
 	// those first and come back here.
 	if (user) await requireOnboardedUser("/membership");
-	const membership = await getUserMembership({
-		userId: user?.id,
-		year: membershipYearOnSale(),
-	});
+	const year = membershipYearOnSale();
+	const membership = await getUserMembership({ userId: user?.id, year });
 
 	return (
 		<div>
@@ -42,7 +40,11 @@ export default async function MembershipPage() {
 					</div>
 				</div>
 				<div className="container mx-auto mt-10">
-					<PurchaseMembershipCard user={user} membership={membership} />
+					<PurchaseMembershipCard
+						user={user}
+						membership={membership}
+						year={year}
+					/>
 				</div>
 			</div>
 		</div>

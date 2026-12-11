@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { MEMBERSHIP_PRICE } from "@/config/constants";
-import { membershipYearOnSale } from "@/lib/membership-year";
 
 const PaymentFormSchema = z.object({
 	paymentMethod: z.string(),
@@ -39,12 +38,14 @@ type FormData = z.infer<typeof PaymentFormSchema>;
 
 export function PaymentForm({
 	userId,
+	yearOnSale,
 	onSubmit,
 }: {
 	userId: string;
+	/** The membership year on sale, which this payment is for. */
+	yearOnSale: number;
 	onSubmit?: () => void;
 }) {
-	const yearOnSale = membershipYearOnSale();
 	const form = useForm<FormData>({
 		resolver: zodResolver(PaymentFormSchema),
 		defaultValues: {

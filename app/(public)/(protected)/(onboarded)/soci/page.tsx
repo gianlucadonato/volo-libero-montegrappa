@@ -1,12 +1,12 @@
 import getSoci from "@/actions/getSoci";
 import SociList from "@/components/SociList";
-import { membershipYearOnSale } from "@/lib/membership-year";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { getSessionUser } from "@/lib/session";
 
 export default async function SociPage() {
 	const user = await getSessionUser();
-	// Everyone who is a member right now: from 15 December that is last
-	// year's members until their card expires, plus whoever already renewed.
+	// Everyone who is a member right now: once the next year is on sale, that
+	// is last year's members until their card expires, plus whoever renewed.
 	const soci = await getSoci();
 	const year = membershipYearOnSale();
 	return (

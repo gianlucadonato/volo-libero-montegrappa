@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { env } from "@/env";
 import { ONBOARDING_ERRORS } from "@/helpers/onboarding";
 import { logger } from "@/lib/logger";
-import { membershipYearOnSale } from "@/lib/membership-year";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { metrics } from "@/lib/metrics";
 import { getOnboardingStatus } from "@/lib/onboarding";
 import { prisma } from "@/lib/prisma";

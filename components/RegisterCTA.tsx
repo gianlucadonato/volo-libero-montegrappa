@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { membershipYearOnSale } from "@/lib/membership-year";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { cn } from "@/lib/utils";
 
 export default function RegisterCTA() {

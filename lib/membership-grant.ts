@@ -12,7 +12,7 @@ import {
 /** The payment that pays for a membership, minus what the grant fills in. */
 export type MembershipPaymentInput = Omit<
 	Prisma.PaymentUncheckedCreateInput,
-	"userId" | "product" | "id" | "createdAt" | "updatedAt"
+	"userId" | "product" | "year" | "id" | "createdAt" | "updatedAt"
 >;
 
 export type GrantResult =
@@ -110,6 +110,7 @@ export async function grantMembership({
 					...paymentInput,
 					userId,
 					product: membershipId,
+					year: membership.year,
 				},
 			});
 

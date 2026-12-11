@@ -212,6 +212,7 @@ export const PaymentScalarFieldEnum = {
   amount: 'amount',
   slug: 'slug',
   description: 'description',
+  year: 'year',
   product: 'product',
   note: 'note',
   stripePaymentMethod: 'stripePaymentMethod',

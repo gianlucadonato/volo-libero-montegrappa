@@ -7,7 +7,7 @@ import {
 	grantMembership,
 	MembershipAlreadyHeldError,
 } from "@/lib/membership-grant";
-import { membershipYearOnSale } from "@/lib/membership-year";
+import { membershipYearOnSale } from "@/lib/membership-sale";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 

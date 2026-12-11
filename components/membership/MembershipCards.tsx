@@ -4,7 +4,6 @@ import { isWithinInterval } from "date-fns";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/extendui/button";
-import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserMembership } from "@/prisma/generated/client";
 import MembershipCardDialog from "./MembershipCardDialog";
 
@@ -18,6 +17,8 @@ export interface MembershipCardsProps {
 	/** Year the user joined the club (from createdAt). */
 	memberSince: number;
 	memberships: UserMembership[];
+	/** The membership year on sale: the card shown as current. */
+	yearOnSale: number;
 }
 
 function isMembershipActive(m: UserMembership): boolean {
@@ -37,13 +38,13 @@ export default function MembershipCards({
 	memberId,
 	memberSince,
 	memberships,
+	yearOnSale,
 }: MembershipCardsProps) {
 	const t = useTranslations("MembershipCard");
 
 	const filtered = memberships.filter(
 		(m) => m.description !== FLYCARD_DESCRIPTION,
 	);
-	const yearOnSale = membershipYearOnSale();
 	const current = filtered.find((m) => m.year === yearOnSale);
 	const past = filtered
 		.filter((m) => m.year !== yearOnSale)

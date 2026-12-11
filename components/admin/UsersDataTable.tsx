@@ -63,8 +63,10 @@ import {
 
 export default function UsersDataTable({
 	data,
+	yearOnSale,
 }: {
 	data: UserWithMemberships[];
+	yearOnSale: number;
 }) {
 	const [sorting, setSorting] = useState<SortingState>([]);
 	// No status filter by default: accounts from before email verification was
@@ -156,6 +158,7 @@ export default function UsersDataTable({
 							{dialogUser && (
 								<PaymentForm
 									userId={dialogUser?.id}
+									yearOnSale={yearOnSale}
 									onSubmit={() => {
 										setOpen(false);
 										setDialogUser(null);

@@ -14,7 +14,6 @@ import {
 	type UserField,
 } from "@/components/admin/user-table-fields";
 import { type DataTableFeatures, dataTableFeatures } from "@/lib/data-table";
-import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserWithMemberships } from "@/types";
 
 const user = (over: Partial<UserWithMemberships>) =>
@@ -149,7 +148,12 @@ describe("the field registry", () => {
 		const member = user({
 			memberships: [
 				{
-					year: membershipYearOnSale(),
+					year: 2025,
+					createdAt: new Date("2025-02-01T10:00:00.000Z"),
+					validFrom: new Date("2025-01-01T00:00:00.000Z"),
+				},
+				{
+					year: 2026,
 					createdAt: new Date("2026-03-04T17:30:00.000Z"),
 					validFrom: new Date("2026-01-01T00:00:00.000Z"),
 				},
@@ -158,7 +162,7 @@ describe("the field registry", () => {
 		expect(renewedAt?.value(member)).toBe("04/03/2026");
 	});
 
-	it("leaves the renewal date blank for a user who has not renewed", () => {
+	it("leaves the renewal date blank for a user without a valid membership", () => {
 		const renewedAt = USER_FIELDS.find((field) => field.id === "renewedAt");
 		expect(renewedAt?.value(user({ memberships: [] }))).toBe("");
 	});

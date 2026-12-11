@@ -23,7 +23,14 @@ type Member = User & {
 	coupons: Coupon[];
 };
 
-export default function ProfileView({ user }: { user: Member }) {
+export default function ProfileView({
+	user,
+	yearOnSale,
+}: {
+	user: Member;
+	/** The membership year on sale. */
+	yearOnSale: number;
+}) {
 	const t = useTranslations("ProfileView");
 	const [editMode, setEditMode] = useState(false);
 	const [profile, setProfile] = useState(user);
@@ -83,6 +90,7 @@ export default function ProfileView({ user }: { user: Member }) {
 							memberId={user.memberId}
 							memberSince={new Date(user.createdAt).getFullYear()}
 							memberships={user.memberships}
+							yearOnSale={yearOnSale}
 						/>
 					</div>
 					<PaymentsTable title={t("payments")} payments={user.payments} />

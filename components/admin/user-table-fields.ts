@@ -1,6 +1,5 @@
 import type { CellData, RowData, TableFeatures } from "@tanstack/react-table";
 import { format } from "date-fns";
-import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserWithMemberships } from "@/types";
 
 /**
@@ -27,7 +26,7 @@ export type UserField = {
 const text = (value: string | null | undefined) => value ?? "";
 
 /**
- * The day this year's membership was taken out.
+ * The day the user's newest valid membership was taken out.
  *
  * `createdAt` on the `user_membership` row, not its `validFrom`: Stripe stamps
  * `validFrom` with the moment of payment, but a membership an admin enters by
@@ -35,13 +34,15 @@ const text = (value: string | null | undefined) => value ?? "";
  * date for the two thirds of members who paid online. `createdAt` is written
  * the same way down both paths.
  *
- * Empty for a user who has not renewed — the rows are loaded filtered to the
- * current year, so a lapsed member simply has none.
+ * Empty for a lapsed member: the rows are loaded filtered to the valid ones
+ * (`validMembershipWhere`), so they have none.
  */
 const renewedOn = (user: UserWithMemberships) => {
-	const yearOnSale = membershipYearOnSale();
-	const membership = user.memberships.find(
-		(entry) => entry.year === yearOnSale,
+	const membership = user.memberships.reduce<
+		UserWithMemberships["memberships"][number] | undefined
+	>(
+		(newest, entry) => (!newest || entry.year > newest.year ? entry : newest),
+		undefined,
 	);
 	return membership ? format(membership.createdAt, "dd/MM/yyyy") : "";
 };
