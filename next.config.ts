@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
 	// Emit a self-contained server bundle (.next/standalone) so the production
 	// image ships only traced runtime deps instead of the full node_modules.
 	output: "standalone",
+	// Version skew protection: a tab still running the previous deploy does a
+	// full reload on its next navigation instead of requesting chunks the new
+	// image no longer has (ChunkLoadError in PostHog after each deploy). The
+	// commit SHA is passed by the image build; local builds go without.
+	deploymentId: process.env.GIT_COMMIT_SHA || undefined,
 	// BlockNote's server renderer imports its React package, which Next refuses
 	// to bundle for the server ("export *" in a client boundary). Loaded from
 	// node_modules at runtime instead, and still traced into standalone.
