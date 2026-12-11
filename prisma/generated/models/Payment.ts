@@ -331,6 +331,7 @@ export type PaymentOrderByWithRelationInput = {
 
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  stripeCheckoutSessionId?: string
   AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
@@ -343,7 +344,6 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripePaymentMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripePaymentIntentId?: Prisma.StringNullableFilter<"Payment"> | string | null
-  stripeCheckoutSessionId?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripeChargeId?: Prisma.StringNullableFilter<"Payment"> | string | null
   stripeReceiptUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdBy?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -351,7 +351,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id">
+}, "id" | "stripeCheckoutSessionId">
 
 export type PaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

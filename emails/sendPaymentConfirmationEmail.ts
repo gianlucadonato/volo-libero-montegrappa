@@ -7,11 +7,13 @@ import type { Payment, User } from "@/prisma/generated/client";
 export const sendPaymentConfirmationEmail = async ({
 	user,
 	payment,
+	year,
 	couponCode,
 }: {
 	user: User;
 	payment: Payment;
-	couponCode: string;
+	year: number;
+	couponCode: string | null;
 }) => {
 	if (!user) {
 		logger.error("payment confirmation email skipped: user not found");
@@ -26,10 +28,10 @@ export const sendPaymentConfirmationEmail = async ({
 	}
 
 	const emailHtml = await render(
-		PaymentConfirmationEmail({ user, payment, couponCode }),
+		PaymentConfirmationEmail({ user, payment, year, couponCode }),
 	);
 	const text = await render(
-		PaymentConfirmationEmail({ user, payment, couponCode }),
+		PaymentConfirmationEmail({ user, payment, year, couponCode }),
 		{ plainText: true },
 	);
 

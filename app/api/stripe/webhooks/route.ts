@@ -1,13 +1,11 @@
 import { headers } from "next/headers";
 import type Stripe from "stripe";
-import { NEXT_YEAR } from "@/config/constants";
-import { sendPaymentConfirmationEmail } from "@/emails/sendPaymentConfirmationEmail";
 import { env } from "@/env";
 import { logger } from "@/lib/logger";
 import { metrics } from "@/lib/metrics";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
-import type { Payment } from "@/prisma/generated/client";
+import { chargeMethod, fulfillCheckout } from "@/lib/stripe-fulfilment";
 
 export async function POST(req: Request) {
 	const requestId = crypto.randomUUID();
@@ -56,11 +54,32 @@ export async function POST(req: Request) {
 	log.info({ eventType: event.type }, "stripe webhook received");
 	metrics.stripeWebhookEvents.inc({ event_type: event.type });
 
-	// Handle the event
 	switch (event.type) {
+		// A delayed method (SEPA, bank transfer) completes the session unpaid and
+		// pays later: fulfilCheckout only grants once Stripe says it is paid, so
+		// both events go through it. It is idempotent, so retries are harmless,
+		// and a failure answers 500 for Stripe to retry.
 		case "checkout.session.completed":
-			await handleCheckoutSessionCompleted(event.data.object, log);
+		case "checkout.session.async_payment_succeeded": {
+			const result = await fulfillCheckout(event.data.object.id);
+			log.info(
+				{ eventType: event.type, status: result.status },
+				"stripe webhook: checkout fulfilment done",
+			);
 			break;
+		}
+		case "checkout.session.async_payment_failed":
+			// Nothing was granted for an unpaid session, so there is nothing to undo.
+			log.warn(
+				{
+					checkoutSessionId: event.data.object.id,
+					userId: event.data.object.metadata?.userId,
+				},
+				"stripe webhook: delayed payment failed",
+			);
+			break;
+		// Superseded: fulfilment now reads the charge itself. Still handled while
+		// the endpoint is subscribed to it, so earlier sessions get their receipt.
 		case "charge.updated":
 			await handleChargeUpdated(event.data.object, log);
 			break;
@@ -78,95 +97,6 @@ export async function POST(req: Request) {
 		status: "200",
 	});
 	return new Response(null, { status: 200 });
-}
-
-async function handleCheckoutSessionCompleted(
-	session: Stripe.Checkout.Session,
-	log: ReturnType<typeof logger.child>,
-) {
-	log.info({ sessionId: session.id }, "handling checkout.session.completed");
-	try {
-		if (session.status === "complete") {
-			const userId = String(session.metadata?.userId);
-			const membershipId = String(session.metadata?.membershipId);
-
-			// Create payment
-			const payment = await prisma.payment.create({
-				data: {
-					userId,
-					paymentMethod: "card",
-					amount: Number(session.amount_total),
-					slug: String(session.metadata?.slug),
-					description: `Tesseramento VLM ${NEXT_YEAR}`,
-					product: membershipId,
-					stripePaymentIntentId: String(session.payment_intent),
-					stripeCheckoutSessionId: session.id,
-				},
-			});
-			log.info({ paymentId: payment.id, userId }, "payment created");
-			metrics.paymentsCreated.inc();
-			await createMembership(payment, log);
-		}
-	} catch (err) {
-		log.error(
-			{ err, sessionId: session.id },
-			"checkout session handling failed",
-		);
-		throw new StripeAPIError("handleCheckoutSessionCompleted failed");
-	}
-}
-
-async function createMembership(
-	payment: Payment,
-	log: ReturnType<typeof logger.child>,
-) {
-	const { userId, product: membershipId } = payment;
-	if (!membershipId) {
-		throw new Error("membershipId not found in payment");
-	}
-	// Create userMembership
-	const userMembership = await prisma.userMembership.create({
-		data: {
-			userId,
-			membershipId,
-			year: NEXT_YEAR,
-			status: "active",
-			description: `Club Volo Libero Montegrappa ${NEXT_YEAR}`,
-			validFrom: new Date(), // now
-			validUntil: new Date(NEXT_YEAR, 11, 31), // December 31st of NEXT_YEAR
-		},
-	});
-	log.info(
-		{ userMembershipId: userMembership.id, userId },
-		"user membership created",
-	);
-
-	// Get Coupon code
-	const coupon = await prisma.coupon.findFirst({
-		where: { userId: null, year: NEXT_YEAR, type: "socio" },
-	});
-	if (!coupon) {
-		log.warn({ userId }, "no available coupon found for new member");
-		return;
-	}
-	const cp = await prisma.coupon.update({
-		where: { id: coupon.id },
-		data: { userId },
-	});
-	log.info({ couponId: cp.id, userId }, "coupon assigned to user");
-
-	// Deliberately does not touch `user.role`. The membership written above
-	// carries the year and is what `isSocio` reads; the role carries none, so
-	// setting it here only left a flag that claimed "member" for good once a
-	// user had paid once.
-	const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
-
-	// Send Confirmation email.
-	await sendPaymentConfirmationEmail({
-		user,
-		payment,
-		couponCode: coupon?.code,
-	});
 }
 
 async function handleChargeUpdated(
@@ -191,9 +121,7 @@ async function handleChargeUpdated(
 			},
 			data: {
 				stripeChargeId: charge.id,
-				stripePaymentMethod:
-					charge.payment_method_details?.card?.wallet?.type ||
-					charge.payment_method_details?.type,
+				stripePaymentMethod: chargeMethod(charge),
 				stripeReceiptUrl: charge.receipt_url,
 			},
 		});

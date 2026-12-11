@@ -12,16 +12,23 @@ import {
 	Tailwind,
 	Text,
 } from "@react-email/components";
-import { NEXT_YEAR } from "@/config/constants";
 import type { Payment, User } from "@/prisma/generated/client";
 
 type Props = {
 	user: User;
 	payment: Payment;
-	couponCode: string;
+	/** The membership year paid for, not the one on sale when the email goes out. */
+	year: number;
+	/** Null when the Flycard coupons have run out: the club sends it later. */
+	couponCode: string | null;
 };
 
-export function PaymentConfirmationEmail({ user, payment, couponCode }: Props) {
+export function PaymentConfirmationEmail({
+	user,
+	payment,
+	year,
+	couponCode,
+}: Props) {
 	return (
 		<Html>
 			<Tailwind>
@@ -42,8 +49,8 @@ export function PaymentConfirmationEmail({ user, payment, couponCode }: Props) {
 								<Column>
 									<Text>Ciao {user.firstName},</Text>
 									<Text>
-										Grazie per esserti iscritto come Socio {NEXT_YEAR} al Club
-										Volo Libero Montegrappa!
+										Grazie per esserti iscritto come Socio {year} al Club Volo
+										Libero Montegrappa!
 									</Text>
 									<Text>
 										Puoi rivedere e modificare i tuoi dati di iscrizione qui:{" "}
@@ -52,10 +59,17 @@ export function PaymentConfirmationEmail({ user, payment, couponCode }: Props) {
 											www.vololiberomontegrappa.it/profile
 										</Link>
 									</Text>
-									<Text>
-										Il tuo codice coupon per l&apos;acquisto della flycard è:{" "}
-										<b>{couponCode}</b>
-									</Text>
+									{couponCode ? (
+										<Text>
+											Il tuo codice coupon per l&apos;acquisto della flycard è:{" "}
+											<b>{couponCode}</b>
+										</Text>
+									) : (
+										<Text>
+											Il tuo codice coupon per l&apos;acquisto della flycard ti
+											verrà inviato a breve dal club.
+										</Text>
+									)}
 									<Text>
 										Usa questo codice per ottenere uno sconto sull&apos;acquisto
 										della flycard (10euro) sul sito{" "}
@@ -91,7 +105,7 @@ export function PaymentConfirmationEmail({ user, payment, couponCode }: Props) {
 								color: "rgb(0,0,0, 0.7)",
 							}}
 						>
-							© {NEXT_YEAR} | ASD Volo Libero Montegrappa |{" "}
+							© {year} | ASD Volo Libero Montegrappa |{" "}
 							<Link href="https://www.vololiberomontegrappa.it">
 								www.vololiberomontegrappa.it
 							</Link>

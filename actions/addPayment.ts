@@ -3,9 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { NEXT_YEAR } from "@/config/constants";
-import { sendPaymentConfirmationEmail } from "@/emails/sendPaymentConfirmationEmail";
 import { logger } from "@/lib/logger";
-import { metrics } from "@/lib/metrics";
+import { grantMembership } from "@/lib/membership-grant";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 
@@ -37,58 +36,37 @@ export default async function addPayment(data: FormData) {
 			return { error: true, message: "User not found" };
 		}
 
-		const payment = await prisma.payment.create({
-			data: {
-				...data,
-				createdBy: sessionUser.id,
-			},
-		});
-		log.info({ paymentId: payment.id, userId: user.id }, "payment created");
-		metrics.paymentsCreated.inc();
-
 		const membership = await prisma.membership.findFirst({
 			where: { year: NEXT_YEAR },
 		});
-
 		if (!membership) {
 			return { error: true, message: "membership_not_found" };
 		}
 
-		try {
-			const userMembership = await prisma.userMembership.create({
-				data: {
-					userId: user.id,
-					membershipId: membership.id,
-					year: NEXT_YEAR,
-					description: membership.name,
-					status: "active",
-					validFrom: membership.validFrom,
-					validUntil: membership.validUntil,
-				},
-			});
-			log.info(
-				{ userMembershipId: userMembership.id, userId: user.id },
-				"user membership created",
-			);
-		} catch (_err) {
+		// Checked before anything is written: unlike a card payment, an admin
+		// can simply not record a second one.
+		const held = await prisma.userMembership.findUnique({
+			where: {
+				userId_membershipId: { userId: user.id, membershipId: membership.id },
+			},
+		});
+		if (held) {
 			return { error: true, message: "membership_already_exists" };
 		}
 
-		const coupon = await prisma.coupon.findFirst({
-			where: { userId: null, year: NEXT_YEAR, type: "socio" },
-		});
-		if (!coupon) {
-			throw new Error("Coupon not found!");
-		}
-		await prisma.coupon.update({
-			where: { id: coupon.id },
-			data: { userId: user.id },
-		});
-
-		await sendPaymentConfirmationEmail({
-			user,
-			payment,
-			couponCode: coupon.code,
+		// The same grant as a card payment: payment, membership and coupon in
+		// one transaction, then the confirmation email.
+		const { payment } = await grantMembership({
+			userId: user.id,
+			membershipId: membership.id,
+			payment: {
+				paymentMethod: data.paymentMethod,
+				amount: data.amount,
+				slug: data.slug,
+				description: data.description,
+				note: data.note,
+				createdBy: sessionUser.id,
+			},
 		});
 
 		revalidatePath("/admin");
