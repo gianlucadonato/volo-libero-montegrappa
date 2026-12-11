@@ -1,4 +1,12 @@
 import posthog from "posthog-js";
+import {
+	guardDomAgainstTranslation,
+	reloadOnStaleChunk,
+} from "@/lib/browser-guards";
+
+// Before anything else, so React hydrates with them in place.
+guardDomAgainstTranslation();
+reloadOnStaleChunk();
 
 const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
