@@ -4,24 +4,33 @@
 # with Postgres and the app itself. A `next build` there drove the load average
 # to 77 and took the site offline. Building here keeps production untouched;
 # Dokploy only pulls the finished ~350MB image, and the last step tells it to.
+#
+# Two targets, picked by the branch:
+# - main → production: tags `latest` + `sha-<commit>`, production deploy webhook.
+# - anything else (a push to `preview`, or a manual run on any branch) →
+#   the preview environment: tags `preview` + `preview-sha-<commit>`, built
+#   against the preview URL, preview deploy webhook. Its own prefix keeps a
+#   preview build from overwriting a production `sha-<commit>` rollback tag.
 name: Build and push image
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   workflow_dispatch:
 
-# One image build at a time, and a newer push cancels the build in progress:
-# every run deploys when it finishes, so parallel runs could finish out of
-# order and put an older commit back into production. The newest commit on
-# main contains everything the cancelled ones did.
+# One image build at a time per target, and a newer push cancels the build in
+# progress: every run deploys when it finishes, so parallel runs could finish
+# out of order and put an older commit back. The newest commit contains
+# everything the cancelled ones did. Production and preview never cancel
+# each other.
 concurrency:
-  group: build-image
+  group: build-image-${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
   cancel-in-progress: true
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  IS_PRODUCTION: ${{ github.ref == 'refs/heads/main' }}
 
 jobs:
   build:
@@ -56,8 +65,10 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=raw,value=latest
-            type=sha,format=long
+            type=raw,value=latest,enable=${{ env.IS_PRODUCTION == 'true' }}
+            type=sha,format=long,enable=${{ env.IS_PRODUCTION == 'true' }}
+            type=raw,value=preview,enable=${{ env.IS_PRODUCTION != 'true' }}
+            type=sha,format=long,prefix=preview-sha-,enable=${{ env.IS_PRODUCTION != 'true' }}
 
       - uses: docker/build-push-action@v7
         with:
@@ -67,18 +78,20 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           # NEXT_PUBLIC_* is inlined into the client bundle at build time, so it
-          # has to be a real value here rather than a runtime env var.
+          # has to be a real value here rather than a runtime env var. That is
+          # also why preview needs its own image rather than the production one.
           build-args: |
-            NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL }}
+            NEXT_PUBLIC_APP_URL=${{ env.IS_PRODUCTION == 'true' && vars.NEXT_PUBLIC_APP_URL || vars.PREVIEW_APP_URL }}
             NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
             NEXT_PUBLIC_POSTHOG_HOST=${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
             POSTHOG_PROJECT_ID=${{ vars.POSTHOG_PROJECT_ID }}
             GIT_COMMIT_SHA=${{ github.sha }}
           # Uploads the browser source maps to PostHog during the build, so error
           # stack traces are readable. A BuildKit secret, not a build-arg, so the
-          # key stays out of the image. When unset the upload is skipped.
+          # key stays out of the image. When unset the upload is skipped, as it
+          # is for preview builds.
           secrets: |
-            posthog_personal_api_key=${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+            posthog_personal_api_key=${{ env.IS_PRODUCTION == 'true' && secrets.POSTHOG_PERSONAL_API_KEY || '' }}
           cache-from: type=gha
           # The cache only speeds up the next build: failing to write it must not
           # fail this one, or the deploy step below never runs.
@@ -86,10 +99,10 @@ jobs:
 
       # Redeploy on Dokploy as soon as the image is pushed. Dokploy's own
       # auto-deploy only reacts to git pushes, not to a new image in a registry,
-      # so without this the deploy had to be started by hand. The secret holds
-      # the application's deploy webhook (Dokploy → application → Deployments).
+      # so without this the deploy had to be started by hand. Each secret holds
+      # an application's deploy webhook (Dokploy → application → Deployments).
       - name: Trigger Dokploy deploy
         env:
-          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
+          DOKPLOY_WEBHOOK_URL: ${{ env.IS_PRODUCTION == 'true' && secrets.DOKPLOY_WEBHOOK_URL || secrets.DOKPLOY_PREVIEW_WEBHOOK_URL }}
         if: env.DOKPLOY_WEBHOOK_URL != ''
         run: curl -fsS -X POST "$DOKPLOY_WEBHOOK_URL"
