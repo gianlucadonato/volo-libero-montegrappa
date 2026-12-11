@@ -173,7 +173,14 @@ Setup, once:
   and `PREVIEW_DATABASE_URL` for `pnpm preview` (a plain Neon URL, no tunnel).
 
 `pnpm db:sync` accepts the same `ssh:` form in `DB_SYNC_FROM` / `DB_SYNC_TO`,
-e.g. to copy production into your local database.
+e.g. to copy production into your local database. Either one can also name
+another variable instead of repeating its URL (`.env` loaders here do not
+expand `${VAR}`):
+
+```bash
+DB_SYNC_FROM=PROD_DATABASE_URL
+DB_SYNC_TO=DATABASE_URL
+```
 
 ### Preview environment
 
