@@ -43,7 +43,7 @@ export default function PricingCard({
 						transition={{ duration: 1 }}
 					>
 						<div className="rounded-l-3xl rounded-r-xl bg-green-700 px-4 py-1.5 pb-12 pl-6 text-sm font-medium text-white">
-							{t("selected", { NEXT_YEAR: year })}
+							{t("selected", { year })}
 						</div>
 					</motion.div>
 				)}

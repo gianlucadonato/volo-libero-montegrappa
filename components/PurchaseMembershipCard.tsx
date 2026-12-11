@@ -39,8 +39,8 @@ export default function PurchaseMembershipCard({
 	const { loginHref, signupHref } = useAuthHref();
 
 	const features = [
-		{ title: t("membership_club", { NEXT_YEAR: year }) },
-		{ title: t("membership_flycard", { NEXT_YEAR: year }), info: true },
+		{ title: t("membership_club", { year }) },
+		{ title: t("membership_flycard", { year }), info: true },
 	];
 
 	return (
@@ -65,7 +65,7 @@ export default function PurchaseMembershipCard({
 					</h3>
 					<div>
 						{t.rich("info.membership.description", {
-							NEXT_YEAR: year,
+							year,
 							strong: (chunks) => <strong>{chunks}</strong>,
 							br: () => <br />,
 							link1: (chunks) => (
@@ -103,7 +103,7 @@ export default function PurchaseMembershipCard({
 					</div>
 					<div className="mt-4">
 						<h3 className="scroll-m-20 text-lg font-semibold tracking-tight">
-							{t("info.news.title", { NEXT_YEAR: year })}
+							{t("info.news.title", { year })}
 						</h3>
 						<div>
 							{t.rich("info.news.description", {
@@ -151,7 +151,7 @@ export default function PurchaseMembershipCard({
 									<AlertCircle className="size-4" />
 									<AlertTitle>{t("alert_title")}</AlertTitle>
 									<AlertDescription>
-										{t("alert_description", { NEXT_YEAR: year })}
+										{t("alert_description", { year })}
 									</AlertDescription>
 								</Alert>
 							</div>

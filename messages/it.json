@@ -239,7 +239,6 @@
 		"already_have_account": "Hai già un account? Accedi",
 		"join_the_club": "TESSERAMENTO",
 		"membership": "Tessera Socio",
-		"membership_description": "Iscrizione al Club Montegrappa {NEXT_YEAR}",
 		"signup": "Iscrizione"
 	},
 	"SignupForm": {
@@ -303,11 +302,6 @@
 		"optional": "opzionale",
 		"integrations": "Integrazioni"
 	},
-	"UpgradeCard": {
-		"become_member": "Diventa Socio!",
-		"membership_description": "Iscriviti al Club Montegrappa e partecipa alle nostre attività!",
-		"join_the_club": "Iscriviti"
-	},
 	"MembershipPage": {
 		"join_the_club": "Iscrizione al Club",
 		"join_the_club_subtext": "Diventa socio o rinnova la tua iscrizione al club!",
@@ -315,29 +309,28 @@
 	},
 	"PurchaseMembershipCard": {
 		"membership": "Tessera Socio",
-		"membership_description": "Tesseramento al Club per il {NEXT_YEAR}",
 		"or": "oppure",
 		"pay_with_bank_transfer": "Paga con bonifico bancario",
-		"membership_club": "Iscrizione al Club {NEXT_YEAR}",
-		"membership_flycard": "Coupon FlyCard {NEXT_YEAR}",
+		"membership_club": "Iscrizione al Club {year}",
+		"membership_flycard": "Coupon FlyCard {year}",
 		"alert_title": "Attenzione!",
-		"alert_description": "Sei già socio per l'anno {NEXT_YEAR}. Non è possibile acquistare più di un'iscrizione per anno!",
+		"alert_description": "Sei già socio per l'anno {year}. Non è possibile acquistare più di un'iscrizione per anno!",
 		"PricingCard": {
-			"selected": "Tessera {NEXT_YEAR}",
+			"selected": "Tessera {year}",
 			"membership_price": "Quota iscrizione",
 			"includes": "Comprende"
 		},
 		"info": {
 			"membership": {
 				"title": "TESSERAMENTO",
-				"description": "Dal <strong>15 dicembre</strong> sono aperte le iscrizioni al Club Volo Libero Montegrappa per il {NEXT_YEAR}. <br></br>Per iscriverti è necessario <link1>creare un account</link1> (gratuito e senza vincoli) e procedere al pagamento della quota associativa. Gli utenti già registrati possono <link2>accedere</link2> direttamente al proprio account e rinnovare l'iscrizione."
+				"description": "Sono aperte le iscrizioni al Club Volo Libero Montegrappa per il <strong>{year}</strong>. <br></br>Per iscriverti è necessario <link1>creare un account</link1> (gratuito e senza vincoli) e procedere al pagamento della quota associativa. Gli utenti già registrati possono <link2>accedere</link2> direttamente al proprio account e rinnovare l'iscrizione."
 			},
 			"flycard": {
 				"title": "FLYCARD",
 				"description": "Per volare nell'area del Monte Grappa utilizzando le strutture gestite dal Consorzio Turistico <i>Vivere il Grappa</i> (decolli e atterraggi) è necessario essere in possesso della <strong>Flycard</strong>, acquistabile secondo modalità e costi indicati sul sito ufficiale del Consorzio: <link1>https://flycard.vivereilgrappa.it</link1>"
 			},
 			"news": {
-				"title": "NOVITÀ {NEXT_YEAR}",
+				"title": "NOVITÀ {year}",
 				"description": "Grazie a un accordo di collaborazione esclusivo riservato ai soci del Club Volo Libero Montegrappa, è disponibile una promozione per l'acquisto della <strong>Flycard annuale a prezzo agevolato di 10€</strong>. La Flycard <strong>non è inclusa</strong> nella quota associativa.<br></br><br></br> <span>Come funziona:</span> <br></br> Dal <strong>01 gennaio al 01 marzo</strong>, al termine dell'iscrizione al Club riceverai un <strong>codice promozionale</strong> da utilizzare per acquistare la Flycard al prezzo promozionale riservato ai soci. <br></br> Il codice è personale e univoco, utilizzabile una sola volta e non è cedibile a terzi. Il codice verrà inviato via email al completamento del pagamento e resterà sempre disponibile nella tua area riservata sul sito."
 			},
 			"important": {
