@@ -4,10 +4,10 @@
  *   pnpm prod db:deploy
  *   pnpm prod db:studio
  *
- * PROD_DATABASE_URL (in .env) uses the `ssh:` form of scripts/tunnel.ts, so the
+ * PRODUCTION_DATABASE_URL (in .env) uses the `ssh:` form of scripts/tunnel.ts, so the
  * database stays private: a tunnel is opened for the run and closed afterwards,
  * even if the script fails or is stopped with Ctrl+C.
- *   PROD_DATABASE_URL=postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db
+ *   PRODUCTION_DATABASE_URL=postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db
  * The script gets DATABASE_URL pointed at the tunnel. Neither `tsx --env-file`
  * nor dotenv override a variable that is already set, so .env cannot put the
  * local DATABASE_URL back, and your local setup is untouched.
@@ -20,6 +20,7 @@
  */
 import { spawn } from "node:child_process";
 import { confirm } from "@inquirer/prompts";
+import { DATABASE_URL_VARS } from "./databases";
 import { openTarget, redact } from "./tunnel";
 
 // The dev server and builds must never point at production; db:sync manages its
@@ -36,8 +37,8 @@ const BLOCKED = [
 ];
 
 const TARGETS = {
-	production: { command: "prod", urlVar: "PROD_DATABASE_URL" },
-	preview: { command: "preview", urlVar: "PREVIEW_DATABASE_URL" },
+	production: { command: "prod", urlVar: DATABASE_URL_VARS.production },
+	preview: { command: "preview", urlVar: DATABASE_URL_VARS.preview },
 } as const;
 
 const args = process.argv.slice(2);

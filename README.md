@@ -86,7 +86,7 @@ pnpm db:migrate <name> # create a migration (prisma migrate dev)
 pnpm db:deploy         # apply migrations
 pnpm db:studio         # Prisma Studio, handy for editing rows by hand
 pnpm db:execute <file.sql>   # run a SQL file (reports success, does not print rows)
-pnpm db:sync           # copy a database into another (e.g. production → local)
+pnpm db:sync           # copy production into your local database (see below)
 
 pnpm gen:api-client    # regenerate public/openapi.json and types/api-client.d.ts
 pnpm tsx scripts/<file>.ts   # run a one-off script with .env loaded
@@ -167,20 +167,24 @@ Setup, once:
   **Internal Host** on the database's page in Dokploy:
 
   ```bash
-  PROD_DATABASE_URL="postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db"
+  PRODUCTION_DATABASE_URL="postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db"
   ```
 
   and `PREVIEW_DATABASE_URL` for `pnpm preview` (a plain Neon URL, no tunnel).
 
-`pnpm db:sync` accepts the same `ssh:` form in `DB_SYNC_FROM` / `DB_SYNC_TO`,
-e.g. to copy production into your local database. Either one can also name
-another variable instead of repeating its URL (`.env` loaders here do not
-expand `${VAR}`):
+`pnpm db:sync` copies one of these databases into another. Each is picked by
+name and read from its `.env` variable (`scripts/databases.ts`):
+`production` → `PRODUCTION_DATABASE_URL`, `preview` → `PREVIEW_DATABASE_URL`,
+`local` → `LOCAL_DATABASE_URL`. By default it copies production into local;
+a repeated flag overrides the default:
 
 ```bash
-DB_SYNC_FROM=PROD_DATABASE_URL
-DB_SYNC_TO=DATABASE_URL
+pnpm db:sync                                         # production → local
+pnpm db:sync --db-sync-from=preview                  # preview → local
+pnpm db:sync --db-sync-from=local --db-sync-to=preview
 ```
+
+Production is never a target, and production is never copied to preview.
 
 ### Preview environment
 

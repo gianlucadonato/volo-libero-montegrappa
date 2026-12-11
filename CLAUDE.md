@@ -24,6 +24,7 @@ pnpm db:migrate <name> # prisma migrate dev --name <name>
 pnpm db:generate       # prisma generate (regenerate the client)
 pnpm db:deploy         # apply migrations (prod)
 pnpm db:studio
+pnpm db:sync           # copy production into LOCAL_DATABASE_URL; --db-sync-from/--db-sync-to=production|preview|local
 pnpm db:seed:xc-tasks  # seed XC tasks; db:seed:xc-progress for progress
 
 # OpenAPI / typed API client
@@ -31,7 +32,7 @@ pnpm openapi           # generate public/openapi.json from route JSDoc annotatio
 pnpm gen:api-client    # openapi + regenerate types/api-client.d.ts
 
 pnpm tsx scripts/foo.ts  # run a one-off script with .env loaded
-pnpm prod <script> [args]  # run a package script against prod through an SSH tunnel (PROD_DATABASE_URL, see README)
+pnpm prod <script> [args]  # run a package script against prod through an SSH tunnel (PRODUCTION_DATABASE_URL, see README)
 pnpm preview <script> [args]  # same, against the preview environment's database (PREVIEW_DATABASE_URL)
 ```
 
