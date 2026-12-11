@@ -2,7 +2,6 @@ import { headers } from "next/headers";
 import type Stripe from "stripe";
 import { env } from "@/env";
 import { logger } from "@/lib/logger";
-import { metrics } from "@/lib/metrics";
 import { prisma } from "@/lib/prisma";
 import { chargeMethod, stripe } from "@/lib/stripe";
 import { fulfillCheckout } from "@/lib/stripe-fulfilment";
@@ -10,21 +9,11 @@ import { fulfillCheckout } from "@/lib/stripe-fulfilment";
 export async function POST(req: Request) {
 	const requestId = crypto.randomUUID();
 	const log = logger.child({ requestId, route: "/api/stripe/webhooks" });
-	const endTimer = metrics.httpDuration.startTimer({
-		method: "POST",
-		route: "/api/stripe/webhooks",
-	});
 
 	const body = await req.text();
 	const requestHeaders = await headers();
 	const signature = requestHeaders.get("Stripe-Signature");
 	if (!signature) {
-		endTimer();
-		metrics.httpRequests.inc({
-			method: "POST",
-			route: "/api/stripe/webhooks",
-			status: "400",
-		});
 		return new Response("Webhook Error: Missing Stripe-Signature header", {
 			status: 400,
 		});
@@ -38,21 +27,13 @@ export async function POST(req: Request) {
 			env.STRIPE_WEBHOOK_SECRET,
 		);
 	} catch (error) {
-		metrics.stripeWebhookErrors.inc();
 		log.error({ err: error }, "stripe webhook signature verification failed");
 		const message =
 			error instanceof Error ? error.message : "Unknown webhook error";
-		endTimer();
-		metrics.httpRequests.inc({
-			method: "POST",
-			route: "/api/stripe/webhooks",
-			status: "400",
-		});
 		return new Response(`Webhook Error: ${message}`, { status: 400 });
 	}
 
 	log.info({ eventType: event.type }, "stripe webhook received");
-	metrics.stripeWebhookEvents.inc({ event_type: event.type });
 
 	switch (event.type) {
 		// A delayed method (SEPA, bank transfer) completes the session unpaid and
@@ -90,12 +71,6 @@ export async function POST(req: Request) {
 			);
 	}
 
-	endTimer();
-	metrics.httpRequests.inc({
-		method: "POST",
-		route: "/api/stripe/webhooks",
-		status: "200",
-	});
 	return new Response(null, { status: 200 });
 }
 
