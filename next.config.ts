@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
 	typescript: {
 		ignoreBuildErrors: process.env.SKIP_NEXT_TYPECHECK === "1",
 	},
+	experimental: {
+		// Keep class and function names in the server bundle, so logged errors
+		// and stack traces stay readable (Turbopack's minifier turned a Stripe
+		// error's type into "n"). The browser bundle is still minified, and on
+		// a long-running container the bigger server bundle costs nothing.
+		serverMinification: false,
+	},
 	images: {
 		remotePatterns: [
 			{
