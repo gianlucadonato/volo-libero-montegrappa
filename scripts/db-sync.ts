@@ -2,29 +2,30 @@
  * Database sync/dump/restore CLI.
  *
  * Copies a PostgreSQL database into another, or performs just one half of that
- * (dump only / restore only). Connection URLs come from the environment:
- *   - DB_SYNC_FROM  source database (libpq URL, e.g. postgresql://user:pwd@host:5432/db)
- *   - DB_SYNC_TO    target database (libpq URL)
+ * (dump only / restore only). Source and target are named databases, each
+ * mapped to the .env variable holding its URL (scripts/databases.ts):
+ *   production  PRODUCTION_DATABASE_URL
+ *   preview     PREVIEW_DATABASE_URL
+ *   local       LOCAL_DATABASE_URL
  *
  * A URL whose host is `ssh:<user@server>/<db-host>` is reached through an SSH
  * tunnel (scripts/tunnel.ts), so the database never has to be exposed:
- *   DB_SYNC_FROM=postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db
+ *   PRODUCTION_DATABASE_URL=postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db
  *
- * Either variable may instead name another variable that holds the URL, so the
- * URLs already in .env can be reused without copying them:
- *   DB_SYNC_FROM=PROD_DATABASE_URL
- *   DB_SYNC_TO=DATABASE_URL
- *
- * Run via `pnpm db:sync` (append flags after it).
+ * `pnpm db:sync` defaults to production → local; append flags after it. A
+ * repeated flag overrides the earlier one (`pnpm db:sync --db-sync-to=preview`).
  *
  * Flags:
- *   (none)                     Full sync: dump DB_SYNC_FROM into DB_SYNC_TO
+ *   --db-sync-from=<name>      Source database.
+ *   --db-sync-to=<name>        Target database. Never production, and preview
+ *                              never receives production data.
+ *   (none else)                Full sync: dump the source into the target
  *                              (uses a temp dump that is deleted afterwards).
  *   --saveDump                 Full sync, but keep the dump as ./dump.pgdump.
- *   --onlyDump                 Dump DB_SYNC_FROM to ./dump.pgdump; no restore
- *                              (DB_SYNC_TO not required).
- *   --fromDumpFile <path>      Restore an existing dump file into DB_SYNC_TO;
- *   --fromDumpFile=<path>      no dump step (DB_SYNC_FROM not required).
+ *   --onlyDump                 Dump the source to ./dump.pgdump; no restore
+ *                              (target not required).
+ *   --fromDumpFile <path>      Restore an existing dump file into the target;
+ *   --fromDumpFile=<path>      no dump step (source not required).
  *
  * Examples:
  *   pnpm db:sync
@@ -38,58 +39,79 @@
  */
 import { confirm } from "@inquirer/prompts";
 import { dumpDatabase, restoreDatabase, syncDatabase } from "@/actions/db-sync";
+import {
+	DATABASE_NAMES,
+	DATABASE_URL_VARS,
+	type DatabaseName,
+	isDatabaseName,
+} from "./databases";
 import { openTarget, redact, type Target } from "./tunnel";
 
-/** Reads the value of a `--flag <value>` / `--flag=<value>` argument. */
-function getFlagValue(name: string): string | undefined {
-	const argv = process.argv;
-	const inline = argv.find((arg) => arg.startsWith(`${name}=`));
-	if (inline) return inline.slice(name.length + 1);
-	const idx = argv.indexOf(name);
-	const value = idx === -1 ? undefined : argv[idx + 1];
-	return value && !value.startsWith("--") ? value : undefined;
-}
+const fail = (message: string): never => {
+	console.error(`\n❌  ERROR: ${message}`);
+	process.exit(1);
+};
 
 /**
- * Reads DB_SYNC_FROM / DB_SYNC_TO. The value is either a connection URL or the
- * name of another variable that holds one (`DB_SYNC_FROM=PROD_DATABASE_URL`):
- * neither `tsx --env-file` nor dotenv expand `${VAR}` references in .env, so
- * this is the only way to reuse a URL that is already defined there.
+ * Reads the value of a `--flag <value>` / `--flag=<value>` argument. The last
+ * occurrence wins, so flags appended to `pnpm db:sync` override its defaults.
  */
-function readDbUrl(name: "DB_SYNC_FROM" | "DB_SYNC_TO"): string | undefined {
-	const value = process.env[name];
-	if (!value || !/^[A-Z][A-Z0-9_]*$/.test(value)) return value;
-	const referenced = process.env[value];
-	if (!referenced) {
-		console.error(
-			`\n❌  ERROR: ${name}=${value} refers to ${value}, which is not set.`,
-		);
-		process.exit(1);
+function getFlagValue(name: string): string | undefined {
+	const argv = process.argv;
+	for (let i = argv.length - 1; i >= 0; i--) {
+		const arg = argv[i];
+		if (arg.startsWith(`${name}=`)) return arg.slice(name.length + 1);
+		if (arg === name) {
+			const value = argv[i + 1];
+			return value && !value.startsWith("--") ? value : undefined;
+		}
 	}
-	return referenced;
+	return undefined;
 }
 
-const DB_SYNC_FROM = readDbUrl("DB_SYNC_FROM");
-const DB_SYNC_TO = readDbUrl("DB_SYNC_TO");
+type Database = { name: DatabaseName; url: string };
+
+/** Resolves a --db-sync-from / --db-sync-to flag to a named database and its URL. */
+function readDatabase(
+	flag: "--db-sync-from" | "--db-sync-to",
+): Database | undefined {
+	const name = getFlagValue(flag);
+	if (!name) return undefined;
+	if (!isDatabaseName(name)) {
+		return fail(`${flag}=${name} is not one of: ${DATABASE_NAMES.join(", ")}.`);
+	}
+	const urlVar = DATABASE_URL_VARS[name];
+	const url = process.env[urlVar];
+	if (!url)
+		return fail(`${flag}=${name} needs ${urlVar}, which is not set in .env.`);
+	return { name, url };
+}
+
+const FROM = readDatabase("--db-sync-from");
+const TO = readDatabase("--db-sync-to");
 const SAVE_DUMP = process.argv.includes("--saveDump");
 const ONLY_DUMP = process.argv.includes("--onlyDump");
 const FROM_DUMP_FILE = getFlagValue("--fromDumpFile");
 
+// Production is only ever read from. Preview lives on a third party (Neon), so
+// it must never receive member data from production.
+if (!ONLY_DUMP && TO) {
+	if (TO.name === "production") fail("production can never be a sync target.");
+	if (!FROM_DUMP_FILE && FROM?.name === TO.name) {
+		fail(`source and target are both ${TO.name}.`);
+	}
+	if (!FROM_DUMP_FILE && FROM?.name === "production" && TO.name === "preview") {
+		fail("production data must never be copied to preview.");
+	}
+}
+
+const describe = (db: Database) => `${db.name} (${redact(db.url)})`;
+
 async function confirmDeployedEnv(): Promise<void> {
-	if (!DB_SYNC_TO) {
-		console.error(
-			`\n❌  ERROR: DB_SYNC_TO is not set — this script will not run against the remote database.`,
-		);
-		process.exit(1);
-	}
-	if (!DB_SYNC_FROM) {
-		console.error(
-			`\n❌  ERROR: DB_SYNC_FROM is not set — this script will not run against the remote database.`,
-		);
-		process.exit(1);
-	}
+	if (!FROM) fail("--db-sync-from is not set.");
+	if (!TO) fail("--db-sync-to is not set.");
 	console.warn(
-		`\n⚠️  WARNING\nDB_SYNC_FROM is "${redact(DB_SYNC_FROM)}"\nDB_SYNC_TO is "${redact(DB_SYNC_TO)}"\n\nThis script will run against these remote databases.`,
+		`\n⚠️  WARNING\nSource: ${describe(FROM as Database)}\nTarget: ${describe(TO as Database)}\n\nThe target database will be overwritten.`,
 	);
 	const proceed = await confirm({
 		message: "Continue?",
@@ -102,11 +124,8 @@ async function confirmDeployedEnv(): Promise<void> {
 }
 
 async function confirmDumpEnv(): Promise<void> {
-	if (!DB_SYNC_FROM) {
-		console.error(`\n❌  ERROR: DB_SYNC_FROM is not set — nothing to dump.`);
-		process.exit(1);
-	}
-	console.log(`\nDumping from "${redact(DB_SYNC_FROM)}"`);
+	if (!FROM) fail("--db-sync-from is not set — nothing to dump.");
+	console.log(`\nDumping from ${describe(FROM as Database)}`);
 	const proceed = await confirm({
 		message: "Continue?",
 		default: true,
@@ -118,12 +137,9 @@ async function confirmDumpEnv(): Promise<void> {
 }
 
 async function confirmRestoreEnv(dumpFilePath: string): Promise<void> {
-	if (!DB_SYNC_TO) {
-		console.error(`\n❌  ERROR: DB_SYNC_TO is not set — nowhere to restore.`);
-		process.exit(1);
-	}
+	if (!TO) fail("--db-sync-to is not set — nowhere to restore.");
 	console.warn(
-		`\n⚠️  WARNING\nRestoring dump file "${dumpFilePath}"\ninto DB_SYNC_TO "${redact(DB_SYNC_TO)}"\n\nThis script will overwrite the target remote database.`,
+		`\n⚠️  WARNING\nRestoring dump file "${dumpFilePath}"\ninto ${describe(TO as Database)}\n\nThe target database will be overwritten.`,
 	);
 	const proceed = await confirm({
 		message: "Continue?",
@@ -152,8 +168,10 @@ function reportResult(result: {
 // Tunnels opened for `ssh:` URLs, closed once the run is over.
 const opened: Target[] = [];
 
-async function resolveUrl(raw: string, label: string): Promise<string> {
-	const target = await openTarget(raw, label);
+async function resolveUrl(db: Database | undefined): Promise<string> {
+	// The confirm* functions exit when the database they need is missing.
+	const { name, url } = db as Database;
+	const target = await openTarget(url, name);
 	opened.push(target);
 	return target.url;
 }
@@ -161,24 +179,21 @@ async function resolveUrl(raw: string, label: string): Promise<string> {
 async function run() {
 	if (ONLY_DUMP) {
 		await confirmDumpEnv();
-		// confirmDumpEnv exits when DB_SYNC_FROM is missing, so it's defined here.
-		const from = await resolveUrl(DB_SYNC_FROM as string, "source");
+		const from = await resolveUrl(FROM);
 		reportResult(await dumpDatabase(from));
 		return;
 	}
 
 	if (FROM_DUMP_FILE) {
 		await confirmRestoreEnv(FROM_DUMP_FILE);
-		// confirmRestoreEnv exits when DB_SYNC_TO is missing, so it's defined here.
-		const to = await resolveUrl(DB_SYNC_TO as string, "target");
+		const to = await resolveUrl(TO);
 		reportResult(await restoreDatabase(to, FROM_DUMP_FILE));
 		return;
 	}
 
 	await confirmDeployedEnv();
-	// confirmDeployedEnv exits when either is missing, so both are defined here.
-	const from = await resolveUrl(DB_SYNC_FROM as string, "source");
-	const to = await resolveUrl(DB_SYNC_TO as string, "target");
+	const from = await resolveUrl(FROM);
+	const to = await resolveUrl(TO);
 	reportResult(await syncDatabase(from, to, { saveDump: SAVE_DUMP }));
 }
 
