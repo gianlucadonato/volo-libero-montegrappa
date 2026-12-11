@@ -13,8 +13,8 @@ import {
 	USER_FIELDS,
 	type UserField,
 } from "@/components/admin/user-table-fields";
-import { NEXT_YEAR } from "@/config/constants";
 import { type DataTableFeatures, dataTableFeatures } from "@/lib/data-table";
+import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserWithMemberships } from "@/types";
 
 const user = (over: Partial<UserWithMemberships>) =>
@@ -149,7 +149,7 @@ describe("the field registry", () => {
 		const member = user({
 			memberships: [
 				{
-					year: NEXT_YEAR,
+					year: membershipYearOnSale(),
 					createdAt: new Date("2026-03-04T17:30:00.000Z"),
 					validFrom: new Date("2026-01-01T00:00:00.000Z"),
 				},

@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import getUserMembership from "@/actions/getUserMembership";
 import PurchaseMembershipCard from "@/components/PurchaseMembershipCard";
-import { NEXT_YEAR } from "@/config/constants";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { membershipYearOnSale } from "@/lib/membership-year";
 import { requireOnboardedUser } from "@/lib/onboarding";
 import { getSessionUser } from "@/lib/session";
 
@@ -20,7 +20,7 @@ export default async function MembershipPage() {
 	if (user) await requireOnboardedUser("/membership");
 	const membership = await getUserMembership({
 		userId: user?.id,
-		year: NEXT_YEAR,
+		year: membershipYearOnSale(),
 	});
 
 	return (

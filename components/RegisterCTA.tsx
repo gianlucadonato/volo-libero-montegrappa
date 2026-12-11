@@ -3,10 +3,11 @@ import Link from "next/link";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { NEXT_YEAR } from "@/config/constants";
+import { membershipYearOnSale } from "@/lib/membership-year";
 import { cn } from "@/lib/utils";
 
 export default function RegisterCTA() {
+	const year = membershipYearOnSale();
 	return (
 		<div className="h-[250px] w-full py-10">
 			<div className="relative flex size-full flex-col items-center justify-center overflow-hidden bg-background">
@@ -17,7 +18,7 @@ export default function RegisterCTA() {
 						)}
 					>
 						<AnimatedShinyText className="inline-flex items-center justify-center px-4 py-1 text-sm transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400">
-							<span>🎉 Iscrizioni {NEXT_YEAR} aperte!</span>
+							<span>🎉 Iscrizioni {year} aperte!</span>
 						</AnimatedShinyText>
 					</div>
 					<div className="mt-4 text-center tracking-tighter text-black dark:text-white">

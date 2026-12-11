@@ -1,8 +1,8 @@
-import { NEXT_YEAR } from "@/config/constants";
 import { prisma } from "@/lib/prisma";
+import { xcSeasonYear } from "@/lib/xc-season";
 import { XcCategoryLevel } from "@/prisma/generated/enums";
 
-const EDITION_YEAR = NEXT_YEAR;
+const EDITION_YEAR = xcSeasonYear();
 const MAX_USERS = 35;
 
 function rand(min: number, max: number) {

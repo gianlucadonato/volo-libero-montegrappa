@@ -4,7 +4,7 @@ import { isWithinInterval } from "date-fns";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/extendui/button";
-import { NEXT_YEAR } from "@/config/constants";
+import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserMembership } from "@/prisma/generated/client";
 import MembershipCardDialog from "./MembershipCardDialog";
 
@@ -43,9 +43,10 @@ export default function MembershipCards({
 	const filtered = memberships.filter(
 		(m) => m.description !== FLYCARD_DESCRIPTION,
 	);
-	const current = filtered.find((m) => m.year === NEXT_YEAR);
+	const yearOnSale = membershipYearOnSale();
+	const current = filtered.find((m) => m.year === yearOnSale);
 	const past = filtered
-		.filter((m) => m.year !== NEXT_YEAR)
+		.filter((m) => m.year !== yearOnSale)
 		.sort((a, b) => b.year - a.year);
 
 	// NEXT_PUBLIC_* is inlined into the browser bundle at build time (see CLAUDE.md).
@@ -71,9 +72,9 @@ export default function MembershipCards({
 					/>
 				) : (
 					<EmptyCard
-						year={NEXT_YEAR}
+						year={yearOnSale}
 						cta={t("iscriviti_cta")}
-						label={t("nessuna_tessera", { year: NEXT_YEAR })}
+						label={t("nessuna_tessera", { year: yearOnSale })}
 					/>
 				)}
 			</div>

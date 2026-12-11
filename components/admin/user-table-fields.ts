@@ -1,7 +1,6 @@
 import type { CellData, RowData, TableFeatures } from "@tanstack/react-table";
 import { format } from "date-fns";
-
-import { NEXT_YEAR } from "@/config/constants";
+import { membershipYearOnSale } from "@/lib/membership-year";
 import type { UserWithMemberships } from "@/types";
 
 /**
@@ -40,7 +39,10 @@ const text = (value: string | null | undefined) => value ?? "";
  * current year, so a lapsed member simply has none.
  */
 const renewedOn = (user: UserWithMemberships) => {
-	const membership = user.memberships.find((entry) => entry.year === NEXT_YEAR);
+	const yearOnSale = membershipYearOnSale();
+	const membership = user.memberships.find(
+		(entry) => entry.year === yearOnSale,
+	);
 	return membership ? format(membership.createdAt, "dd/MM/yyyy") : "";
 };
 

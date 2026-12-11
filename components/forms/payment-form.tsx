@@ -26,7 +26,8 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { MEMBERSHIP_PRICE, NEXT_YEAR } from "@/config/constants";
+import { MEMBERSHIP_PRICE } from "@/config/constants";
+import { membershipYearOnSale } from "@/lib/membership-year";
 
 const PaymentFormSchema = z.object({
 	paymentMethod: z.string(),
@@ -43,10 +44,11 @@ export function PaymentForm({
 	userId: string;
 	onSubmit?: () => void;
 }) {
+	const yearOnSale = membershipYearOnSale();
 	const form = useForm<FormData>({
 		resolver: zodResolver(PaymentFormSchema),
 		defaultValues: {
-			description: `Tesseramento VLM ${NEXT_YEAR}`,
+			description: `Tesseramento VLM ${yearOnSale}`,
 		},
 	});
 	const [isLoading, setIsLoading] = React.useState<boolean>(false);
@@ -59,7 +61,7 @@ export function PaymentForm({
 			paymentMethod: data.paymentMethod,
 			description: data.description,
 			amount: MEMBERSHIP_PRICE * 100, // 40 euro
-			slug: `VLM-${NEXT_YEAR}`,
+			slug: `VLM-${yearOnSale}`,
 			note: data.note,
 		});
 		setIsLoading(false);

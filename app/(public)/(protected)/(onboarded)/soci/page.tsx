@@ -1,11 +1,14 @@
 import getSoci from "@/actions/getSoci";
 import SociList from "@/components/SociList";
-import { NEXT_YEAR } from "@/config/constants";
+import { membershipYearOnSale } from "@/lib/membership-year";
 import { getSessionUser } from "@/lib/session";
 
 export default async function SociPage() {
 	const user = await getSessionUser();
-	const soci = await getSoci(NEXT_YEAR);
+	// Everyone who is a member right now: from 15 December that is last
+	// year's members until their card expires, plus whoever already renewed.
+	const soci = await getSoci();
+	const year = membershipYearOnSale();
 	return (
 		<div className="mb-12">
 			<div className="overflow-hidden">
@@ -28,7 +31,7 @@ export default async function SociPage() {
 						<h1 className="text-center font-heading text-2xl uppercase sm:text-3xl">
 							<span className="block">LISTA SOCI</span>
 							<span className="highlight block">VOLO LIBERO MONTEGRAPPA</span>
-							<span className="block">{NEXT_YEAR}</span>
+							<span className="block">{year}</span>
 						</h1>
 
 						<div className="py-10">

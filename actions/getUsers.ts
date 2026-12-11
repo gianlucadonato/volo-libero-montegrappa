@@ -1,5 +1,4 @@
-import { NEXT_YEAR } from "@/config/constants";
-
+import { validMembershipWhere } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 
 export default async function getUsers() {
@@ -7,9 +6,9 @@ export default async function getUsers() {
 		orderBy: { memberId: "desc" },
 		include: {
 			payments: true,
-			memberships: {
-				where: { year: NEXT_YEAR },
-			},
+			// The memberships valid now, which is what the admin table and
+			// `isSocio` look at.
+			memberships: { where: validMembershipWhere() },
 		},
 	});
 	return users;

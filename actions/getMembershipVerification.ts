@@ -1,5 +1,4 @@
-import { isWithinInterval } from "date-fns";
-import { NEXT_YEAR } from "@/config/constants";
+import { isMembershipValid, membershipYearOnSale } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 
 const FLYCARD_DESCRIPTION = "Flycard Vivere il Grappa 2025";
@@ -49,8 +48,10 @@ export default async function getMembershipVerification(
 		(m) => m.description !== FLYCARD_DESCRIPTION,
 	);
 
-	const current = memberships.find((m) => m.year === NEXT_YEAR);
-	const isActive = current ? isMembershipActive(current) : false;
+	// The newest membership valid today. From 15 December that can be last
+	// year's card, still valid until 31 December, or an early renewal.
+	const current = memberships.find((m) => isMembershipValid(m));
+	const isActive = Boolean(current);
 
 	const years = Array.from(new Set(memberships.map((m) => m.year))).sort(
 		(a, b) => b - a,
@@ -61,22 +62,8 @@ export default async function getMembershipVerification(
 		lastName: user.lastName,
 		memberId: user.memberId,
 		sinceYear: user.createdAt.getFullYear(),
-		currentYear: NEXT_YEAR,
+		currentYear: current?.year ?? membershipYearOnSale(),
 		isActive,
 		years,
 	};
-}
-
-function isMembershipActive(membership: {
-	status: string | null;
-	validFrom: Date | null;
-	validUntil: Date | null;
-}): boolean {
-	if (membership.validFrom && membership.validUntil) {
-		return isWithinInterval(new Date(), {
-			start: membership.validFrom,
-			end: membership.validUntil,
-		});
-	}
-	return membership.status === "active";
 }

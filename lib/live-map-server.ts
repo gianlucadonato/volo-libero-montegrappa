@@ -1,6 +1,5 @@
 import "server-only";
 
-import { NEXT_YEAR } from "@/config/constants";
 import {
 	buildMemberIndex,
 	LIVE_MAP_CENTER,
@@ -16,6 +15,7 @@ import {
 	type UpstreamPosition,
 	type UpstreamTrackPoint,
 } from "@/lib/live-map";
+import { validMembershipWhere } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 
 // The OGN data comes from EasyXCScore, which keeps a persistent APRS-IS
@@ -49,7 +49,7 @@ export async function getLiveMapMembers(): Promise<LiveMapMember[]> {
 	const users = await prisma.user.findMany({
 		where: {
 			deletedAt: null,
-			memberships: { some: { year: NEXT_YEAR } },
+			memberships: { some: validMembershipWhere() },
 			OR: [{ ognCallsign: { not: null } }, { ognHex: { not: null } }],
 		},
 		select: {

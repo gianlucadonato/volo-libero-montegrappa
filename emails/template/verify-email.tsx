@@ -13,7 +13,6 @@ import {
 	Tailwind,
 	Text,
 } from "@react-email/components";
-import { NEXT_YEAR } from "@/config/constants";
 
 const COPY = {
 	it: {
@@ -105,7 +104,7 @@ export function VerifyEmail({
 								color: "rgb(0,0,0, 0.7)",
 							}}
 						>
-							© {NEXT_YEAR} | ASD Volo Libero Montegrappa |{" "}
+							© {new Date().getFullYear()} | ASD Volo Libero Montegrappa |{" "}
 							<Link href="https://www.vololiberomontegrappa.it">
 								www.vololiberomontegrappa.it
 							</Link>
