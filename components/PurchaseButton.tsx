@@ -1,14 +1,16 @@
 "use client";
 
-import { loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
 import { CreditCardIcon } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import posthog from "posthog-js";
 import { useState } from "react";
+import { toast } from "sonner";
 import Login from "@/components/auth/Login";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { onboardingErrorRedirect } from "@/helpers/onboarding";
 import type { Locale } from "@/i18n/config";
 
 export default function PurchaseButton({
@@ -20,6 +22,8 @@ export default function PurchaseButton({
 }) {
 	const t = useTranslations("PurchaseButton");
 	const locale = useLocale();
+	const router = useRouter();
+	const pathname = usePathname();
 	const [isLoading, setIsLoading] = useState(false);
 	const [open, setOpen] = useState(false);
 
@@ -29,29 +33,35 @@ export default function PurchaseButton({
 			return;
 		}
 		setIsLoading(true);
-		const stripe = await loadStripe(
-			process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY as string,
-		);
-		if (!stripe) {
-			setIsLoading(false);
-			return;
-		}
 		try {
 			const { data } = await axios.post("/api/stripe/checkout", {
 				locale: locale as Locale,
 			});
-			if (!data.ok) throw new Error("Something went wrong");
+			const url: unknown = data?.result?.url;
+			if (!data?.ok || typeof url !== "string") {
+				throw new Error("Checkout session has no redirect URL");
+			}
 			posthog.capture("membership_checkout_started", {
 				locale,
 			});
-			// await stripe.redirectToCheckout({
-			// 	sessionId: data.result.id,
-			// });
-			// TODO: redirect to checkout page
+			// The server already created the Checkout Session: following its hosted
+			// URL is all the redirect needs, no Stripe.js or publishable key. The
+			// button stays in its loading state while the browser navigates away.
+			window.location.assign(url);
 		} catch (error) {
-			console.log(error);
-		} finally {
 			setIsLoading(false);
+			// An unverified email or incomplete profile is refused with 403: send
+			// the user to the step that fixes it instead of failing silently.
+			const onboardingHref =
+				axios.isAxiosError(error) &&
+				error.response?.status === 403 &&
+				onboardingErrorRedirect(error.response.data?.error, pathname);
+			if (onboardingHref) {
+				router.push(onboardingHref);
+				return;
+			}
+			posthog.captureException(error);
+			toast.error(t("checkout_error"));
 		}
 	};
 

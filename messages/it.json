@@ -348,7 +348,8 @@
 	},
 	"PurchaseButton": {
 		"submit": "ESEGUI PAGAMENTO ONLINE",
-		"redirecting_to_checkout": "Reindirizzamento in corso..."
+		"redirecting_to_checkout": "Reindirizzamento in corso...",
+		"checkout_error": "Non è stato possibile avviare il pagamento. Riprova tra qualche minuto."
 	},
 	"MembershipsTable": {
 		"valid": "Attiva",
