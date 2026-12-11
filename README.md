@@ -61,6 +61,7 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
 | `STRIPE_API_KEY`, `STRIPE_API_SECRET`, `STRIPE_WEBHOOK_SECRET` | Membership payments |
 | `MEMBERSHIP_YEAR_ON_SALE` | The membership year on sale, e.g. `2027`; changed by hand when registrations open (see the yearly checklist) |
+| `MEMBERSHIP_SALES_OPEN` | `false` closes membership sales (checkout and the purchase block on `/membership`), e.g. while the next year is being prepared. Optional, open by default. Paid sessions are still fulfilled and admins can still record payments |
 | `ELMETEO_API_TOKEN` | ElMeteo uploader / cleanup endpoint |
 | `NEXT_PUBLIC_APP_URL` | Public base URL (also used by Stripe redirects) |
 
@@ -250,7 +251,8 @@ Calendar at a glance (example for 2027):
 | **30 Sep – 1 Oct 2026** | Create the XC 2027 edition (script) |
 | October 2026 | Hand out the XC 2026 certificates at the social dinner |
 | Early December 2026 | Prepare the 2027 membership: Stripe price, `membership` row, Flycard coupons, texts |
-| **When registrations open** (mid-December) | Set `MEMBERSHIP_YEAR_ON_SALE=2027` and redeploy: check that the purchase works |
+| Late in the season (optional) | Set `MEMBERSHIP_SALES_OPEN=false` and redeploy, so nobody buys the old year by mistake |
+| **When registrations open** (mid-December) | Set `MEMBERSHIP_YEAR_ON_SALE=2027` (and `MEMBERSHIP_SALES_OPEN=true` if you closed them) and redeploy: check that the purchase works |
 
 ### XC Montegrappa: new season (by 1 October)
 
@@ -307,7 +309,9 @@ does not need yearly edits.
 
 The year on sale is the `MEMBERSHIP_YEAR_ON_SALE` env var, so registrations
 open on the day you choose. Get everything below **ready before** you switch
-it: without the `membership` row and its Stripe price, checkout fails.
+it: without the `membership` row and its Stripe price, checkout fails. To stop
+sales of the old year in the meantime, set `MEMBERSHIP_SALES_OPEN=false`: the
+membership page then says registrations are closed and checkout refuses.
 Example for 2027:
 
 1. **Stripe price**. In the Stripe dashboard, create the product/price for
@@ -362,7 +366,8 @@ Example for 2027:
      membership lists. Update it if Flycard rows with a new description are
      created.
 5. **Open registrations**: in Dokploy, set `MEMBERSHIP_YEAR_ON_SALE=2027` on
-   the production app and redeploy (an env change, no rebuild). From then:
+   the production app (and `MEMBERSHIP_SALES_OPEN=true`, or remove it, if
+   sales were closed) and redeploy (an env change, no rebuild). From then:
    - the site sells 2027 memberships;
    - 2026 members stay members (`/soci`, members-only events, the live map,
      the QR verification) until their card expires on 31 December, and

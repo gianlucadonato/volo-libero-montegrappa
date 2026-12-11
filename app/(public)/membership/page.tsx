@@ -2,7 +2,10 @@ import { getTranslations } from "next-intl/server";
 import getUserMembership from "@/actions/getUserMembership";
 import PurchaseMembershipCard from "@/components/PurchaseMembershipCard";
 import { constructMetadata, siteConfig } from "@/config/site";
-import { membershipYearOnSale } from "@/lib/membership-sale";
+import {
+	membershipSalesOpen,
+	membershipYearOnSale,
+} from "@/lib/membership-sale";
 import { requireOnboardedUser } from "@/lib/onboarding";
 import { getSessionUser } from "@/lib/session";
 
@@ -44,6 +47,7 @@ export default async function MembershipPage() {
 						user={user}
 						membership={membership}
 						year={year}
+						salesOpen={membershipSalesOpen()}
 					/>
 				</div>
 			</div>

@@ -5,12 +5,12 @@ vi.mock("next/headers", () => ({
 	headers: vi.fn().mockResolvedValue(new Headers()),
 }));
 vi.mock("server-only", () => ({}));
-vi.mock("@/env", () => ({
-	env: {
-		NEXT_PUBLIC_APP_URL: "https://club.example",
-		MEMBERSHIP_YEAR_ON_SALE: 2027,
-	},
+const env = vi.hoisted(() => ({
+	NEXT_PUBLIC_APP_URL: "https://club.example",
+	MEMBERSHIP_YEAR_ON_SALE: 2027,
+	MEMBERSHIP_SALES_OPEN: true,
 }));
+vi.mock("@/env", () => ({ env }));
 vi.mock("@/lib/onboarding", () => ({
 	getOnboardingStatus: vi.fn().mockResolvedValue("complete"),
 }));
@@ -82,6 +82,18 @@ describe("POST /api/stripe/checkout", () => {
 				"https://club.example/membership/success?session_id={CHECKOUT_SESSION_ID}",
 			metadata: { userId: "u1", membershipId: "m27", slug: "VLM27" },
 		});
+	});
+
+	it("refuses every purchase while sales are closed", async () => {
+		env.MEMBERSHIP_SALES_OPEN = false;
+		try {
+			const response = await POST(request());
+			expect(response.status).toBe(403);
+			expect(await response.json()).toEqual({ error: "SALES_CLOSED" });
+			expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+		} finally {
+			env.MEMBERSHIP_SALES_OPEN = true;
+		}
 	});
 
 	it("sells the year set in MEMBERSHIP_YEAR_ON_SALE", async () => {

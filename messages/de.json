@@ -317,6 +317,8 @@
 		"membership_flycard": "Gutschein FlyCard {year}",
 		"alert_title": "Achtung!",
 		"alert_description": "Du bist bereits Mitglied für das Jahr {year}. Es ist nicht möglich, mehr als eine Mitgliedschaft pro Jahr zu erwerben!",
+		"closed_title": "Anmeldungen geschlossen",
+		"closed_description": "Die Anmeldungen für das neue Jahr öffnen bald. Schau dann wieder vorbei!",
 		"PricingCard": {
 			"selected": "Mitgliedschaft {year}",
 			"membership_price": "Mitgliedsbeitrag",
@@ -325,7 +327,8 @@
 		"info": {
 			"membership": {
 				"title": "MITGLIEDSCHAFT",
-				"description": "Die Anmeldungen für den Club Volo Libero Montegrappa für <strong>{year}</strong> sind geöffnet. <br></br>Um dich anzumelden, musst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich) und mit der Zahlung des Mitgliedsbeitrags fortfahren. Bereits registrierte Benutzer können sich direkt <link2>in ihr Konto einloggen</link2> und ihre Mitgliedschaft verlängern."
+				"description": "Die Anmeldungen für den Club Volo Libero Montegrappa für <strong>{year}</strong> sind geöffnet. <br></br>Um dich anzumelden, musst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich) und mit der Zahlung des Mitgliedsbeitrags fortfahren. Bereits registrierte Benutzer können sich direkt <link2>in ihr Konto einloggen</link2> und ihre Mitgliedschaft verlängern.",
+				"description_closed": "Die Anmeldungen für den Club Volo Libero Montegrappa sind derzeit geschlossen und öffnen bald wieder für das neue Jahr. <br></br>In der Zwischenzeit kannst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich), damit du dich anmelden kannst, sobald sie geöffnet sind. Bereits registrierte Benutzer können sich <link2>in ihr Konto einloggen</link2>."
 			},
 			"flycard": {
 				"title": "FLYCARD",
@@ -345,7 +348,8 @@
 		"submit": "JETZT BEZAHLEN",
 		"redirecting_to_checkout": "Weiterleitung zur Kasse...",
 		"checkout_error": "Die Zahlung konnte nicht gestartet werden. Bitte versuche es in ein paar Minuten erneut.",
-		"already_member": "Du bist für dieses Jahr bereits Mitglied."
+		"already_member": "Du bist für dieses Jahr bereits Mitglied.",
+		"sales_closed": "Die Anmeldungen sind derzeit geschlossen."
 	},
 	"MembershipsTable": {
 		"valid": "Gültig",

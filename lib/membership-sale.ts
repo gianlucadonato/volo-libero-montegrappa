@@ -12,3 +12,13 @@ import { env } from "@/env";
 export function membershipYearOnSale(): number {
 	return env.MEMBERSHIP_YEAR_ON_SALE;
 }
+
+/**
+ * Whether members can buy a membership right now (`MEMBERSHIP_SALES_OPEN`,
+ * open unless set to "false"). Closing sales only stops new purchases: Stripe
+ * sessions already paid are still fulfilled, and admins can still record
+ * payments by hand.
+ */
+export function membershipSalesOpen(): boolean {
+	return env.MEMBERSHIP_SALES_OPEN;
+}

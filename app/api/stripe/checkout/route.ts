@@ -5,7 +5,10 @@ import { auth } from "@/auth";
 import { env } from "@/env";
 import { ONBOARDING_ERRORS } from "@/helpers/onboarding";
 import { logger } from "@/lib/logger";
-import { membershipYearOnSale } from "@/lib/membership-sale";
+import {
+	membershipSalesOpen,
+	membershipYearOnSale,
+} from "@/lib/membership-sale";
 import { getOnboardingStatus } from "@/lib/onboarding";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
@@ -23,6 +26,11 @@ export const POST = async (req: Request) => {
 
 	// The member register needs the full profile (fiscal code, address...), so
 	// nobody pays before verifying the email and completing it.
+	// Checked first: with sales closed there is nothing to complete a profile for.
+	if (!membershipSalesOpen()) {
+		log.info({ userId: session.user.id }, "checkout refused: sales closed");
+		return Response.json({ error: "SALES_CLOSED" }, { status: 403 });
+	}
 	const onboarding = await getOnboardingStatus(session.user.id);
 	if (onboarding !== "complete") {
 		return Response.json(
