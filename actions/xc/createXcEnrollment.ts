@@ -1,6 +1,7 @@
 "use server";
 
 import Boom from "@hapi/boom";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { xcSeasonYear } from "@/lib/xc-season";
 import { getXcEdition } from "@/store/xc";
@@ -40,6 +41,8 @@ export default async function createXcEnrollment({
 			edition: true,
 		},
 	});
+
+	logger.info({ userId, editionId: edition.id }, "xc: user enrolled");
 
 	return enrollment;
 }

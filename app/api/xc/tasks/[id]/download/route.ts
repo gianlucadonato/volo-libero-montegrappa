@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import getXcTaskById from "@/actions/xc/getXcTaskById";
+import { logger } from "@/lib/logger";
 import { getObjectBytes } from "@/lib/s3";
 import { getXcPublicBucket, xcAssetObjectKey } from "@/lib/xc-assets";
 
@@ -7,8 +8,8 @@ export async function GET(
 	_request: Request,
 	{ params }: { params: Promise<{ id: string }> },
 ) {
+	const { id } = await params;
 	try {
-		const { id } = await params;
 		const task = await getXcTaskById(id);
 
 		if (!task || !task.taskFileUrl) {
@@ -45,7 +46,7 @@ export async function GET(
 			},
 		});
 	} catch (error) {
-		console.error("Download error:", error);
+		logger.error({ err: error, taskId: id }, "xc: task file download failed");
 		return NextResponse.json(
 			{ error: "Failed to download file" },
 			{ status: 500 },

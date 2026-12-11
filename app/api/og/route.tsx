@@ -1,4 +1,5 @@
 import { ImageResponse } from "@vercel/og";
+import { logger } from "@/lib/logger";
 
 export async function GET() {
 	try {
@@ -25,7 +26,7 @@ export async function GET() {
 			},
 		);
 	} catch (error) {
-		console.log(error);
+		logger.error({ err: error }, "og: image generation failed");
 		return new Response(`Failed to generate image`, {
 			status: 500,
 		});
