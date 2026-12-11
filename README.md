@@ -69,9 +69,7 @@ public assets, ElMeteo maps, news and event images), `R2_*` (Cloudflare R2: IGC
 tracks), `ELMETEO_*` (forecast scraper, see
 [`docs/elmeteo-scraper.md`](docs/elmeteo-scraper.md)), `TELEGRAM_*` (event and
 news announcements), `OTEL_EXPORTER_ENABLED` / `LOG_*` (logs to PostHog),
-`NEXT_PUBLIC_POSTHOG_*` (analytics). `METRICS_TOKEN` protects the Prometheus
-endpoint `/api/metrics`; it is read straight from `process.env`, not declared in
-`env.ts`.
+`NEXT_PUBLIC_POSTHOG_*` (analytics).
 
 ## Commands
 
