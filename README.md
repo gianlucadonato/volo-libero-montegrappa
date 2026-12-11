@@ -170,7 +170,7 @@ Setup, once:
   PROD_DATABASE_URL="postgresql://postgres:<pwd>@ssh:root@168.119.245.243/<db-host>:5432/vlm-db"
   ```
 
-  and `PREVIEW_DATABASE_URL` in the same form for `pnpm preview`.
+  and `PREVIEW_DATABASE_URL` for `pnpm preview` (a plain Neon URL, no tunnel).
 
 `pnpm db:sync` accepts the same `ssh:` form in `DB_SYNC_FROM` / `DB_SYNC_TO`,
 e.g. to copy production into your local database.
@@ -179,10 +179,14 @@ e.g. to copy production into your local database.
 
 A second, persistent copy of the app runs at
 <https://preview.vololiberomontegrappa.it> for testing, in the `preview`
-environment of the Dokploy project. It has its own Postgres database (empty,
-not a copy of production), Stripe in **test mode**, and `VLM_ENV=preview`, so
-every email goes to the developer's address and Telegram announcements are off
-(no `TELEGRAM_*` variables).
+environment of the Dokploy project. It runs Stripe in **test mode** and
+`VLM_ENV=preview`, so every email goes to the developer's address and Telegram
+announcements are off (no `TELEGRAM_*` variables).
+
+Its database is the `preview` branch of a Neon project in Frankfurt: empty,
+never a copy of production, since Neon is a third party and member data must
+not go there. Use the direct connection string, not the `-pooler` one: Prisma
+migrations do not work through the pooler.
 
 To deploy a branch there, push it to `preview`:
 
@@ -198,9 +202,8 @@ deploys to preview. Dokploy's own "Preview Deployments" feature stays off: it
 builds on the server.
 
 Migrations are not applied automatically there either. Run
-`pnpm preview db:deploy` (same tunnel as `pnpm prod`, reading
-`PREVIEW_DATABASE_URL` from `.env`) after deploying a branch with a new
-migration. Stripe test cards: `4242 4242 4242 4242`, any future date and CVC.
+`pnpm preview db:deploy` (reads `PREVIEW_DATABASE_URL` from `.env`) after
+deploying a branch with a new migration. Stripe test cards: `4242 4242 4242 4242`, any future date and CVC.
 
 GitHub settings it needs: variable `PREVIEW_APP_URL`, secret
 `DOKPLOY_PREVIEW_WEBHOOK_URL`.

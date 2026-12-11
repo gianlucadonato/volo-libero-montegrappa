@@ -15,7 +15,7 @@
  * Asks for confirmation first; --yes skips it (e.g. in a script you've already checked).
  *
  * `pnpm preview <script>` is the same command aimed at the preview environment's
- * database (PREVIEW_DATABASE_URL, same `ssh:` form), e.g. `pnpm preview db:deploy`
+ * database (PREVIEW_DATABASE_URL, a plain Neon URL), e.g. `pnpm preview db:deploy`
  * after pushing a branch with a new migration to `preview`.
  */
 import { spawn } from "node:child_process";

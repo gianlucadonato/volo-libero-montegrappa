@@ -82,7 +82,7 @@ Cross-country competition domain spanning `app/api/xc/*`, `actions/xc/*`, `compo
 ### Storage, payments, observability
 - Object storage: AWS **S3** (`lib/s3.ts`, presigned upload URLs, XC bucket) and Cloudflare **R2** (`lib/r2.ts`). Both lazily construct their client and throw if credentials are absent.
 - **Stripe** checkout + webhooks under `app/api/stripe/*`; drives `Membership`/`Payment`/`Coupon` models. Membership year/price constants in `config/constants.ts` (`NEXT_YEAR`, `MEMBERSHIP_PRICE`).
-- **Preview environment**: `preview.vololiberomontegrappa.it`, deployed by pushing to the `preview` branch (`build-image.yml` builds it on GitHub Actions; any branch but `main` targets preview). Own database, Stripe test mode, `VLM_ENV=preview`. Never enable Dokploy's native Preview Deployments: they build on the server. See the README.
+- **Preview environment**: `preview.vololiberomontegrappa.it`, deployed by pushing to the `preview` branch (`build-image.yml` builds it on GitHub Actions; any branch but `main` targets preview). Own database (Neon, empty: never copy production data there), Stripe test mode, `VLM_ENV=preview`. Never enable Dokploy's native Preview Deployments: they build on the server. See the README.
 - Observability: pino logger (`lib/logger.ts`, JSON to stdout plus an OpenTelemetry bridge to PostHog Logs when `OTEL_EXPORTER_ENABLED=true`), Prometheus metrics (`lib/metrics.ts`, exposed at `/api/metrics` behind `METRICS_TOKEN`), OpenTelemetry (`instrumentation.ts`). Nothing scrapes `/api/metrics` any more: the Grafana/Loki/Prometheus compose stack was removed.
 
 ### UI
