@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
 	// node_modules at runtime instead, and still traced into standalone.
 	serverExternalPackages: ["@blocknote/server-util"],
 	// The Docker image build skips Next's type check: the 2-core / ~8GB runner
-	// OOMs when the checker starts while webpack still holds its heap. Types are
+	// OOMs when the checker starts while the bundler still holds its heap. Types are
 	// already checked on every PR (`pnpm typecheck` and the CI build job), so
 	// nothing reaches main unchecked. Read from process.env: see below.
 	typescript: {

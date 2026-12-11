@@ -7,9 +7,10 @@
 # instead of the full ~1.9 GB node_modules. Smaller layers also mean Dokploy's
 # post-build `docker buildx rm` no longer times out deleting the builder volume.
 #
-# Why --webpack: Turbopack's standalone output is broken on Next 16.2.x — it
-# emits hashed module directories (pino-<hash>, pg-<hash>) into .next/node_modules
-# that fail to resolve at runtime. See vercel/next.js#91654. Revisit once fixed.
+# Built with Turbopack, Next's default bundler. It used to be webpack because
+# Turbopack's standalone output was broken on Next 16.2.x: its external-package
+# links (pino-<hash>, pg-<hash>) failed to resolve at runtime
+# (vercel/next.js#91654, fixed in Next 16.4.0).
 
 ARG NODE_VERSION=26.15.0
 
@@ -83,7 +84,7 @@ ENV GIT_COMMIT_SHA=${GIT_COMMIT_SHA}
 # during the build, so the build needs values present. These placeholders are
 # scoped to this RUN only (never persisted into an image layer); Dokploy injects
 # the real values at runtime.
-# The webpack build needs more than V8's default heap on this codebase. This
+# The build needs more than V8's default heap on this codebase. This
 # runs on a GitHub Actions runner (private repo: 2 cores / ~8GB), not on the
 # Dokploy host — building there drove the load average to 77 and took the site
 # offline. SKIP_NEXT_TYPECHECK drops Next's type-check pass, which OOM-killed
@@ -102,7 +103,7 @@ RUN --mount=type=secret,id=posthog_personal_api_key,env=POSTHOG_PERSONAL_API_KEY
 	STRIPE_WEBHOOK_SECRET=build-placeholder \
 	ELMETEO_API_TOKEN=build-placeholder \
 	SKIP_NEXT_TYPECHECK=1 \
-	pnpm exec next build --webpack
+	pnpm exec next build
 
 # ---- runner: minimal runtime image ----
 FROM node:${NODE_VERSION}-slim AS runner
