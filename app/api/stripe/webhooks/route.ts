@@ -4,8 +4,8 @@ import { env } from "@/env";
 import { logger } from "@/lib/logger";
 import { metrics } from "@/lib/metrics";
 import { prisma } from "@/lib/prisma";
-import { stripe } from "@/lib/stripe";
-import { chargeMethod, fulfillCheckout } from "@/lib/stripe-fulfilment";
+import { chargeMethod, stripe } from "@/lib/stripe";
+import { fulfillCheckout } from "@/lib/stripe-fulfilment";
 
 export async function POST(req: Request) {
 	const requestId = crypto.randomUUID();
