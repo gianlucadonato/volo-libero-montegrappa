@@ -5,7 +5,10 @@ import pino from "pino";
 
 const APP_NAME = process.env.LOG_APP_NAME ?? "volo-libero-montegrappa";
 const LOG_LEVEL = process.env.LOG_LEVEL ?? "info";
-const IS_DEV = process.env.VLM_ENV !== "production";
+// Only local development pretty-prints. pino-pretty is a devDependency and is
+// not in the standalone image, so any deployed environment (preview included)
+// must log JSON: a "not production" check crashed the preview container.
+const IS_DEV = process.env.VLM_ENV === "development";
 const OTEL_ENABLED = process.env.OTEL_EXPORTER_ENABLED === "true";
 
 type PinoLogger = ReturnType<typeof pino>;
