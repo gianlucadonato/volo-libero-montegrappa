@@ -1,0 +1,76 @@
+import "server-only";
+
+import type Stripe from "stripe";
+import { logger } from "@/lib/logger";
+import { type GrantResult, grantMembership } from "@/lib/membership-grant";
+import { stripe } from "@/lib/stripe";
+
+export type FulfilResult =
+	| GrantResult
+	/** Not paid (yet): a delayed method still pending, or never completed. */
+	| { status: "unpaid" }
+	/** Not a membership checkout: no user or membership in its metadata. */
+	| { status: "not_membership" };
+
+/**
+ * Turns a paid Checkout Session into a membership. Safe to call any number of
+ * times for the same session: the webhook calls it, Stripe retries it, and the
+ * success page calls it too, so a member never waits on a late webhook.
+ *
+ * The session is read back from Stripe rather than taken from the caller, so
+ * only what Stripe says counts, and only once it says the money is in:
+ * `payment_status === "paid"`. With a delayed method (SEPA, bank transfer) the
+ * session completes unpaid, and the grant happens on
+ * `checkout.session.async_payment_succeeded` instead.
+ */
+export async function fulfillCheckout(
+	sessionId: string,
+): Promise<FulfilResult> {
+	const log = logger.child({ checkoutSessionId: sessionId });
+	const session = await stripe.checkout.sessions.retrieve(sessionId, {
+		// The charge carries the wallet and the receipt, so they are stored with
+		// the payment instead of waiting for a charge.updated event.
+		expand: ["payment_intent.latest_charge"],
+	});
+
+	const userId = session.metadata?.userId;
+	const membershipId = session.metadata?.membershipId;
+	if (!userId || !membershipId) {
+		log.warn("stripe: checkout session is not a membership purchase");
+		return { status: "not_membership" };
+	}
+	if (session.payment_status !== "paid") {
+		log.info(
+			{ userId, paymentStatus: session.payment_status },
+			"stripe: checkout session not paid yet, nothing granted",
+		);
+		return { status: "unpaid" };
+	}
+
+	const paymentIntent = session.payment_intent as Stripe.PaymentIntent | null;
+	const charge = paymentIntent?.latest_charge as Stripe.Charge | null;
+
+	return grantMembership({
+		userId,
+		membershipId,
+		payment: {
+			paymentMethod: "card",
+			amount: session.amount_total ?? 0,
+			slug: session.metadata?.slug ?? "",
+			stripeCheckoutSessionId: session.id,
+			stripePaymentIntentId: paymentIntent?.id ?? null,
+			stripeChargeId: charge?.id ?? null,
+			stripePaymentMethod: charge ? chargeMethod(charge) : null,
+			stripeReceiptUrl: charge?.receipt_url ?? null,
+		},
+	});
+}
+
+/** The wallet when there is one (apple_pay, google_pay...), else the method type. */
+export function chargeMethod(charge: Stripe.Charge): string | null {
+	return (
+		charge.payment_method_details?.card?.wallet?.type ??
+		charge.payment_method_details?.type ??
+		null
+	);
+}

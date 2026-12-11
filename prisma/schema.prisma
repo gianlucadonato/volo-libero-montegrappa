@@ -182,7 +182,7 @@ model Payment {
   note                    String?
   stripePaymentMethod     String?  @map(name: "stripe_payment_method")
   stripePaymentIntentId   String?  @map(name: "stripe_payment_intent_id")
-  stripeCheckoutSessionId String?  @map(name: "stripe_checkout_session_id")
+  stripeCheckoutSessionId String?  @unique @map(name: "stripe_checkout_session_id")
   stripeChargeId          String?  @map(name: "stripe_charge_id")
   stripeReceiptUrl        String?  @map(name: "stripe_receipt_url")
   createdBy               String?  @map(name: "created_by")
