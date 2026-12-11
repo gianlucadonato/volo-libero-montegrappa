@@ -50,6 +50,16 @@ export default function PurchaseButton({
 			window.location.assign(url);
 		} catch (error) {
 			setIsLoading(false);
+			// Sales were closed while the page was open: refresh to show it.
+			if (
+				axios.isAxiosError(error) &&
+				error.response?.status === 403 &&
+				error.response.data?.error === "SALES_CLOSED"
+			) {
+				toast.info(t("sales_closed"));
+				router.refresh();
+				return;
+			}
 			// An unverified email or incomplete profile is refused with 403: send
 			// the user to the step that fixes it instead of failing silently.
 			const onboardingHref =

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Landmark } from "lucide-react";
+import { AlertCircle, CalendarClock, Landmark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -27,11 +27,14 @@ export default function PurchaseMembershipCard({
 	user,
 	membership,
 	year,
+	salesOpen,
 }: {
 	user?: SessionUser;
 	membership: UserMembership | null;
 	/** The membership year on sale. */
 	year: number;
+	/** `MEMBERSHIP_SALES_OPEN`: without it, the page informs but sells nothing. */
+	salesOpen: boolean;
 }) {
 	const t = useTranslations("PurchaseMembershipCard");
 	// Signing up or logging in from here returns to the membership page, where
@@ -64,21 +67,26 @@ export default function PurchaseMembershipCard({
 						{t("info.membership.title")}
 					</h3>
 					<div>
-						{t.rich("info.membership.description", {
-							year,
-							strong: (chunks) => <strong>{chunks}</strong>,
-							br: () => <br />,
-							link1: (chunks) => (
-								<Link href={signupHref} className="underline">
-									{chunks}
-								</Link>
-							),
-							link2: (chunks) => (
-								<Link href={loginHref} className="underline">
-									{chunks}
-								</Link>
-							),
-						})}
+						{t.rich(
+							salesOpen
+								? "info.membership.description"
+								: "info.membership.description_closed",
+							{
+								year,
+								strong: (chunks) => <strong>{chunks}</strong>,
+								br: () => <br />,
+								link1: (chunks) => (
+									<Link href={signupHref} className="underline">
+										{chunks}
+									</Link>
+								),
+								link2: (chunks) => (
+									<Link href={loginHref} className="underline">
+										{chunks}
+									</Link>
+								),
+							},
+						)}
 					</div>
 					<div className="mt-4">
 						<h3 className="scroll-m-20 text-lg font-semibold tracking-tight">
@@ -145,7 +153,16 @@ export default function PurchaseMembershipCard({
 				</div>
 				<div className="mt-10 flex justify-center">
 					<div className="align-center mt-4 flex w-full flex-col justify-center pt-4 md:max-w-[500px] md:p-4">
-						{Boolean(membership) && (
+						{!salesOpen && (
+							<div className="mb-4">
+								<Alert>
+									<CalendarClock className="size-4" />
+									<AlertTitle>{t("closed_title")}</AlertTitle>
+									<AlertDescription>{t("closed_description")}</AlertDescription>
+								</Alert>
+							</div>
+						)}
+						{salesOpen && Boolean(membership) && (
 							<div className="mb-4">
 								<Alert variant="destructive" className="bg-red-100">
 									<AlertCircle className="size-4" />
@@ -158,7 +175,7 @@ export default function PurchaseMembershipCard({
 						)}
 						<PurchaseButton
 							isUser={Boolean(user)}
-							isDisabled={Boolean(membership)}
+							isDisabled={!salesOpen || Boolean(membership)}
 						/>
 						<div className="relative my-4">
 							<div className="absolute inset-0 flex items-center">
@@ -172,7 +189,7 @@ export default function PurchaseMembershipCard({
 						</div>
 						<Dialog>
 							<DialogTrigger asChild>
-								<Button variant="outline" size="sm">
+								<Button variant="outline" size="sm" disabled={!salesOpen}>
 									<Landmark className="mr-1 size-4" />
 									<span className="text-xs">{t("pay_with_bank_transfer")}</span>
 								</Button>
@@ -199,8 +216,8 @@ export default function PurchaseMembershipCard({
 														<br />
 														<strong>Causale:</strong> Iscrizione socio {year} -
 														[Nome Cognome] <br />
-														<strong>Importo:</strong> {MEMBERSHIP_PRICE}&euro;{" "}
-														<br />
+														<strong>Importo:</strong> {MEMBERSHIP_PRICE}
+														&euro; <br />
 													</code>
 													​​​​
 												</li>

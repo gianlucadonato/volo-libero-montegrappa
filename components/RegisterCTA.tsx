@@ -3,10 +3,14 @@ import Link from "next/link";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { membershipYearOnSale } from "@/lib/membership-sale";
+import {
+	membershipSalesOpen,
+	membershipYearOnSale,
+} from "@/lib/membership-sale";
 import { cn } from "@/lib/utils";
 
 export default function RegisterCTA() {
+	if (!membershipSalesOpen()) return null;
 	const year = membershipYearOnSale();
 	return (
 		<div className="h-[250px] w-full py-10">
