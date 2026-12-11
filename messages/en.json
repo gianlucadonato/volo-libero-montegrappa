@@ -316,7 +316,8 @@
 	"PurchaseButton": {
 		"submit": "PAY NOW",
 		"redirecting_to_checkout": "Redirecting to checkout...",
-		"checkout_error": "We couldn't start the payment. Please try again in a few minutes."
+		"checkout_error": "We couldn't start the payment. Please try again in a few minutes.",
+		"already_member": "You are already a member for this year."
 	},
 	"MembershipsTable": {
 		"valid": "Valid",
@@ -335,7 +336,11 @@
 		"title": "Payment successful!",
 		"description": "Thank you for joining the Club Montegrappa!",
 		"description_2": "You will receive a confirmation email shortly.",
-		"view_cards_action": "View your membership"
+		"view_cards_action": "View your membership",
+		"pending_title": "Payment processing",
+		"pending_description": "Your payment has not been confirmed yet. You will receive an email as soon as your membership is active.",
+		"already_member_note": "You were already a member for this year: the club will refund this payment.",
+		"coupon_pending": "The Flycard discount codes have run out: the club will send you yours as soon as possible."
 	},
 	"ProfilePage": {
 		"member_from": "Member since",

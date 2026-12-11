@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
 	Card,
 	CardContent,
@@ -8,7 +9,13 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 
-export default function CouponCodeCard({ couponCode }: { couponCode: string }) {
+export default function CouponCodeCard({
+	couponCode,
+}: {
+	/** Null when the Flycard coupons ran out: the club sends one later. */
+	couponCode: string | null;
+}) {
+	const t = useTranslations("PurchaseSuccessCard");
 	return (
 		<Card className="mt-8">
 			<CardHeader className="flex flex-col items-center justify-center text-center">
@@ -29,16 +36,22 @@ export default function CouponCodeCard({ couponCode }: { couponCode: string }) {
 			</CardHeader>
 			<CardContent className="flex flex-col items-center justify-center text-center">
 				<div className="my-2 w-[250px]">
-					<div>Il tuo codice coupon:</div>
-					<div className="mt-1 text-2xl">
-						<a
-							href="https://flycard.vivereilgrappa.it/sale/flycard-details"
-							target="_blank"
-							rel="noreferrer"
-						>
-							<strong>{couponCode}</strong>
-						</a>
-					</div>
+					{couponCode ? (
+						<>
+							<div>Il tuo codice coupon:</div>
+							<div className="mt-1 text-2xl">
+								<a
+									href="https://flycard.vivereilgrappa.it/sale/flycard-details"
+									target="_blank"
+									rel="noreferrer"
+								>
+									<strong>{couponCode}</strong>
+								</a>
+							</div>
+						</>
+					) : (
+						<div>{t("coupon_pending")}</div>
+					)}
 				</div>
 			</CardContent>
 		</Card>

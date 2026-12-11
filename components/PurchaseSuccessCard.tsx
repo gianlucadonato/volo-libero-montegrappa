@@ -13,7 +13,12 @@ import {
 } from "@/components/ui/card";
 import { Button } from "./ui/button";
 
-export default function PurchaseSuccessCard() {
+export default function PurchaseSuccessCard({
+	alreadyMember = false,
+}: {
+	/** Paid again while already a member: the club refunds the second payment. */
+	alreadyMember?: boolean;
+}) {
 	const t = useTranslations("PurchaseSuccessCard");
 	return (
 		<Card className="mt-8">
@@ -32,6 +37,9 @@ export default function PurchaseSuccessCard() {
 					/>
 				</div>
 				<div className="mt-4 text-sm">{t("description")}</div>
+				{alreadyMember && (
+					<div className="mt-4 text-sm">{t("already_member_note")}</div>
+				)}
 				<div className="mt-4">
 					<Link href="/profile">
 						<Button variant="outline" size="sm">

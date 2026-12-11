@@ -60,6 +60,12 @@ export default function PurchaseButton({
 				router.push(onboardingHref);
 				return;
 			}
+			// Already a member (a stale or second tab): refresh so the page shows it.
+			if (axios.isAxiosError(error) && error.response?.status === 409) {
+				toast.info(t("already_member"));
+				router.refresh();
+				return;
+			}
 			posthog.captureException(error);
 			toast.error(t("checkout_error"));
 		}

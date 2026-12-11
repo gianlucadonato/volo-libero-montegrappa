@@ -1,0 +1,100 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@/auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
+vi.mock("next/headers", () => ({
+	headers: vi.fn().mockResolvedValue(new Headers()),
+}));
+vi.mock("@/env", () => ({
+	env: { NEXT_PUBLIC_APP_URL: "https://club.example" },
+}));
+vi.mock("@/lib/onboarding", () => ({
+	getOnboardingStatus: vi.fn().mockResolvedValue("complete"),
+}));
+vi.mock("@/lib/logger", () => {
+	const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
+	return { logger: { ...log, child: () => log } };
+});
+vi.mock("@/lib/prisma", () => ({
+	prisma: {
+		membership: { findFirst: vi.fn() },
+		userMembership: { findUnique: vi.fn() },
+	},
+}));
+vi.mock("@/lib/stripe", () => ({
+	stripe: { checkout: { sessions: { create: vi.fn() } } },
+}));
+
+import { POST } from "@/app/api/stripe/checkout/route";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
+import { stripe } from "@/lib/stripe";
+
+const getSession = auth.api.getSession as unknown as ReturnType<typeof vi.fn>;
+const db = prisma as unknown as {
+	membership: { findFirst: ReturnType<typeof vi.fn> };
+	userMembership: { findUnique: ReturnType<typeof vi.fn> };
+};
+const createSession = stripe.checkout.sessions.create as unknown as ReturnType<
+	typeof vi.fn
+>;
+
+const request = () =>
+	new Request("http://localhost/api/stripe/checkout", {
+		method: "POST",
+		body: JSON.stringify({ locale: "it" }),
+	});
+
+beforeEach(() => {
+	vi.clearAllMocks();
+	getSession.mockResolvedValue({ user: { id: "u1", email: "u1@example.com" } });
+	db.membership.findFirst.mockResolvedValue({
+		id: "m27",
+		slug: "VLM27",
+		stripePriceId: "price_27",
+	});
+	db.userMembership.findUnique.mockResolvedValue(null);
+	createSession.mockResolvedValue({
+		id: "cs_1",
+		url: "https://checkout.stripe.com/c/cs_1",
+		customer_email: "u1@example.com",
+		metadata: { userId: "u1" },
+	});
+});
+
+describe("POST /api/stripe/checkout", () => {
+	it("returns only the Checkout URL", async () => {
+		const response = await POST(request());
+		expect(response.status).toBe(200);
+		expect(await response.json()).toEqual({
+			ok: true,
+			result: { url: "https://checkout.stripe.com/c/cs_1" },
+		});
+	});
+
+	it("sends the member back with the session id, for the success page", async () => {
+		await POST(request());
+		expect(createSession.mock.calls[0][0]).toMatchObject({
+			success_url:
+				"https://club.example/membership/success?session_id={CHECKOUT_SESSION_ID}",
+			metadata: { userId: "u1", membershipId: "m27", slug: "VLM27" },
+		});
+	});
+
+	it("refuses a user who already holds the membership on sale", async () => {
+		db.userMembership.findUnique.mockResolvedValue({ id: 1 });
+		const response = await POST(request());
+		expect(response.status).toBe(409);
+		expect(await response.json()).toEqual({ error: "ALREADY_MEMBER" });
+		expect(createSession).not.toHaveBeenCalled();
+	});
+
+	it("fails clearly when the membership on sale has no Stripe price", async () => {
+		db.membership.findFirst.mockResolvedValue({
+			id: "m27",
+			stripePriceId: null,
+		});
+		const response = await POST(request());
+		expect(response.status).toBe(500);
+		expect(createSession).not.toHaveBeenCalled();
+	});
+});

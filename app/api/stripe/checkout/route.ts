@@ -55,10 +55,10 @@ export const POST = async (req: Request) => {
 		const membership = await prisma.membership.findFirst({
 			where: { year: NEXT_YEAR },
 		});
-		if (!membership) {
+		if (!membership?.stripePriceId) {
 			log.error(
-				{ userId: session.user.id },
-				"membership not found for checkout",
+				{ userId: session.user.id, membershipId: membership?.id },
+				"no membership with a Stripe price on sale for checkout",
 			);
 			endTimer();
 			metrics.httpRequests.inc({
@@ -69,16 +69,41 @@ export const POST = async (req: Request) => {
 			return new NextResponse("Internal Server", { status: 500 });
 		}
 
+		// The page only hides the button: a stale tab or a second tab can still
+		// get here, and a second payment would have to be refunded by hand.
+		const held = await prisma.userMembership.findUnique({
+			where: {
+				userId_membershipId: {
+					userId: session.user.id,
+					membershipId: membership.id,
+				},
+			},
+		});
+		if (held) {
+			log.info(
+				{ userId: session.user.id, membershipId: membership.id },
+				"checkout refused: already a member",
+			);
+			endTimer();
+			metrics.httpRequests.inc({
+				method: "POST",
+				route: "/api/stripe/checkout",
+				status: "409",
+			});
+			return Response.json({ error: "ALREADY_MEMBER" }, { status: 409 });
+		}
+
 		const checkoutSession: Stripe.Checkout.Session =
 			await stripe.checkout.sessions.create({
 				line_items: [
 					{
-						price: membership.stripePriceId as string,
+						price: membership.stripePriceId,
 						quantity: 1,
 					},
 				],
 				mode: "payment",
-				success_url: `${env.NEXT_PUBLIC_APP_URL}/membership/success`,
+				// The success page fulfils the session itself, so it needs its id.
+				success_url: `${env.NEXT_PUBLIC_APP_URL}/membership/success?session_id={CHECKOUT_SESSION_ID}`,
 				cancel_url: `${env.NEXT_PUBLIC_APP_URL}/membership`,
 				customer_email: session.user.email?.toString(),
 				locale,
@@ -98,7 +123,12 @@ export const POST = async (req: Request) => {
 			route: "/api/stripe/checkout",
 			status: "200",
 		});
-		return NextResponse.json({ result: checkoutSession, ok: true });
+		// Only what the browser needs: the session also carries the email and
+		// the metadata, which it has no use for.
+		return NextResponse.json({
+			result: { url: checkoutSession.url },
+			ok: true,
+		});
 	} catch (error) {
 		log.error(
 			{ err: error, userId: session.user.id },
