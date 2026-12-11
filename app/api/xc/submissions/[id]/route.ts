@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { auth } from "@/auth";
 import APIErrorResponse from "@/helpers/APIErrorResponse";
 import { parseIGC } from "@/lib/igc-parser";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { deleteObject, downloadObject } from "@/lib/r2";
 import { xcSeasonYear } from "@/lib/xc-season";
@@ -113,7 +114,11 @@ export async function DELETE(
 		try {
 			await deleteObject(submission.fileName);
 		} catch (err) {
-			console.error("Failed to delete R2 object:", err);
+			// The row goes anyway: an orphaned file only wastes space.
+			logger.warn(
+				{ err, objectKey: submission.fileName },
+				"xc: failed to delete the IGC file from R2",
+			);
 		}
 
 		// Delete the submission record
@@ -208,6 +213,17 @@ export async function DELETE(
 				});
 			}
 		}
+
+		logger.info(
+			{
+				submissionId: id,
+				userId: submission.userId,
+				taskId: submission.taskId,
+				category: task.category,
+				wasStatus: submission.status,
+			},
+			"xc: submission deleted",
+		);
 
 		return Response.json({ success: true });
 	} catch (error) {

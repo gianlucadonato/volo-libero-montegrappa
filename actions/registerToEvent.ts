@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { isSocio } from "@/helpers/isSocio";
 import { ONBOARDING_ERRORS } from "@/helpers/onboarding";
+import { logger } from "@/lib/logger";
 import { getOnboardingStatus } from "@/lib/onboarding";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
@@ -12,6 +13,7 @@ export async function registerToEvent(
 	eventId: string,
 	status: EventRegistrationStatus,
 ) {
+	const log = logger.child({ action: "registerToEvent", eventId, status });
 	try {
 		const user = await getSessionUser();
 		if (!user) {
@@ -45,6 +47,7 @@ export async function registerToEvent(
 				include: { memberships: true },
 			});
 			if (socio && !isSocio(socio)) {
+				log.info({ userId: user.id }, "events: non-member refused");
 				return {
 					status: "error",
 					message: "The event is for members only!",
@@ -63,10 +66,18 @@ export async function registerToEvent(
 				status: EventRegistrationStatus.REGISTERED,
 			},
 		});
+		log.info(
+			{ userId: user.id },
+			status === EventRegistrationStatus.REGISTERED
+				? "events: user registered"
+				: `events: registration set to ${status}`,
+		);
 		revalidatePath("/events");
 		revalidatePath(`/events/${eventId}`);
 		return { status: "success", registration: res };
 	} catch (error) {
+		// Returned to the client rather than thrown, so nothing else logs it.
+		log.error({ err: error }, "events: registration failed");
 		return { status: "error", message: (error as Error).message, code: 500 };
 	}
 }

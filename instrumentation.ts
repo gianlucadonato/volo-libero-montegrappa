@@ -6,6 +6,7 @@ import {
 	LoggerProvider,
 } from "@opentelemetry/sdk-logs";
 import { OTLPHttpProtoTraceExporter, registerOTel } from "@vercel/otel";
+import type { Instrumentation } from "next";
 
 // Next loads this before the app boots, so it reads process.env directly rather
 // than importing @/env: that module validates the whole server schema at import
@@ -53,3 +54,37 @@ export function register() {
 	});
 	logs.setGlobalLoggerProvider(loggerProvider);
 }
+
+/**
+ * Logs every error Next catches on the server: pages, server actions, route
+ * handlers and the proxy. Without this, an uncaught error only reached stdout
+ * through Next's console output, never PostHog. Errors that code catches and
+ * logs itself (APIErrorResponse, try/catch blocks) do not get here twice.
+ */
+export const onRequestError: Instrumentation.onRequestError = async (
+	error,
+	request,
+	context,
+) => {
+	if (process.env.NEXT_RUNTIME !== "nodejs") return;
+	// Imported here: the logger is Node-only and this file also loads on the edge.
+	const { logger } = await import("@/lib/logger");
+	logger.error(
+		{
+			err: error,
+			// React replaces Server Component errors with a generic one in
+			// production; the digest matches the one shown on the error page.
+			digest:
+				typeof error === "object" && error !== null && "digest" in error
+					? String(error.digest)
+					: undefined,
+			method: request.method,
+			// Without the query string: it can carry tokens (verify-email, reset).
+			path: request.path.split("?")[0],
+			routePath: context.routePath,
+			routeType: context.routeType,
+			renderSource: context.renderSource,
+		},
+		"unhandled server error",
+	);
+};

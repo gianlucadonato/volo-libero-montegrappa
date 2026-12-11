@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 
@@ -15,6 +16,11 @@ export default async function deleteNews(id: string) {
 		where: { id },
 		data: { deletedAt: new Date() },
 	});
+
+	logger.info(
+		{ newsId: news.id, slug: news.slug, adminId: user.id },
+		"news: news deleted",
+	);
 
 	revalidatePath("/news");
 	revalidatePath(`/news/${news.slug}`);

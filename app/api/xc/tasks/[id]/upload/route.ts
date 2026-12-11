@@ -9,6 +9,7 @@ import { auth } from "@/auth";
 import { env } from "@/env";
 import APIErrorResponse from "@/helpers/APIErrorResponse";
 import { parseIGC } from "@/lib/igc-parser";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { buildObjectKey, deleteObject, uploadObject } from "@/lib/r2";
 import { xcSeasonBounds, xcSeasonYear } from "@/lib/xc-season";
@@ -161,7 +162,11 @@ export async function POST(
 			try {
 				await deleteObject(existingSubmission.fileName);
 			} catch (err) {
-				console.error("Failed to delete old R2 object:", err);
+				// The new track is already stored: an orphaned old file only wastes space.
+				logger.warn(
+					{ err, objectKey: existingSubmission.fileName },
+					"xc: failed to delete the replaced IGC file from R2",
+				);
 			}
 
 			// Reset submission to PENDING with new file
@@ -191,6 +196,18 @@ export async function POST(
 			});
 		}
 
+		logger.info(
+			{
+				userId: session.user.id,
+				taskId: task.id,
+				category: task.category,
+				submissionId: submission.id,
+				replaced: Boolean(existingSubmission),
+				sizeBytes: uint8Array.byteLength,
+			},
+			"xc: IGC track uploaded",
+		);
+
 		return NextResponse.json(
 			{
 				success: true,
@@ -201,7 +218,9 @@ export async function POST(
 			{ status: 200 },
 		);
 	} catch (error) {
-		console.log("🐞 > error:", error);
-		return APIErrorResponse(error, { message: "Failed to upload file" });
+		return APIErrorResponse(error, {
+			endpoint: "POST /xc/tasks/[id]/upload",
+			message: "Failed to upload file",
+		});
 	}
 }

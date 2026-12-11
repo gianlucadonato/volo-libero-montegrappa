@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import type { z } from "zod";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { announceEvent } from "@/lib/telegram";
@@ -40,6 +41,11 @@ export default async function upsertEvent({
 					createdBy: user.id,
 				},
 			});
+
+	logger.info(
+		{ eventId: event.id, title: event.title, adminId: user.id },
+		data.id ? "events: event updated" : "events: event created",
+	);
 
 	// Only brand-new events are announced. It runs after the response so the
 	// admin isn't kept waiting on Telegram, and announceEvent never throws.

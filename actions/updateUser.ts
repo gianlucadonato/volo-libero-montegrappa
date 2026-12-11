@@ -1,6 +1,7 @@
 "use server";
 
 import type { z } from "zod";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { UserFormSchema } from "@/schemas";
@@ -22,8 +23,22 @@ export default async function updateUser(id: string, payload: FormData) {
 			where: { id },
 			data,
 		});
+		logger.info(
+			{
+				userId: id,
+				updatedBy: currentUser.id,
+				// Field names only: the values are personal data.
+				fields: Object.keys(data),
+			},
+			"users: profile updated",
+		);
 		return { success: true, data: user };
 	} catch (err) {
+		// Returned to the client rather than thrown, so nothing else logs it.
+		logger.error(
+			{ err, userId: id, updatedBy: currentUser.id },
+			"users: profile update failed",
+		);
 		return {
 			success: false,
 			error: "Failed to update user",

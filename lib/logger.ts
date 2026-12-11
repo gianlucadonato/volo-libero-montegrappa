@@ -78,13 +78,39 @@ function otelMixin() {
 	return { trace_id: spanContext.traceId, span_id: spanContext.spanId };
 }
 
-function createLogger(): PinoLogger {
-	const base = { app: APP_NAME };
+/**
+ * Options shared by every destination.
+ *
+ * - serializers: pino only serializes errors under `err`. Anything else goes
+ *   through JSON.stringify, and an Error has no enumerable fields, so a call
+ *   like `logger.error({ error }, ...)` logged `"error": {}` with no message or
+ *   stack. Both keys now serialize the same way, so either spelling works.
+ * - redact: a safety net so a stray object cannot leak secrets into PostHog.
+ */
+const sharedOptions = {
+	level: LOG_LEVEL,
+	base: { app: APP_NAME },
+	serializers: {
+		err: pino.stdSerializers.err,
+		error: pino.stdSerializers.err,
+	},
+	redact: {
+		paths: [
+			"password",
+			"*.password",
+			"token",
+			"*.token",
+			"headers.authorization",
+			"headers.cookie",
+		],
+		censor: "[redacted]",
+	},
+} satisfies pino.LoggerOptions;
 
+function createLogger(): PinoLogger {
 	if (IS_DEV) {
 		return pino({
-			level: LOG_LEVEL,
-			base,
+			...sharedOptions,
 			transport: {
 				target: "pino-pretty",
 				options: {
@@ -98,13 +124,13 @@ function createLogger(): PinoLogger {
 
 	// Structured JSON to stdout, so `docker logs` keeps working on its own.
 	if (!OTEL_ENABLED) {
-		return pino({ level: LOG_LEVEL, base });
+		return pino(sharedOptions);
 	}
 
 	// Fan out to stdout and to PostHog Logs. Level 0 on both: pino has already
 	// applied LOG_LEVEL by the time a record reaches a stream.
 	return pino(
-		{ level: LOG_LEVEL, base, mixin: otelMixin },
+		{ ...sharedOptions, mixin: otelMixin },
 		pino.multistream([
 			{ level: 0, stream: pino.destination(1) },
 			{ level: 0, stream: createOtelStream() },

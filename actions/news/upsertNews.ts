@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import type { z } from "zod";
+import { logger } from "@/lib/logger";
 import { renderNewsHtml } from "@/lib/news-render";
 import type { NewsPartialBlock } from "@/lib/news-schema";
 import { prisma } from "@/lib/prisma";
@@ -49,6 +50,17 @@ export default async function upsertNews({
 					createdBy: user.id,
 				},
 			});
+
+	logger.info(
+		{
+			newsId: news.id,
+			slug: news.slug,
+			draft: news.draft,
+			publishedAt: news.publishedAt,
+			adminId: user.id,
+		},
+		input.id ? "news: news updated" : "news: news created",
+	);
 
 	// Posted once, on the first save that makes the news public. A future date
 	// is skipped rather than scheduled: the admin can post it on a later save.

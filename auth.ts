@@ -133,6 +133,10 @@ export const auth = betterAuth({
 						where: { email: context.body.email as string },
 					});
 					if (user?.deletedAt) {
+						logger.warn(
+							{ userId: user.id },
+							"auth: sign-in refused, account is deleted",
+						);
 						throw new APIError("BAD_REQUEST", {
 							message: "User account has been deleted",
 						});
@@ -140,5 +144,67 @@ export const auth = betterAuth({
 				}
 			}
 		}),
+		after: createAuthMiddleware(async (context) => logAuthEvent(context)),
 	},
 });
+
+// The account lifecycle we want in the logs: who signed up, who could not sign
+// in and why, resets and verifications. Session reads (get-session) are left
+// out on purpose, they happen on every page load.
+const AUDITED_AUTH_PATHS: Record<string, string> = {
+	"/sign-up/email": "sign-up",
+	"/sign-in/email": "sign-in",
+	"/sign-in/social": "social sign-in started",
+	"/callback/:id": "social sign-in",
+	"/sign-out": "sign-out",
+	"/request-password-reset": "password reset requested",
+	"/reset-password": "password reset",
+	"/change-password": "password change",
+	"/send-verification-email": "verification email requested",
+	"/verify-email": "email verification",
+	"/change-email": "email change",
+	"/delete-user": "account deletion",
+};
+
+type AuthHookContext = Parameters<
+	Parameters<typeof createAuthMiddleware>[0]
+>[0];
+
+function logAuthEvent(context: AuthHookContext) {
+	const action = AUDITED_AUTH_PATHS[context.path];
+	if (!action) return;
+
+	const returned = context.context.returned;
+	const userId =
+		context.context.newSession?.user.id ?? context.context.session?.user.id;
+	// The address someone typed, the only way to trace a failed sign-in or a
+	// reset request back to a person. Never the password: it is not read here.
+	const email =
+		typeof context.body?.email === "string" ? context.body.email : undefined;
+
+	// A failed endpoint hands its error to the hook instead of a response. Not
+	// always an APIError: input validation fails with a plain Error that
+	// carries the status, so match any Error.
+	if (returned instanceof Error) {
+		const failure = returned as Error & {
+			statusCode?: number;
+			body?: { code?: string; message?: string };
+		};
+		logger.warn(
+			{
+				authAction: action,
+				userId,
+				email,
+				status: failure.statusCode,
+				code: failure.body?.code,
+				reason: failure.body?.message ?? failure.message,
+			},
+			`auth: ${action} failed`,
+		);
+		return;
+	}
+	logger.info(
+		{ authAction: action, userId, email, provider: context.params?.id },
+		`auth: ${action}`,
+	);
+}

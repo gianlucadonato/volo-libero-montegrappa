@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { auth } from "@/auth";
 import APIErrorResponse from "@/helpers/APIErrorResponse";
 import { parseIGC } from "@/lib/igc-parser";
+import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { downloadObject } from "@/lib/r2";
 import { getObjectBytes } from "@/lib/s3";
@@ -95,6 +96,19 @@ export async function POST(
 			},
 		});
 
+		logger.info(
+			{
+				submissionId: submission.id,
+				userId: submission.userId,
+				taskId: task.id,
+				category: task.category,
+				valid: result.valid,
+				pointsAwarded: updatedSubmission.pointsAwarded,
+				summary: result.summary,
+			},
+			result.valid ? "xc: track approved" : "xc: track rejected",
+		);
+
 		// Update XcProgress when submission is approved
 		if (result.valid) {
 			const edition = await prisma.xcEdition.findUniqueOrThrow({
@@ -135,6 +149,20 @@ export async function POST(
 			const newFlightTimeHrs =
 				(existingProgress?.flightTimeHrs ?? 0) + flightTimeHrs;
 			const newMaxAltM = Math.max(existingProgress?.maxAltM ?? 0, flightMaxAlt);
+
+			const completed = totalPoints >= minPoints;
+			if (completed && !existingProgress?.completedAt) {
+				logger.info(
+					{
+						userId: submission.userId,
+						editionId: submission.editionId,
+						category: task.category,
+						points: totalPoints,
+						minPoints,
+					},
+					"xc: category completed",
+				);
+			}
 
 			await prisma.xcProgress.upsert({
 				where: {
