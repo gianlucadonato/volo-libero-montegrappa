@@ -7,7 +7,8 @@
 	"prHourlyLimit": 0,
 	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
-	"description": "Automerged PRs go through GitHub auto-merge, which waits for the CI checks the main ruleset requires",
+	"description": "Every update but majors is automerged, through GitHub auto-merge, which waits for the CI checks the main ruleset requires",
+	"automerge": true,
 	"automergeType": "pr",
 	"platformAutomerge": true,
 	"lockFileMaintenance": {
@@ -27,16 +28,16 @@
 	],
 	"packageRules": [
 		{
-			"description": "Majors need real work, so they come in once a week; minor and patch updates are opened as soon as they clear minimumReleaseAge",
+			"description": "Majors need real work, so they come in once a week and are never automerged; minor and patch updates are opened as soon as they clear minimumReleaseAge",
 			"matchUpdateTypes": ["major"],
-			"schedule": ["before 6am on monday"]
+			"schedule": ["before 6am on monday"],
+			"automerge": false
 		},
 		{
-			"description": "Bundle minor and patch updates of dev tooling into a single PR, merged on its own once CI passes",
+			"description": "Bundle minor and patch updates of dev tooling into a single PR",
 			"groupName": "dev dependencies (non-major)",
 			"matchDepTypes": ["devDependencies"],
-			"matchUpdateTypes": ["minor", "patch"],
-			"automerge": true
+			"matchUpdateTypes": ["minor", "patch"]
 		},
 		{
 			"description": "Keep @types/node on the Node major the Docker image runs",
