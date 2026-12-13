@@ -16,7 +16,6 @@ const PaymentSchema = z.object({
 	userId: z.string(),
 	paymentMethod: z.string(),
 	description: z.string(),
-	slug: z.string(),
 	note: z.string().optional(),
 });
 type FormData = z.infer<typeof PaymentSchema>;
@@ -39,19 +38,12 @@ export default async function addPayment(data: FormData) {
 			return { error: true, message: "User not found" };
 		}
 
-		const membership = await prisma.membership.findFirst({
-			where: { year: membershipYearOnSale() },
-		});
-		if (!membership) {
-			return { error: true, message: "membership_not_found" };
-		}
+		const year = membershipYearOnSale();
 
 		// Checked up front for a quick answer; grantMembership checks again
 		// inside its transaction, in case a card payment lands in between.
 		const held = await prisma.userMembership.findUnique({
-			where: {
-				userId_membershipId: { userId: user.id, membershipId: membership.id },
-			},
+			where: { userId_year_type: { userId: user.id, year, type: "CLUB" } },
 		});
 		if (held) {
 			return { error: true, message: "membership_already_exists" };
@@ -69,11 +61,10 @@ export default async function addPayment(data: FormData) {
 		// one transaction, then the confirmation email.
 		const { payment } = await grantMembership({
 			userId: user.id,
-			membershipId: membership.id,
+			year,
 			payment: {
 				paymentMethod: data.paymentMethod,
 				amount: price.unitAmount,
-				slug: data.slug,
 				description: data.description,
 				note: data.note,
 				createdBy: sessionUser.id,

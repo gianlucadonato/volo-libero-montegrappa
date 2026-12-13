@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Membership
- * 
+ * Unused: memberships are defined by their year alone. Dropped by the
+ * contract migration of #190.
  */
 export type MembershipModel = runtime.Types.Result.DefaultSelection<Prisma.$MembershipPayload>
 
@@ -401,9 +402,9 @@ export type MembershipUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type MembershipScalarRelationFilter = {
-  is?: Prisma.MembershipWhereInput
-  isNot?: Prisma.MembershipWhereInput
+export type MembershipNullableScalarRelationFilter = {
+  is?: Prisma.MembershipWhereInput | null
+  isNot?: Prisma.MembershipWhereInput | null
 }
 
 export type MembershipNameYearCompoundUniqueInput = {
@@ -461,10 +462,12 @@ export type MembershipCreateNestedOneWithoutUserMembershipInput = {
   connect?: Prisma.MembershipWhereUniqueInput
 }
 
-export type MembershipUpdateOneRequiredWithoutUserMembershipNestedInput = {
+export type MembershipUpdateOneWithoutUserMembershipNestedInput = {
   create?: Prisma.XOR<Prisma.MembershipCreateWithoutUserMembershipInput, Prisma.MembershipUncheckedCreateWithoutUserMembershipInput>
   connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutUserMembershipInput
   upsert?: Prisma.MembershipUpsertWithoutUserMembershipInput
+  disconnect?: Prisma.MembershipWhereInput | boolean
+  delete?: Prisma.MembershipWhereInput | boolean
   connect?: Prisma.MembershipWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutUserMembershipInput, Prisma.MembershipUpdateWithoutUserMembershipInput>, Prisma.MembershipUncheckedUpdateWithoutUserMembershipInput>
 }

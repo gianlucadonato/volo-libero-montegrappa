@@ -22,7 +22,8 @@ export default function MembershipsTable({
 	title?: string | null;
 }) {
 	const filteredMemberships = memberships.filter(
-		(m) => m.description !== "Flycard Vivere il Grappa 2025",
+		// 2025 sold the Flycard as a membership: not a club card.
+		(m) => m.type !== "FLYCARD",
 	);
 	const t = useTranslations("MembershipsTable");
 	return (

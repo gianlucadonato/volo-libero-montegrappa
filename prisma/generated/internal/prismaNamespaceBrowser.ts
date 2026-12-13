@@ -178,6 +178,8 @@ export const UserMembershipScalarFieldEnum = {
   userId: 'userId',
   membershipId: 'membershipId',
   year: 'year',
+  type: 'type',
+  paymentId: 'paymentId',
   code: 'code',
   description: 'description',
   status: 'status',

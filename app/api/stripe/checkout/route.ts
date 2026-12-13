@@ -53,30 +53,18 @@ export const POST = async (req: Request) => {
 			namespace: "StripeCheckout",
 		});
 
-		const membership = await prisma.membership.findFirst({
-			where: { year: membershipYearOnSale() },
-		});
-		if (!membership) {
-			log.error(
-				{ userId: session.user.id, year: membershipYearOnSale() },
-				"no membership on sale for checkout",
-			);
-			return new NextResponse("Internal Server", { status: 500 });
-		}
+		const year = membershipYearOnSale();
 
 		// The page only hides the button: a stale tab or a second tab can still
 		// get here, and a second payment would have to be refunded by hand.
 		const held = await prisma.userMembership.findUnique({
 			where: {
-				userId_membershipId: {
-					userId: session.user.id,
-					membershipId: membership.id,
-				},
+				userId_year_type: { userId: session.user.id, year, type: "CLUB" },
 			},
 		});
 		if (held) {
 			log.info(
-				{ userId: session.user.id, membershipId: membership.id },
+				{ userId: session.user.id, year },
 				"checkout refused: already a member",
 			);
 			return Response.json({ error: "ALREADY_MEMBER" }, { status: 409 });
@@ -89,7 +77,7 @@ export const POST = async (req: Request) => {
 			log.error(
 				{
 					userId: session.user.id,
-					membershipId: membership.id,
+					year,
 					lookupKey: MEMBERSHIP_PRICE_LOOKUP_KEY,
 				},
 				"no active Stripe price with the membership lookup key",
@@ -109,11 +97,11 @@ export const POST = async (req: Request) => {
 				// The product and price serve every year, so the year is shown here.
 				custom_text: {
 					submit: {
-						message: t("submit_message", { year: membership.year }),
+						message: t("submit_message", { year: year }),
 					},
 				},
 				payment_intent_data: {
-					description: `Membership ${membership.year}`,
+					description: `Membership ${year}`,
 				},
 				// The success page fulfils the session itself, so it needs its id.
 				success_url: `${env.NEXT_PUBLIC_APP_URL}/membership/success?session_id={CHECKOUT_SESSION_ID}`,
@@ -122,8 +110,7 @@ export const POST = async (req: Request) => {
 				locale,
 				metadata: {
 					userId: session.user.id.toString(),
-					membershipId: membership.id.toString(),
-					slug: membership.slug,
+					year: String(year),
 				},
 			});
 		log.info(

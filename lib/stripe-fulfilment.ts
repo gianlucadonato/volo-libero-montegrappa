@@ -3,6 +3,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { logger } from "@/lib/logger";
 import { type GrantResult, grantMembership } from "@/lib/membership-grant";
+import { prisma } from "@/lib/prisma";
 import { chargeMethod, stripe } from "@/lib/stripe";
 
 export type FulfilResult =
@@ -11,7 +12,7 @@ export type FulfilResult =
 	| { status: "pending" }
 	/** Not paid: still open, expired, or a delayed payment that failed. */
 	| { status: "unpaid" }
-	/** Not a membership checkout: no user or membership in its metadata. */
+	/** Not a membership checkout: no user or year in its metadata. */
 	| { status: "not_membership" }
 	/** The session belongs to someone other than `forUserId`: nothing done. */
 	| { status: "other_user" };
@@ -39,8 +40,8 @@ export async function fulfillCheckout(
 	});
 
 	const userId = session.metadata?.userId;
-	const membershipId = session.metadata?.membershipId;
-	if (!userId || !membershipId) {
+	const year = await membershipYear(session.metadata);
+	if (!userId || !year) {
 		log.warn("stripe: checkout session is not a membership purchase");
 		return { status: "not_membership" };
 	}
@@ -71,11 +72,10 @@ export async function fulfillCheckout(
 
 	return grantMembership({
 		userId,
-		membershipId,
+		year,
 		payment: {
 			paymentMethod: "card",
 			amount: session.amount_total ?? 0,
-			slug: session.metadata?.slug ?? "",
 			stripeCheckoutSessionId: session.id,
 			stripePaymentIntentId: paymentIntent?.id ?? null,
 			stripeChargeId: charge?.id ?? null,
@@ -83,4 +83,22 @@ export async function fulfillCheckout(
 			stripeReceiptUrl: charge?.receipt_url ?? null,
 		},
 	});
+}
+
+/**
+ * The membership year a session paid for. Sessions created before #190 name
+ * the `membership` row instead: they expire within a day, so this fallback
+ * goes with that table.
+ */
+async function membershipYear(
+	metadata: Stripe.Metadata | null,
+): Promise<number | null> {
+	const year = Number(metadata?.year);
+	if (Number.isInteger(year) && year > 0) return year;
+	if (!metadata?.membershipId) return null;
+	const membership = await prisma.membership.findUnique({
+		where: { id: metadata.membershipId },
+		select: { year: true },
+	});
+	return membership?.year ?? null;
 }

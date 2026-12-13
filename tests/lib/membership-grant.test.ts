@@ -12,8 +12,7 @@ vi.mock("@/emails/sendPaymentConfirmationEmail", () => ({
 const db = vi.hoisted(() => ({
 	$transaction: vi.fn(),
 	$queryRaw: vi.fn(),
-	membership: { findUniqueOrThrow: vi.fn() },
-	payment: { findUnique: vi.fn(), findFirst: vi.fn(), create: vi.fn() },
+	payment: { findUnique: vi.fn(), create: vi.fn() },
 	userMembership: { findUnique: vi.fn(), create: vi.fn() },
 	coupon: { findFirst: vi.fn() },
 	user: { findUniqueOrThrow: vi.fn() },
@@ -29,21 +28,21 @@ import { Prisma } from "@/prisma/generated/client";
 
 const sendEmail = vi.mocked(sendPaymentConfirmationEmail);
 
-const membership = {
-	id: "m27",
-	year: 2027,
-	name: "Club 2027",
-	validFrom: new Date("2026-12-15T00:00:00Z"),
-	validUntil: new Date("2027-12-31T00:00:00Z"),
-};
 const card = {
 	paymentMethod: "card",
 	amount: 4000,
-	slug: "VLM27",
 	stripeCheckoutSessionId: "cs_1",
 };
-const manual = { paymentMethod: "cash", amount: 4000, slug: "VLM-2027" };
-const payment = { id: "p1", userId: "u1" };
+const manual = { paymentMethod: "cash", amount: 4000 };
+const paidAt = new Date("2026-12-20T10:00:00Z");
+const payment = { id: "p1", userId: "u1", createdAt: paidAt };
+
+/**
+ * `user_membership` lookups: the club membership the user holds for the year
+ * (`held`), and the payments that granted one (`grantedBy`).
+ */
+let held: { id: string } | null;
+let grantedBy: string[];
 
 /** The SQL text of a tagged `$queryRaw` call. */
 const sql = (strings: TemplateStringsArray) => strings.join("?");
@@ -63,11 +62,20 @@ beforeEach(() => {
 	db.$transaction.mockImplementation((fn: (tx: typeof db) => unknown) =>
 		fn(db),
 	);
-	db.membership.findUniqueOrThrow.mockResolvedValue(membership);
 	db.payment.findUnique.mockResolvedValue(null);
 	db.payment.create.mockResolvedValue(payment);
-	db.payment.findFirst.mockResolvedValue({ id: payment.id });
-	db.userMembership.findUnique.mockResolvedValue(null);
+	held = null;
+	grantedBy = [payment.id];
+	db.userMembership.findUnique.mockImplementation(
+		({ where }: { where: { paymentId?: string } }) =>
+			Promise.resolve(
+				where.paymentId
+					? grantedBy.includes(where.paymentId)
+						? { id: "um1" }
+						: null
+					: held,
+			),
+	);
 	db.coupon.findFirst.mockResolvedValue(null);
 	db.user.findUniqueOrThrow.mockResolvedValue({ id: "u1" });
 	couponsLeft(["FLY-1"]);
@@ -75,7 +83,10 @@ beforeEach(() => {
 
 describe("grantMembership", () => {
 	it("locks the user first, so grants for one user run one at a time", async () => {
-		await grantMembership({ userId: "u1", membershipId: "m27", payment: card });
+		await grantMembership({ userId: "u1", year: 2027, payment: card });
+		expect(db.userMembership.findUnique).toHaveBeenCalledWith({
+			where: { userId_year_type: { userId: "u1", year: 2027, type: "CLUB" } },
+		});
 		const first = db.$queryRaw.mock.calls[0][0] as TemplateStringsArray;
 		expect(sql(first)).toContain("FOR UPDATE");
 		expect(db.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
@@ -86,18 +97,29 @@ describe("grantMembership", () => {
 	it("grants, claims a coupon and emails once", async () => {
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result).toMatchObject({ status: "granted", couponCode: "FLY-1" });
 		expect(db.payment.create).toHaveBeenCalledWith({
-			data: expect.objectContaining({ product: "m27", userId: "u1" }),
+			data: expect.objectContaining({
+				userId: "u1",
+				year: 2027,
+				slug: "VLM-2027",
+			}),
 		});
+		expect(db.payment.create.mock.calls[0][0].data).not.toHaveProperty(
+			"product",
+		);
+		// A club membership, linked to its payment, valid from the payment until
+		// 31 December of the year paid for.
 		expect(db.userMembership.create).toHaveBeenCalledWith({
 			data: expect.objectContaining({
 				year: 2027,
-				validFrom: membership.validFrom,
-				validUntil: membership.validUntil,
+				type: "CLUB",
+				paymentId: "p1",
+				validFrom: paidAt,
+				validUntil: new Date("2027-12-31T00:00:00Z"),
 			}),
 		});
 		expect(sendEmail).toHaveBeenCalledOnce();
@@ -110,7 +132,7 @@ describe("grantMembership", () => {
 		db.payment.findUnique.mockResolvedValue(payment);
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result).toMatchObject({
@@ -126,10 +148,9 @@ describe("grantMembership", () => {
 		// The webhook recorded it as already_member; the success page, or a
 		// reload of it, must still say a refund is coming.
 		db.payment.findUnique.mockResolvedValue({ id: "p2", userId: "u1" });
-		db.payment.findFirst.mockResolvedValue({ id: "p1" });
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result).toMatchObject({
@@ -139,10 +160,10 @@ describe("grantMembership", () => {
 	});
 
 	it("keeps a card payment from an existing member, for a refund", async () => {
-		db.userMembership.findUnique.mockResolvedValue({ id: "um1" });
+		held = { id: "um1" };
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result.status).toBe("already_member");
@@ -152,9 +173,9 @@ describe("grantMembership", () => {
 	});
 
 	it("refuses a manual payment from an existing member without writing it", async () => {
-		db.userMembership.findUnique.mockResolvedValue({ id: "um1" });
+		held = { id: "um1" };
 		await expect(
-			grantMembership({ userId: "u1", membershipId: "m27", payment: manual }),
+			grantMembership({ userId: "u1", year: 2027, payment: manual }),
 		).rejects.toBeInstanceOf(MembershipAlreadyHeldError);
 		expect(db.payment.create).not.toHaveBeenCalled();
 	});
@@ -163,7 +184,7 @@ describe("grantMembership", () => {
 		couponsLeft([]);
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result).toMatchObject({ status: "granted", couponCode: null });
@@ -176,7 +197,7 @@ describe("grantMembership", () => {
 		db.coupon.findFirst.mockResolvedValue({ code: "FLY-OLD" });
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result.couponCode).toBe("FLY-OLD");
@@ -190,7 +211,7 @@ describe("grantMembership", () => {
 		sendEmail.mockRejectedValueOnce(new Error("smtp down"));
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result.status).toBe("granted");
@@ -206,7 +227,7 @@ describe("grantMembership", () => {
 		db.payment.findUnique.mockResolvedValue(payment);
 		const result = await grantMembership({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: card,
 		});
 		expect(result.status).toBe("already_processed");
@@ -220,7 +241,7 @@ describe("grantMembership", () => {
 		});
 		db.$transaction.mockRejectedValueOnce(error);
 		await expect(
-			grantMembership({ userId: "u1", membershipId: "m27", payment: card }),
+			grantMembership({ userId: "u1", year: 2027, payment: card }),
 		).rejects.toBe(error);
 	});
 });

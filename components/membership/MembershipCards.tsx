@@ -7,8 +7,6 @@ import { Button } from "@/components/extendui/button";
 import type { UserMembership } from "@/prisma/generated/client";
 import MembershipCardDialog from "./MembershipCardDialog";
 
-const FLYCARD_DESCRIPTION = "Flycard Vivere il Grappa 2025";
-
 export interface MembershipCardsProps {
 	userId: string;
 	firstName: string;
@@ -43,7 +41,8 @@ export default function MembershipCards({
 	const t = useTranslations("MembershipCard");
 
 	const filtered = memberships.filter(
-		(m) => m.description !== FLYCARD_DESCRIPTION,
+		// 2025 sold the Flycard as a membership: not a club card.
+		(m) => m.type !== "FLYCARD",
 	);
 	const current = filtered.find((m) => m.year === yearOnSale);
 	const past = filtered

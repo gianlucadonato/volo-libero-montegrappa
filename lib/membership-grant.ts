@@ -3,16 +3,12 @@ import "server-only";
 import { sendPaymentConfirmationEmail } from "@/emails/sendPaymentConfirmationEmail";
 import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
-import {
-	type Membership,
-	type Payment,
-	Prisma,
-} from "@/prisma/generated/client";
+import { type Payment, Prisma } from "@/prisma/generated/client";
 
 /** The payment that pays for a membership, minus what the grant fills in. */
 export type MembershipPaymentInput = Omit<
 	Prisma.PaymentUncheckedCreateInput,
-	"userId" | "product" | "year" | "id" | "createdAt" | "updatedAt"
+	"userId" | "product" | "slug" | "year" | "id" | "createdAt" | "updatedAt"
 >;
 
 export type GrantResult =
@@ -59,29 +55,26 @@ export class MembershipAlreadyHeldError extends Error {
  * different payments landing together cannot both see "not a member yet": the
  * second one finds the membership and becomes `already_member`.
  *
- * The year and the validity come from the membership that was paid for, never
- * from the year currently on sale, which may have moved on by the time a
- * delayed webhook lands.
+ * The year is the one that was paid for, never the year currently on sale,
+ * which may have moved on by the time a delayed webhook lands. The membership
+ * is valid from the payment until 31 December of that year.
  */
 export async function grantMembership({
 	userId,
-	membershipId,
+	year,
 	payment: paymentInput,
 }: {
 	userId: string;
-	membershipId: string;
+	year: number;
 	payment: MembershipPaymentInput;
 }): Promise<GrantResult> {
-	const log = logger.child({ userId, membershipId });
+	const log = logger.child({ userId, year });
 	const sessionId = paymentInput.stripeCheckoutSessionId ?? undefined;
 
-	let result: GrantResult & { membership: Membership };
+	let grant: GrantResult;
 	try {
-		result = await prisma.$transaction(async (tx) => {
+		grant = await prisma.$transaction(async (tx) => {
 			await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
-			const membership = await tx.membership.findUniqueOrThrow({
-				where: { id: membershipId },
-			});
 
 			if (sessionId) {
 				const existing = await tx.payment.findUnique({
@@ -91,26 +84,25 @@ export async function grantMembership({
 					return {
 						status: "already_processed" as const,
 						payment: existing,
-						couponCode: await findCouponCode(tx, userId, membership.year),
+						couponCode: await findCouponCode(tx, userId, year),
 						duplicate: await isDuplicate(tx, existing),
-						membership,
 					};
 				}
 			}
 
 			const held = await tx.userMembership.findUnique({
-				where: { userId_membershipId: { userId, membershipId } },
+				where: { userId_year_type: { userId, year, type: "CLUB" } },
 			});
 			// Recorded by hand: refuse rather than record a second payment.
 			if (held && !sessionId) throw new MembershipAlreadyHeldError();
 
 			const payment = await tx.payment.create({
 				data: {
-					description: `Tesseramento VLM ${membership.year}`,
+					description: `Tesseramento VLM ${year}`,
 					...paymentInput,
 					userId,
-					product: membershipId,
-					year: membership.year,
+					slug: `VLM-${year}`,
+					year,
 				},
 			});
 
@@ -119,30 +111,28 @@ export async function grantMembership({
 				return {
 					status: "already_member" as const,
 					payment,
-					couponCode: await findCouponCode(tx, userId, membership.year),
-					membership,
+					couponCode: await findCouponCode(tx, userId, year),
 				};
 			}
 
 			await tx.userMembership.create({
 				data: {
 					userId,
-					membershipId,
-					year: membership.year,
+					year,
+					type: "CLUB",
+					paymentId: payment.id,
 					status: "active",
-					description: membership.name,
-					validFrom: membership.validFrom ?? new Date(),
-					validUntil:
-						membership.validUntil ??
-						new Date(Date.UTC(membership.year, 11, 31, 23, 59, 59)),
+					description: `Club Volo Libero Montegrappa ${year}`,
+					validFrom: payment.createdAt,
+					// The last valid day, at midnight UTC (see lib/membership-year.ts).
+					validUntil: new Date(Date.UTC(year, 11, 31)),
 				},
 			});
 
 			return {
 				status: "granted" as const,
 				payment,
-				couponCode: await claimCoupon(tx, userId, membership.year),
-				membership,
+				couponCode: await claimCoupon(tx, userId, year),
 			};
 		});
 	} catch (error) {
@@ -155,20 +145,16 @@ export async function grantMembership({
 					})
 				: null;
 		if (payment) {
-			const membership = await prisma.membership.findUniqueOrThrow({
-				where: { id: membershipId },
-			});
 			return {
 				status: "already_processed",
 				payment,
-				couponCode: await findCouponCode(prisma, userId, membership.year),
+				couponCode: await findCouponCode(prisma, userId, year),
 				duplicate: await isDuplicate(prisma, payment),
 			};
 		}
 		throw error;
 	}
 
-	const { membership, ...grant } = result;
 	if (grant.status === "already_processed") {
 		log.info({ paymentId: grant.payment.id }, "membership: already processed");
 		return grant;
@@ -177,7 +163,7 @@ export async function grantMembership({
 		// Money was taken for a membership the user already holds: someone has
 		// to refund it, so this is a warning rather than an info line.
 		log.warn(
-			{ paymentId: grant.payment.id, year: membership.year },
+			{ paymentId: grant.payment.id, year: year },
 			"membership: paid again by an existing member, refund needed",
 		);
 		return grant;
@@ -186,18 +172,15 @@ export async function grantMembership({
 	log.info(
 		{
 			paymentId: grant.payment.id,
-			year: membership.year,
+			year: year,
 			couponAssigned: Boolean(grant.couponCode),
 		},
 		"membership: granted",
 	);
 	if (!grant.couponCode) {
-		log.warn(
-			{ year: membership.year },
-			"membership: no Flycard coupon left to assign",
-		);
+		log.warn({ year: year }, "membership: no Flycard coupon left to assign");
 	}
-	await sendConfirmation(grant.payment, membership.year, grant.couponCode);
+	await sendConfirmation(grant.payment, year, grant.couponCode);
 	return grant;
 }
 
@@ -227,20 +210,18 @@ async function claimCoupon(
 }
 
 /**
- * Whether a recorded payment came after another one for the same membership,
- * i.e. it was kept as `already_member`. Grants for a user are serialised and
- * the granting payment is written first, so the earliest one is the grant.
+ * Whether a recorded payment was kept as `already_member`: it granted nothing,
+ * so no membership points at it.
  */
 async function isDuplicate(
 	db: Tx | typeof prisma,
 	payment: Payment,
 ): Promise<boolean> {
-	const first = await db.payment.findFirst({
-		where: { userId: payment.userId, product: payment.product },
-		orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+	const granted = await db.userMembership.findUnique({
+		where: { paymentId: payment.id },
 		select: { id: true },
 	});
-	return Boolean(first && first.id !== payment.id);
+	return !granted;
 }
 
 async function findCouponCode(

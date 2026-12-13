@@ -8,6 +8,8 @@ vi.mock("@/lib/stripe", async (importOriginal) => ({
 	stripe: { checkout: { sessions: { retrieve: vi.fn() } } },
 }));
 vi.mock("@/lib/membership-grant", () => ({ grantMembership: vi.fn() }));
+const db = vi.hoisted(() => ({ membership: { findUnique: vi.fn() } }));
+vi.mock("@/lib/prisma", () => ({ prisma: db }));
 vi.mock("@/lib/logger", () => {
 	const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
 	return { logger: { ...log, child: () => log } };
@@ -27,7 +29,7 @@ function session(overrides: Record<string, unknown> = {}) {
 		id: "cs_1",
 		payment_status: "paid",
 		amount_total: 4000,
-		metadata: { userId: "u1", membershipId: "m27", slug: "VLM27" },
+		metadata: { userId: "u1", year: "2027" },
 		payment_intent: {
 			id: "pi_1",
 			latest_charge: {
@@ -62,11 +64,10 @@ describe("fulfillCheckout", () => {
 		expect(await fulfillCheckout("cs_1")).toEqual({ status: "granted" });
 		expect(grant).toHaveBeenCalledWith({
 			userId: "u1",
-			membershipId: "m27",
+			year: 2027,
 			payment: {
 				paymentMethod: "card",
 				amount: 4000,
-				slug: "VLM27",
 				stripeCheckoutSessionId: "cs_1",
 				stripePaymentIntentId: "pi_1",
 				stripeChargeId: "ch_1",
@@ -114,6 +115,21 @@ describe("fulfillCheckout", () => {
 		expect(await fulfillCheckout("cs_1", { forUserId: "u1" })).toEqual({
 			status: "granted",
 		});
+	});
+
+	it("takes the year from the membership row for a session created before #190", async () => {
+		retrieve.mockResolvedValue(
+			session({
+				metadata: { userId: "u1", membershipId: "m26", slug: "VLM26" },
+			}),
+		);
+		db.membership.findUnique.mockResolvedValue({ year: 2026 });
+		await fulfillCheckout("cs_1");
+		expect(db.membership.findUnique).toHaveBeenCalledWith({
+			where: { id: "m26" },
+			select: { year: true },
+		});
+		expect(grant.mock.calls[0][0]).toMatchObject({ userId: "u1", year: 2026 });
 	});
 
 	it("ignores a session that is not a membership purchase", async () => {

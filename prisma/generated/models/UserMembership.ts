@@ -41,6 +41,8 @@ export type UserMembershipMinAggregateOutputType = {
   userId: string | null
   membershipId: string | null
   year: number | null
+  type: $Enums.MembershipType | null
+  paymentId: string | null
   code: string | null
   description: string | null
   status: string | null
@@ -55,6 +57,8 @@ export type UserMembershipMaxAggregateOutputType = {
   userId: string | null
   membershipId: string | null
   year: number | null
+  type: $Enums.MembershipType | null
+  paymentId: string | null
   code: string | null
   description: string | null
   status: string | null
@@ -69,6 +73,8 @@ export type UserMembershipCountAggregateOutputType = {
   userId: number
   membershipId: number
   year: number
+  type: number
+  paymentId: number
   code: number
   description: number
   status: number
@@ -95,6 +101,8 @@ export type UserMembershipMinAggregateInputType = {
   userId?: true
   membershipId?: true
   year?: true
+  type?: true
+  paymentId?: true
   code?: true
   description?: true
   status?: true
@@ -109,6 +117,8 @@ export type UserMembershipMaxAggregateInputType = {
   userId?: true
   membershipId?: true
   year?: true
+  type?: true
+  paymentId?: true
   code?: true
   description?: true
   status?: true
@@ -123,6 +133,8 @@ export type UserMembershipCountAggregateInputType = {
   userId?: true
   membershipId?: true
   year?: true
+  type?: true
+  paymentId?: true
   code?: true
   description?: true
   status?: true
@@ -222,8 +234,10 @@ export type UserMembershipGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type UserMembershipGroupByOutputType = {
   id: number
   userId: string
-  membershipId: string
+  membershipId: string | null
   year: number
+  type: $Enums.MembershipType | null
+  paymentId: string | null
   code: string | null
   description: string | null
   status: string | null
@@ -259,8 +273,10 @@ export type UserMembershipWhereInput = {
   NOT?: Prisma.UserMembershipWhereInput | Prisma.UserMembershipWhereInput[]
   id?: Prisma.IntFilter<"UserMembership"> | number
   userId?: Prisma.StringFilter<"UserMembership"> | string
-  membershipId?: Prisma.StringFilter<"UserMembership"> | string
+  membershipId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   year?: Prisma.IntFilter<"UserMembership"> | number
+  type?: Prisma.EnumMembershipTypeNullableFilter<"UserMembership"> | $Enums.MembershipType | null
+  paymentId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   code?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   description?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   status?: Prisma.StringNullableFilter<"UserMembership"> | string | null
@@ -269,14 +285,17 @@ export type UserMembershipWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
+  membership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
+  payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
 }
 
 export type UserMembershipOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  membershipId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrder
+  type?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -286,17 +305,21 @@ export type UserMembershipOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   membership?: Prisma.MembershipOrderByWithRelationInput
+  payment?: Prisma.PaymentOrderByWithRelationInput
 }
 
 export type UserMembershipWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  paymentId?: string
   userId_membershipId?: Prisma.UserMembershipUserIdMembershipIdCompoundUniqueInput
+  userId_year_type?: Prisma.UserMembershipUserIdYearTypeCompoundUniqueInput
   AND?: Prisma.UserMembershipWhereInput | Prisma.UserMembershipWhereInput[]
   OR?: Prisma.UserMembershipWhereInput[]
   NOT?: Prisma.UserMembershipWhereInput | Prisma.UserMembershipWhereInput[]
   userId?: Prisma.StringFilter<"UserMembership"> | string
-  membershipId?: Prisma.StringFilter<"UserMembership"> | string
+  membershipId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   year?: Prisma.IntFilter<"UserMembership"> | number
+  type?: Prisma.EnumMembershipTypeNullableFilter<"UserMembership"> | $Enums.MembershipType | null
   code?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   description?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   status?: Prisma.StringNullableFilter<"UserMembership"> | string | null
@@ -305,14 +328,17 @@ export type UserMembershipWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
-}, "id" | "userId_membershipId">
+  membership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
+  payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
+}, "id" | "paymentId" | "userId_membershipId" | "userId_year_type">
 
 export type UserMembershipOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  membershipId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrder
+  type?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -333,8 +359,10 @@ export type UserMembershipScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserMembershipScalarWhereWithAggregatesInput | Prisma.UserMembershipScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"UserMembership"> | number
   userId?: Prisma.StringWithAggregatesFilter<"UserMembership"> | string
-  membershipId?: Prisma.StringWithAggregatesFilter<"UserMembership"> | string
+  membershipId?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
   year?: Prisma.IntWithAggregatesFilter<"UserMembership"> | number
+  type?: Prisma.EnumMembershipTypeNullableWithAggregatesFilter<"UserMembership"> | $Enums.MembershipType | null
+  paymentId?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
   code?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
   status?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
@@ -346,6 +374,7 @@ export type UserMembershipScalarWhereWithAggregatesInput = {
 
 export type UserMembershipCreateInput = {
   year: number
+  type?: $Enums.MembershipType | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -354,14 +383,17 @@ export type UserMembershipCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
-  membership: Prisma.MembershipCreateNestedOneWithoutUserMembershipInput
+  membership?: Prisma.MembershipCreateNestedOneWithoutUserMembershipInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutUserMembershipInput
 }
 
 export type UserMembershipUncheckedCreateInput = {
   id?: number
   userId: string
-  membershipId: string
+  membershipId?: string | null
   year: number
+  type?: $Enums.MembershipType | null
+  paymentId?: string | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -373,6 +405,7 @@ export type UserMembershipUncheckedCreateInput = {
 
 export type UserMembershipUpdateInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -381,14 +414,17 @@ export type UserMembershipUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
-  membership?: Prisma.MembershipUpdateOneRequiredWithoutUserMembershipNestedInput
+  membership?: Prisma.MembershipUpdateOneWithoutUserMembershipNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutUserMembershipNestedInput
 }
 
 export type UserMembershipUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -401,8 +437,10 @@ export type UserMembershipUncheckedUpdateInput = {
 export type UserMembershipCreateManyInput = {
   id?: number
   userId: string
-  membershipId: string
+  membershipId?: string | null
   year: number
+  type?: $Enums.MembershipType | null
+  paymentId?: string | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -414,6 +452,7 @@ export type UserMembershipCreateManyInput = {
 
 export type UserMembershipUpdateManyMutationInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -426,8 +465,10 @@ export type UserMembershipUpdateManyMutationInput = {
 export type UserMembershipUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -452,11 +493,19 @@ export type UserMembershipUserIdMembershipIdCompoundUniqueInput = {
   membershipId: string
 }
 
+export type UserMembershipUserIdYearTypeCompoundUniqueInput = {
+  userId: string
+  year: number
+  type: $Enums.MembershipType
+}
+
 export type UserMembershipCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  paymentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -476,6 +525,8 @@ export type UserMembershipMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  paymentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -490,6 +541,8 @@ export type UserMembershipMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  paymentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -502,6 +555,11 @@ export type UserMembershipMinOrderByAggregateInput = {
 export type UserMembershipSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   year?: Prisma.SortOrder
+}
+
+export type UserMembershipNullableScalarRelationFilter = {
+  is?: Prisma.UserMembershipWhereInput | null
+  isNot?: Prisma.UserMembershipWhereInput | null
 }
 
 export type UserMembershipCreateNestedManyWithoutUserInput = {
@@ -546,6 +604,10 @@ export type UserMembershipUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserMembershipScalarWhereInput | Prisma.UserMembershipScalarWhereInput[]
 }
 
+export type NullableEnumMembershipTypeFieldUpdateOperationsInput = {
+  set?: $Enums.MembershipType | null
+}
+
 export type UserMembershipCreateNestedManyWithoutMembershipInput = {
   create?: Prisma.XOR<Prisma.UserMembershipCreateWithoutMembershipInput, Prisma.UserMembershipUncheckedCreateWithoutMembershipInput> | Prisma.UserMembershipCreateWithoutMembershipInput[] | Prisma.UserMembershipUncheckedCreateWithoutMembershipInput[]
   connectOrCreate?: Prisma.UserMembershipCreateOrConnectWithoutMembershipInput | Prisma.UserMembershipCreateOrConnectWithoutMembershipInput[]
@@ -588,8 +650,41 @@ export type UserMembershipUncheckedUpdateManyWithoutMembershipNestedInput = {
   deleteMany?: Prisma.UserMembershipScalarWhereInput | Prisma.UserMembershipScalarWhereInput[]
 }
 
+export type UserMembershipCreateNestedOneWithoutPaymentInput = {
+  create?: Prisma.XOR<Prisma.UserMembershipCreateWithoutPaymentInput, Prisma.UserMembershipUncheckedCreateWithoutPaymentInput>
+  connectOrCreate?: Prisma.UserMembershipCreateOrConnectWithoutPaymentInput
+  connect?: Prisma.UserMembershipWhereUniqueInput
+}
+
+export type UserMembershipUncheckedCreateNestedOneWithoutPaymentInput = {
+  create?: Prisma.XOR<Prisma.UserMembershipCreateWithoutPaymentInput, Prisma.UserMembershipUncheckedCreateWithoutPaymentInput>
+  connectOrCreate?: Prisma.UserMembershipCreateOrConnectWithoutPaymentInput
+  connect?: Prisma.UserMembershipWhereUniqueInput
+}
+
+export type UserMembershipUpdateOneWithoutPaymentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserMembershipCreateWithoutPaymentInput, Prisma.UserMembershipUncheckedCreateWithoutPaymentInput>
+  connectOrCreate?: Prisma.UserMembershipCreateOrConnectWithoutPaymentInput
+  upsert?: Prisma.UserMembershipUpsertWithoutPaymentInput
+  disconnect?: Prisma.UserMembershipWhereInput | boolean
+  delete?: Prisma.UserMembershipWhereInput | boolean
+  connect?: Prisma.UserMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserMembershipUpdateToOneWithWhereWithoutPaymentInput, Prisma.UserMembershipUpdateWithoutPaymentInput>, Prisma.UserMembershipUncheckedUpdateWithoutPaymentInput>
+}
+
+export type UserMembershipUncheckedUpdateOneWithoutPaymentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserMembershipCreateWithoutPaymentInput, Prisma.UserMembershipUncheckedCreateWithoutPaymentInput>
+  connectOrCreate?: Prisma.UserMembershipCreateOrConnectWithoutPaymentInput
+  upsert?: Prisma.UserMembershipUpsertWithoutPaymentInput
+  disconnect?: Prisma.UserMembershipWhereInput | boolean
+  delete?: Prisma.UserMembershipWhereInput | boolean
+  connect?: Prisma.UserMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserMembershipUpdateToOneWithWhereWithoutPaymentInput, Prisma.UserMembershipUpdateWithoutPaymentInput>, Prisma.UserMembershipUncheckedUpdateWithoutPaymentInput>
+}
+
 export type UserMembershipCreateWithoutUserInput = {
   year: number
+  type?: $Enums.MembershipType | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -597,13 +692,16 @@ export type UserMembershipCreateWithoutUserInput = {
   validUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  membership: Prisma.MembershipCreateNestedOneWithoutUserMembershipInput
+  membership?: Prisma.MembershipCreateNestedOneWithoutUserMembershipInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutUserMembershipInput
 }
 
 export type UserMembershipUncheckedCreateWithoutUserInput = {
   id?: number
-  membershipId: string
+  membershipId?: string | null
   year: number
+  type?: $Enums.MembershipType | null
+  paymentId?: string | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -645,8 +743,10 @@ export type UserMembershipScalarWhereInput = {
   NOT?: Prisma.UserMembershipScalarWhereInput | Prisma.UserMembershipScalarWhereInput[]
   id?: Prisma.IntFilter<"UserMembership"> | number
   userId?: Prisma.StringFilter<"UserMembership"> | string
-  membershipId?: Prisma.StringFilter<"UserMembership"> | string
+  membershipId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   year?: Prisma.IntFilter<"UserMembership"> | number
+  type?: Prisma.EnumMembershipTypeNullableFilter<"UserMembership"> | $Enums.MembershipType | null
+  paymentId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   code?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   description?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   status?: Prisma.StringNullableFilter<"UserMembership"> | string | null
@@ -658,6 +758,7 @@ export type UserMembershipScalarWhereInput = {
 
 export type UserMembershipCreateWithoutMembershipInput = {
   year: number
+  type?: $Enums.MembershipType | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -666,12 +767,15 @@ export type UserMembershipCreateWithoutMembershipInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutUserMembershipInput
 }
 
 export type UserMembershipUncheckedCreateWithoutMembershipInput = {
   id?: number
   userId: string
   year: number
+  type?: $Enums.MembershipType | null
+  paymentId?: string | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -707,10 +811,86 @@ export type UserMembershipUpdateManyWithWhereWithoutMembershipInput = {
   data: Prisma.XOR<Prisma.UserMembershipUpdateManyMutationInput, Prisma.UserMembershipUncheckedUpdateManyWithoutMembershipInput>
 }
 
+export type UserMembershipCreateWithoutPaymentInput = {
+  year: number
+  type?: $Enums.MembershipType | null
+  code?: string | null
+  description?: string | null
+  status?: string | null
+  validFrom?: Date | string | null
+  validUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  membership?: Prisma.MembershipCreateNestedOneWithoutUserMembershipInput
+}
+
+export type UserMembershipUncheckedCreateWithoutPaymentInput = {
+  id?: number
+  userId: string
+  membershipId?: string | null
+  year: number
+  type?: $Enums.MembershipType | null
+  code?: string | null
+  description?: string | null
+  status?: string | null
+  validFrom?: Date | string | null
+  validUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserMembershipCreateOrConnectWithoutPaymentInput = {
+  where: Prisma.UserMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserMembershipCreateWithoutPaymentInput, Prisma.UserMembershipUncheckedCreateWithoutPaymentInput>
+}
+
+export type UserMembershipUpsertWithoutPaymentInput = {
+  update: Prisma.XOR<Prisma.UserMembershipUpdateWithoutPaymentInput, Prisma.UserMembershipUncheckedUpdateWithoutPaymentInput>
+  create: Prisma.XOR<Prisma.UserMembershipCreateWithoutPaymentInput, Prisma.UserMembershipUncheckedCreateWithoutPaymentInput>
+  where?: Prisma.UserMembershipWhereInput
+}
+
+export type UserMembershipUpdateToOneWithWhereWithoutPaymentInput = {
+  where?: Prisma.UserMembershipWhereInput
+  data: Prisma.XOR<Prisma.UserMembershipUpdateWithoutPaymentInput, Prisma.UserMembershipUncheckedUpdateWithoutPaymentInput>
+}
+
+export type UserMembershipUpdateWithoutPaymentInput = {
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  membership?: Prisma.MembershipUpdateOneWithoutUserMembershipNestedInput
+}
+
+export type UserMembershipUncheckedUpdateWithoutPaymentInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type UserMembershipCreateManyUserInput = {
   id?: number
-  membershipId: string
+  membershipId?: string | null
   year: number
+  type?: $Enums.MembershipType | null
+  paymentId?: string | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -722,6 +902,7 @@ export type UserMembershipCreateManyUserInput = {
 
 export type UserMembershipUpdateWithoutUserInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -729,13 +910,16 @@ export type UserMembershipUpdateWithoutUserInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membership?: Prisma.MembershipUpdateOneRequiredWithoutUserMembershipNestedInput
+  membership?: Prisma.MembershipUpdateOneWithoutUserMembershipNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutUserMembershipNestedInput
 }
 
 export type UserMembershipUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -747,8 +931,10 @@ export type UserMembershipUncheckedUpdateWithoutUserInput = {
 
 export type UserMembershipUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -762,6 +948,8 @@ export type UserMembershipCreateManyMembershipInput = {
   id?: number
   userId: string
   year: number
+  type?: $Enums.MembershipType | null
+  paymentId?: string | null
   code?: string | null
   description?: string | null
   status?: string | null
@@ -773,6 +961,7 @@ export type UserMembershipCreateManyMembershipInput = {
 
 export type UserMembershipUpdateWithoutMembershipInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -781,12 +970,15 @@ export type UserMembershipUpdateWithoutMembershipInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutUserMembershipNestedInput
 }
 
 export type UserMembershipUncheckedUpdateWithoutMembershipInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -800,6 +992,8 @@ export type UserMembershipUncheckedUpdateManyWithoutMembershipInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableEnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -816,6 +1010,8 @@ export type UserMembershipSelect<ExtArgs extends runtime.Types.Extensions.Intern
   userId?: boolean
   membershipId?: boolean
   year?: boolean
+  type?: boolean
+  paymentId?: boolean
   code?: boolean
   description?: boolean
   status?: boolean
@@ -824,7 +1020,8 @@ export type UserMembershipSelect<ExtArgs extends runtime.Types.Extensions.Intern
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membership?: boolean | Prisma.UserMembership$membershipArgs<ExtArgs>
+  payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
 }, ExtArgs["result"]["userMembership"]>
 
 export type UserMembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -832,6 +1029,8 @@ export type UserMembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   userId?: boolean
   membershipId?: boolean
   year?: boolean
+  type?: boolean
+  paymentId?: boolean
   code?: boolean
   description?: boolean
   status?: boolean
@@ -840,7 +1039,8 @@ export type UserMembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membership?: boolean | Prisma.UserMembership$membershipArgs<ExtArgs>
+  payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
 }, ExtArgs["result"]["userMembership"]>
 
 export type UserMembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -848,6 +1048,8 @@ export type UserMembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   userId?: boolean
   membershipId?: boolean
   year?: boolean
+  type?: boolean
+  paymentId?: boolean
   code?: boolean
   description?: boolean
   status?: boolean
@@ -856,7 +1058,8 @@ export type UserMembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membership?: boolean | Prisma.UserMembership$membershipArgs<ExtArgs>
+  payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
 }, ExtArgs["result"]["userMembership"]>
 
 export type UserMembershipSelectScalar = {
@@ -864,6 +1067,8 @@ export type UserMembershipSelectScalar = {
   userId?: boolean
   membershipId?: boolean
   year?: boolean
+  type?: boolean
+  paymentId?: boolean
   code?: boolean
   description?: boolean
   status?: boolean
@@ -873,31 +1078,47 @@ export type UserMembershipSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "membershipId" | "year" | "code" | "description" | "status" | "validFrom" | "validUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["userMembership"]>
+export type UserMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "membershipId" | "year" | "type" | "paymentId" | "code" | "description" | "status" | "validFrom" | "validUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["userMembership"]>
 export type UserMembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membership?: boolean | Prisma.UserMembership$membershipArgs<ExtArgs>
+  payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
 }
 export type UserMembershipIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membership?: boolean | Prisma.UserMembership$membershipArgs<ExtArgs>
+  payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
 }
 export type UserMembershipIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membership?: boolean | Prisma.UserMembership$membershipArgs<ExtArgs>
+  payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
 }
 
 export type $UserMembershipPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserMembership"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
-    membership: Prisma.$MembershipPayload<ExtArgs>
+    membership: Prisma.$MembershipPayload<ExtArgs> | null
+    payment: Prisma.$PaymentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: string
-    membershipId: string
+    /**
+     * Unused, going with the `membership` table (#190).
+     */
+    membershipId: string | null
     year: number
+    /**
+     * Nullable until the contract migration of #190 makes it required.
+     */
+    type: $Enums.MembershipType | null
+    /**
+     * The payment that bought it. Null on 2025 Flycard rows, which were paid by
+     * the same payment as the club row next to them.
+     */
+    paymentId: string | null
     code: string | null
     description: string | null
     status: string | null
@@ -1300,7 +1521,8 @@ readonly fields: UserMembershipFieldRefs;
 export interface Prisma__UserMembershipClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  membership<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membership<T extends Prisma.UserMembership$membershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserMembership$membershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  payment<T extends Prisma.UserMembership$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserMembership$paymentArgs<ExtArgs>>): Prisma.Prisma__PaymentClient<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1334,6 +1556,8 @@ export interface UserMembershipFieldRefs {
   readonly userId: Prisma.FieldRef<"UserMembership", 'String'>
   readonly membershipId: Prisma.FieldRef<"UserMembership", 'String'>
   readonly year: Prisma.FieldRef<"UserMembership", 'Int'>
+  readonly type: Prisma.FieldRef<"UserMembership", 'MembershipType'>
+  readonly paymentId: Prisma.FieldRef<"UserMembership", 'String'>
   readonly code: Prisma.FieldRef<"UserMembership", 'String'>
   readonly description: Prisma.FieldRef<"UserMembership", 'String'>
   readonly status: Prisma.FieldRef<"UserMembership", 'String'>
@@ -1739,6 +1963,44 @@ export type UserMembershipDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many UserMemberships to delete.
    */
   limit?: number
+}
+
+/**
+ * UserMembership.membership
+ */
+export type UserMembership$membershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
+}
+
+/**
+ * UserMembership.payment
+ */
+export type UserMembership$paymentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
 }
 
 /**

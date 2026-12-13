@@ -133,34 +133,49 @@ model Verification {
   @@map("verification")
 }
 
+/// What a `user_membership` row is for. Only 2025 sold the Flycard as a
+/// membership: since 2026 it comes as a coupon with the club membership.
+enum MembershipType {
+  CLUB
+  FLYCARD
+}
+
 model UserMembership {
-  id           Int       @id @default(autoincrement())
+  id           Int             @id @default(autoincrement())
   userId       String
-  membershipId String
+  /// Unused, going with the `membership` table (#190).
+  membershipId String?
   year         Int
+  /// Nullable until the contract migration of #190 makes it required.
+  type         MembershipType?
+  /// The payment that bought it. Null on 2025 Flycard rows, which were paid by
+  /// the same payment as the club row next to them.
+  paymentId    String?         @unique @map(name: "payment_id")
   code         String?
   description  String?
   status       String?
-  validFrom    DateTime? @map(name: "valid_from")
-  validUntil   DateTime? @map(name: "valid_until")
+  validFrom    DateTime?       @map(name: "valid_from")
+  validUntil   DateTime?       @map(name: "valid_until")
 
   createdAt DateTime @default(now()) @map(name: "created_at")
   updatedAt DateTime @default(now()) @map(name: "updated_at")
 
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  membership Membership @relation(fields: [membershipId], references: [id])
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  membership Membership? @relation(fields: [membershipId], references: [id])
+  payment    Payment?    @relation(fields: [paymentId], references: [id])
 
   @@unique([userId, membershipId])
+  @@unique([userId, year, type])
   @@map(name: "user_membership")
 }
 
+/// Unused: memberships are defined by their year alone. Dropped by the
+/// contract migration of #190.
 model Membership {
   id              String    @id @default(cuid())
   name            String    @unique
   year            Int
   slug            String?
-  // Unused since checkout finds the price by lookup key (lib/stripe.ts):
-  // kept for the past rows, to drop with an expand/contract migration.
   stripeProductId String?   @map(name: "stripe_product_id")
   stripePriceId   String?   @map(name: "stripe_price_id")
   validFrom       DateTime? @map(name: "valid_from")
@@ -193,8 +208,11 @@ model Payment {
   createdAt               DateTime @default(now()) @map(name: "created_at")
   updatedAt               DateTime @default(now()) @map(name: "updated_at")
 
-  user    User  @relation("user", fields: [userId], references: [id], onDelete: Cascade)
-  creator User? @relation("creator", fields: [createdBy], references: [id])
+  user           User            @relation("user", fields: [userId], references: [id], onDelete: Cascade)
+  creator        User?           @relation("creator", fields: [createdBy], references: [id])
+  /// The membership this payment granted. None when it was kept as a
+  /// duplicate (`already_member`), to be refunded.
+  userMembership UserMembership?
 
   @@index([stripePaymentIntentId], type: Hash)
   @@index([year])
