@@ -1,9 +1,9 @@
 "use client";
 
-import { isWithinInterval } from "date-fns";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/extendui/button";
+import { isMembershipValid } from "@/lib/membership-year";
 import type { UserMembership } from "@/prisma/generated/client";
 import MembershipCardDialog from "./MembershipCardDialog";
 
@@ -17,16 +17,6 @@ export interface MembershipCardsProps {
 	memberships: UserMembership[];
 	/** The membership year on sale: the card shown as current. */
 	yearOnSale: number;
-}
-
-function isMembershipActive(m: UserMembership): boolean {
-	if (m.validFrom && m.validUntil) {
-		return isWithinInterval(new Date(), {
-			start: m.validFrom,
-			end: m.validUntil,
-		});
-	}
-	return m.status === "active";
 }
 
 export default function MembershipCards({
@@ -66,7 +56,7 @@ export default function MembershipCards({
 						memberId={memberId}
 						sinceYear={memberSince}
 						year={current.year}
-						isActive={isMembershipActive(current)}
+						isActive={isMembershipValid(current)}
 						verifyUrl={verifyUrl}
 						variant="current"
 					/>
@@ -93,7 +83,7 @@ export default function MembershipCards({
 								memberId={memberId}
 								sinceYear={memberSince}
 								year={m.year}
-								isActive={isMembershipActive(m)}
+								isActive={isMembershipValid(m)}
 								variant="past"
 							/>
 						))}
