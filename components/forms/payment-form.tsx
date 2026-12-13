@@ -60,7 +60,6 @@ export function PaymentForm({
 			userId,
 			paymentMethod: data.paymentMethod,
 			description: data.description,
-			slug: `VLM-${yearOnSale}`,
 			note: data.note,
 		});
 		setIsLoading(false);

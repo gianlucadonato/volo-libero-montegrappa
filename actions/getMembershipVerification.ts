@@ -2,8 +2,6 @@ import { membershipYearOnSale } from "@/lib/membership-sale";
 import { isMembershipValid } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 
-const FLYCARD_DESCRIPTION = "Flycard Vivere il Grappa 2025";
-
 export interface MembershipVerification {
 	firstName: string;
 	lastName: string;
@@ -37,7 +35,7 @@ export default async function getMembershipVerification(
 					status: true,
 					validFrom: true,
 					validUntil: true,
-					description: true,
+					type: true,
 				},
 			},
 		},
@@ -46,7 +44,8 @@ export default async function getMembershipVerification(
 	if (!user) return null;
 
 	const memberships = user.memberships.filter(
-		(m) => m.description !== FLYCARD_DESCRIPTION,
+		// 2025 sold the Flycard as a membership: not a club card.
+		(m) => m.type !== "FLYCARD",
 	);
 
 	// The newest membership valid today. Once the next year is on sale that can

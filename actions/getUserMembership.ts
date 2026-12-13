@@ -8,9 +8,7 @@ export default async function getUserMembership({
 	year: number;
 }) {
 	if (!userId) return null;
-	const membership = await prisma.userMembership.findFirst({
-		where: { userId, membership: { year } },
-		include: { membership: true },
+	return prisma.userMembership.findUnique({
+		where: { userId_year_type: { userId, year, type: "CLUB" } },
 	});
-	return membership;
 }

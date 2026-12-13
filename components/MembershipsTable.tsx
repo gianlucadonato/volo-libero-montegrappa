@@ -1,6 +1,6 @@
 "use client";
 
-import { format, isWithinInterval } from "date-fns";
+import { format } from "date-fns";
 import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -11,6 +11,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { isMembershipValid } from "@/lib/membership-year";
 import type { UserMembership } from "@/prisma/generated/client";
 import { Badge } from "./ui/badge";
 
@@ -22,7 +23,8 @@ export default function MembershipsTable({
 	title?: string | null;
 }) {
 	const filteredMemberships = memberships.filter(
-		(m) => m.description !== "Flycard Vivere il Grappa 2025",
+		// 2025 sold the Flycard as a membership: not a club card.
+		(m) => m.type !== "FLYCARD",
 	);
 	const t = useTranslations("MembershipsTable");
 	return (
@@ -55,14 +57,8 @@ export default function MembershipsTable({
 								</TableCell>
 								<TableCell>
 									<Badge className="text-xs" variant="outline">
-										{membership.validFrom &&
-										membership.validUntil &&
-										isWithinInterval(new Date(), {
-											start: membership.validFrom,
-											end: membership.validUntil,
-										})
-											? t("valid")
-											: t("expired")}
+										{/* validUntil is the last valid day, at midnight UTC. */}
+										{isMembershipValid(membership) ? t("valid") : t("expired")}
 									</Badge>
 								</TableCell>
 								<TableCell>

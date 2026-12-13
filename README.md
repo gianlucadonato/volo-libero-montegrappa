@@ -250,7 +250,7 @@ Calendar at a glance (example for 2027):
 | September 2026 | Prepare XC 2027: tasks, rules, assets |
 | **30 Sep – 1 Oct 2026** | Create the XC 2027 edition (script) |
 | October 2026 | Hand out the XC 2026 certificates at the social dinner |
-| Early December 2026 | Prepare the 2027 membership: Stripe price, `membership` row, Flycard coupons, texts |
+| Early December 2026 | Prepare the 2027 membership: Flycard coupons, texts (and the Stripe price, if the fee changes) |
 | Late in the season (optional) | Set `MEMBERSHIP_SALES_OPEN=false` and redeploy, so nobody buys the old year by mistake |
 | **When registrations open** (mid-December) | Set `MEMBERSHIP_YEAR_ON_SALE=2027` (and `MEMBERSHIP_SALES_OPEN=true` if you closed them) and redeploy: check that the purchase works |
 
@@ -309,9 +309,10 @@ does not need yearly edits.
 
 The year on sale is the `MEMBERSHIP_YEAR_ON_SALE` env var, so registrations
 open on the day you choose. Get everything below **ready before** you switch
-it: without the `membership` row, checkout fails. To stop sales of the old
-year in the meantime, set `MEMBERSHIP_SALES_OPEN=false`: the membership page
-then says registrations are closed and checkout refuses.
+it. A membership is defined by its year alone: there is no row to create for
+it. To stop sales of the old year in the meantime, set
+`MEMBERSHIP_SALES_OPEN=false`: the membership page then says registrations
+are closed and checkout refuses.
 Example for 2027:
 
 1. **Stripe price**: nothing to do unless the fee changes. One product and
@@ -326,19 +327,7 @@ Example for 2027:
 
    The site caches the price it shows for up to 5 minutes; checkout always
    reads it fresh.
-2. **`membership` row**. Add one row for the new year with
-   `pnpm prod db:studio` (Prisma Studio fills in the `id`). Checkout and manual payments look it
-   up by `year`, and fail without it.
-
-   | Column | Value |
-   | --- | --- |
-   | `name` | `Club Volo Libero Montegrappa 2027` (must be unique) |
-   | `year` | `2027` |
-   | `slug` | follow the previous year's pattern (e.g. `VLM26` → `VLM27`); stored on every payment |
-   | `stripe_product_id` / `stripe_price_id` | leave empty: unused, the price comes from the lookup key |
-   | `valid_from` / `valid_until` | e.g. `2026-12-15` / `2027-12-31 23:59:59`; copied onto members added by an admin |
-
-3. **Flycard coupons**. Every new member is assigned a coupon code for the
+2. **Flycard coupons**. Every new member is assigned a coupon code for the
    discounted Flycard (`coupon` table, `year = 2027`, `type = 'socio'`, `user_id` empty),
    which is sent in the confirmation email. Load the codes received from the
    Consorzio Vivere il Grappa, **enough for the whole year** (2026: ~300
@@ -357,26 +346,20 @@ Example for 2027:
    warning is logged. Send those codes by hand once you have new ones. Keep an
    eye on how many are left (unassigned 2027 rows in
    `pnpm prod db:studio`, filtering `coupon` by `year` and empty `user_id`).
-4. **Code**, only if something changed:
+3. **Code**, only if something changed:
    - `messages/it.json` and `messages/en.json`, section
      `PurchaseMembershipCard.info.news`: the Flycard promotion terms (price,
      dates), if the agreement with the Consorzio changes. The rest of the
      membership copy takes the year from `membershipYearOnSale()` and the
      price from Stripe.
-   - `FLYCARD_DESCRIPTION` (`"Flycard Vivere il Grappa 2025"`), hard-coded in
-     `components/membership/MembershipCards.tsx`,
-     `actions/getMembershipVerification.ts` and
-     `components/MembershipsTable.tsx`. It hides Flycard rows from the
-     membership lists. Update it if Flycard rows with a new description are
-     created.
-5. **Open registrations**: in Dokploy, set `MEMBERSHIP_YEAR_ON_SALE=2027` on
+4. **Open registrations**: in Dokploy, set `MEMBERSHIP_YEAR_ON_SALE=2027` on
    the production app (and `MEMBERSHIP_SALES_OPEN=true`, or remove it, if
    sales were closed) and redeploy (an env change, no rebuild). From then:
    - the site sells 2027 memberships;
    - 2026 members stay members (`/soci`, members-only events, the live map,
      the QR verification) until their card expires on 31 December, and
      whoever renews counts as a 2027 member at once.
-6. **Check**: buy a membership end to end (test mode, or a real one you then
+5. **Check**: buy a membership end to end (test mode, or a real one you then
    refund). The payment, the 2027 `user_membership` row and the coupon
    assignment should all appear, and the confirmation email with the coupon
    should arrive. Check that `/membership` shows the right year and price.

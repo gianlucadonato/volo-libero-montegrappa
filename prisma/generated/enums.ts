@@ -42,3 +42,11 @@ export const XcSubmissionStatus = {
 } as const
 
 export type XcSubmissionStatus = (typeof XcSubmissionStatus)[keyof typeof XcSubmissionStatus]
+
+
+export const MembershipType = {
+  CLUB: 'CLUB',
+  FLYCARD: 'FLYCARD'
+} as const
+
+export type MembershipType = (typeof MembershipType)[keyof typeof MembershipType]

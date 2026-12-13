@@ -318,6 +318,7 @@ export type PaymentWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  userMembership?: Prisma.XOR<Prisma.UserMembershipNullableScalarRelationFilter, Prisma.UserMembershipWhereInput> | null
 }
 
 export type PaymentOrderByWithRelationInput = {
@@ -340,6 +341,7 @@ export type PaymentOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   creator?: Prisma.UserOrderByWithRelationInput
+  userMembership?: Prisma.UserMembershipOrderByWithRelationInput
 }
 
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +367,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  userMembership?: Prisma.XOR<Prisma.UserMembershipNullableScalarRelationFilter, Prisma.UserMembershipWhereInput> | null
 }, "id" | "stripeCheckoutSessionId">
 
 export type PaymentOrderByWithAggregationInput = {
@@ -433,6 +436,7 @@ export type PaymentCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPaymentsInput
   creator?: Prisma.UserCreateNestedOneWithoutPaymentsAddedInput
+  userMembership?: Prisma.UserMembershipCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateInput = {
@@ -453,6 +457,7 @@ export type PaymentUncheckedCreateInput = {
   createdBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  userMembership?: Prisma.UserMembershipUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUpdateInput = {
@@ -473,6 +478,7 @@ export type PaymentUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPaymentsNestedInput
   creator?: Prisma.UserUpdateOneWithoutPaymentsAddedNestedInput
+  userMembership?: Prisma.UserMembershipUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateInput = {
@@ -493,6 +499,7 @@ export type PaymentUncheckedUpdateInput = {
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userMembership?: Prisma.UserMembershipUncheckedUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentCreateManyInput = {
@@ -561,6 +568,11 @@ export type PaymentListRelationFilter = {
 
 export type PaymentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PaymentNullableScalarRelationFilter = {
+  is?: Prisma.PaymentWhereInput | null
+  isNot?: Prisma.PaymentWhereInput | null
 }
 
 export type PaymentCountOrderByAggregateInput = {
@@ -717,6 +729,22 @@ export type PaymentUncheckedUpdateManyWithoutCreatorNestedInput = {
   deleteMany?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
 }
 
+export type PaymentCreateNestedOneWithoutUserMembershipInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutUserMembershipInput, Prisma.PaymentUncheckedCreateWithoutUserMembershipInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutUserMembershipInput
+  connect?: Prisma.PaymentWhereUniqueInput
+}
+
+export type PaymentUpdateOneWithoutUserMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutUserMembershipInput, Prisma.PaymentUncheckedCreateWithoutUserMembershipInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutUserMembershipInput
+  upsert?: Prisma.PaymentUpsertWithoutUserMembershipInput
+  disconnect?: Prisma.PaymentWhereInput | boolean
+  delete?: Prisma.PaymentWhereInput | boolean
+  connect?: Prisma.PaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutUserMembershipInput, Prisma.PaymentUpdateWithoutUserMembershipInput>, Prisma.PaymentUncheckedUpdateWithoutUserMembershipInput>
+}
+
 export type PaymentCreateWithoutUserInput = {
   id?: string
   paymentMethod: string
@@ -734,6 +762,7 @@ export type PaymentCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   creator?: Prisma.UserCreateNestedOneWithoutPaymentsAddedInput
+  userMembership?: Prisma.UserMembershipCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutUserInput = {
@@ -753,6 +782,7 @@ export type PaymentUncheckedCreateWithoutUserInput = {
   createdBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  userMembership?: Prisma.UserMembershipUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutUserInput = {
@@ -782,6 +812,7 @@ export type PaymentCreateWithoutCreatorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPaymentsInput
+  userMembership?: Prisma.UserMembershipCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutCreatorInput = {
@@ -801,6 +832,7 @@ export type PaymentUncheckedCreateWithoutCreatorInput = {
   stripeReceiptUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  userMembership?: Prisma.UserMembershipUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutCreatorInput = {
@@ -868,6 +900,102 @@ export type PaymentUpdateManyWithWhereWithoutCreatorInput = {
   data: Prisma.XOR<Prisma.PaymentUpdateManyMutationInput, Prisma.PaymentUncheckedUpdateManyWithoutCreatorInput>
 }
 
+export type PaymentCreateWithoutUserMembershipInput = {
+  id?: string
+  paymentMethod: string
+  amount: number
+  slug: string
+  description?: string | null
+  year: number
+  product?: string | null
+  note?: string | null
+  stripePaymentMethod?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeChargeId?: string | null
+  stripeReceiptUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPaymentsInput
+  creator?: Prisma.UserCreateNestedOneWithoutPaymentsAddedInput
+}
+
+export type PaymentUncheckedCreateWithoutUserMembershipInput = {
+  id?: string
+  userId: string
+  paymentMethod: string
+  amount: number
+  slug: string
+  description?: string | null
+  year: number
+  product?: string | null
+  note?: string | null
+  stripePaymentMethod?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeChargeId?: string | null
+  stripeReceiptUrl?: string | null
+  createdBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PaymentCreateOrConnectWithoutUserMembershipInput = {
+  where: Prisma.PaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutUserMembershipInput, Prisma.PaymentUncheckedCreateWithoutUserMembershipInput>
+}
+
+export type PaymentUpsertWithoutUserMembershipInput = {
+  update: Prisma.XOR<Prisma.PaymentUpdateWithoutUserMembershipInput, Prisma.PaymentUncheckedUpdateWithoutUserMembershipInput>
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutUserMembershipInput, Prisma.PaymentUncheckedCreateWithoutUserMembershipInput>
+  where?: Prisma.PaymentWhereInput
+}
+
+export type PaymentUpdateToOneWithWhereWithoutUserMembershipInput = {
+  where?: Prisma.PaymentWhereInput
+  data: Prisma.XOR<Prisma.PaymentUpdateWithoutUserMembershipInput, Prisma.PaymentUncheckedUpdateWithoutUserMembershipInput>
+}
+
+export type PaymentUpdateWithoutUserMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeReceiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPaymentsNestedInput
+  creator?: Prisma.UserUpdateOneWithoutPaymentsAddedNestedInput
+}
+
+export type PaymentUncheckedUpdateWithoutUserMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  product?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeReceiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type PaymentCreateManyUserInput = {
   id?: string
   paymentMethod: string
@@ -923,6 +1051,7 @@ export type PaymentUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneWithoutPaymentsAddedNestedInput
+  userMembership?: Prisma.UserMembershipUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutUserInput = {
@@ -942,6 +1071,7 @@ export type PaymentUncheckedUpdateWithoutUserInput = {
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userMembership?: Prisma.UserMembershipUncheckedUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateManyWithoutUserInput = {
@@ -980,6 +1110,7 @@ export type PaymentUpdateWithoutCreatorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPaymentsNestedInput
+  userMembership?: Prisma.UserMembershipUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutCreatorInput = {
@@ -999,6 +1130,7 @@ export type PaymentUncheckedUpdateWithoutCreatorInput = {
   stripeReceiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userMembership?: Prisma.UserMembershipUncheckedUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateManyWithoutCreatorInput = {
@@ -1042,6 +1174,7 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.Payment$creatorArgs<ExtArgs>
+  userMembership?: boolean | Prisma.Payment$userMembershipArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
 export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1112,6 +1245,7 @@ export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.Payment$creatorArgs<ExtArgs>
+  userMembership?: boolean | Prisma.Payment$userMembershipArgs<ExtArgs>
 }
 export type PaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1127,6 +1261,11 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     creator: Prisma.$UserPayload<ExtArgs> | null
+    /**
+     * The membership this payment granted. None when it was kept as a
+     * duplicate (`already_member`), to be refunded.
+     */
+    userMembership: Prisma.$UserMembershipPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1545,6 +1684,7 @@ export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   creator<T extends Prisma.Payment$creatorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$creatorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  userMembership<T extends Prisma.Payment$userMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$userMembershipArgs<ExtArgs>>): Prisma.Prisma__UserMembershipClient<runtime.Types.Result.GetResult<Prisma.$UserMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2008,6 +2148,25 @@ export type Payment$creatorArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Payment.userMembership
+ */
+export type Payment$userMembershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserMembership
+   */
+  select?: Prisma.UserMembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserMembership
+   */
+  omit?: Prisma.UserMembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserMembershipInclude<ExtArgs> | null
+  where?: Prisma.UserMembershipWhereInput
 }
 
 /**

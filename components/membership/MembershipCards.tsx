@@ -1,13 +1,11 @@
 "use client";
 
-import { isWithinInterval } from "date-fns";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/extendui/button";
+import { isMembershipValid } from "@/lib/membership-year";
 import type { UserMembership } from "@/prisma/generated/client";
 import MembershipCardDialog from "./MembershipCardDialog";
-
-const FLYCARD_DESCRIPTION = "Flycard Vivere il Grappa 2025";
 
 export interface MembershipCardsProps {
 	userId: string;
@@ -19,16 +17,6 @@ export interface MembershipCardsProps {
 	memberships: UserMembership[];
 	/** The membership year on sale: the card shown as current. */
 	yearOnSale: number;
-}
-
-function isMembershipActive(m: UserMembership): boolean {
-	if (m.validFrom && m.validUntil) {
-		return isWithinInterval(new Date(), {
-			start: m.validFrom,
-			end: m.validUntil,
-		});
-	}
-	return m.status === "active";
 }
 
 export default function MembershipCards({
@@ -43,7 +31,8 @@ export default function MembershipCards({
 	const t = useTranslations("MembershipCard");
 
 	const filtered = memberships.filter(
-		(m) => m.description !== FLYCARD_DESCRIPTION,
+		// 2025 sold the Flycard as a membership: not a club card.
+		(m) => m.type !== "FLYCARD",
 	);
 	const current = filtered.find((m) => m.year === yearOnSale);
 	const past = filtered
@@ -67,7 +56,7 @@ export default function MembershipCards({
 						memberId={memberId}
 						sinceYear={memberSince}
 						year={current.year}
-						isActive={isMembershipActive(current)}
+						isActive={isMembershipValid(current)}
 						verifyUrl={verifyUrl}
 						variant="current"
 					/>
@@ -94,7 +83,7 @@ export default function MembershipCards({
 								memberId={memberId}
 								sinceYear={memberSince}
 								year={m.year}
-								isActive={isMembershipActive(m)}
+								isActive={isMembershipValid(m)}
 								variant="past"
 							/>
 						))}

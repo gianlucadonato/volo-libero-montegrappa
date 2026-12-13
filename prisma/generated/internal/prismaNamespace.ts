@@ -1970,6 +1970,8 @@ export const UserMembershipScalarFieldEnum = {
   userId: 'userId',
   membershipId: 'membershipId',
   year: 'year',
+  type: 'type',
+  paymentId: 'paymentId',
   code: 'code',
   description: 'description',
   status: 'status',
@@ -2355,6 +2357,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipType'
+ */
+export type EnumMembershipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipType'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipType[]'
+ */
+export type ListEnumMembershipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipType[]'>
     
 
 
