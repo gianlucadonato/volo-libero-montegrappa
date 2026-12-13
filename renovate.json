@@ -7,6 +7,9 @@
 	"prHourlyLimit": 0,
 	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
+	"description": "Automerged PRs go through GitHub auto-merge, which waits for the CI checks the main ruleset requires",
+	"automergeType": "pr",
+	"platformAutomerge": true,
 	"lockFileMaintenance": {
 		"enabled": true,
 		"schedule": ["before 6am on the first day of the month"]
