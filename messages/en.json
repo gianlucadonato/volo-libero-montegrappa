@@ -11,7 +11,16 @@
 		}
 	},
 	"FormMessageI18N": {
-		"required": "Required"
+		"required": "Required",
+		"dateOfBirth": {
+			"custom": "Invalid date"
+		},
+		"vdsReleaseDate": {
+			"custom": "Invalid date"
+		},
+		"medicalExamValidDate": {
+			"custom": "Invalid date"
+		}
 	},
 	"NotFoundPage": {
 		"title": "Page not found",
