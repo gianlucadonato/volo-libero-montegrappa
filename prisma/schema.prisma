@@ -140,8 +140,8 @@ enum MembershipType {
   FLYCARD
 }
 
-/// How a payment was made. Created ahead of the contract step of #186, which
-/// turns `payment.payment_method` into it: until then the column is text.
+/// How a payment was made: `card` through Stripe, the others recorded by an
+/// admin.
 enum PaymentMethod {
   card
   cash
@@ -149,22 +149,15 @@ enum PaymentMethod {
 }
 
 model UserMembership {
-  id          Int            @id @default(autoincrement())
-  userId      String
-  year        Int
-  type        MembershipType
+  id         Int            @id @default(autoincrement())
+  userId     String
+  year       Int
+  type       MembershipType
   /// The payment that bought it. Null on 2025 Flycard rows, which were paid by
   /// the same payment as the club row next to them.
-  paymentId   String?        @unique @map(name: "payment_id")
-  /// Unused (always null): dropped by the contract step of #186.
-  code        String?
-  /// Unused, replaced by `type`: dropped by the contract step of #186.
-  description String?
-  /// Unused: `disabled` is only on 2025 Flycard rows, which are never shown.
-  /// Dropped by the contract step of #186.
-  status      String?
-  validFrom   DateTime?      @map(name: "valid_from")
-  validUntil  DateTime?      @map(name: "valid_until")
+  paymentId  String?        @unique @map(name: "payment_id")
+  validFrom  DateTime?      @map(name: "valid_from")
+  validUntil DateTime?      @map(name: "valid_until")
 
   createdAt DateTime @default(now()) @map(name: "created_at")
   updatedAt DateTime @default(now()) @updatedAt @map(name: "updated_at")
@@ -177,28 +170,22 @@ model UserMembership {
 }
 
 model Payment {
-  id                      String   @id @default(cuid())
+  id                      String        @id @default(cuid())
   userId                  String
-  paymentMethod           String   @map(name: "payment_method")
+  paymentMethod           PaymentMethod @map(name: "payment_method")
   amount                  Int
-  /// Says nothing `year` doesn't: dropped by the contract step of #186. Still
-  /// written until then, so no version that reads it as required meets a NULL.
-  slug                    String?
   description             String?
   /// The membership year this payment is for (the admin dashboard groups by it).
   year                    Int
-  /// Unused (ids of the dropped `membership` table): dropped by the contract
-  /// step of #186.
-  product                 String?
   note                    String?
-  stripePaymentMethod     String?  @map(name: "stripe_payment_method")
-  stripePaymentIntentId   String?  @map(name: "stripe_payment_intent_id")
-  stripeCheckoutSessionId String?  @unique @map(name: "stripe_checkout_session_id")
-  stripeChargeId          String?  @map(name: "stripe_charge_id")
-  stripeReceiptUrl        String?  @map(name: "stripe_receipt_url")
-  createdBy               String?  @map(name: "created_by")
-  createdAt               DateTime @default(now()) @map(name: "created_at")
-  updatedAt               DateTime @default(now()) @updatedAt @map(name: "updated_at")
+  stripePaymentMethod     String?       @map(name: "stripe_payment_method")
+  stripePaymentIntentId   String?       @map(name: "stripe_payment_intent_id")
+  stripeCheckoutSessionId String?       @unique @map(name: "stripe_checkout_session_id")
+  stripeChargeId          String?       @map(name: "stripe_charge_id")
+  stripeReceiptUrl        String?       @map(name: "stripe_receipt_url")
+  createdBy               String?       @map(name: "created_by")
+  createdAt               DateTime      @default(now()) @map(name: "created_at")
+  updatedAt               DateTime      @default(now()) @updatedAt @map(name: "updated_at")
 
   user           User            @relation("user", fields: [userId], references: [id], onDelete: Cascade)
   creator        User?           @relation("creator", fields: [createdBy], references: [id])

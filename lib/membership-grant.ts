@@ -2,22 +2,14 @@ import "server-only";
 
 import { sendPaymentConfirmationEmail } from "@/emails/sendPaymentConfirmationEmail";
 import { logger } from "@/lib/logger";
-import type { PaymentMethod } from "@/lib/payment-method";
 import { prisma } from "@/lib/prisma";
 import { type Payment, Prisma } from "@/prisma/generated/client";
 
 /** The payment that pays for a membership, minus what the grant fills in. */
 export type MembershipPaymentInput = Omit<
 	Prisma.PaymentUncheckedCreateInput,
-	| "userId"
-	| "product"
-	| "slug"
-	| "year"
-	| "id"
-	| "createdAt"
-	| "updatedAt"
-	| "paymentMethod"
-> & { paymentMethod: PaymentMethod };
+	"userId" | "year" | "id" | "createdAt" | "updatedAt"
+>;
 
 export type GrantResult =
 	/** New member: payment, membership and coupon written, email sent. */
@@ -109,10 +101,6 @@ export async function grantMembership({
 					description: `Tesseramento VLM ${year}`,
 					...paymentInput,
 					userId,
-					// Still written until the contract step of #186 drops the column:
-					// the previous version reads it as required, and before this
-					// version's migration it is NOT NULL.
-					slug: `VLM-${year}`,
 					year,
 				},
 			});
