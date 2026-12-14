@@ -1,6 +1,8 @@
+import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 
-export default async function getEventById(id?: string | null) {
+// Cached per request: the event page and its metadata both load the event.
+const getEventById = cache(async (id?: string | null) => {
 	if (!id?.trim()) {
 		return null;
 	}
@@ -18,4 +20,6 @@ export default async function getEventById(id?: string | null) {
 		},
 	});
 	return event;
-}
+});
+
+export default getEventById;
