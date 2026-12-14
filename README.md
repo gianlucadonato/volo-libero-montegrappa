@@ -80,9 +80,8 @@ Connected accounts, show up only when `GOOGLE_CLIENT_ID` and
 `GOOGLE_CLIENT_SECRET` are both set (`lib/social-providers.ts`). A new account
 gets its name from Google and skips the verification email (Google verifies
 the address), then fills in the profile form like any other. An existing
-account with the same email is joined automatically only if its email is
-verified; otherwise the user is told to sign in with the password first and
-connect Google from Settings.
+account with the same email is joined automatically, even if its email was
+never verified (it becomes verified, since Google vouches for the address).
 
 Create an OAuth client of type *Web application* in Google Cloud Console, with
 the authorized redirect URI `<BETTER_AUTH_URL>/api/auth/callback/google` for

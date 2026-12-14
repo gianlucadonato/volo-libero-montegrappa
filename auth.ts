@@ -126,13 +126,13 @@ export const auth = betterAuth({
 	account: {
 		accountLinking: {
 			enabled: true,
-			// Signing in with Google joins an existing account with the
-			// same email only when that account's email is verified (better-auth's
-			// default, spelled out): otherwise whoever registered the address
-			// without proving it, and knows its password, would share the account.
-			// Those users sign in with their password first, then link from the
-			// settings page.
-			requireLocalEmailVerified: true,
+			// Signing in with Google joins an existing account with the same email
+			// even when that account's email is not verified yet: many accounts
+			// from before verification became mandatory still are. Google has
+			// verified the address, so better-auth marks the account verified on
+			// the way. Accepted trade-off: if someone else registered that address
+			// without proving it, they keep its password and share the account.
+			requireLocalEmailVerified: false,
 			// Linking from the settings page happens inside a session, so the
 			// Google account's email may differ from the one registered here.
 			allowDifferentEmails: true,

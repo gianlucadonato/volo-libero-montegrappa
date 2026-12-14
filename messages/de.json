@@ -245,7 +245,7 @@
 		"continue_with": "Weiter mit {provider}",
 		"errors": {
 			"title": "Anmeldung fehlgeschlagen",
-			"account_not_linked": "Mit dieser E-Mail existiert bereits ein Konto, dessen Adresse noch nicht bestätigt ist. Melde dich mit E-Mail und Passwort an (wir senden dir den Bestätigungslink) und verbinde danach Google in den Einstellungen.",
+			"account_not_linked": "Mit dieser E-Mail existiert bereits ein Konto. Melde dich mit E-Mail und Passwort an und verbinde danach Google in den Einstellungen.",
 			"unable_to_create_session": "Mit diesem Konto ist keine Anmeldung möglich.",
 			"email_not_found": "Der Anbieter hat deine E-Mail-Adresse nicht geteilt: erlaube den Zugriff darauf und versuche es erneut.",
 			"unknown": "Es ist ein Fehler aufgetreten, bitte versuche es später erneut."
