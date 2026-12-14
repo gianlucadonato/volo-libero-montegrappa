@@ -59,11 +59,6 @@ describe("announceEvent", () => {
 		});
 	});
 
-	it("uploads legacy inline covers as a file", async () => {
-		await announceEvent({ ...event, imageUrl: "data:image/png;base64,AAAA" });
-		expect(sendPhoto.mock.calls[0][1]).toBeInstanceOf(InputFile);
-	});
-
 	it("falls back to the default cover", async () => {
 		await announceEvent({ ...event, imageUrl: null });
 		expect(sendPhoto.mock.calls[0][1]).toBeInstanceOf(InputFile);

@@ -170,15 +170,11 @@ export const EventSchema = z.object({
 	title: z.string(),
 	description: z.string(),
 	information: z.string().optional(),
-	// A cover uploaded through /api/events/cover. Data URLs are the legacy inline
-	// covers: still accepted so events not yet moved by
-	// scripts/migrateEventCoversToS3.ts stay editable. Drop them once it has run.
+	// A cover uploaded through /api/events/cover.
 	imageUrl: z
 		.string()
 		.refine(
-			(value) =>
-				value.startsWith(EVENT_COVERS_BASE_URL) ||
-				value.startsWith("data:image/"),
+			(value) => value.startsWith(EVENT_COVERS_BASE_URL),
 			"Invalid cover image URL",
 		)
 		.optional(),

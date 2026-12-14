@@ -31,16 +31,13 @@ const DEFAULT_COVER_PATH = path.join(
 );
 
 /**
- * The photo to send: a public URL is fetched by Telegram itself, while inline
- * data URLs (legacy covers) and the bundled default are uploaded as files.
+ * The photo to send: a public URL is fetched by Telegram itself, while the
+ * bundled default is uploaded as a file.
  */
 async function resolvePhoto(
 	imageUrl: string | null | undefined,
 ): Promise<InputFile | string> {
 	if (imageUrl?.startsWith("https://")) return imageUrl;
-
-	const match = imageUrl?.match(/^data:image\/[a-z0-9.+-]+;base64,(.+)$/i);
-	if (match) return new InputFile(Buffer.from(match[1], "base64"), "cover.jpg");
 
 	return new InputFile(await readFile(DEFAULT_COVER_PATH), "cover.jpg");
 }
