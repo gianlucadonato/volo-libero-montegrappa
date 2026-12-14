@@ -95,8 +95,6 @@ RUN --mount=type=secret,id=posthog_personal_api_key,env=POSTHOG_PERSONAL_API_KEY
 	NODE_OPTIONS="--max-old-space-size=4096" \
 	VLM_ENV=production \
 	BETTER_AUTH_SECRET=build-placeholder \
-	GOOGLE_CLIENT_ID=build-placeholder \
-	GOOGLE_CLIENT_SECRET=build-placeholder \
 	DATABASE_URL=postgresql://build:build@localhost:5432/build \
 	EMAIL_FROM=build@example.com \
 	RESEND_API_KEY=build-placeholder \

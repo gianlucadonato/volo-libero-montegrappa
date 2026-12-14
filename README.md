@@ -57,7 +57,6 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `VLM_ENV` | App environment (`development` / `preview` / `production`). Use this, not `NODE_ENV` |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Auth |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required by `env.ts` but not used by any code (leftover of the old Google login); any value works |
 | `PHOTON_URL` | Optional. [Photon](https://github.com/komoot/photon) instance for the address autocomplete in the profile form (`lib/address-search.ts`); defaults to komoot's free public one, `https://photon.komoot.io` |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
 | `STRIPE_API_KEY`, `STRIPE_API_SECRET`, `STRIPE_WEBHOOK_SECRET` | Membership payments |
@@ -71,7 +70,32 @@ public assets, ElMeteo maps, news and event images), `R2_*` (Cloudflare R2: IGC
 tracks), `ELMETEO_*` (forecast scraper, see
 [`docs/elmeteo-scraper.md`](docs/elmeteo-scraper.md)), `TELEGRAM_*` (event and
 news announcements), `OTEL_EXPORTER_ENABLED` / `LOG_*` (logs to PostHog),
-`NEXT_PUBLIC_POSTHOG_*` (analytics).
+`NEXT_PUBLIC_POSTHOG_*` (analytics), `GOOGLE_CLIENT_*` and `APPLE_*` (social
+sign-in, see below).
+
+### Sign in with Google and Apple
+
+Each provider shows up on the login and signup pages, and under Settings →
+Connected accounts, only when all of its variables are set
+(`lib/social-providers.ts`). A new account gets its name from the provider and
+skips the verification email (both providers verify the address), then fills
+in the profile form like any other. An existing account with the same email is
+joined automatically only if its email is verified; otherwise the user is told
+to sign in with the password first and connect the provider from Settings.
+
+- **Google**: an OAuth client of type *Web application* in Google Cloud
+  Console. Authorized redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google`
+  (one per environment: production, preview, `http://localhost:3000`). Set
+  `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+- **Apple** (needs a paid Apple Developer account): create an App ID with
+  *Sign in with Apple*, then a **Services ID** for it (that is
+  `APPLE_CLIENT_ID`), configured with the site's domain and the return URL
+  `<BETTER_AUTH_URL>/api/auth/callback/apple`. Then a key with *Sign in with
+  Apple* enabled: its id is `APPLE_KEY_ID`, the downloaded `.p8` file's content
+  is `APPLE_PRIVATE_KEY` (newlines may be written as `\n`), and the team id
+  from the account's membership page is `APPLE_TEAM_ID`. The app signs the
+  client secret itself from the key and renews it. Apple accepts only HTTPS
+  domains, so it cannot be tried on localhost.
 
 ## Commands
 
