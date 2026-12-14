@@ -65,8 +65,8 @@ export default function ProfileView({
 				{editMode ? (
 					<UserForm
 						user={profile}
-						onSave={(data) => {
-							setProfile({ ...profile, ...data });
+						onSave={(saved) => {
+							setProfile({ ...profile, ...saved });
 							setEditMode(false);
 						}}
 					/>

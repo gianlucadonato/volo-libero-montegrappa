@@ -33,6 +33,10 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/extendui/select";
+import {
+	AddressAutocomplete,
+	type AddressFields,
+} from "@/components/forms/address-autocomplete";
 import { FormMessageI18N } from "@/components/forms/form-message-i18n";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,6 +74,7 @@ import type { User } from "@/prisma/generated/client";
 import { UserFormSchema } from "@/schemas";
 
 type PartialUser = Partial<User>;
+type SavedUser = Omit<User, "password">;
 type FormData = z.infer<typeof UserFormSchema>;
 type CountryCode = keyof typeof countries;
 type MaskField = Pick<
@@ -113,7 +118,8 @@ export function UserForm({
 }: {
 	user: PartialUser;
 	callbackUrl?: string;
-	onSave?: (user: FormData) => void;
+	/** Called with the user as saved, date columns included. */
+	onSave?: (user: SavedUser) => void;
 	onCancel?: () => void;
 }) {
 	const t = useTranslations("UserForm");
@@ -157,23 +163,47 @@ export function UserForm({
 		form.setValue(field.name, cleared, { shouldValidate: true });
 	};
 
+	// A picked address fills the fields it knows; the ones it doesn't (an
+	// address without a zip code in OpenStreetMap) keep what the user had.
+	const fillAddress = (address: AddressFields) => {
+		for (const [name, value] of Object.entries(address) as [
+			keyof AddressFields,
+			string,
+		][]) {
+			if (!value) continue;
+			form.setValue(name, value, { shouldValidate: true, shouldDirty: true });
+		}
+	};
+
 	async function onSubmit(data: FormData) {
-		setIsLoading(true);
 		if (!user.id)
 			return toast.error(t("error.title"), {
 				description: t("error.description"),
 			});
 
-		const res = await updateUser(user.id, data);
-		if (!res.success) {
-			return toast.error(t("error.title"), {
-				description: res.message || t("error.description"),
-			});
+		setIsLoading(true);
+		try {
+			const res = await updateUser(user.id, data);
+			if (!res.success || !res.data) {
+				return toast.error(t("error.title"), {
+					description: res.message || t("error.description"),
+				});
+			}
+			posthog.capture("profile_updated");
+			// Hand back the saved row rather than the form values: views read the
+			// date columns (birthDate...), which the form only has as strings.
+			onSave?.(res.data);
+			if (callbackUrl) {
+				router.push(callbackUrl);
+			} else {
+				// Server-rendered parts (the profile header, admin pages) too.
+				router.refresh();
+			}
+		} catch {
+			toast.error(t("error.title"), { description: t("error.description") });
+		} finally {
+			setIsLoading(false);
 		}
-		setIsLoading(false);
-		posthog.capture("profile_updated");
-		callbackUrl && router.push(callbackUrl);
-		onSave?.(data);
 	}
 
 	return (
@@ -293,7 +323,10 @@ export function UserForm({
 											<RequiredMark />
 										</FormLabel>
 										<FormControl>
-											<Input {...field} />
+											<AddressAutocomplete
+												{...field}
+												onAddressSelect={fillAddress}
+											/>
 										</FormControl>
 										<FormMessageI18N />
 									</FormItem>

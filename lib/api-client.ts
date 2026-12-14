@@ -55,3 +55,6 @@ export const uploadNewsImageApi = async (file: File) => {
 		bodySerializer: (body) => body,
 	});
 };
+
+export const autocompleteAddressApi = async (q: string, signal?: AbortSignal) =>
+	api.GET("/addresses/autocomplete", { params: { query: { q } }, signal });

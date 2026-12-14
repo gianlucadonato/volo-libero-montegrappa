@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+	"/addresses/autocomplete": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * /addresses/autocomplete
+		 * @description Suggest home addresses for the profile form as the user types, each with its street, city, zip code, province and country
+		 */
+		get: operations["get-addresses-autocomplete"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/elmeteo/frame": {
 		parameters: {
 			query?: never;
@@ -412,6 +432,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
 	schemas: {
+		AddressAutocompleteQuerySchema: {
+			q: string;
+		};
+		AddressAutocompleteResponseSchema: {
+			suggestions: {
+				id: string;
+				label: string;
+				description: string;
+				address: components["schemas"]["AddressFieldsSchema"];
+			}[];
+		};
+		AddressFieldsSchema: {
+			streetAddress: string;
+			city: string;
+			zipCode: string;
+			/** @description Two-letter code for Italian addresses */
+			province: string;
+			/** @description ISO 3166-1 alpha-3 country code */
+			state: string;
+		};
 		CategoryQuerySchema: {
 			/** @enum {string} */
 			category?: "BASIC" | "INTERMEDIATE" | "ADVANCED";
@@ -954,6 +994,31 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+	"get-addresses-autocomplete": {
+		parameters: {
+			query: {
+				/** @example example */
+				q: string;
+			};
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["AddressAutocompleteResponseSchema"];
+				};
+			};
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
 	"get-elmeteo-frame": {
 		parameters: {
 			query: {

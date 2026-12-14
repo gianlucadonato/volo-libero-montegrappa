@@ -10,6 +10,9 @@ export const env = createEnv({
 		BETTER_AUTH_SECRET: z.string().min(1),
 		GOOGLE_CLIENT_ID: z.string().min(1),
 		GOOGLE_CLIENT_SECRET: z.string().min(1),
+		// Photon geocoder for the profile form's address autocomplete; defaults
+		// to komoot's public instance (lib/address-search.ts).
+		PHOTON_URL: z.string().url().optional(),
 		DATABASE_URL: z.string().min(1),
 		EMAIL_FROM: z.string().min(1),
 		RESEND_API_KEY: z.string().min(1),
@@ -84,6 +87,7 @@ export const env = createEnv({
 		BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
 		GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
 		GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
+		PHOTON_URL: process.env.PHOTON_URL,
 		DATABASE_URL: process.env.DATABASE_URL,
 		EMAIL_FROM: process.env.EMAIL_FROM,
 		RESEND_API_KEY: process.env.RESEND_API_KEY,
