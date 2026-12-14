@@ -58,6 +58,7 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `DATABASE_URL` | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Auth |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required by `env.ts` but not used by any code (leftover of the old Google login); any value works |
+| `PHOTON_URL` | Optional. [Photon](https://github.com/komoot/photon) instance for the address autocomplete in the profile form (`lib/address-search.ts`); defaults to komoot's free public one, `https://photon.komoot.io` |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
 | `STRIPE_API_KEY`, `STRIPE_API_SECRET`, `STRIPE_WEBHOOK_SECRET` | Membership payments |
 | `MEMBERSHIP_YEAR_ON_SALE` | The membership year on sale, e.g. `2027`; changed by hand when registrations open (see the yearly checklist) |

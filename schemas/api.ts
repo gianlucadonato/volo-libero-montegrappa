@@ -249,3 +249,26 @@ export const NewsImageUploadBodySchema = z
 export const NewsImageUploadResponseSchema = z.object({
 	url: z.string(),
 });
+
+export const AddressAutocompleteQuerySchema = z.object({
+	q: z.string().trim().min(3).max(200),
+});
+
+export const AddressFieldsSchema = z.object({
+	streetAddress: z.string(),
+	city: z.string(),
+	zipCode: z.string(),
+	province: z.string().describe("Two-letter code for Italian addresses"),
+	state: z.string().describe("ISO 3166-1 alpha-3 country code"),
+});
+
+export const AddressAutocompleteResponseSchema = z.object({
+	suggestions: z.array(
+		z.object({
+			id: z.string(),
+			label: z.string(),
+			description: z.string(),
+			address: AddressFieldsSchema,
+		}),
+	),
+});

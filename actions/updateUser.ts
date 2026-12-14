@@ -25,6 +25,8 @@ export default async function updateUser(id: string, payload: FormData) {
 		const user = await prisma.user.update({
 			where: { id },
 			data: { ...rest, ...profileDateColumns(data) },
+			// Sent back to the browser: never the password hash.
+			omit: { password: true },
 		});
 		logger.info(
 			{
