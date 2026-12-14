@@ -37,6 +37,14 @@ describe("parseItalianDate", () => {
 	});
 });
 
+describe("parseItalianDate, years below 100", () => {
+	// A native date input holds these while the year is being typed.
+	it("reads them as written, not as 19xx", () => {
+		expect(parseItalianDate("08/06/0001")?.getUTCFullYear()).toBe(1);
+		expect(parseItalianDate("08/06/0019")?.getUTCFullYear()).toBe(19);
+	});
+});
+
 describe("formatItalianDate", () => {
 	it("round-trips with parseItalianDate, whatever the time zone", () => {
 		for (const value of ["05/10/1985", "29/02/2024", "31/12/1999"]) {
