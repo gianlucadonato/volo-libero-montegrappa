@@ -245,7 +245,7 @@
 		"continue_with": "Continua con {provider}",
 		"errors": {
 			"title": "Accesso non riuscito",
-			"account_not_linked": "Esiste già un account con questa email, ma l'indirizzo non è ancora stato verificato. Accedi con email e password (ti invieremo il link di verifica), poi collega Google o Apple dalle Impostazioni.",
+			"account_not_linked": "Esiste già un account con questa email, ma l'indirizzo non è ancora stato verificato. Accedi con email e password (ti invieremo il link di verifica), poi collega Google dalle Impostazioni.",
 			"unable_to_create_session": "Non è stato possibile accedere a questo account.",
 			"email_not_found": "Il provider non ha condiviso il tuo indirizzo email: consenti l'accesso all'email e riprova.",
 			"unknown": "Si è verificato un errore, riprova più tardi."
@@ -733,7 +733,7 @@
 		},
 		"linked_accounts": {
 			"title": "Account collegati",
-			"description": "Collega Google o Apple per accedere senza password.",
+			"description": "Collega Google per accedere senza password.",
 			"connect": "Collega",
 			"disconnect": "Scollega",
 			"connected": "Collegato",

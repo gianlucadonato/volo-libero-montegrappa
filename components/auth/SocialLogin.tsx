@@ -14,7 +14,6 @@ import type { SocialProvider } from "@/lib/social-providers";
 
 export const SOCIAL_PROVIDER_LABELS: Record<SocialProvider, string> = {
 	google: "Google",
-	apple: "Apple",
 };
 
 export function SocialProviderIcon({
@@ -24,7 +23,7 @@ export function SocialProviderIcon({
 	provider: SocialProvider;
 	className?: string;
 }) {
-	const Icon = provider === "google" ? Icons.google : Icons.apple;
+	const Icon = Icons[provider];
 	return <Icon className={className} />;
 }
 
@@ -38,7 +37,7 @@ const KNOWN_ERRORS = [
 	"email_not_found",
 ] as const;
 
-/** Turns `?error=` from a failed Google/Apple round trip into a toast. */
+/** Turns `?error=` from a failed provider round trip into a toast. */
 function useSocialErrorToast() {
 	const searchParams = useSearchParams();
 	const t = useTranslations("SocialLogin.errors");
@@ -58,7 +57,7 @@ function useSocialErrorToast() {
 }
 
 /**
- * "Continue with Google / Apple" buttons for the login and signup pages and
+ * "Continue with Google" buttons for the login and signup pages and
  * the sign-in modal. Renders nothing when no provider is configured.
  *
  * A new account lands on the profile form, like an email signup after the

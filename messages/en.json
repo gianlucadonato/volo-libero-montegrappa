@@ -212,7 +212,7 @@
 		"continue_with": "Continue with {provider}",
 		"errors": {
 			"title": "Sign-in failed",
-			"account_not_linked": "An account with this email already exists, but its address is not verified yet. Sign in with email and password (we will send you the verification link), then connect Google or Apple from Settings.",
+			"account_not_linked": "An account with this email already exists, but its address is not verified yet. Sign in with email and password (we will send you the verification link), then connect Google from Settings.",
 			"unable_to_create_session": "This account cannot be signed in.",
 			"email_not_found": "The provider did not share your email address: allow access to it and try again.",
 			"unknown": "Something went wrong, please try again later."
@@ -695,7 +695,7 @@
 		},
 		"linked_accounts": {
 			"title": "Connected accounts",
-			"description": "Connect Google or Apple to sign in without a password.",
+			"description": "Connect Google to sign in without a password.",
 			"connect": "Connect",
 			"disconnect": "Disconnect",
 			"connected": "Connected",

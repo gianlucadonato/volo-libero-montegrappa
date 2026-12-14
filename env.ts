@@ -8,16 +8,10 @@ export const env = createEnv({
 		NEXTAUTH_URL: z.string().optional(),
 		BETTER_AUTH_URL: z.string().optional(),
 		BETTER_AUTH_SECRET: z.string().min(1),
-		// Social sign-in. Each provider is offered only when all of its values are
-		// set (lib/social-providers.ts); see the README for where they come from.
+		// Social sign-in. Google is offered only when both values are set
+		// (lib/social-providers.ts); see the README for where they come from.
 		GOOGLE_CLIENT_ID: z.string().min(1).optional(),
 		GOOGLE_CLIENT_SECRET: z.string().min(1).optional(),
-		// The Services ID, not the app's bundle id.
-		APPLE_CLIENT_ID: z.string().min(1).optional(),
-		APPLE_TEAM_ID: z.string().min(1).optional(),
-		// The "Sign in with Apple" key: its id and the .p8 file's content.
-		APPLE_KEY_ID: z.string().min(1).optional(),
-		APPLE_PRIVATE_KEY: z.string().min(1).optional(),
 		// Photon geocoder for the profile form's address autocomplete; defaults
 		// to komoot's public instance (lib/address-search.ts).
 		PHOTON_URL: z.string().url().optional(),
@@ -95,10 +89,6 @@ export const env = createEnv({
 		BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
 		GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
 		GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
-		APPLE_CLIENT_ID: process.env.APPLE_CLIENT_ID,
-		APPLE_TEAM_ID: process.env.APPLE_TEAM_ID,
-		APPLE_KEY_ID: process.env.APPLE_KEY_ID,
-		APPLE_PRIVATE_KEY: process.env.APPLE_PRIVATE_KEY,
 		PHOTON_URL: process.env.PHOTON_URL,
 		DATABASE_URL: process.env.DATABASE_URL,
 		EMAIL_FROM: process.env.EMAIL_FROM,

@@ -22,7 +22,7 @@ const ACCOUNTS_QUERY_KEY = ["auth", "accounts"];
 const KNOWN_ERRORS = ["account_already_linked_to_different_user"] as const;
 
 /**
- * Connects Google or Apple to the signed-in account, so the user can sign in
+ * Connects Google to the signed-in account, so the user can sign in
  * with them from then on, and disconnects them. better-auth refuses to remove
  * the last way in, so the button is disabled then.
  */

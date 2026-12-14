@@ -46,8 +46,6 @@ const trustedOrigins = Array.from(
 	new Set([
 		baseURL,
 		"https://*.vololiberomontegrappa.it",
-		// Apple posts the sign-in result back to the callback (form_post).
-		"https://appleid.apple.com",
 		...devTrustedOrigins,
 	]),
 );
@@ -128,7 +126,7 @@ export const auth = betterAuth({
 	account: {
 		accountLinking: {
 			enabled: true,
-			// Signing in with Google or Apple joins an existing account with the
+			// Signing in with Google joins an existing account with the
 			// same email only when that account's email is verified (better-auth's
 			// default, spelled out): otherwise whoever registered the address
 			// without proving it, and knows its password, would share the account.
@@ -136,7 +134,7 @@ export const auth = betterAuth({
 			// settings page.
 			requireLocalEmailVerified: true,
 			// Linking from the settings page happens inside a session, so the
-			// provider's email may differ: Apple's "Hide My Email" addresses do.
+			// Google account's email may differ from the one registered here.
 			allowDifferentEmails: true,
 		},
 	},
