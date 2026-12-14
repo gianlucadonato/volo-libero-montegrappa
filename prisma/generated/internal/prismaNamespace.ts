@@ -1896,9 +1896,6 @@ export const UserMembershipScalarFieldEnum = {
   year: 'year',
   type: 'type',
   paymentId: 'paymentId',
-  code: 'code',
-  description: 'description',
-  status: 'status',
   validFrom: 'validFrom',
   validUntil: 'validUntil',
   createdAt: 'createdAt',
@@ -1913,10 +1910,8 @@ export const PaymentScalarFieldEnum = {
   userId: 'userId',
   paymentMethod: 'paymentMethod',
   amount: 'amount',
-  slug: 'slug',
   description: 'description',
   year: 'year',
-  product: 'product',
   note: 'note',
   stripePaymentMethod: 'stripePaymentMethod',
   stripePaymentIntentId: 'stripePaymentIntentId',
@@ -2280,6 +2275,20 @@ export type EnumMembershipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'MembershipType[]'
  */
 export type ListEnumMembershipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMethod'
+ */
+export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMethod[]'
+ */
+export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
     
 
 

@@ -42,9 +42,6 @@ export type UserMembershipMinAggregateOutputType = {
   year: number | null
   type: $Enums.MembershipType | null
   paymentId: string | null
-  code: string | null
-  description: string | null
-  status: string | null
   validFrom: Date | null
   validUntil: Date | null
   createdAt: Date | null
@@ -57,9 +54,6 @@ export type UserMembershipMaxAggregateOutputType = {
   year: number | null
   type: $Enums.MembershipType | null
   paymentId: string | null
-  code: string | null
-  description: string | null
-  status: string | null
   validFrom: Date | null
   validUntil: Date | null
   createdAt: Date | null
@@ -72,9 +66,6 @@ export type UserMembershipCountAggregateOutputType = {
   year: number
   type: number
   paymentId: number
-  code: number
-  description: number
-  status: number
   validFrom: number
   validUntil: number
   createdAt: number
@@ -99,9 +90,6 @@ export type UserMembershipMinAggregateInputType = {
   year?: true
   type?: true
   paymentId?: true
-  code?: true
-  description?: true
-  status?: true
   validFrom?: true
   validUntil?: true
   createdAt?: true
@@ -114,9 +102,6 @@ export type UserMembershipMaxAggregateInputType = {
   year?: true
   type?: true
   paymentId?: true
-  code?: true
-  description?: true
-  status?: true
   validFrom?: true
   validUntil?: true
   createdAt?: true
@@ -129,9 +114,6 @@ export type UserMembershipCountAggregateInputType = {
   year?: true
   type?: true
   paymentId?: true
-  code?: true
-  description?: true
-  status?: true
   validFrom?: true
   validUntil?: true
   createdAt?: true
@@ -231,9 +213,6 @@ export type UserMembershipGroupByOutputType = {
   year: number
   type: $Enums.MembershipType
   paymentId: string | null
-  code: string | null
-  description: string | null
-  status: string | null
   validFrom: Date | null
   validUntil: Date | null
   createdAt: Date
@@ -269,9 +248,6 @@ export type UserMembershipWhereInput = {
   year?: Prisma.IntFilter<"UserMembership"> | number
   type?: Prisma.EnumMembershipTypeFilter<"UserMembership"> | $Enums.MembershipType
   paymentId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  code?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  description?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  status?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   validFrom?: Prisma.DateTimeNullableFilter<"UserMembership"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableFilter<"UserMembership"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
@@ -286,9 +262,6 @@ export type UserMembershipOrderByWithRelationInput = {
   year?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  code?: Prisma.SortOrderInput | Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
-  status?: Prisma.SortOrderInput | Prisma.SortOrder
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -307,9 +280,6 @@ export type UserMembershipWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"UserMembership"> | string
   year?: Prisma.IntFilter<"UserMembership"> | number
   type?: Prisma.EnumMembershipTypeFilter<"UserMembership"> | $Enums.MembershipType
-  code?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  description?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  status?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   validFrom?: Prisma.DateTimeNullableFilter<"UserMembership"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableFilter<"UserMembership"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
@@ -324,9 +294,6 @@ export type UserMembershipOrderByWithAggregationInput = {
   year?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  code?: Prisma.SortOrderInput | Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
-  status?: Prisma.SortOrderInput | Prisma.SortOrder
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -347,9 +314,6 @@ export type UserMembershipScalarWhereWithAggregatesInput = {
   year?: Prisma.IntWithAggregatesFilter<"UserMembership"> | number
   type?: Prisma.EnumMembershipTypeWithAggregatesFilter<"UserMembership"> | $Enums.MembershipType
   paymentId?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
-  code?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
-  description?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
-  status?: Prisma.StringNullableWithAggregatesFilter<"UserMembership"> | string | null
   validFrom?: Prisma.DateTimeNullableWithAggregatesFilter<"UserMembership"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"UserMembership"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserMembership"> | Date | string
@@ -359,9 +323,6 @@ export type UserMembershipScalarWhereWithAggregatesInput = {
 export type UserMembershipCreateInput = {
   year: number
   type: $Enums.MembershipType
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -376,9 +337,6 @@ export type UserMembershipUncheckedCreateInput = {
   year: number
   type: $Enums.MembershipType
   paymentId?: string | null
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -388,9 +346,6 @@ export type UserMembershipUncheckedCreateInput = {
 export type UserMembershipUpdateInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,9 +360,6 @@ export type UserMembershipUncheckedUpdateInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -420,9 +372,6 @@ export type UserMembershipCreateManyInput = {
   year: number
   type: $Enums.MembershipType
   paymentId?: string | null
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -432,9 +381,6 @@ export type UserMembershipCreateManyInput = {
 export type UserMembershipUpdateManyMutationInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -447,9 +393,6 @@ export type UserMembershipUncheckedUpdateManyInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -478,9 +421,6 @@ export type UserMembershipCountOrderByAggregateInput = {
   year?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   validFrom?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -498,9 +438,6 @@ export type UserMembershipMaxOrderByAggregateInput = {
   year?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   validFrom?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -513,9 +450,6 @@ export type UserMembershipMinOrderByAggregateInput = {
   year?: Prisma.SortOrder
   type?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   validFrom?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -613,9 +547,6 @@ export type UserMembershipUncheckedUpdateOneWithoutPaymentNestedInput = {
 export type UserMembershipCreateWithoutUserInput = {
   year: number
   type: $Enums.MembershipType
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -628,9 +559,6 @@ export type UserMembershipUncheckedCreateWithoutUserInput = {
   year: number
   type: $Enums.MembershipType
   paymentId?: string | null
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -672,9 +600,6 @@ export type UserMembershipScalarWhereInput = {
   year?: Prisma.IntFilter<"UserMembership"> | number
   type?: Prisma.EnumMembershipTypeFilter<"UserMembership"> | $Enums.MembershipType
   paymentId?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  code?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  description?: Prisma.StringNullableFilter<"UserMembership"> | string | null
-  status?: Prisma.StringNullableFilter<"UserMembership"> | string | null
   validFrom?: Prisma.DateTimeNullableFilter<"UserMembership"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableFilter<"UserMembership"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UserMembership"> | Date | string
@@ -684,9 +609,6 @@ export type UserMembershipScalarWhereInput = {
 export type UserMembershipCreateWithoutPaymentInput = {
   year: number
   type: $Enums.MembershipType
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -699,9 +621,6 @@ export type UserMembershipUncheckedCreateWithoutPaymentInput = {
   userId: string
   year: number
   type: $Enums.MembershipType
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -727,9 +646,6 @@ export type UserMembershipUpdateToOneWithWhereWithoutPaymentInput = {
 export type UserMembershipUpdateWithoutPaymentInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -742,9 +658,6 @@ export type UserMembershipUncheckedUpdateWithoutPaymentInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -756,9 +669,6 @@ export type UserMembershipCreateManyUserInput = {
   year: number
   type: $Enums.MembershipType
   paymentId?: string | null
-  code?: string | null
-  description?: string | null
-  status?: string | null
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
@@ -768,9 +678,6 @@ export type UserMembershipCreateManyUserInput = {
 export type UserMembershipUpdateWithoutUserInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -783,9 +690,6 @@ export type UserMembershipUncheckedUpdateWithoutUserInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -797,9 +701,6 @@ export type UserMembershipUncheckedUpdateManyWithoutUserInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -814,9 +715,6 @@ export type UserMembershipSelect<ExtArgs extends runtime.Types.Extensions.Intern
   year?: boolean
   type?: boolean
   paymentId?: boolean
-  code?: boolean
-  description?: boolean
-  status?: boolean
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
@@ -831,9 +729,6 @@ export type UserMembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   year?: boolean
   type?: boolean
   paymentId?: boolean
-  code?: boolean
-  description?: boolean
-  status?: boolean
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
@@ -848,9 +743,6 @@ export type UserMembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   year?: boolean
   type?: boolean
   paymentId?: boolean
-  code?: boolean
-  description?: boolean
-  status?: boolean
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
@@ -865,16 +757,13 @@ export type UserMembershipSelectScalar = {
   year?: boolean
   type?: boolean
   paymentId?: boolean
-  code?: boolean
-  description?: boolean
-  status?: boolean
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "year" | "type" | "paymentId" | "code" | "description" | "status" | "validFrom" | "validUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["userMembership"]>
+export type UserMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "year" | "type" | "paymentId" | "validFrom" | "validUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["userMembership"]>
 export type UserMembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   payment?: boolean | Prisma.UserMembership$paymentArgs<ExtArgs>
@@ -904,19 +793,6 @@ export type $UserMembershipPayload<ExtArgs extends runtime.Types.Extensions.Inte
      * the same payment as the club row next to them.
      */
     paymentId: string | null
-    /**
-     * Unused (always null): dropped by the contract step of #186.
-     */
-    code: string | null
-    /**
-     * Unused, replaced by `type`: dropped by the contract step of #186.
-     */
-    description: string | null
-    /**
-     * Unused: `disabled` is only on 2025 Flycard rows, which are never shown.
-     * Dropped by the contract step of #186.
-     */
-    status: string | null
     validFrom: Date | null
     validUntil: Date | null
     createdAt: Date
@@ -1351,9 +1227,6 @@ export interface UserMembershipFieldRefs {
   readonly year: Prisma.FieldRef<"UserMembership", 'Int'>
   readonly type: Prisma.FieldRef<"UserMembership", 'MembershipType'>
   readonly paymentId: Prisma.FieldRef<"UserMembership", 'String'>
-  readonly code: Prisma.FieldRef<"UserMembership", 'String'>
-  readonly description: Prisma.FieldRef<"UserMembership", 'String'>
-  readonly status: Prisma.FieldRef<"UserMembership", 'String'>
   readonly validFrom: Prisma.FieldRef<"UserMembership", 'DateTime'>
   readonly validUntil: Prisma.FieldRef<"UserMembership", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"UserMembership", 'DateTime'>

@@ -1,8 +1,6 @@
 import { z } from "zod";
+import { PaymentMethod } from "@/prisma/generated/enums";
 
-/**
- * How a payment was made: `card` through Stripe, the others recorded by an
- * admin. The `PaymentMethod` enum in the database (#186) has the same values.
- */
-export const PaymentMethodSchema = z.enum(["card", "cash", "bank_transfer"]);
-export type PaymentMethod = z.infer<typeof PaymentMethodSchema>;
+/** How a payment was made, validated against the database enum. */
+export const PaymentMethodSchema = z.enum(PaymentMethod);
+export type { PaymentMethod };
