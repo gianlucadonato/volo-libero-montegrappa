@@ -9,7 +9,6 @@ import posthog from "posthog-js";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { withMask } from "use-mask-input";
 import type * as z from "zod";
 import upsertEvent from "@/actions/upsertEvent";
 import { Editor } from "@/components/blocks/editor-00/editor";
@@ -254,11 +253,9 @@ export function EventForm({
 									<FormItem className="col-span-1">
 										<FormLabel>{t("event.startTime")}</FormLabel>
 										<FormControl>
-											<Input
-												{...field}
-												placeholder={t("event.startTime")}
-												ref={withMask("99:99")}
-											/>
+											{/* Native: hours and minutes edited separately, the phone's
+											    picker on mobile; the value is "HH:MM" (24h) as stored. */}
+											<Input {...field} type="time" />
 										</FormControl>
 										<FormMessageI18N />
 									</FormItem>
@@ -271,11 +268,7 @@ export function EventForm({
 									<FormItem className="col-span-1">
 										<FormLabel>{t("event.endTime")}</FormLabel>
 										<FormControl>
-											<Input
-												{...field}
-												placeholder={t("event.endTime")}
-												ref={withMask("99:99")}
-											/>
+											<Input {...field} type="time" />
 										</FormControl>
 										<FormMessageI18N />
 									</FormItem>

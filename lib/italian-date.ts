@@ -18,8 +18,10 @@ export function parseItalianDate(value: string | null | undefined) {
 	const match = value?.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
 	if (!match) return null;
 	const [day, month, year] = match.slice(1).map(Number);
-	const date = new Date(Date.UTC(year, month - 1, day));
-	// Date.UTC rolls 31/02 over into March: a real date reads back unchanged.
+	// setUTCFullYear, not Date.UTC: that reads years 0-99 as 1900-1999.
+	const date = new Date(0);
+	date.setUTCFullYear(year, month - 1, day);
+	// 31/02 rolls over into March: a real date reads back unchanged.
 	return date.getUTCFullYear() === year &&
 		date.getUTCMonth() === month - 1 &&
 		date.getUTCDate() === day

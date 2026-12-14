@@ -1,8 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { isValid, parse } from "date-fns";
-import { it } from "date-fns/locale";
 import {
 	BookOpenText,
 	Check,
@@ -18,11 +16,9 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import posthog from "posthog-js";
 import { useState } from "react";
-import type { ControllerRenderProps } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { PiGenderIntersexBold } from "react-icons/pi";
 import { toast } from "sonner";
-import { withMask } from "use-mask-input";
 import type * as z from "zod";
 import updateUser from "@/actions/updateUser";
 import { Input } from "@/components/extendui/input";
@@ -37,6 +33,7 @@ import {
 	AddressAutocomplete,
 	type AddressFields,
 } from "@/components/forms/address-autocomplete";
+import { DateInput } from "@/components/forms/date-input";
 import { FormMessageI18N } from "@/components/forms/form-message-i18n";
 import { Button } from "@/components/ui/button";
 import {
@@ -77,10 +74,6 @@ type PartialUser = Partial<User>;
 type SavedUser = Omit<User, "password">;
 type FormData = z.infer<typeof UserFormSchema>;
 type CountryCode = keyof typeof countries;
-type MaskField = Pick<
-	ControllerRenderProps<FormData, keyof FormData>,
-	"name" | "value"
->;
 
 function formatUser(user: Partial<User>) {
 	return {
@@ -137,30 +130,6 @@ export function UserForm({
 	const getCountry = (code: string | undefined) => {
 		if (!code || !(code in countries)) return undefined;
 		return countries[code as CountryCode];
-	};
-
-	const isValidDate = (field: MaskField) => {
-		const parsedDate = parse(field.value ?? "", "P", new Date(), {
-			locale: it,
-		});
-		const isValidDate = isValid(parsedDate);
-		if (!isValidDate) {
-			form.setError(field.name, {
-				type: "invalid_date",
-				message: "Invalid date",
-			});
-		} else {
-			form.clearErrors(field.name);
-		}
-	};
-
-	const clearMask = (field: MaskField) => {
-		const cleared = (field.value ?? "")
-			.split("/")
-			.map((value: string) => value.replaceAll("_", ""))
-			.filter((value: string) => Boolean(value))
-			.join("/");
-		form.setValue(field.name, cleared, { shouldValidate: true });
 	};
 
 	// A picked address fills the fields it knows; the ones it doesn't (an
@@ -272,15 +241,7 @@ export function UserForm({
 											<RequiredMark />
 										</FormLabel>
 										<FormControl>
-											<Input
-												{...field}
-												type="text"
-												inputMode="numeric"
-												ref={withMask("99/99/9999", {
-													onincomplete: () => clearMask(field),
-													oncomplete: () => isValidDate(field),
-												})}
-											/>
+											<DateInput {...field} range="birthDate" />
 										</FormControl>
 										<FormMessageI18N name="dateOfBirth" />
 									</FormItem>
@@ -611,12 +572,7 @@ export function UserForm({
 									<FormItem className="col-span-1 md:col-span-2">
 										<FormLabel>{t("vds_release_date")}</FormLabel>
 										<FormControl>
-											<Input
-												{...field}
-												type="text"
-												inputMode="numeric"
-												ref={withMask("99/99/9999")}
-											/>
+											<DateInput {...field} range="vdsReleasedOn" />
 										</FormControl>
 										<FormMessageI18N />
 									</FormItem>
@@ -629,12 +585,7 @@ export function UserForm({
 									<FormItem className="col-span-1 md:col-span-2">
 										<FormLabel>{t("medical_exam_valid_date")}</FormLabel>
 										<FormControl>
-											<Input
-												{...field}
-												type="text"
-												inputMode="numeric"
-												ref={withMask("99/99/9999")}
-											/>
+											<DateInput {...field} range="medicalExamValidUntil" />
 										</FormControl>
 										<FormMessageI18N />
 									</FormItem>
