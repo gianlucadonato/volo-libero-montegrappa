@@ -56,7 +56,6 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   UserMembership: 'UserMembership',
-  Membership: 'Membership',
   Payment: 'Payment',
   Event: 'Event',
   News: 'News',
@@ -176,7 +175,6 @@ export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[k
 export const UserMembershipScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  membershipId: 'membershipId',
   year: 'year',
   type: 'type',
   paymentId: 'paymentId',
@@ -190,21 +188,6 @@ export const UserMembershipScalarFieldEnum = {
 } as const
 
 export type UserMembershipScalarFieldEnum = (typeof UserMembershipScalarFieldEnum)[keyof typeof UserMembershipScalarFieldEnum]
-
-
-export const MembershipScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  year: 'year',
-  slug: 'slug',
-  stripeProductId: 'stripeProductId',
-  stripePriceId: 'stripePriceId',
-  validFrom: 'validFrom',
-  validUntil: 'validUntil',
-  createdAt: 'createdAt'
-} as const
-
-export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
 
 
 export const PaymentScalarFieldEnum = {

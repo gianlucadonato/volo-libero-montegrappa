@@ -3,7 +3,6 @@ import "server-only";
 import type Stripe from "stripe";
 import { logger } from "@/lib/logger";
 import { type GrantResult, grantMembership } from "@/lib/membership-grant";
-import { prisma } from "@/lib/prisma";
 import { chargeMethod, stripe } from "@/lib/stripe";
 
 export type FulfilResult =
@@ -40,7 +39,7 @@ export async function fulfillCheckout(
 	});
 
 	const userId = session.metadata?.userId;
-	const year = await membershipYear(session.metadata);
+	const year = membershipYear(session.metadata);
 	if (!userId || !year) {
 		log.warn("stripe: checkout session is not a membership purchase");
 		return { status: "not_membership" };
@@ -85,20 +84,8 @@ export async function fulfillCheckout(
 	});
 }
 
-/**
- * The membership year a session paid for. Sessions created before #190 name
- * the `membership` row instead: they expire within a day, so this fallback
- * goes with that table.
- */
-async function membershipYear(
-	metadata: Stripe.Metadata | null,
-): Promise<number | null> {
+/** The membership year a session paid for, which checkout puts in its metadata. */
+function membershipYear(metadata: Stripe.Metadata | null): number | null {
 	const year = Number(metadata?.year);
-	if (Number.isInteger(year) && year > 0) return year;
-	if (!metadata?.membershipId) return null;
-	const membership = await prisma.membership.findUnique({
-		where: { id: metadata.membershipId },
-		select: { year: true },
-	});
-	return membership?.year ?? null;
+	return Number.isInteger(year) && year > 0 ? year : null;
 }
