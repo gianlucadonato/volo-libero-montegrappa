@@ -124,6 +124,7 @@ function getPaymentMethod(paymentMethod?: string | null) {
 		card: "Carta di Credito",
 		apple_pay: "Apple Pay",
 		google_pay: "Google Pay",
+		paypal: "PayPal",
 		bancontact: "Bancontact",
 		cash: "Contanti",
 		bank_transfer: "Bonifico Bancario",
