@@ -162,7 +162,9 @@ model UserMembership {
   createdAt DateTime @default(now()) @map(name: "created_at")
   updatedAt DateTime @default(now()) @updatedAt @map(name: "updated_at")
 
-  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Restrict: accounting records outlive their user, who is soft-deleted
+  /// (`deletedAt`) rather than removed (#187).
+  user    User     @relation(fields: [userId], references: [id], onDelete: Restrict)
   payment Payment? @relation(fields: [paymentId], references: [id])
 
   @@unique([userId, year, type])
@@ -187,7 +189,9 @@ model Payment {
   createdAt               DateTime      @default(now()) @map(name: "created_at")
   updatedAt               DateTime      @default(now()) @updatedAt @map(name: "updated_at")
 
-  user           User            @relation("user", fields: [userId], references: [id], onDelete: Cascade)
+  /// Restrict: accounting records outlive their user, who is soft-deleted
+  /// (`deletedAt`) rather than removed (#187).
+  user           User            @relation("user", fields: [userId], references: [id], onDelete: Restrict)
   creator        User?           @relation("creator", fields: [createdBy], references: [id])
   /// The membership this payment granted. None when it was kept as a
   /// duplicate (`already_member`), to be refunded.
@@ -300,7 +304,10 @@ model Coupon {
   validUntil DateTime? @map(name: "valid_until")
   createdAt  DateTime  @default(now()) @map(name: "created_at")
 
-  user User? @relation(fields: [userId], references: [id])
+  /// Restrict, not the default SetNull: a coupon freed by a deleted user
+  /// would go back to the pool, and `claimCoupon` would hand its code, already
+  /// used, to the next member (#187).
+  user User? @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@map(name: "coupon")
 }

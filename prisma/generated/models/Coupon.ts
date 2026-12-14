@@ -632,6 +632,11 @@ export type CouponIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $CouponPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Coupon"
   objects: {
+    /**
+     * Restrict, not the default SetNull: a coupon freed by a deleted user
+     * would go back to the pool, and `claimCoupon` would hand its code, already
+     * used, to the next member (#187).
+     */
     user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
