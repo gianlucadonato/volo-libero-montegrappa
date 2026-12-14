@@ -42,8 +42,7 @@ model User {
   password              String?
   image                 String?
   fiscalCode            String?   @map(name: "fiscal_code")
-  dateOfBirth           String?   @map(name: "date_of_birth")
-  /// Replaces `dateOfBirth` (#189): a real date, null when the string is not one.
+  /// Entered as dd/mm/yyyy (lib/italian-date.ts); null when unknown.
   birthDate             DateTime? @map(name: "birth_date") @db.Date
   placeOfBirth          String?   @map(name: "place_of_birth")
   streetAddress         String?   @map(name: "street_address")
@@ -56,15 +55,11 @@ model User {
   size                  String?
   sport                 String?
   vdsNumber             String?   @map(name: "vds_number")
-  vdsReleaseDate        String?   @map(name: "vds_release_date")
-  /// Replaces `vdsReleaseDate` (#189).
   vdsReleasedOn         DateTime? @map(name: "vds_released_on") @db.Date
   fivlNumber            String?   @map(name: "fivl_number")
   xcontestId            String?   @map(name: "xcontest_id")
   ognCallsign           String?   @map(name: "ogn_callsign")
   ognHex                String?   @map(name: "ogn_hex")
-  medicalExamValidDate  String?   @map(name: "medical_exam_valid_date")
-  /// Replaces `medicalExamValidDate` (#189).
   medicalExamValidUntil DateTime? @map(name: "medical_exam_valid_until") @db.Date
   emailConsent          Boolean   @default(true) @map(name: "email_consent")
   role                  UserRole  @default(USER)

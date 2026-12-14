@@ -1,4 +1,5 @@
 import { withCallbackUrl } from "@/helpers/authRedirect";
+import { formatItalianDate } from "@/lib/italian-date";
 import { UserFormSchema } from "@/schemas";
 
 /**
@@ -34,22 +35,40 @@ export const REQUIRED_PROFILE_FIELDS = Object.keys(
 	RequiredProfileSchema.shape,
 ) as (keyof typeof RequiredProfileSchema.shape)[];
 
-export type RequiredProfileFields = Record<
+/** Stored under their form name, unlike the birth date (`birthDate`, #189). */
+type StoredRequiredField = Exclude<
 	(typeof REQUIRED_PROFILE_FIELDS)[number],
-	string | null
+	"dateOfBirth"
 >;
+
+/** The user's stored required fields, as read from the database. */
+export type RequiredProfileFields = Record<
+	StoredRequiredField,
+	string | null
+> & {
+	birthDate: Date | null;
+};
 
 /** A Prisma `select` loading exactly what `onboardingStatus` reads. */
 export const ONBOARDING_SELECT = {
 	emailVerified: true,
-	...Object.fromEntries(REQUIRED_PROFILE_FIELDS.map((key) => [key, true])),
-} as { emailVerified: true } & Record<
-	(typeof REQUIRED_PROFILE_FIELDS)[number],
+	birthDate: true,
+	...Object.fromEntries(
+		REQUIRED_PROFILE_FIELDS.filter((key) => key !== "dateOfBirth").map(
+			(key) => [key, true],
+		),
+	),
+} as { emailVerified: true; birthDate: true } & Record<
+	StoredRequiredField,
 	true
 >;
 
 export function isProfileComplete(user: RequiredProfileFields) {
-	return RequiredProfileSchema.safeParse(user).success;
+	// Checked as the form would submit it: the birth date as dd/mm/yyyy.
+	return RequiredProfileSchema.safeParse({
+		...user,
+		dateOfBirth: formatItalianDate(user.birthDate),
+	}).success;
 }
 
 export function onboardingStatus(

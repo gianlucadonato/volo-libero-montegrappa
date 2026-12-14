@@ -1,5 +1,6 @@
 import type { CellData, RowData, TableFeatures } from "@tanstack/react-table";
 import { format } from "date-fns";
+import { formatItalianDate } from "@/lib/italian-date";
 import type { UserWithMemberships } from "@/types";
 
 /**
@@ -94,7 +95,7 @@ export const USER_FIELDS: UserField[] = [
 	{
 		id: "dateOfBirth",
 		label: "header.date_of_birth",
-		value: (user) => text(user.dateOfBirth),
+		value: (user) => formatItalianDate(user.birthDate),
 	},
 	{
 		id: "placeOfBirth",
@@ -134,7 +135,7 @@ export const USER_FIELDS: UserField[] = [
 	{
 		id: "vdsReleaseDate",
 		label: "header.vds_release_date",
-		value: (user) => text(user.vdsReleaseDate),
+		value: (user) => formatItalianDate(user.vdsReleasedOn),
 	},
 	{
 		id: "fivlNumber",
@@ -144,7 +145,7 @@ export const USER_FIELDS: UserField[] = [
 	{
 		id: "medicalExamValidDate",
 		label: "header.medical_exam_valid_date",
-		value: (user) => text(user.medicalExamValidDate),
+		value: (user) => formatItalianDate(user.medicalExamValidUntil),
 	},
 	{
 		id: "xcontestId",

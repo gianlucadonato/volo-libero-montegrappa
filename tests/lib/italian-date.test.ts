@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
 	formatItalianDate,
-	italianDateOrEmpty,
 	parseItalianDate,
 	parseProfileDate,
+	profileDateColumns,
+	profileDateFields,
 } from "@/lib/italian-date";
 import { UserFormSchema } from "@/schemas";
 
@@ -67,11 +68,27 @@ describe("parseProfileDate", () => {
 	});
 });
 
-describe("italianDateOrEmpty", () => {
-	it("keeps a valid stored date as it is, and empties anything else", () => {
-		expect(italianDateOrEmpty("21/10/1985")).toBe("21/10/1985");
-		expect(italianDateOrEmpty("Invalid Date")).toBe("");
-		expect(italianDateOrEmpty(null)).toBe("");
+describe("profileDateFields / profileDateColumns", () => {
+	it("turns the date columns into the form's fields and back", () => {
+		const columns = {
+			birthDate: new Date(Date.UTC(1985, 9, 21)),
+			vdsReleasedOn: null,
+			medicalExamValidUntil: new Date(Date.UTC(2027, 2, 1)),
+		};
+		const fields = profileDateFields(columns);
+		expect(fields).toEqual({
+			dateOfBirth: "21/10/1985",
+			vdsReleaseDate: "",
+			medicalExamValidDate: "01/03/2027",
+		});
+		expect(profileDateColumns(fields)).toEqual(columns);
+	});
+
+	it("leaves out the dates whose field is not in the update", () => {
+		expect(profileDateColumns({ dateOfBirth: "21/10/1985" })).toEqual({
+			birthDate: new Date(Date.UTC(1985, 9, 21)),
+		});
+		expect(profileDateColumns({})).toEqual({});
 	});
 });
 

@@ -35,11 +35,6 @@ export function formatItalianDate(date: Date | null | undefined) {
 	return `${dd}/${mm}/${date.getUTCFullYear()}`;
 }
 
-/** The stored value if it is a valid date, else "" (for a form field). */
-export function italianDateOrEmpty(value: string | null | undefined) {
-	return parseItalianDate(value) ? (value ?? "").trim() : "";
-}
-
 /** Today at UTC midnight, plus `years`. */
 function todayPlusYears(years: number) {
 	const now = new Date();
@@ -79,4 +74,48 @@ export function parseProfileDate(
 	if (!date) return null;
 	const range = PROFILE_DATE_RANGES[field];
 	return date >= range.from && date <= range.to() ? date : null;
+}
+
+/** The date columns of a user (#189). */
+export type ProfileDateColumns = {
+	birthDate: Date | null;
+	vdsReleasedOn: Date | null;
+	medicalExamValidUntil: Date | null;
+};
+
+/**
+ * The form's `dd/mm/yyyy` fields, from the date columns. The profile form, the
+ * onboarding check and the API keep these names and this format.
+ */
+export function profileDateFields(user: Partial<ProfileDateColumns>) {
+	return {
+		dateOfBirth: formatItalianDate(user.birthDate),
+		vdsReleaseDate: formatItalianDate(user.vdsReleasedOn),
+		medicalExamValidDate: formatItalianDate(user.medicalExamValidUntil),
+	};
+}
+
+/**
+ * The date columns, from the form's fields. Only the dates whose field is in
+ * `fields`: one left out of an update is left alone.
+ */
+export function profileDateColumns(fields: {
+	dateOfBirth?: string;
+	vdsReleaseDate?: string;
+	medicalExamValidDate?: string;
+}): Partial<ProfileDateColumns> {
+	return {
+		...("dateOfBirth" in fields && {
+			birthDate: parseProfileDate("birthDate", fields.dateOfBirth),
+		}),
+		...("vdsReleaseDate" in fields && {
+			vdsReleasedOn: parseProfileDate("vdsReleasedOn", fields.vdsReleaseDate),
+		}),
+		...("medicalExamValidDate" in fields && {
+			medicalExamValidUntil: parseProfileDate(
+				"medicalExamValidUntil",
+				fields.medicalExamValidDate,
+			),
+		}),
+	};
 }

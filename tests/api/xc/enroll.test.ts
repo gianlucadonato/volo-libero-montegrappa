@@ -41,7 +41,7 @@ const completeUser = {
 	emailVerified: true,
 	firstName: "Anna",
 	lastName: "Rossi",
-	dateOfBirth: "01/02/1990",
+	birthDate: new Date(Date.UTC(1990, 1, 1)),
 	placeOfBirth: "Bassano del Grappa",
 	streetAddress: "Via Roma 1",
 	city: "Bassano del Grappa",
