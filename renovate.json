@@ -104,6 +104,12 @@
 			"automerge": false
 		},
 		{
+			"description": "Keep local Postgres on the production major (Dokploy runs postgres:18): a newer local server needs newer pg_dump/pg_restore and breaks db:sync. Lift together with the production upgrade",
+			"matchDatasources": ["docker"],
+			"matchPackageNames": ["postgres"],
+			"allowedVersions": "<19"
+		},
+		{
 			"groupName": "GitHub Actions",
 			"matchManagers": ["github-actions"]
 		}
