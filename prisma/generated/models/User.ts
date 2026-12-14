@@ -67,7 +67,6 @@ export type UserMinAggregateOutputType = {
   medicalExamValidDate: string | null
   medicalExamValidUntil: Date | null
   emailConsent: boolean | null
-  isAdmin: boolean | null
   role: $Enums.UserRole | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -107,7 +106,6 @@ export type UserMaxAggregateOutputType = {
   medicalExamValidDate: string | null
   medicalExamValidUntil: Date | null
   emailConsent: boolean | null
-  isAdmin: boolean | null
   role: $Enums.UserRole | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -147,7 +145,6 @@ export type UserCountAggregateOutputType = {
   medicalExamValidDate: number
   medicalExamValidUntil: number
   emailConsent: number
-  isAdmin: number
   role: number
   createdAt: number
   updatedAt: number
@@ -197,7 +194,6 @@ export type UserMinAggregateInputType = {
   medicalExamValidDate?: true
   medicalExamValidUntil?: true
   emailConsent?: true
-  isAdmin?: true
   role?: true
   createdAt?: true
   updatedAt?: true
@@ -237,7 +233,6 @@ export type UserMaxAggregateInputType = {
   medicalExamValidDate?: true
   medicalExamValidUntil?: true
   emailConsent?: true
-  isAdmin?: true
   role?: true
   createdAt?: true
   updatedAt?: true
@@ -277,7 +272,6 @@ export type UserCountAggregateInputType = {
   medicalExamValidDate?: true
   medicalExamValidUntil?: true
   emailConsent?: true
-  isAdmin?: true
   role?: true
   createdAt?: true
   updatedAt?: true
@@ -404,7 +398,6 @@ export type UserGroupByOutputType = {
   medicalExamValidDate: string | null
   medicalExamValidUntil: Date | null
   emailConsent: boolean
-  isAdmin: boolean
   role: $Enums.UserRole
   createdAt: Date
   updatedAt: Date
@@ -467,7 +460,6 @@ export type UserWhereInput = {
   medicalExamValidDate?: Prisma.StringNullableFilter<"User"> | string | null
   medicalExamValidUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailConsent?: Prisma.BoolFilter<"User"> | boolean
-  isAdmin?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -520,7 +512,6 @@ export type UserOrderByWithRelationInput = {
   medicalExamValidDate?: Prisma.SortOrderInput | Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -576,7 +567,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   medicalExamValidDate?: Prisma.StringNullableFilter<"User"> | string | null
   medicalExamValidUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailConsent?: Prisma.BoolFilter<"User"> | boolean
-  isAdmin?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -629,7 +619,6 @@ export type UserOrderByWithAggregationInput = {
   medicalExamValidDate?: Prisma.SortOrderInput | Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -677,7 +666,6 @@ export type UserScalarWhereWithAggregatesInput = {
   medicalExamValidDate?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   medicalExamValidUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   emailConsent?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-  isAdmin?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -717,7 +705,6 @@ export type UserCreateInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -770,7 +757,6 @@ export type UserUncheckedCreateInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -822,7 +808,6 @@ export type UserUpdateInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -875,7 +860,6 @@ export type UserUncheckedUpdateInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -928,7 +912,6 @@ export type UserCreateManyInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -967,7 +950,6 @@ export type UserUpdateManyMutationInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1007,7 +989,6 @@ export type UserUncheckedUpdateManyInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1047,7 +1028,6 @@ export type UserCountOrderByAggregateInput = {
   medicalExamValidDate?: Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1091,7 +1071,6 @@ export type UserMaxOrderByAggregateInput = {
   medicalExamValidDate?: Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1131,7 +1110,6 @@ export type UserMinOrderByAggregateInput = {
   medicalExamValidDate?: Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1409,7 +1387,6 @@ export type UserCreateWithoutSessionsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1461,7 +1438,6 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1528,7 +1504,6 @@ export type UserUpdateWithoutSessionsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1580,7 +1555,6 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1632,7 +1606,6 @@ export type UserCreateWithoutAccountsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1684,7 +1657,6 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1751,7 +1723,6 @@ export type UserUpdateWithoutAccountsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1803,7 +1774,6 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1855,7 +1825,6 @@ export type UserCreateWithoutMembershipsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1907,7 +1876,6 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1974,7 +1942,6 @@ export type UserUpdateWithoutMembershipsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2026,7 +1993,6 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2078,7 +2044,6 @@ export type UserCreateWithoutPaymentsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2130,7 +2095,6 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2187,7 +2151,6 @@ export type UserCreateWithoutPaymentsAddedInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2239,7 +2202,6 @@ export type UserUncheckedCreateWithoutPaymentsAddedInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2306,7 +2268,6 @@ export type UserUpdateWithoutPaymentsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2358,7 +2319,6 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2420,7 +2380,6 @@ export type UserUpdateWithoutPaymentsAddedInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2472,7 +2431,6 @@ export type UserUncheckedUpdateWithoutPaymentsAddedInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2524,7 +2482,6 @@ export type UserCreateWithoutEventsCreatedInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2576,7 +2533,6 @@ export type UserUncheckedCreateWithoutEventsCreatedInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2643,7 +2599,6 @@ export type UserUpdateWithoutEventsCreatedInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2695,7 +2650,6 @@ export type UserUncheckedUpdateWithoutEventsCreatedInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2747,7 +2701,6 @@ export type UserCreateWithoutNewsCreatedInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2799,7 +2752,6 @@ export type UserUncheckedCreateWithoutNewsCreatedInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2866,7 +2818,6 @@ export type UserUpdateWithoutNewsCreatedInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2918,7 +2869,6 @@ export type UserUncheckedUpdateWithoutNewsCreatedInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2970,7 +2920,6 @@ export type UserCreateWithoutRegistrationsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3022,7 +2971,6 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3089,7 +3037,6 @@ export type UserUpdateWithoutRegistrationsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3141,7 +3088,6 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3193,7 +3139,6 @@ export type UserCreateWithoutCouponsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3245,7 +3190,6 @@ export type UserUncheckedCreateWithoutCouponsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3312,7 +3256,6 @@ export type UserUpdateWithoutCouponsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3364,7 +3307,6 @@ export type UserUncheckedUpdateWithoutCouponsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3416,7 +3358,6 @@ export type UserCreateWithoutXcEnrollmentsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3468,7 +3409,6 @@ export type UserUncheckedCreateWithoutXcEnrollmentsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3535,7 +3475,6 @@ export type UserUpdateWithoutXcEnrollmentsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3587,7 +3526,6 @@ export type UserUncheckedUpdateWithoutXcEnrollmentsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3639,7 +3577,6 @@ export type UserCreateWithoutXcSubmissionsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3691,7 +3628,6 @@ export type UserUncheckedCreateWithoutXcSubmissionsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3748,7 +3684,6 @@ export type UserCreateWithoutXcReviewedSubmissionsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3800,7 +3735,6 @@ export type UserUncheckedCreateWithoutXcReviewedSubmissionsInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3867,7 +3801,6 @@ export type UserUpdateWithoutXcSubmissionsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3919,7 +3852,6 @@ export type UserUncheckedUpdateWithoutXcSubmissionsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3981,7 +3913,6 @@ export type UserUpdateWithoutXcReviewedSubmissionsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4033,7 +3964,6 @@ export type UserUncheckedUpdateWithoutXcReviewedSubmissionsInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4085,7 +4015,6 @@ export type UserCreateWithoutXcProgressesInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4137,7 +4066,6 @@ export type UserUncheckedCreateWithoutXcProgressesInput = {
   medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4204,7 +4132,6 @@ export type UserUpdateWithoutXcProgressesInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4256,7 +4183,6 @@ export type UserUncheckedUpdateWithoutXcProgressesInput = {
   medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4447,7 +4373,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -4501,7 +4426,6 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -4541,7 +4465,6 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -4581,14 +4504,13 @@ export type UserSelectScalar = {
   medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
-  isAdmin?: boolean
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "email" | "emailVerified" | "name" | "firstName" | "lastName" | "password" | "image" | "fiscalCode" | "dateOfBirth" | "birthDate" | "placeOfBirth" | "streetAddress" | "city" | "zipCode" | "province" | "state" | "phone" | "gender" | "size" | "sport" | "vdsNumber" | "vdsReleaseDate" | "vdsReleasedOn" | "fivlNumber" | "xcontestId" | "ognCallsign" | "ognHex" | "medicalExamValidDate" | "medicalExamValidUntil" | "emailConsent" | "isAdmin" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "email" | "emailVerified" | "name" | "firstName" | "lastName" | "password" | "image" | "fiscalCode" | "dateOfBirth" | "birthDate" | "placeOfBirth" | "streetAddress" | "city" | "zipCode" | "province" | "state" | "phone" | "gender" | "size" | "sport" | "vdsNumber" | "vdsReleaseDate" | "vdsReleasedOn" | "fivlNumber" | "xcontestId" | "ognCallsign" | "ognHex" | "medicalExamValidDate" | "medicalExamValidUntil" | "emailConsent" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -4667,7 +4589,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
      */
     medicalExamValidUntil: Date | null
     emailConsent: boolean
-    isAdmin: boolean
     role: $Enums.UserRole
     createdAt: Date
     updatedAt: Date
@@ -5140,7 +5061,6 @@ export interface UserFieldRefs {
   readonly medicalExamValidDate: Prisma.FieldRef<"User", 'String'>
   readonly medicalExamValidUntil: Prisma.FieldRef<"User", 'DateTime'>
   readonly emailConsent: Prisma.FieldRef<"User", 'Boolean'>
-  readonly isAdmin: Prisma.FieldRef<"User", 'Boolean'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
