@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { formatItalianDate } from "@/lib/italian-date";
 import type { User } from "@/prisma/generated/client";
 
 export default function ProfileDetails({ user }: { user: User }) {
@@ -41,7 +42,7 @@ export default function ProfileDetails({ user }: { user: User }) {
 				<div>
 					<strong>{t("date_of_birth")}:</strong>
 				</div>
-				<div>{user.dateOfBirth}</div>
+				<div>{formatItalianDate(user.birthDate)}</div>
 			</div>
 			<div className="flex justify-between gap-2 border-b-2 p-2">
 				<div>
@@ -101,13 +102,13 @@ export default function ProfileDetails({ user }: { user: User }) {
 				<div>
 					<strong>{t("vds_release_date")}:</strong>
 				</div>
-				<div>{user.vdsReleaseDate}</div>
+				<div>{formatItalianDate(user.vdsReleasedOn)}</div>
 			</div>
 			<div className="flex justify-between gap-2 border-b-2 p-2">
 				<div>
 					<strong>{t("medical_exam_valid_date")}:</strong>
 				</div>
-				<div>{user.medicalExamValidDate}</div>
+				<div>{formatItalianDate(user.medicalExamValidUntil)}</div>
 			</div>
 			<div className="flex justify-between gap-2 border-b-2 p-2">
 				<div>

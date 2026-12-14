@@ -11,7 +11,7 @@ import {
 const completeProfile = {
 	firstName: "Anna",
 	lastName: "Rossi",
-	dateOfBirth: "01/02/1990",
+	birthDate: new Date(Date.UTC(1990, 1, 1)),
 	placeOfBirth: "Bassano del Grappa",
 	streetAddress: "Via Roma 1",
 	city: "Bassano del Grappa",
@@ -29,7 +29,9 @@ describe("isProfileComplete", () => {
 	});
 
 	it.each(REQUIRED_PROFILE_FIELDS)("rejects a profile missing %s", (field) => {
-		expect(isProfileComplete({ ...completeProfile, [field]: null })).toBe(
+		// The birth date is stored as `birthDate` (#189).
+		const stored = field === "dateOfBirth" ? "birthDate" : field;
+		expect(isProfileComplete({ ...completeProfile, [stored]: null })).toBe(
 			false,
 		);
 	});
@@ -84,8 +86,12 @@ describe("onboardingStatus", () => {
 	});
 
 	it("selects exactly the fields it reads", () => {
+		// The birth date is read from its date column, `birthDate` (#189).
+		const stored = REQUIRED_PROFILE_FIELDS.map((field) =>
+			field === "dateOfBirth" ? "birthDate" : field,
+		);
 		expect(Object.keys(ONBOARDING_SELECT).sort()).toEqual(
-			["emailVerified", ...REQUIRED_PROFILE_FIELDS].sort(),
+			["emailVerified", ...stored].sort(),
 		);
 	});
 });

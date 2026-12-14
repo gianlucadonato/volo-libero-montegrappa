@@ -64,7 +64,7 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { countries } from "@/i18n/countries";
-import { italianDateOrEmpty } from "@/lib/italian-date";
+import { profileDateFields } from "@/lib/italian-date";
 import { cn } from "@/lib/utils";
 import type { User } from "@/prisma/generated/client";
 import { UserFormSchema } from "@/schemas";
@@ -84,9 +84,8 @@ function formatUser(user: Partial<User>) {
 		lastName: user.lastName ?? "",
 		fiscalCode: user.fiscalCode ?? "",
 		placeOfBirth: user.placeOfBirth ?? "",
-		// Stored as dd/mm/yyyy already: shown as is, or empty if it is not a
-		// real date (see lib/italian-date.ts).
-		dateOfBirth: italianDateOrEmpty(user.dateOfBirth),
+		// Date columns shown as dd/mm/yyyy, empty when unknown (#189).
+		dateOfBirth: profileDateFields(user).dateOfBirth,
 		streetAddress: user.streetAddress ?? "",
 		city: user.city ?? "",
 		zipCode: user.zipCode ?? "",
@@ -98,8 +97,8 @@ function formatUser(user: Partial<User>) {
 		sport: user.sport ?? "paragliding",
 		fivlNumber: user.fivlNumber ?? undefined,
 		vdsNumber: user.vdsNumber ?? undefined,
-		vdsReleaseDate: italianDateOrEmpty(user.vdsReleaseDate),
-		medicalExamValidDate: italianDateOrEmpty(user.medicalExamValidDate),
+		vdsReleaseDate: profileDateFields(user).vdsReleaseDate,
+		medicalExamValidDate: profileDateFields(user).medicalExamValidDate,
 		xcontestId: user.xcontestId ?? undefined,
 		ognCallsign: user.ognCallsign ?? undefined,
 		ognHex: user.ognHex ?? undefined,

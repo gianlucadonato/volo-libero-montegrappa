@@ -1,3 +1,4 @@
+import { profileDateFields } from "@/lib/italian-date";
 import { validMembershipWhere } from "@/lib/membership-year";
 import { prisma } from "@/lib/prisma";
 import { UserSchema } from "@/schemas";
@@ -15,6 +16,8 @@ export default async function getSoci() {
 	return users.map(({ memberships, ...user }) =>
 		UserSchema.parse({
 			...user,
+			// The API keeps its dd/mm/yyyy fields (#189).
+			...profileDateFields(user),
 			registeredAt: memberships[0].createdAt.toISOString(),
 		}),
 	);

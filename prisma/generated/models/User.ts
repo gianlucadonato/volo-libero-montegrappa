@@ -45,7 +45,6 @@ export type UserMinAggregateOutputType = {
   password: string | null
   image: string | null
   fiscalCode: string | null
-  dateOfBirth: string | null
   birthDate: Date | null
   placeOfBirth: string | null
   streetAddress: string | null
@@ -58,13 +57,11 @@ export type UserMinAggregateOutputType = {
   size: string | null
   sport: string | null
   vdsNumber: string | null
-  vdsReleaseDate: string | null
   vdsReleasedOn: Date | null
   fivlNumber: string | null
   xcontestId: string | null
   ognCallsign: string | null
   ognHex: string | null
-  medicalExamValidDate: string | null
   medicalExamValidUntil: Date | null
   emailConsent: boolean | null
   role: $Enums.UserRole | null
@@ -84,7 +81,6 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   image: string | null
   fiscalCode: string | null
-  dateOfBirth: string | null
   birthDate: Date | null
   placeOfBirth: string | null
   streetAddress: string | null
@@ -97,13 +93,11 @@ export type UserMaxAggregateOutputType = {
   size: string | null
   sport: string | null
   vdsNumber: string | null
-  vdsReleaseDate: string | null
   vdsReleasedOn: Date | null
   fivlNumber: string | null
   xcontestId: string | null
   ognCallsign: string | null
   ognHex: string | null
-  medicalExamValidDate: string | null
   medicalExamValidUntil: Date | null
   emailConsent: boolean | null
   role: $Enums.UserRole | null
@@ -123,7 +117,6 @@ export type UserCountAggregateOutputType = {
   password: number
   image: number
   fiscalCode: number
-  dateOfBirth: number
   birthDate: number
   placeOfBirth: number
   streetAddress: number
@@ -136,13 +129,11 @@ export type UserCountAggregateOutputType = {
   size: number
   sport: number
   vdsNumber: number
-  vdsReleaseDate: number
   vdsReleasedOn: number
   fivlNumber: number
   xcontestId: number
   ognCallsign: number
   ognHex: number
-  medicalExamValidDate: number
   medicalExamValidUntil: number
   emailConsent: number
   role: number
@@ -172,7 +163,6 @@ export type UserMinAggregateInputType = {
   password?: true
   image?: true
   fiscalCode?: true
-  dateOfBirth?: true
   birthDate?: true
   placeOfBirth?: true
   streetAddress?: true
@@ -185,13 +175,11 @@ export type UserMinAggregateInputType = {
   size?: true
   sport?: true
   vdsNumber?: true
-  vdsReleaseDate?: true
   vdsReleasedOn?: true
   fivlNumber?: true
   xcontestId?: true
   ognCallsign?: true
   ognHex?: true
-  medicalExamValidDate?: true
   medicalExamValidUntil?: true
   emailConsent?: true
   role?: true
@@ -211,7 +199,6 @@ export type UserMaxAggregateInputType = {
   password?: true
   image?: true
   fiscalCode?: true
-  dateOfBirth?: true
   birthDate?: true
   placeOfBirth?: true
   streetAddress?: true
@@ -224,13 +211,11 @@ export type UserMaxAggregateInputType = {
   size?: true
   sport?: true
   vdsNumber?: true
-  vdsReleaseDate?: true
   vdsReleasedOn?: true
   fivlNumber?: true
   xcontestId?: true
   ognCallsign?: true
   ognHex?: true
-  medicalExamValidDate?: true
   medicalExamValidUntil?: true
   emailConsent?: true
   role?: true
@@ -250,7 +235,6 @@ export type UserCountAggregateInputType = {
   password?: true
   image?: true
   fiscalCode?: true
-  dateOfBirth?: true
   birthDate?: true
   placeOfBirth?: true
   streetAddress?: true
@@ -263,13 +247,11 @@ export type UserCountAggregateInputType = {
   size?: true
   sport?: true
   vdsNumber?: true
-  vdsReleaseDate?: true
   vdsReleasedOn?: true
   fivlNumber?: true
   xcontestId?: true
   ognCallsign?: true
   ognHex?: true
-  medicalExamValidDate?: true
   medicalExamValidUntil?: true
   emailConsent?: true
   role?: true
@@ -376,7 +358,6 @@ export type UserGroupByOutputType = {
   password: string | null
   image: string | null
   fiscalCode: string | null
-  dateOfBirth: string | null
   birthDate: Date | null
   placeOfBirth: string | null
   streetAddress: string | null
@@ -389,13 +370,11 @@ export type UserGroupByOutputType = {
   size: string | null
   sport: string | null
   vdsNumber: string | null
-  vdsReleaseDate: string | null
   vdsReleasedOn: Date | null
   fivlNumber: string | null
   xcontestId: string | null
   ognCallsign: string | null
   ognHex: string | null
-  medicalExamValidDate: string | null
   medicalExamValidUntil: Date | null
   emailConsent: boolean
   role: $Enums.UserRole
@@ -438,7 +417,6 @@ export type UserWhereInput = {
   password?: Prisma.StringNullableFilter<"User"> | string | null
   image?: Prisma.StringNullableFilter<"User"> | string | null
   fiscalCode?: Prisma.StringNullableFilter<"User"> | string | null
-  dateOfBirth?: Prisma.StringNullableFilter<"User"> | string | null
   birthDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   placeOfBirth?: Prisma.StringNullableFilter<"User"> | string | null
   streetAddress?: Prisma.StringNullableFilter<"User"> | string | null
@@ -451,13 +429,11 @@ export type UserWhereInput = {
   size?: Prisma.StringNullableFilter<"User"> | string | null
   sport?: Prisma.StringNullableFilter<"User"> | string | null
   vdsNumber?: Prisma.StringNullableFilter<"User"> | string | null
-  vdsReleaseDate?: Prisma.StringNullableFilter<"User"> | string | null
   vdsReleasedOn?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   fivlNumber?: Prisma.StringNullableFilter<"User"> | string | null
   xcontestId?: Prisma.StringNullableFilter<"User"> | string | null
   ognCallsign?: Prisma.StringNullableFilter<"User"> | string | null
   ognHex?: Prisma.StringNullableFilter<"User"> | string | null
-  medicalExamValidDate?: Prisma.StringNullableFilter<"User"> | string | null
   medicalExamValidUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailConsent?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
@@ -490,7 +466,6 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   fiscalCode?: Prisma.SortOrderInput | Prisma.SortOrder
-  dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   birthDate?: Prisma.SortOrderInput | Prisma.SortOrder
   placeOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   streetAddress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -503,13 +478,11 @@ export type UserOrderByWithRelationInput = {
   size?: Prisma.SortOrderInput | Prisma.SortOrder
   sport?: Prisma.SortOrderInput | Prisma.SortOrder
   vdsNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  vdsReleaseDate?: Prisma.SortOrderInput | Prisma.SortOrder
   vdsReleasedOn?: Prisma.SortOrderInput | Prisma.SortOrder
   fivlNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   xcontestId?: Prisma.SortOrderInput | Prisma.SortOrder
   ognCallsign?: Prisma.SortOrderInput | Prisma.SortOrder
   ognHex?: Prisma.SortOrderInput | Prisma.SortOrder
-  medicalExamValidDate?: Prisma.SortOrderInput | Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -545,7 +518,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringNullableFilter<"User"> | string | null
   image?: Prisma.StringNullableFilter<"User"> | string | null
   fiscalCode?: Prisma.StringNullableFilter<"User"> | string | null
-  dateOfBirth?: Prisma.StringNullableFilter<"User"> | string | null
   birthDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   placeOfBirth?: Prisma.StringNullableFilter<"User"> | string | null
   streetAddress?: Prisma.StringNullableFilter<"User"> | string | null
@@ -558,13 +530,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   size?: Prisma.StringNullableFilter<"User"> | string | null
   sport?: Prisma.StringNullableFilter<"User"> | string | null
   vdsNumber?: Prisma.StringNullableFilter<"User"> | string | null
-  vdsReleaseDate?: Prisma.StringNullableFilter<"User"> | string | null
   vdsReleasedOn?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   fivlNumber?: Prisma.StringNullableFilter<"User"> | string | null
   xcontestId?: Prisma.StringNullableFilter<"User"> | string | null
   ognCallsign?: Prisma.StringNullableFilter<"User"> | string | null
   ognHex?: Prisma.StringNullableFilter<"User"> | string | null
-  medicalExamValidDate?: Prisma.StringNullableFilter<"User"> | string | null
   medicalExamValidUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailConsent?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
@@ -597,7 +567,6 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   fiscalCode?: Prisma.SortOrderInput | Prisma.SortOrder
-  dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   birthDate?: Prisma.SortOrderInput | Prisma.SortOrder
   placeOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   streetAddress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -610,13 +579,11 @@ export type UserOrderByWithAggregationInput = {
   size?: Prisma.SortOrderInput | Prisma.SortOrder
   sport?: Prisma.SortOrderInput | Prisma.SortOrder
   vdsNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  vdsReleaseDate?: Prisma.SortOrderInput | Prisma.SortOrder
   vdsReleasedOn?: Prisma.SortOrderInput | Prisma.SortOrder
   fivlNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   xcontestId?: Prisma.SortOrderInput | Prisma.SortOrder
   ognCallsign?: Prisma.SortOrderInput | Prisma.SortOrder
   ognHex?: Prisma.SortOrderInput | Prisma.SortOrder
-  medicalExamValidDate?: Prisma.SortOrderInput | Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -644,7 +611,6 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   image?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   fiscalCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  dateOfBirth?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   birthDate?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   placeOfBirth?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   streetAddress?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -657,13 +623,11 @@ export type UserScalarWhereWithAggregatesInput = {
   size?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   sport?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   vdsNumber?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  vdsReleaseDate?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   vdsReleasedOn?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   fivlNumber?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   xcontestId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   ognCallsign?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   ognHex?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  medicalExamValidDate?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   medicalExamValidUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   emailConsent?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
@@ -683,7 +647,6 @@ export type UserCreateInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -696,13 +659,11 @@ export type UserCreateInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -735,7 +696,6 @@ export type UserUncheckedCreateInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -748,13 +708,11 @@ export type UserUncheckedCreateInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -786,7 +744,6 @@ export type UserUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -799,13 +756,11 @@ export type UserUpdateInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -838,7 +793,6 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -851,13 +805,11 @@ export type UserUncheckedUpdateInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -890,7 +842,6 @@ export type UserCreateManyInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -903,13 +854,11 @@ export type UserCreateManyInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -928,7 +877,6 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -941,13 +889,11 @@ export type UserUpdateManyMutationInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -967,7 +913,6 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -980,13 +925,11 @@ export type UserUncheckedUpdateManyInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -1006,7 +949,6 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   image?: Prisma.SortOrder
   fiscalCode?: Prisma.SortOrder
-  dateOfBirth?: Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   placeOfBirth?: Prisma.SortOrder
   streetAddress?: Prisma.SortOrder
@@ -1019,13 +961,11 @@ export type UserCountOrderByAggregateInput = {
   size?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   vdsNumber?: Prisma.SortOrder
-  vdsReleaseDate?: Prisma.SortOrder
   vdsReleasedOn?: Prisma.SortOrder
   fivlNumber?: Prisma.SortOrder
   xcontestId?: Prisma.SortOrder
   ognCallsign?: Prisma.SortOrder
   ognHex?: Prisma.SortOrder
-  medicalExamValidDate?: Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -1049,7 +989,6 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   image?: Prisma.SortOrder
   fiscalCode?: Prisma.SortOrder
-  dateOfBirth?: Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   placeOfBirth?: Prisma.SortOrder
   streetAddress?: Prisma.SortOrder
@@ -1062,13 +1001,11 @@ export type UserMaxOrderByAggregateInput = {
   size?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   vdsNumber?: Prisma.SortOrder
-  vdsReleaseDate?: Prisma.SortOrder
   vdsReleasedOn?: Prisma.SortOrder
   fivlNumber?: Prisma.SortOrder
   xcontestId?: Prisma.SortOrder
   ognCallsign?: Prisma.SortOrder
   ognHex?: Prisma.SortOrder
-  medicalExamValidDate?: Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -1088,7 +1025,6 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   image?: Prisma.SortOrder
   fiscalCode?: Prisma.SortOrder
-  dateOfBirth?: Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   placeOfBirth?: Prisma.SortOrder
   streetAddress?: Prisma.SortOrder
@@ -1101,13 +1037,11 @@ export type UserMinOrderByAggregateInput = {
   size?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   vdsNumber?: Prisma.SortOrder
-  vdsReleaseDate?: Prisma.SortOrder
   vdsReleasedOn?: Prisma.SortOrder
   fivlNumber?: Prisma.SortOrder
   xcontestId?: Prisma.SortOrder
   ognCallsign?: Prisma.SortOrder
   ognHex?: Prisma.SortOrder
-  medicalExamValidDate?: Prisma.SortOrder
   medicalExamValidUntil?: Prisma.SortOrder
   emailConsent?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -1365,7 +1299,6 @@ export type UserCreateWithoutSessionsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -1378,13 +1311,11 @@ export type UserCreateWithoutSessionsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -1416,7 +1347,6 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -1429,13 +1359,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -1482,7 +1410,6 @@ export type UserUpdateWithoutSessionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1495,13 +1422,11 @@ export type UserUpdateWithoutSessionsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -1533,7 +1458,6 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1546,13 +1470,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -1584,7 +1506,6 @@ export type UserCreateWithoutAccountsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -1597,13 +1518,11 @@ export type UserCreateWithoutAccountsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -1635,7 +1554,6 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -1648,13 +1566,11 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -1701,7 +1617,6 @@ export type UserUpdateWithoutAccountsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1714,13 +1629,11 @@ export type UserUpdateWithoutAccountsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -1752,7 +1665,6 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1765,13 +1677,11 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -1803,7 +1713,6 @@ export type UserCreateWithoutMembershipsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -1816,13 +1725,11 @@ export type UserCreateWithoutMembershipsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -1854,7 +1761,6 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -1867,13 +1773,11 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -1920,7 +1824,6 @@ export type UserUpdateWithoutMembershipsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1933,13 +1836,11 @@ export type UserUpdateWithoutMembershipsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -1971,7 +1872,6 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1984,13 +1884,11 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2022,7 +1920,6 @@ export type UserCreateWithoutPaymentsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2035,13 +1932,11 @@ export type UserCreateWithoutPaymentsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2073,7 +1968,6 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2086,13 +1980,11 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2129,7 +2021,6 @@ export type UserCreateWithoutPaymentsAddedInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2142,13 +2033,11 @@ export type UserCreateWithoutPaymentsAddedInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2180,7 +2069,6 @@ export type UserUncheckedCreateWithoutPaymentsAddedInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2193,13 +2081,11 @@ export type UserUncheckedCreateWithoutPaymentsAddedInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2246,7 +2132,6 @@ export type UserUpdateWithoutPaymentsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2259,13 +2144,11 @@ export type UserUpdateWithoutPaymentsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2297,7 +2180,6 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2310,13 +2192,11 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2358,7 +2238,6 @@ export type UserUpdateWithoutPaymentsAddedInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2371,13 +2250,11 @@ export type UserUpdateWithoutPaymentsAddedInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2409,7 +2286,6 @@ export type UserUncheckedUpdateWithoutPaymentsAddedInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2422,13 +2298,11 @@ export type UserUncheckedUpdateWithoutPaymentsAddedInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2460,7 +2334,6 @@ export type UserCreateWithoutEventsCreatedInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2473,13 +2346,11 @@ export type UserCreateWithoutEventsCreatedInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2511,7 +2382,6 @@ export type UserUncheckedCreateWithoutEventsCreatedInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2524,13 +2394,11 @@ export type UserUncheckedCreateWithoutEventsCreatedInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2577,7 +2445,6 @@ export type UserUpdateWithoutEventsCreatedInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2590,13 +2457,11 @@ export type UserUpdateWithoutEventsCreatedInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2628,7 +2493,6 @@ export type UserUncheckedUpdateWithoutEventsCreatedInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2641,13 +2505,11 @@ export type UserUncheckedUpdateWithoutEventsCreatedInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2679,7 +2541,6 @@ export type UserCreateWithoutNewsCreatedInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2692,13 +2553,11 @@ export type UserCreateWithoutNewsCreatedInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2730,7 +2589,6 @@ export type UserUncheckedCreateWithoutNewsCreatedInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2743,13 +2601,11 @@ export type UserUncheckedCreateWithoutNewsCreatedInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2796,7 +2652,6 @@ export type UserUpdateWithoutNewsCreatedInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2809,13 +2664,11 @@ export type UserUpdateWithoutNewsCreatedInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2847,7 +2700,6 @@ export type UserUncheckedUpdateWithoutNewsCreatedInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2860,13 +2712,11 @@ export type UserUncheckedUpdateWithoutNewsCreatedInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -2898,7 +2748,6 @@ export type UserCreateWithoutRegistrationsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2911,13 +2760,11 @@ export type UserCreateWithoutRegistrationsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -2949,7 +2796,6 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -2962,13 +2808,11 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3015,7 +2859,6 @@ export type UserUpdateWithoutRegistrationsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3028,13 +2871,11 @@ export type UserUpdateWithoutRegistrationsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3066,7 +2907,6 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3079,13 +2919,11 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3117,7 +2955,6 @@ export type UserCreateWithoutCouponsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3130,13 +2967,11 @@ export type UserCreateWithoutCouponsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3168,7 +3003,6 @@ export type UserUncheckedCreateWithoutCouponsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3181,13 +3015,11 @@ export type UserUncheckedCreateWithoutCouponsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3234,7 +3066,6 @@ export type UserUpdateWithoutCouponsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3247,13 +3078,11 @@ export type UserUpdateWithoutCouponsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3285,7 +3114,6 @@ export type UserUncheckedUpdateWithoutCouponsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3298,13 +3126,11 @@ export type UserUncheckedUpdateWithoutCouponsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3336,7 +3162,6 @@ export type UserCreateWithoutXcEnrollmentsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3349,13 +3174,11 @@ export type UserCreateWithoutXcEnrollmentsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3387,7 +3210,6 @@ export type UserUncheckedCreateWithoutXcEnrollmentsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3400,13 +3222,11 @@ export type UserUncheckedCreateWithoutXcEnrollmentsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3453,7 +3273,6 @@ export type UserUpdateWithoutXcEnrollmentsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3466,13 +3285,11 @@ export type UserUpdateWithoutXcEnrollmentsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3504,7 +3321,6 @@ export type UserUncheckedUpdateWithoutXcEnrollmentsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3517,13 +3333,11 @@ export type UserUncheckedUpdateWithoutXcEnrollmentsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3555,7 +3369,6 @@ export type UserCreateWithoutXcSubmissionsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3568,13 +3381,11 @@ export type UserCreateWithoutXcSubmissionsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3606,7 +3417,6 @@ export type UserUncheckedCreateWithoutXcSubmissionsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3619,13 +3429,11 @@ export type UserUncheckedCreateWithoutXcSubmissionsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3662,7 +3470,6 @@ export type UserCreateWithoutXcReviewedSubmissionsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3675,13 +3482,11 @@ export type UserCreateWithoutXcReviewedSubmissionsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3713,7 +3518,6 @@ export type UserUncheckedCreateWithoutXcReviewedSubmissionsInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -3726,13 +3530,11 @@ export type UserUncheckedCreateWithoutXcReviewedSubmissionsInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -3779,7 +3581,6 @@ export type UserUpdateWithoutXcSubmissionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3792,13 +3593,11 @@ export type UserUpdateWithoutXcSubmissionsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3830,7 +3629,6 @@ export type UserUncheckedUpdateWithoutXcSubmissionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3843,13 +3641,11 @@ export type UserUncheckedUpdateWithoutXcSubmissionsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3891,7 +3687,6 @@ export type UserUpdateWithoutXcReviewedSubmissionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3904,13 +3699,11 @@ export type UserUpdateWithoutXcReviewedSubmissionsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3942,7 +3735,6 @@ export type UserUncheckedUpdateWithoutXcReviewedSubmissionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3955,13 +3747,11 @@ export type UserUncheckedUpdateWithoutXcReviewedSubmissionsInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -3993,7 +3783,6 @@ export type UserCreateWithoutXcProgressesInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -4006,13 +3795,11 @@ export type UserCreateWithoutXcProgressesInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -4044,7 +3831,6 @@ export type UserUncheckedCreateWithoutXcProgressesInput = {
   password?: string | null
   image?: string | null
   fiscalCode?: string | null
-  dateOfBirth?: string | null
   birthDate?: Date | string | null
   placeOfBirth?: string | null
   streetAddress?: string | null
@@ -4057,13 +3843,11 @@ export type UserUncheckedCreateWithoutXcProgressesInput = {
   size?: string | null
   sport?: string | null
   vdsNumber?: string | null
-  vdsReleaseDate?: string | null
   vdsReleasedOn?: Date | string | null
   fivlNumber?: string | null
   xcontestId?: string | null
   ognCallsign?: string | null
   ognHex?: string | null
-  medicalExamValidDate?: string | null
   medicalExamValidUntil?: Date | string | null
   emailConsent?: boolean
   role?: $Enums.UserRole
@@ -4110,7 +3894,6 @@ export type UserUpdateWithoutXcProgressesInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4123,13 +3906,11 @@ export type UserUpdateWithoutXcProgressesInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -4161,7 +3942,6 @@ export type UserUncheckedUpdateWithoutXcProgressesInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4174,13 +3954,11 @@ export type UserUncheckedUpdateWithoutXcProgressesInput = {
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  vdsReleaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  medicalExamValidDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -4351,7 +4129,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   image?: boolean
   fiscalCode?: boolean
-  dateOfBirth?: boolean
   birthDate?: boolean
   placeOfBirth?: boolean
   streetAddress?: boolean
@@ -4364,13 +4141,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   size?: boolean
   sport?: boolean
   vdsNumber?: boolean
-  vdsReleaseDate?: boolean
   vdsReleasedOn?: boolean
   fivlNumber?: boolean
   xcontestId?: boolean
   ognCallsign?: boolean
   ognHex?: boolean
-  medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
   role?: boolean
@@ -4404,7 +4179,6 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   image?: boolean
   fiscalCode?: boolean
-  dateOfBirth?: boolean
   birthDate?: boolean
   placeOfBirth?: boolean
   streetAddress?: boolean
@@ -4417,13 +4191,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   size?: boolean
   sport?: boolean
   vdsNumber?: boolean
-  vdsReleaseDate?: boolean
   vdsReleasedOn?: boolean
   fivlNumber?: boolean
   xcontestId?: boolean
   ognCallsign?: boolean
   ognHex?: boolean
-  medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
   role?: boolean
@@ -4443,7 +4215,6 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   image?: boolean
   fiscalCode?: boolean
-  dateOfBirth?: boolean
   birthDate?: boolean
   placeOfBirth?: boolean
   streetAddress?: boolean
@@ -4456,13 +4227,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   size?: boolean
   sport?: boolean
   vdsNumber?: boolean
-  vdsReleaseDate?: boolean
   vdsReleasedOn?: boolean
   fivlNumber?: boolean
   xcontestId?: boolean
   ognCallsign?: boolean
   ognHex?: boolean
-  medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
   role?: boolean
@@ -4482,7 +4251,6 @@ export type UserSelectScalar = {
   password?: boolean
   image?: boolean
   fiscalCode?: boolean
-  dateOfBirth?: boolean
   birthDate?: boolean
   placeOfBirth?: boolean
   streetAddress?: boolean
@@ -4495,13 +4263,11 @@ export type UserSelectScalar = {
   size?: boolean
   sport?: boolean
   vdsNumber?: boolean
-  vdsReleaseDate?: boolean
   vdsReleasedOn?: boolean
   fivlNumber?: boolean
   xcontestId?: boolean
   ognCallsign?: boolean
   ognHex?: boolean
-  medicalExamValidDate?: boolean
   medicalExamValidUntil?: boolean
   emailConsent?: boolean
   role?: boolean
@@ -4510,7 +4276,7 @@ export type UserSelectScalar = {
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "email" | "emailVerified" | "name" | "firstName" | "lastName" | "password" | "image" | "fiscalCode" | "dateOfBirth" | "birthDate" | "placeOfBirth" | "streetAddress" | "city" | "zipCode" | "province" | "state" | "phone" | "gender" | "size" | "sport" | "vdsNumber" | "vdsReleaseDate" | "vdsReleasedOn" | "fivlNumber" | "xcontestId" | "ognCallsign" | "ognHex" | "medicalExamValidDate" | "medicalExamValidUntil" | "emailConsent" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "email" | "emailVerified" | "name" | "firstName" | "lastName" | "password" | "image" | "fiscalCode" | "birthDate" | "placeOfBirth" | "streetAddress" | "city" | "zipCode" | "province" | "state" | "phone" | "gender" | "size" | "sport" | "vdsNumber" | "vdsReleasedOn" | "fivlNumber" | "xcontestId" | "ognCallsign" | "ognHex" | "medicalExamValidUntil" | "emailConsent" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -4558,9 +4324,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string | null
     image: string | null
     fiscalCode: string | null
-    dateOfBirth: string | null
     /**
-     * Replaces `dateOfBirth` (#189): a real date, null when the string is not one.
+     * Entered as dd/mm/yyyy (lib/italian-date.ts); null when unknown.
      */
     birthDate: Date | null
     placeOfBirth: string | null
@@ -4574,19 +4339,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     size: string | null
     sport: string | null
     vdsNumber: string | null
-    vdsReleaseDate: string | null
-    /**
-     * Replaces `vdsReleaseDate` (#189).
-     */
     vdsReleasedOn: Date | null
     fivlNumber: string | null
     xcontestId: string | null
     ognCallsign: string | null
     ognHex: string | null
-    medicalExamValidDate: string | null
-    /**
-     * Replaces `medicalExamValidDate` (#189).
-     */
     medicalExamValidUntil: Date | null
     emailConsent: boolean
     role: $Enums.UserRole
@@ -5039,7 +4796,6 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly image: Prisma.FieldRef<"User", 'String'>
   readonly fiscalCode: Prisma.FieldRef<"User", 'String'>
-  readonly dateOfBirth: Prisma.FieldRef<"User", 'String'>
   readonly birthDate: Prisma.FieldRef<"User", 'DateTime'>
   readonly placeOfBirth: Prisma.FieldRef<"User", 'String'>
   readonly streetAddress: Prisma.FieldRef<"User", 'String'>
@@ -5052,13 +4808,11 @@ export interface UserFieldRefs {
   readonly size: Prisma.FieldRef<"User", 'String'>
   readonly sport: Prisma.FieldRef<"User", 'String'>
   readonly vdsNumber: Prisma.FieldRef<"User", 'String'>
-  readonly vdsReleaseDate: Prisma.FieldRef<"User", 'String'>
   readonly vdsReleasedOn: Prisma.FieldRef<"User", 'DateTime'>
   readonly fivlNumber: Prisma.FieldRef<"User", 'String'>
   readonly xcontestId: Prisma.FieldRef<"User", 'String'>
   readonly ognCallsign: Prisma.FieldRef<"User", 'String'>
   readonly ognHex: Prisma.FieldRef<"User", 'String'>
-  readonly medicalExamValidDate: Prisma.FieldRef<"User", 'String'>
   readonly medicalExamValidUntil: Prisma.FieldRef<"User", 'DateTime'>
   readonly emailConsent: Prisma.FieldRef<"User", 'Boolean'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
