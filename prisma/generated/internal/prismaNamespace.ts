@@ -1817,6 +1817,7 @@ export const UserScalarFieldEnum = {
   image: 'image',
   fiscalCode: 'fiscalCode',
   dateOfBirth: 'dateOfBirth',
+  birthDate: 'birthDate',
   placeOfBirth: 'placeOfBirth',
   streetAddress: 'streetAddress',
   city: 'city',
@@ -1829,11 +1830,13 @@ export const UserScalarFieldEnum = {
   sport: 'sport',
   vdsNumber: 'vdsNumber',
   vdsReleaseDate: 'vdsReleaseDate',
+  vdsReleasedOn: 'vdsReleasedOn',
   fivlNumber: 'fivlNumber',
   xcontestId: 'xcontestId',
   ognCallsign: 'ognCallsign',
   ognHex: 'ognHex',
   medicalExamValidDate: 'medicalExamValidDate',
+  medicalExamValidUntil: 'medicalExamValidUntil',
   emailConsent: 'emailConsent',
   isAdmin: 'isAdmin',
   role: 'role',
@@ -2237,20 +2240,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'UserRole'
- */
-export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
-    
-
-
-/**
- * Reference to a field of type 'UserRole[]'
- */
-export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
-    
-
-
-/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -2261,6 +2250,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'UserRole'
+ */
+export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
+    
+
+
+/**
+ * Reference to a field of type 'UserRole[]'
+ */
+export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
     
 
 

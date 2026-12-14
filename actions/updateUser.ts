@@ -1,6 +1,7 @@
 "use server";
 
 import type { z } from "zod";
+import { parseProfileDate } from "@/lib/italian-date";
 import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
@@ -21,7 +22,7 @@ export default async function updateUser(id: string, payload: FormData) {
 		const data = UserFormSchema.parse(payload);
 		const user = await prisma.user.update({
 			where: { id },
-			data,
+			data: { ...data, ...profileDates(data) },
 		});
 		logger.info(
 			{
@@ -45,4 +46,26 @@ export default async function updateUser(id: string, payload: FormData) {
 			message: err instanceof Error ? err.message : "Unknown error",
 		};
 	}
+}
+
+/**
+ * The date columns (#189), written next to the `dd/mm/yyyy` strings until the
+ * contract step drops those. Only the dates whose string is in the update:
+ * a field left out of the form is left alone.
+ */
+function profileDates(data: FormData) {
+	return {
+		...("dateOfBirth" in data && {
+			birthDate: parseProfileDate("birthDate", data.dateOfBirth),
+		}),
+		...("vdsReleaseDate" in data && {
+			vdsReleasedOn: parseProfileDate("vdsReleasedOn", data.vdsReleaseDate),
+		}),
+		...("medicalExamValidDate" in data && {
+			medicalExamValidUntil: parseProfileDate(
+				"medicalExamValidUntil",
+				data.medicalExamValidDate,
+			),
+		}),
+	};
 }
