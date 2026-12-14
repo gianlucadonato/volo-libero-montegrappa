@@ -24,6 +24,15 @@
 			"depNameTemplate": "node",
 			"datasourceTemplate": "node-version",
 			"versioningTemplate": "node"
+		},
+		{
+			"description": "Packages that gen:api-client runs through pnpm dlx, pinned in its package.json script",
+			"customType": "regex",
+			"managerFilePatterns": ["/(^|/)package\\.json$/"],
+			"matchStrings": [
+				"--package (?<depName>openapi-typescript|typescript)@(?<currentValue>[^\\s\"]+)"
+			],
+			"datasourceTemplate": "npm"
 		}
 	],
 	"packageRules": [
@@ -70,6 +79,12 @@
 			"prBodyNotes": [
 				"The Prisma client is committed under `prisma/generated`: run `pnpm db:generate` against a local database and commit the result before merging."
 			]
+		},
+		{
+			"description": "openapi-typescript builds its output with the TypeScript compiler API (ts.factory), which TypeScript 7, the native port, does not ship: gen:api-client runs it with its own TypeScript 5 through pnpm dlx. Lift once an openapi-typescript release supports TypeScript 7",
+			"matchManagers": ["custom.regex"],
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<6"
 		},
 		{
 			"groupName": "Next.js",

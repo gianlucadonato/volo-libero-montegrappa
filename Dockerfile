@@ -25,9 +25,7 @@ RUN apt-get update \
 
 # pnpm-workspace.yaml is required: it carries the allowBuilds decisions, and
 # pnpm 10+ fails the install while any dependency build script is undecided.
-# .pnpmfile.cjs rewrites a manifest at install time; the lockfile records
-# its checksum, so a frozen install needs it.
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .pnpmfile.cjs ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # The pnpm version comes from the "packageManager" field in package.json, so it
 # is pinned in one place and cannot drift from what developers run locally.
