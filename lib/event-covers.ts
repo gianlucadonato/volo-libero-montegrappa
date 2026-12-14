@@ -5,11 +5,9 @@ import { uploadPublicImage } from "@/lib/public-images";
  * Event covers live in the public assets bucket under their own prefix, so the
  * URL stored on the event can be handed as-is to next/image and to Telegram.
  *
- * Server-side only (sharp, S3 SDK), but not marked "server-only": the cover
- * migration script imports it from plain Node.
+ * Server-side only (sharp, S3 SDK).
  */
 export {
-	decodeImageDataUrl,
 	processPublicImage as processEventCover,
 	publicImageMaxWidth as eventCoverMaxWidth,
 } from "@/lib/public-images";

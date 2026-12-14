@@ -11,7 +11,6 @@ vi.mock("@/lib/s3", () => ({
 
 import { EVENT_COVERS_BASE_URL } from "@/config/constants";
 import {
-	decodeImageDataUrl,
 	eventCoverMaxWidth,
 	processEventCover,
 	uploadEventCover,
@@ -36,21 +35,6 @@ function png(width: number, height: number) {
 
 beforeEach(() => {
 	vi.clearAllMocks();
-});
-
-describe("decodeImageDataUrl", () => {
-	it("decodes a base64 image data URL", async () => {
-		const bytes = await png(4, 4);
-		const decoded = decodeImageDataUrl(
-			`data:image/png;base64,${bytes.toString("base64")}`,
-		);
-		expect(decoded?.equals(bytes)).toBe(true);
-	});
-
-	it("rejects anything that isn't an image data URL", () => {
-		expect(decodeImageDataUrl("https://example.com/a.jpg")).toBeNull();
-		expect(decodeImageDataUrl("data:text/plain;base64,aGk=")).toBeNull();
-	});
 });
 
 describe("processEventCover", () => {
@@ -96,20 +80,18 @@ describe("EventSchema.imageUrl", () => {
 		isMemberOnly: false,
 	};
 
-	it("accepts bucket covers and legacy data URLs", () => {
-		for (const imageUrl of [
-			`${EVENT_COVERS_BASE_URL}abc.jpg`,
-			"data:image/png;base64,AAAA",
-			undefined,
-		]) {
+	it("accepts bucket covers, or no cover", () => {
+		for (const imageUrl of [`${EVENT_COVERS_BASE_URL}abc.jpg`, undefined]) {
 			expect(EventSchema.safeParse({ ...base, imageUrl }).success).toBe(true);
 		}
 	});
 
-	it("rejects arbitrary URLs", () => {
-		expect(
-			EventSchema.safeParse({ ...base, imageUrl: "https://evil.example/a.jpg" })
-				.success,
-		).toBe(false);
+	it("rejects arbitrary URLs, and the legacy inline data URLs", () => {
+		for (const imageUrl of [
+			"https://evil.example/a.jpg",
+			"data:image/png;base64,AAAA",
+		]) {
+			expect(EventSchema.safeParse({ ...base, imageUrl }).success).toBe(false);
+		}
 	});
 });

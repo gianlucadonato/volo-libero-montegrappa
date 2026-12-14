@@ -51,7 +51,7 @@ function todayPlusYears(years: number) {
 /**
  * The plausible range of each profile date. A date outside it is a typo
  * (year 0000, 2500) and is stored as null. Kept in step with the SQL in the
- * `user_dates_expand` migration and `scripts/backfillUserDates.ts`.
+ * `user_dates_expand` migration.
  */
 export const PROFILE_DATE_RANGES = {
 	birthDate: {

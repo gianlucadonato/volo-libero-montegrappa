@@ -22,13 +22,6 @@ export const publicImageContentType = "image/jpeg";
 // The key is unique per upload, so the bytes behind a URL never change.
 const CACHE_CONTROL = "public, max-age=31536000, immutable";
 
-/** Decodes a `data:image/...;base64,` URL, as stored by the legacy form. */
-export function decodeImageDataUrl(dataUrl: string): Buffer | null {
-	const match = dataUrl.match(/^data:image\/[a-z0-9.+-]+;base64,(.+)$/i);
-	if (!match) return null;
-	return Buffer.from(match[1], "base64");
-}
-
 export async function processPublicImage(input: Uint8Array): Promise<Buffer> {
 	return (
 		sharp(input)
