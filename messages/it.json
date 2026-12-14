@@ -43,7 +43,14 @@
 		},
 		"dateOfBirth": {
 			"too_small": "Data non valida",
-			"invalid_date": "Data non valida"
+			"invalid_date": "Data non valida",
+			"custom": "Data non valida"
+		},
+		"vdsReleaseDate": {
+			"custom": "Data non valida"
+		},
+		"medicalExamValidDate": {
+			"custom": "Data non valida"
 		}
 	},
 	"NotFoundPage": {

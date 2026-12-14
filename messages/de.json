@@ -43,7 +43,14 @@
 		},
 		"dateOfBirth": {
 			"too_small": "Ungültiges Datum",
-			"invalid_date": "Ungültiges Datum"
+			"invalid_date": "Ungültiges Datum",
+			"custom": "Ungültiges Datum"
+		},
+		"vdsReleaseDate": {
+			"custom": "Ungültiges Datum"
+		},
+		"medicalExamValidDate": {
+			"custom": "Ungültiges Datum"
 		}
 	},
 	"NotFoundPage": {

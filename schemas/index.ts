@@ -3,6 +3,7 @@ import {
 	EVENT_COVERS_BASE_URL,
 	NEWS_IMAGES_BASE_URL,
 } from "@/config/constants";
+import { parseItalianDate } from "@/lib/italian-date";
 
 export const LoginSchema = z.object({
 	email: z
@@ -67,6 +68,15 @@ export const ChangePasswordSchema = z.object({
 	}),
 });
 
+/** Empty, or a real dd/mm/yyyy date (see lib/italian-date.ts). */
+const optionalItalianDate = z
+	.string()
+	.trim()
+	.optional()
+	.refine((value) => !value || parseItalianDate(value) !== null, {
+		message: "Invalid date",
+	});
+
 export const UserFormSchema = z.object({
 	firstName: z.string().trim().min(2, {
 		message: "First name is required",
@@ -74,9 +84,13 @@ export const UserFormSchema = z.object({
 	lastName: z.string().trim().min(2, {
 		message: "Last name is required",
 	}),
-	dateOfBirth: z.string().trim().min(1, {
-		message: "Date of birth is required",
-	}),
+	dateOfBirth: z
+		.string()
+		.trim()
+		.min(1, { message: "Date of birth is required" })
+		.refine((value) => parseItalianDate(value) !== null, {
+			message: "Invalid date",
+		}),
 	placeOfBirth: z.string().trim().min(1, {
 		message: "Place of birth is required",
 	}),
@@ -107,8 +121,8 @@ export const UserFormSchema = z.object({
 	}),
 	sport: z.string().optional(),
 	vdsNumber: z.string().optional(),
-	vdsReleaseDate: z.string().optional(),
-	medicalExamValidDate: z.string().optional(),
+	vdsReleaseDate: optionalItalianDate,
+	medicalExamValidDate: optionalItalianDate,
 	fivlNumber: z.string().optional(),
 	xcontestId: z.string().optional(),
 	ognCallsign: z.string().optional(),
