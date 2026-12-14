@@ -35,11 +35,17 @@ export default function UsersDataTableColumns({
 	setOpen,
 	setDialogUser,
 	yearOnSale,
+	onDelete,
+	onRestore,
 }: {
 	setOpen: (open: boolean) => void;
 	setDialogUser: (user: UserWithMemberships) => void;
 	/** The membership year on sale, which a recorded payment is for. */
 	yearOnSale: number;
+	/** Asks to delete the user (the table confirms first). */
+	onDelete: (user: UserWithMemberships) => void;
+	/** Restores a soft-deleted user. */
+	onRestore: (user: UserWithMemberships) => void;
 }) {
 	const t = useTranslations("UsersDataTable");
 
@@ -98,11 +104,26 @@ export default function UsersDataTableColumns({
 			accessorFn: (row) => `${row.firstName} ${row.lastName}`,
 			cell: ({ row }) => {
 				return (
-					<Link href={`/admin/users/${row.original.id}`}>
+					<Link
+						href={`/admin/users/${row.original.id}`}
+						className="flex items-center gap-2"
+					>
 						<div className="capitalize">{row.getValue("fullName")}</div>
+						{row.original.deletedAt && (
+							<Badge variant="destructive">{t("deleted.badge")}</Badge>
+						)}
 					</Link>
 				);
 			},
+		},
+		{
+			// Never shown: the "show deleted" switch filters on it. Deleted users
+			// are hidden by default.
+			id: "deleted",
+			accessorFn: (row) => (row.deletedAt ? "deleted" : "active"),
+			filterFn: "equalsString",
+			enableHiding: false,
+			enableSorting: false,
 		},
 		{
 			accessorKey: "email",
@@ -210,6 +231,28 @@ export default function UsersDataTableColumns({
 			enableHiding: false,
 			cell: ({ row }) => {
 				const user = row.original;
+				if (user.deletedAt) {
+					return (
+						<DropdownMenu>
+							<DropdownMenuTrigger asChild>
+								<Button variant="ghost" className="size-8 p-0">
+									<span className="sr-only">{t("open_menu")}</span>
+									<MoreHorizontal />
+								</Button>
+							</DropdownMenuTrigger>
+							<DropdownMenuContent align="end">
+								<DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
+								<DropdownMenuItem onClick={() => onRestore(user)}>
+									{t("deleted.restore")}
+								</DropdownMenuItem>
+								<DropdownMenuSeparator />
+								<Link href={`/admin/users/${user.id}`}>
+									<DropdownMenuItem>{t("details")}</DropdownMenuItem>
+								</Link>
+							</DropdownMenuContent>
+						</DropdownMenu>
+					);
+				}
 				return (
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -236,6 +279,13 @@ export default function UsersDataTableColumns({
 							<Link href={`/admin/users/${user.id}`}>
 								<DropdownMenuItem>{t("details")}</DropdownMenuItem>
 							</Link>
+							<DropdownMenuSeparator />
+							<DropdownMenuItem
+								variant="destructive"
+								onClick={() => onDelete(user)}
+							>
+								{t("deleted.delete")}
+							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
 				);

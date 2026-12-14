@@ -17,7 +17,9 @@ import {
 	User as UserIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { toast } from "sonner";
+import { deleteUser, restoreUser } from "@/actions/userDeletion";
 import { Button } from "@/components/extendui/button";
 import { Input } from "@/components/extendui/input";
 import SelectTrigger, {
@@ -31,6 +33,7 @@ import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
+	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
@@ -42,7 +45,9 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Switch } from "@/components/ui/switch";
 import {
 	Table,
 	TableBody,
@@ -72,9 +77,15 @@ export default function UsersDataTable({
 	// No status filter by default: accounts from before email verification was
 	// required are all unverified until their owners log in again, members
 	// included, so hiding them would empty the table and the Excel export.
-	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+	// Soft-deleted users are hidden until "show deleted" is switched on.
+	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([
+		{ id: "deleted", value: "active" },
+	]);
 	const [columnVisibility, setColumnVisibility] =
-		useState<ColumnVisibilityState>(DEFAULT_FIELD_VISIBILITY);
+		useState<ColumnVisibilityState>({
+			...DEFAULT_FIELD_VISIBILITY,
+			deleted: false,
+		});
 	const [rowSelection, setRowSelection] = useState({});
 	const t = useTranslations("UsersDataTable");
 	const [isDownloading, setIsDownloading] = useState(false);
@@ -84,11 +95,47 @@ export default function UsersDataTable({
 		null,
 	);
 
+	const [userToDelete, setUserToDelete] = useState<UserWithMemberships | null>(
+		null,
+	);
+	const [isPending, startTransition] = useTransition();
+
+	const confirmDelete = () => {
+		const user = userToDelete;
+		if (!user) return;
+		startTransition(async () => {
+			const result = await deleteUser(user.id);
+			setUserToDelete(null);
+			if ("error" in result) {
+				toast.error(t(`deleted.error.${result.message}`));
+				return;
+			}
+			toast.success(t(`deleted.${result.status}`));
+		});
+	};
+
+	const restore = (user: UserWithMemberships) => {
+		startTransition(async () => {
+			const result = await restoreUser(user.id);
+			if ("error" in result) {
+				toast.error(t(`deleted.error.${result.message}`));
+				return;
+			}
+			toast.success(t("deleted.restored"));
+		});
+	};
+
 	const columns = UsersDataTableColumns({
 		setOpen,
 		setDialogUser,
 		yearOnSale,
+		onDelete: setUserToDelete,
+		onRestore: restore,
 	});
+
+	const showDeleted = !columnFilters.some(
+		(filter) => filter.id === "deleted" && filter.value === "active",
+	);
 
 	const table = useTable({
 		features: dataTableFeatures,
@@ -170,6 +217,40 @@ export default function UsersDataTable({
 								/>
 							)}
 						</div>
+					</DialogContent>
+				</Dialog>
+
+				<Dialog
+					open={userToDelete !== null}
+					onOpenChange={(open) => !open && !isPending && setUserToDelete(null)}
+				>
+					<DialogContent className="sm:max-w-106.25">
+						<DialogHeader>
+							<DialogTitle>
+								{t("deleted.confirm_title", {
+									name: `${userToDelete?.firstName ?? ""} ${userToDelete?.lastName ?? ""}`.trim(),
+								})}
+							</DialogTitle>
+							<DialogDescription>
+								{t("deleted.confirm_description")}
+							</DialogDescription>
+						</DialogHeader>
+						<DialogFooter>
+							<Button
+								variant="outline"
+								disabled={isPending}
+								onClick={() => setUserToDelete(null)}
+							>
+								{t("deleted.cancel")}
+							</Button>
+							<Button
+								variant="destructive"
+								loading={isPending}
+								onClick={confirmDelete}
+							>
+								{t("deleted.delete")}
+							</Button>
+						</DialogFooter>
 					</DialogContent>
 				</Dialog>
 
@@ -272,7 +353,21 @@ export default function UsersDataTable({
 							</SelectContent>
 						</Select>
 					</div>
-					<div className="col-span-1 flex flex-col justify-end gap-2 sm:flex-row md:col-span-2">
+					<div className="col-span-1 flex flex-col items-stretch justify-end gap-2 sm:flex-row sm:items-center md:col-span-2">
+						<div className="flex items-center gap-2 sm:mr-auto">
+							<Switch
+								id="show-deleted"
+								checked={showDeleted}
+								onCheckedChange={(checked) =>
+									table
+										.getColumn("deleted")
+										?.setFilterValue(checked ? undefined : "active")
+								}
+							/>
+							<Label htmlFor="show-deleted" className="whitespace-nowrap">
+								{t("deleted.show")}
+							</Label>
+						</div>
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
 								<Button className="w-full sm:w-auto" variant="outline">

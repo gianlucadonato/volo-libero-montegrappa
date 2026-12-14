@@ -124,6 +124,28 @@ export const auth = betterAuth({
 	user: {
 		additionalFields,
 	},
+	databaseHooks: {
+		session: {
+			create: {
+				// The one place every way in creates a session: password sign-in, the
+				// auto sign-in after email verification, a reset. A deleted user
+				// gets none, whichever path they come through.
+				before: async (session) => {
+					const user = await prisma.user.findUnique({
+						where: { id: session.userId },
+						select: { deletedAt: true },
+					});
+					if (user?.deletedAt) {
+						logger.warn(
+							{ userId: session.userId },
+							"auth: session refused, account is deleted",
+						);
+						return false;
+					}
+				},
+			},
+		},
+	},
 	hooks: {
 		before: createAuthMiddleware(async (context) => {
 			if (context.path === "/sign-in/email") {
