@@ -32,7 +32,6 @@ export default async function getMembershipVerification(
 				orderBy: { year: "desc" },
 				select: {
 					year: true,
-					status: true,
 					validFrom: true,
 					validUntil: true,
 					type: true,

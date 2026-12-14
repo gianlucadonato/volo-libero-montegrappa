@@ -2,14 +2,22 @@ import "server-only";
 
 import { sendPaymentConfirmationEmail } from "@/emails/sendPaymentConfirmationEmail";
 import { logger } from "@/lib/logger";
+import type { PaymentMethod } from "@/lib/payment-method";
 import { prisma } from "@/lib/prisma";
 import { type Payment, Prisma } from "@/prisma/generated/client";
 
 /** The payment that pays for a membership, minus what the grant fills in. */
 export type MembershipPaymentInput = Omit<
 	Prisma.PaymentUncheckedCreateInput,
-	"userId" | "product" | "slug" | "year" | "id" | "createdAt" | "updatedAt"
->;
+	| "userId"
+	| "product"
+	| "slug"
+	| "year"
+	| "id"
+	| "createdAt"
+	| "updatedAt"
+	| "paymentMethod"
+> & { paymentMethod: PaymentMethod };
 
 export type GrantResult =
 	/** New member: payment, membership and coupon written, email sent. */
@@ -101,7 +109,6 @@ export async function grantMembership({
 					description: `Tesseramento VLM ${year}`,
 					...paymentInput,
 					userId,
-					slug: `VLM-${year}`,
 					year,
 				},
 			});
@@ -121,8 +128,6 @@ export async function grantMembership({
 					year,
 					type: "CLUB",
 					paymentId: payment.id,
-					status: "active",
-					description: `Club Volo Libero Montegrappa ${year}`,
 					validFrom: payment.createdAt,
 					// The last valid day, at midnight UTC (see lib/membership-year.ts).
 					validUntil: new Date(Date.UTC(year, 11, 31)),

@@ -140,6 +140,14 @@ enum MembershipType {
   FLYCARD
 }
 
+/// How a payment was made. Created ahead of the contract step of #186, which
+/// turns `payment.payment_method` into it: until then the column is text.
+enum PaymentMethod {
+  card
+  cash
+  bank_transfer
+}
+
 model UserMembership {
   id          Int            @id @default(autoincrement())
   userId      String
@@ -148,14 +156,18 @@ model UserMembership {
   /// The payment that bought it. Null on 2025 Flycard rows, which were paid by
   /// the same payment as the club row next to them.
   paymentId   String?        @unique @map(name: "payment_id")
+  /// Unused (always null): dropped by the contract step of #186.
   code        String?
+  /// Unused, replaced by `type`: dropped by the contract step of #186.
   description String?
+  /// Unused: `disabled` is only on 2025 Flycard rows, which are never shown.
+  /// Dropped by the contract step of #186.
   status      String?
   validFrom   DateTime?      @map(name: "valid_from")
   validUntil  DateTime?      @map(name: "valid_until")
 
   createdAt DateTime @default(now()) @map(name: "created_at")
-  updatedAt DateTime @default(now()) @map(name: "updated_at")
+  updatedAt DateTime @default(now()) @updatedAt @map(name: "updated_at")
 
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   payment Payment? @relation(fields: [paymentId], references: [id])
@@ -169,10 +181,13 @@ model Payment {
   userId                  String
   paymentMethod           String   @map(name: "payment_method")
   amount                  Int
-  slug                    String
+  /// Unused, says nothing `year` doesn't: dropped by the contract step of #186.
+  slug                    String?
   description             String?
   /// The membership year this payment is for (the admin dashboard groups by it).
   year                    Int
+  /// Unused (ids of the dropped `membership` table): dropped by the contract
+  /// step of #186.
   product                 String?
   note                    String?
   stripePaymentMethod     String?  @map(name: "stripe_payment_method")
@@ -182,7 +197,7 @@ model Payment {
   stripeReceiptUrl        String?  @map(name: "stripe_receipt_url")
   createdBy               String?  @map(name: "created_by")
   createdAt               DateTime @default(now()) @map(name: "created_at")
-  updatedAt               DateTime @default(now()) @map(name: "updated_at")
+  updatedAt               DateTime @default(now()) @updatedAt @map(name: "updated_at")
 
   user           User            @relation("user", fields: [userId], references: [id], onDelete: Cascade)
   creator        User?           @relation("creator", fields: [createdBy], references: [id])

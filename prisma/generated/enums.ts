@@ -50,3 +50,12 @@ export const MembershipType = {
 } as const
 
 export type MembershipType = (typeof MembershipType)[keyof typeof MembershipType]
+
+
+export const PaymentMethod = {
+  card: 'card',
+  cash: 'cash',
+  bank_transfer: 'bank_transfer'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
