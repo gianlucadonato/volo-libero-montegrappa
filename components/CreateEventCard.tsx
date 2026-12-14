@@ -8,7 +8,7 @@ import { authClient } from "@/lib/auth-client";
 export default function CreateEventCard() {
 	const t = useTranslations("EventsPage");
 	const { data: session } = authClient.useSession();
-	if (!session || session?.user?.role !== "ADMIN") return null;
+	if (session?.user?.role !== "ADMIN") return null;
 	return (
 		<Link
 			href="/events/new"

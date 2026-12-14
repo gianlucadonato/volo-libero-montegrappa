@@ -20,7 +20,7 @@ export default async function upsertNews({
 	...input
 }: NewsInput & { id?: string; announceOnTelegram?: boolean }) {
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") {
+	if (user?.role !== "ADMIN") {
 		throw new Error("Unauthorized");
 	}
 

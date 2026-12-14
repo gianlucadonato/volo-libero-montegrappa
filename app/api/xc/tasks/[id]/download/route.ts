@@ -12,7 +12,7 @@ export async function GET(
 	try {
 		const task = await getXcTaskById(id);
 
-		if (!task || !task.taskFileUrl) {
+		if (!task?.taskFileUrl) {
 			return NextResponse.json(
 				{ error: "Task not found or no file available" },
 				{ status: 404 },

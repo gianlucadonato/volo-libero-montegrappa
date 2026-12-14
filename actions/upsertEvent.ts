@@ -26,7 +26,7 @@ export default async function upsertEvent({
 	...data
 }: FormData & { id?: string; announceOnTelegram?: boolean }) {
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") {
+	if (user?.role !== "ADMIN") {
 		throw new Error("Unauthorized");
 	}
 
