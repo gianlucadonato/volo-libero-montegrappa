@@ -10,7 +10,7 @@ import { getXcEnrollment } from "@/store/xc";
  * /xc/enroll
  * @description Check if the current user is enrolled in the current XC edition
  * @response XcEnrollmentSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 
@@ -33,7 +33,7 @@ export async function GET() {
  * /xc/enroll
  * @description Enroll the current user in the current XC edition. Requires a verified email and a complete profile.
  * @response XcEnrollmentSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 

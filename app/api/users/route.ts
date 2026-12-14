@@ -21,7 +21,7 @@ const UsersSchema = z.object({
  * /users
  * @description Fetch all the users
  * @response UsersSchema[]
- * @auth
+ * @auth bearer
  * @openapi
  */
 

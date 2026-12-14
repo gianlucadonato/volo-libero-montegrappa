@@ -16,7 +16,7 @@ const ParamsSchema = z.object({
  * @description Fetch all submissions for the current user in a specific category
  * @pathParams ParamsSchema
  * @response XcSubmissionSchema[]
- * @auth
+ * @auth bearer
  * @openapi
  */
 export const GET = async (

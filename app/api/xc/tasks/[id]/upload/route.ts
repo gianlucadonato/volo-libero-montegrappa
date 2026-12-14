@@ -39,7 +39,7 @@ function formatDay(date: Date): string {
  * @body XcUploadTrackBodySchema
  * @contentType multipart/form-data
  * @response XcUploadTrackResponseSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 export async function POST(

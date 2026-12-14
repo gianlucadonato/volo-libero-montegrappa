@@ -15,7 +15,7 @@ import { uploadPublicImage } from "@/lib/public-images";
  * @body NewsImageUploadBodySchema
  * @contentType multipart/form-data
  * @response NewsImageUploadResponseSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 export async function POST(request: Request) {

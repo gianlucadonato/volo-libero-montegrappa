@@ -26,6 +26,7 @@ import {
 	useGetXcSubmissionsByCategory,
 } from "@/hooks/use-query-api";
 import { authClient } from "@/lib/auth-client";
+import type { XcCategoryLevel } from "@/prisma/generated/enums";
 import type { XcSubmissionApi } from "@/types/api-schema";
 
 const categories = [
@@ -48,18 +49,21 @@ export default function CategoryPage() {
 		notFound();
 	}
 
+	// The API's category: the enum value, uppercase (the URL segment is lowercase).
+	const apiCategory = currentLevel.toUpperCase() as XcCategoryLevel;
+
 	const {
 		isLoading: isLoadingEdition,
 		data: edition,
 		error: editionError,
-	} = useGetXcEdition(currentLevel);
+	} = useGetXcEdition(apiCategory);
 	const tasks = edition?.tasks;
 	const { isLoading: isLoadingProgress, data: xcProgress } =
-		useGetProgressByCategory(currentLevel, isLoggedIn);
+		useGetProgressByCategory(apiCategory, isLoggedIn);
 	const { isLoading: isLoadingEnrollment, data: xcEnrollment } =
 		useGetXcEnrollment(isLoggedIn);
 	const { data: submissions } = useGetXcSubmissionsByCategory(
-		currentLevel,
+		apiCategory,
 		isLoggedIn,
 	);
 

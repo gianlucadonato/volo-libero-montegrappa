@@ -15,7 +15,7 @@ import { getXcPublicBucket, xcAssetObjectKey } from "@/lib/xc-assets";
  * /xc/submissions/[id]/validate
  * @description Validate a submission's IGC track against the task's TSK waypoints
  * @pathParams IdParamsSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 export async function POST(

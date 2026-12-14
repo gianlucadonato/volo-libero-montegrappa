@@ -14,7 +14,7 @@ import { uploadEventCover } from "@/lib/event-covers";
  * @body EventCoverUploadBodySchema
  * @contentType multipart/form-data
  * @response EventCoverUploadResponseSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 export async function POST(request: Request) {
