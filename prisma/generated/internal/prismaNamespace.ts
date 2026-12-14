@@ -1838,7 +1838,6 @@ export const UserScalarFieldEnum = {
   medicalExamValidDate: 'medicalExamValidDate',
   medicalExamValidUntil: 'medicalExamValidUntil',
   emailConsent: 'emailConsent',
-  isAdmin: 'isAdmin',
   role: 'role',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',

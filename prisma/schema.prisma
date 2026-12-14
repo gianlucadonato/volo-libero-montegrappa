@@ -7,10 +7,11 @@ datasource db {
   provider = "postgresql"
 }
 
+/// Whether a user is a member is not a role: it comes from their memberships
+/// (`helpers/isSocio.ts`).
 enum UserRole {
   ADMIN
   USER
-  MEMBER
 }
 
 enum EventRegistrationStatus {
@@ -66,7 +67,6 @@ model User {
   /// Replaces `medicalExamValidDate` (#189).
   medicalExamValidUntil DateTime? @map(name: "medical_exam_valid_until") @db.Date
   emailConsent          Boolean   @default(true) @map(name: "email_consent")
-  isAdmin               Boolean   @default(false) @map(name: "is_admin")
   role                  UserRole  @default(USER)
 
   createdAt DateTime  @default(now()) @map(name: "created_at")
