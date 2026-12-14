@@ -1122,6 +1122,10 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     isMemberOnly: boolean
     createdBy: string | null
     createdAt: Date
+    /**
+     * Set by Prisma on every update (no database default needed): the calendar
+     * feed uses it as the entry's last-modified time.
+     */
     updatedAt: Date
   }, ExtArgs["result"]["event"]>
   composites: {}

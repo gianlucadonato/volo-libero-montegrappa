@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { EventForm } from "@/components/forms/event-form";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { FROM_CALENDAR, parseDay } from "@/lib/events-view";
 import { getSessionUser } from "@/lib/session";
 
 export const metadata = constructMetadata({
@@ -9,7 +10,12 @@ export const metadata = constructMetadata({
 	description: "Create a new Event",
 });
 
-export default async function NewEventPage() {
+export default async function NewEventPage({
+	searchParams,
+}: {
+	searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+	const params = await searchParams;
 	const user = await getSessionUser();
 	if (user?.role !== "ADMIN") {
 		return null;
@@ -22,7 +28,10 @@ export default async function NewEventPage() {
 				text={t("header_description")}
 			/>
 			<div className="mt-4 flex flex-col gap-5">
-				<EventForm />
+				<EventForm
+					defaultDate={parseDay(params.date) ?? undefined}
+					returnToCalendar={params.from === FROM_CALENDAR}
+				/>
 			</div>
 		</div>
 	);

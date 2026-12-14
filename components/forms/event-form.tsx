@@ -31,6 +31,8 @@ import {
 	EVENT_COVER_MAX_UPLOAD_MB,
 } from "@/config/constants";
 import { uploadEventCoverApi } from "@/lib/api-client";
+import { toDayString } from "@/lib/event-calendar";
+import { calendarHref } from "@/lib/events-view";
 import type { Event } from "@/prisma/generated/client";
 import { EventSchema } from "@/schemas";
 
@@ -62,15 +64,22 @@ function formatEvent(event: Event): FormData {
 export function EventForm({
 	event,
 	onSubmit,
+	defaultDate,
+	returnToCalendar = false,
 }: {
 	event?: Event;
 	onSubmit?: () => void;
+	/** `yyyy-mm-dd` to prefill a new event with, e.g. the day clicked in the calendar. */
+	defaultDate?: string;
+	/** Go back to the calendar, on the event's month, after saving. */
+	returnToCalendar?: boolean;
 }) {
 	const form = useForm<FormInput, unknown, FormData>({
 		resolver: zodResolver(EventSchema),
 		values: event ? formatEvent(event) : undefined,
 		defaultValues: {
 			isMemberOnly: false,
+			...(defaultDate && { eventDate: defaultDate }),
 		},
 	});
 	const [isLoading, setIsLoading] = React.useState<boolean>(false);
@@ -104,7 +113,12 @@ export function EventForm({
 			toast.success("OK!", {
 				description: t(event ? "edit_success" : "create_success"),
 			});
-			return router.push(`/events/${res.id}`);
+			const month = toDayString(res.eventDate)?.slice(0, 7);
+			return router.push(
+				returnToCalendar && month
+					? calendarHref("month", month)
+					: `/events/${res.id}`,
+			);
 		} catch {
 			return toast.error("Errore", { description: t("event_error") });
 		} finally {

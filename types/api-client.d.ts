@@ -60,6 +60,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/events/calendar.ics": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * /events/calendar.ics
+		 * @description Subscribable iCalendar feed with every club event. Public: calendar apps fetch it without a session.
+		 */
+		get: operations["get-events-calendar.ics"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/events/cover": {
 		parameters: {
 			query?: never;
@@ -74,6 +94,26 @@ export interface paths {
 		 * @description Upload an event cover image to the public bucket and return its URL
 		 */
 		post: operations["post-events-cover"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/events/{id}/ics": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * /events/{id}/ics
+		 * @description Download one event as an iCalendar (.ics) file, to add it to any calendar app. Public, like the event page.
+		 */
+		get: operations["get-events-{id}-ics"];
+		put?: never;
+		post?: never;
 		delete?: never;
 		options?: never;
 		head?: never;
@@ -1067,6 +1107,19 @@ export interface operations {
 			500: components["responses"]["500"];
 		};
 	};
+	"get-events-calendar.ics": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
 	"post-events-cover": {
 		parameters: {
 			query?: never;
@@ -1089,6 +1142,22 @@ export interface operations {
 					"application/json": components["schemas"]["EventCoverUploadResponseSchema"];
 				};
 			};
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
+	"get-events-{id}-ics": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @example 123 */
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
 			400: components["responses"]["400"];
 			500: components["responses"]["500"];
 		};

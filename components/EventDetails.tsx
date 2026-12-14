@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import EventCard from "@/components/EventCard";
+import AddToCalendarMenu from "@/components/events/AddToCalendarMenu";
 import { Button } from "@/components/extendui/button";
 import Spinner from "@/components/Spinner";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -197,6 +198,11 @@ export default function EventDetails({
 													{t("to_time")} {event.endTime}
 												</span>
 											)}
+										</div>
+									)}
+									{!isPastEvent && (
+										<div className="mt-4">
+											<AddToCalendarMenu event={event} />
 										</div>
 									)}
 								</div>

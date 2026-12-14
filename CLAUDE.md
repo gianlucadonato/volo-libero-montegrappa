@@ -77,6 +77,11 @@ Cross-country competition domain spanning `app/api/xc/*`, `actions/xc/*`, `compo
 - Publishing can post the news to the Telegram group's news topic (`announceNews` in `lib/telegram.ts`, `TELEGRAM_NEWS_TOPIC_ID`; events use their own topic). It runs in `after()`, once per news: `upsertNews` claims `announcedAt` atomically, posts only when the news is public now (future-dated news are skipped, not scheduled), and releases the claim if Telegram fails.
 - Static legal pages are separate: Markdoc files in `content/pages/`, read by `lib/pages.ts`.
 
+### Events calendar
+- `/events` shows the card list by default and a calendar (month, year and a year-long agenda list; no week or day views) with `?view=calendar&mode=month|year|agenda&date=yyyy-mm` (`lib/events-view.ts`). The calendar is **FullCalendar v7** installed through its shadcn registry: `components/event-calendar*.tsx` and `components/ui/event-calendar-views.tsx` are vendored copies we own, wrapped by `components/events/EventsCalendarView.tsx` and loaded client-only.
+- `lib/event-calendar.ts` is the single source for calendar entries, `.ics` output and the Google/Outlook links, so they all agree. Event dates are UTC midnight of the day; `startTime`/`endTime` are Italian local time and only used when they parse as `HH:mm` (otherwise all-day). `optionalDate` is either a second day or a backup day and nothing says which, so it is never merged into a multi-day entry: the calendar shows it as a separate dashed entry, exports mention it in the description.
+- Public iCalendar routes: `GET /api/events/{id}/ics` (one event) and `GET /api/events/calendar.ics` (subscribable feed, ETag from the body). UIDs are fixed (`event-<id>@vololiberomontegrappa.it`) so re-imports update instead of duplicating.
+
 ### i18n
 - `next-intl` with locales `it` (default) and `en`. Locale is stored in the **`NEXT_LOCALE` cookie**, not in the URL path (`i18n/locale.ts` + `i18n/request.ts`). UI strings live in `messages/{locale}.json`.
 

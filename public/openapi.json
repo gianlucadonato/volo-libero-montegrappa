@@ -1908,6 +1908,23 @@
 				}
 			}
 		},
+		"/events/calendar.ics": {
+			"get": {
+				"operationId": "get-events-calendar.ics",
+				"summary": "/events/calendar.ics",
+				"description": "Subscribable iCalendar feed with every club event. Public: calendar apps fetch it without a session.",
+				"tags": ["Events"],
+				"parameters": [],
+				"responses": {
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
 		"/events/cover": {
 			"post": {
 				"operationId": "post-events-cover",
@@ -1940,6 +1957,33 @@
 							}
 						}
 					},
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
+		"/events/{id}/ics": {
+			"get": {
+				"operationId": "get-events-{id}-ics",
+				"summary": "/events/{id}/ics",
+				"description": "Download one event as an iCalendar (.ics) file, to add it to any calendar app. Public, like the event page.",
+				"tags": ["Events"],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"example": "123"
+					}
+				],
+				"responses": {
 					"400": {
 						"$ref": "#/components/responses/400"
 					},
