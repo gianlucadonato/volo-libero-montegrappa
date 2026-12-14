@@ -61,13 +61,19 @@ SELECT id, 'medical_exam_valid_date' FROM "users"
 ORDER BY 2, 1`;
 
 async function main() {
-	const { updated, unparsed } = await prisma.$transaction(async (tx) => {
-		await tx.$executeRawUnsafe(PARSE_FUNCTION);
-		const updated = await tx.$executeRawUnsafe(RECOMPUTE);
-		const unparsed =
-			await tx.$queryRawUnsafe<{ id: string; column: string }[]>(UNPARSED);
-		return { updated, unparsed };
-	});
+	// Connect first: through `pnpm prod`'s SSH tunnel, opening the connection
+	// takes longer than the 2 s a transaction waits to start by default (P2028).
+	await prisma.$queryRaw`SELECT 1`;
+	const { updated, unparsed } = await prisma.$transaction(
+		async (tx) => {
+			await tx.$executeRawUnsafe(PARSE_FUNCTION);
+			const updated = await tx.$executeRawUnsafe(RECOMPUTE);
+			const unparsed =
+				await tx.$queryRawUnsafe<{ id: string; column: string }[]>(UNPARSED);
+			return { updated, unparsed };
+		},
+		{ maxWait: 30_000, timeout: 120_000 },
+	);
 
 	console.log(`users updated: ${updated}`);
 	if (unparsed.length > 0) {
