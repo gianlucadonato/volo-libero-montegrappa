@@ -1273,7 +1273,8 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     paymentMethod: string
     amount: number
     /**
-     * Unused, says nothing `year` doesn't: dropped by the contract step of #186.
+     * Says nothing `year` doesn't: dropped by the contract step of #186. Still
+     * written until then, so no version that reads it as required meets a NULL.
      */
     slug: string | null
     description: string | null

@@ -109,6 +109,10 @@ export async function grantMembership({
 					description: `Tesseramento VLM ${year}`,
 					...paymentInput,
 					userId,
+					// Still written until the contract step of #186 drops the column:
+					// the previous version reads it as required, and before this
+					// version's migration it is NOT NULL.
+					slug: `VLM-${year}`,
 					year,
 				},
 			});

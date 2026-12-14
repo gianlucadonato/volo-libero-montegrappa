@@ -105,12 +105,14 @@ describe("grantMembership", () => {
 			data: expect.objectContaining({
 				userId: "u1",
 				year: 2027,
+				// Kept until the contract step of #186, for the previous version.
+				slug: "VLM-2027",
 			}),
 		});
 		// Dead columns (#186) are no longer written.
-		for (const field of ["product", "slug"]) {
-			expect(db.payment.create.mock.calls[0][0].data).not.toHaveProperty(field);
-		}
+		expect(db.payment.create.mock.calls[0][0].data).not.toHaveProperty(
+			"product",
+		);
 		for (const field of ["code", "description", "status"]) {
 			expect(db.userMembership.create.mock.calls[0][0].data).not.toHaveProperty(
 				field,

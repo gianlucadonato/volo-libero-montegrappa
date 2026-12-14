@@ -181,7 +181,8 @@ model Payment {
   userId                  String
   paymentMethod           String   @map(name: "payment_method")
   amount                  Int
-  /// Unused, says nothing `year` doesn't: dropped by the contract step of #186.
+  /// Says nothing `year` doesn't: dropped by the contract step of #186. Still
+  /// written until then, so no version that reads it as required meets a NULL.
   slug                    String?
   description             String?
   /// The membership year this payment is for (the admin dashboard groups by it).
