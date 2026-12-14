@@ -732,6 +732,26 @@
 		"add_event": "Add new event",
 		"no_events": "No events found"
 	},
+	"EventCalendar": {
+		"view_label": "Events view",
+		"view_list": "List",
+		"view_calendar": "Calendar",
+		"optional_date": "Optional date",
+		"members_only": "members only",
+		"past": "past",
+		"add_to_calendar": "Add to calendar",
+		"google_calendar": "Google Calendar",
+		"outlook_calendar": "Outlook.com",
+		"ics_file": "Apple / other (.ics)",
+		"subscribe": "Subscribe to the calendar",
+		"subscribe_description": "Get every club event in your calendar: it updates by itself.",
+		"subscribe_apple": "Apple Calendar / Outlook",
+		"subscribe_google": "Google Calendar",
+		"subscribe_outlook": "Outlook.com",
+		"copy_link": "Copy link",
+		"link_copied": "Link copied",
+		"copy_failed": "Couldn't copy the link"
+	},
 	"NewsPage": {
 		"header_title": "News",
 		"header_description": "Latest news and updates from Volo Libero Montegrappa",
