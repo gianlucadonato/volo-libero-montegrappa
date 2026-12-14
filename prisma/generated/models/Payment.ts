@@ -1177,6 +1177,10 @@ export type PaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Payment"
   objects: {
+    /**
+     * Restrict: accounting records outlive their user, who is soft-deleted
+     * (`deletedAt`) rather than removed (#187).
+     */
     user: Prisma.$UserPayload<ExtArgs>
     creator: Prisma.$UserPayload<ExtArgs> | null
     /**

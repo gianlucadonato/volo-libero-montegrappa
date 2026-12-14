@@ -780,6 +780,10 @@ export type UserMembershipIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $UserMembershipPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserMembership"
   objects: {
+    /**
+     * Restrict: accounting records outlive their user, who is soft-deleted
+     * (`deletedAt`) rather than removed (#187).
+     */
     user: Prisma.$UserPayload<ExtArgs>
     payment: Prisma.$PaymentPayload<ExtArgs> | null
   }
