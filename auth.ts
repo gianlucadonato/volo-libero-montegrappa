@@ -151,8 +151,9 @@ export const auth = betterAuth({
 			if (context.path === "/sign-in/email") {
 				// Check soft-deleted users during sign-in
 				if (context.body?.email) {
+					// Lowercased like better-auth does: emails are stored lowercase.
 					const user = await prisma.user.findUnique({
-						where: { email: context.body.email as string },
+						where: { email: (context.body.email as string).toLowerCase() },
 					});
 					if (user?.deletedAt) {
 						logger.warn(
