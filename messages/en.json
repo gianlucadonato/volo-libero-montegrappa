@@ -420,6 +420,25 @@
 		"members_description": "All members of Club Montegrappa"
 	},
 	"UsersDataTable": {
+		"deleted": {
+			"badge": "Deleted",
+			"delete": "Delete user",
+			"restore": "Restore",
+			"show": "Show deleted",
+			"cancel": "Cancel",
+			"confirm_title": "Delete {name}?",
+			"confirm_description": "If the user has no payments, memberships, registrations or other data, the account is deleted for good. Otherwise it is deactivated: they can no longer sign in, their data is kept and you can restore them.",
+			"deleted": "User deleted for good",
+			"deactivated": "User deactivated: their data is kept, you can restore them",
+			"restored": "User restored",
+			"error": {
+				"forbidden": "You are not allowed to do this",
+				"invalid_user": "Invalid user",
+				"not_found": "User not found",
+				"self": "You cannot delete your own account",
+				"failed": "Something went wrong, try again"
+			}
+		},
 		"select_all": "Select all",
 		"select_row": "Select row",
 		"open_menu": "Open menu",

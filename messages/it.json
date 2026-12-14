@@ -530,6 +530,25 @@
 		"user": "Utente"
 	},
 	"UsersDataTable": {
+		"deleted": {
+			"badge": "Eliminato",
+			"delete": "Elimina utente",
+			"restore": "Ripristina",
+			"show": "Mostra eliminati",
+			"cancel": "Annulla",
+			"confirm_title": "Eliminare {name}?",
+			"confirm_description": "Se l'utente non ha pagamenti, tessere, iscrizioni o altri dati, l'account viene eliminato definitivamente. Altrimenti viene disattivato: non può più accedere, i suoi dati restano e potrai ripristinarlo.",
+			"deleted": "Utente eliminato definitivamente",
+			"deactivated": "Utente disattivato: i suoi dati restano, puoi ripristinarlo",
+			"restored": "Utente ripristinato",
+			"error": {
+				"forbidden": "Non hai i permessi per questa azione",
+				"invalid_user": "Utente non valido",
+				"not_found": "Utente non trovato",
+				"self": "Non puoi eliminare il tuo account",
+				"failed": "Operazione non riuscita, riprova"
+			}
+		},
 		"select_all": "Seleziona tutto",
 		"select_row": "Seleziona riga",
 		"open_menu": "Apri menu",

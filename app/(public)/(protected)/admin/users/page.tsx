@@ -12,7 +12,7 @@ export const metadata = constructMetadata({
 
 export default async function AdminUsersPage() {
 	const t = await getTranslations("AdminUsersPage");
-	const allUsers = await getUsers();
+	const allUsers = await getUsers({ includeDeleted: true });
 	return (
 		<div className="container mt-10">
 			<DashboardHeader

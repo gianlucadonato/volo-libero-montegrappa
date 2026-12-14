@@ -533,6 +533,25 @@
 		"user": "Benutzer"
 	},
 	"UsersDataTable": {
+		"deleted": {
+			"badge": "Gelöscht",
+			"delete": "Benutzer löschen",
+			"restore": "Wiederherstellen",
+			"show": "Gelöschte anzeigen",
+			"cancel": "Abbrechen",
+			"confirm_title": "{name} löschen?",
+			"confirm_description": "Hat der Benutzer keine Zahlungen, Mitgliedschaften, Anmeldungen oder andere Daten, wird das Konto endgültig gelöscht. Andernfalls wird es deaktiviert: Er kann sich nicht mehr anmelden, seine Daten bleiben erhalten und du kannst ihn wiederherstellen.",
+			"deleted": "Benutzer endgültig gelöscht",
+			"deactivated": "Benutzer deaktiviert: Seine Daten bleiben erhalten, du kannst ihn wiederherstellen",
+			"restored": "Benutzer wiederhergestellt",
+			"error": {
+				"forbidden": "Dafür hast du keine Berechtigung",
+				"invalid_user": "Ungültiger Benutzer",
+				"not_found": "Benutzer nicht gefunden",
+				"self": "Du kannst dein eigenes Konto nicht löschen",
+				"failed": "Etwas ist schiefgelaufen, versuche es erneut"
+			}
+		},
 		"select_all": "Alle auswählen",
 		"select_row": "Zeile auswählen",
 		"open_menu": "Menü öffnen",
