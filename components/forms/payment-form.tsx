@@ -26,9 +26,10 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import { PaymentMethodSchema } from "@/lib/payment-method";
 
 const PaymentFormSchema = z.object({
-	paymentMethod: z.string(),
+	paymentMethod: PaymentMethodSchema.exclude(["card"]),
 	description: z.string(),
 	note: z.string().optional(),
 });

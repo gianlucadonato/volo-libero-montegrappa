@@ -53,7 +53,9 @@ export default function MembershipsTable({
 						{filteredMemberships.map((membership) => (
 							<TableRow key={membership.id}>
 								<TableCell>
-									<div className="font-medium">{membership.description}</div>
+									<div className="font-medium">
+										{t("club_membership", { year: membership.year })}
+									</div>
 								</TableCell>
 								<TableCell>
 									<Badge className="text-xs" variant="outline">

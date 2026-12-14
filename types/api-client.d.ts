@@ -815,14 +815,6 @@ export interface components {
 			publishedAt: string;
 			draft: boolean;
 		};
-		PaymentSchema: {
-			userId?: string;
-			paymentMethod: string;
-			description: string;
-			amount: number;
-			slug: string;
-			note?: string;
-		};
 		LiveTrackPointSchema: {
 			/** @description Epoch milliseconds */
 			ts: number;

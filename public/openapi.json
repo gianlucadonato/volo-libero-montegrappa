@@ -1340,30 +1340,6 @@
 				},
 				"required": ["title", "content", "publishedAt", "draft"]
 			},
-			"PaymentSchema": {
-				"type": "object",
-				"properties": {
-					"userId": {
-						"type": "string"
-					},
-					"paymentMethod": {
-						"type": "string"
-					},
-					"description": {
-						"type": "string"
-					},
-					"amount": {
-						"type": "number"
-					},
-					"slug": {
-						"type": "string"
-					},
-					"note": {
-						"type": "string"
-					}
-				},
-				"required": ["paymentMethod", "description", "amount", "slug"]
-			},
 			"LiveTrackPointSchema": {
 				"type": "object",
 				"properties": {

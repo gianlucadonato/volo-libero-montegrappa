@@ -8,24 +8,32 @@ import {
 	MembershipAlreadyHeldError,
 } from "@/lib/membership-grant";
 import { membershipYearOnSale } from "@/lib/membership-sale";
+import { PaymentMethodSchema } from "@/lib/payment-method";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { findMembershipPrice } from "@/lib/stripe";
 
 const PaymentSchema = z.object({
 	userId: z.string(),
-	paymentMethod: z.string(),
+	// Recorded by hand: a card payment only ever comes through Stripe.
+	paymentMethod: PaymentMethodSchema.exclude(["card"]),
 	description: z.string(),
 	note: z.string().optional(),
 });
 type FormData = z.infer<typeof PaymentSchema>;
 
-export default async function addPayment(data: FormData) {
+export default async function addPayment(input: FormData) {
 	const log = logger.child({ action: "addPayment" });
 	const sessionUser = await getSessionUser();
 	if (!sessionUser || sessionUser.role !== "ADMIN") {
 		return undefined;
 	}
+	// A server action is a public endpoint: the form's types are not enforced.
+	const parsed = PaymentSchema.safeParse(input);
+	if (!parsed.success) {
+		return { error: true, message: "invalid_payment" };
+	}
+	const data = parsed.data;
 	try {
 		// Deliberately does not touch `user.role`. Membership is the
 		// `user_membership` row written below, which carries the year; the role

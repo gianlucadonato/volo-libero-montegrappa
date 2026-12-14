@@ -904,8 +904,18 @@ export type $UserMembershipPayload<ExtArgs extends runtime.Types.Extensions.Inte
      * the same payment as the club row next to them.
      */
     paymentId: string | null
+    /**
+     * Unused (always null): dropped by the contract step of #186.
+     */
     code: string | null
+    /**
+     * Unused, replaced by `type`: dropped by the contract step of #186.
+     */
     description: string | null
+    /**
+     * Unused: `disabled` is only on 2025 Flycard rows, which are never shown.
+     * Dropped by the contract step of #186.
+     */
     status: string | null
     validFrom: Date | null
     validUntil: Date | null

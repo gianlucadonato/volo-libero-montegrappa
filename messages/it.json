@@ -350,6 +350,7 @@
 		"sales_closed": "Le iscrizioni sono al momento chiuse."
 	},
 	"MembershipsTable": {
+		"club_membership": "Club Volo Libero Montegrappa {year}",
 		"valid": "Attiva",
 		"expired": "Scaduta",
 		"your_memberships": "Le tue tessere",

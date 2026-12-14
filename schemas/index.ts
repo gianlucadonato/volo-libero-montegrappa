@@ -197,15 +197,6 @@ export const NewsSchema = z.object({
 	draft: z.boolean(),
 });
 
-export const PaymentSchema = z.object({
-	userId: z.string().optional(),
-	paymentMethod: z.string(),
-	description: z.string(),
-	amount: z.number(),
-	slug: z.string(),
-	note: z.string().optional(),
-});
-
 export * from "./api";
 export * from "./live-map";
 export * from "./xc";

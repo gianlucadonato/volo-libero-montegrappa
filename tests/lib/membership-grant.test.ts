@@ -29,11 +29,11 @@ import { Prisma } from "@/prisma/generated/client";
 const sendEmail = vi.mocked(sendPaymentConfirmationEmail);
 
 const card = {
-	paymentMethod: "card",
+	paymentMethod: "card" as const,
 	amount: 4000,
 	stripeCheckoutSessionId: "cs_1",
 };
-const manual = { paymentMethod: "cash", amount: 4000 };
+const manual = { paymentMethod: "cash" as const, amount: 4000 };
 const paidAt = new Date("2026-12-20T10:00:00Z");
 const payment = { id: "p1", userId: "u1", createdAt: paidAt };
 
@@ -105,12 +105,19 @@ describe("grantMembership", () => {
 			data: expect.objectContaining({
 				userId: "u1",
 				year: 2027,
+				// Kept until the contract step of #186, for the previous version.
 				slug: "VLM-2027",
 			}),
 		});
+		// Dead columns (#186) are no longer written.
 		expect(db.payment.create.mock.calls[0][0].data).not.toHaveProperty(
 			"product",
 		);
+		for (const field of ["code", "description", "status"]) {
+			expect(db.userMembership.create.mock.calls[0][0].data).not.toHaveProperty(
+				field,
+			);
+		}
 		// A club membership, linked to its payment, valid from the payment until
 		// 31 December of the year paid for.
 		expect(db.userMembership.create).toHaveBeenCalledWith({
