@@ -816,46 +816,6 @@
 					"registeredAt"
 				]
 			},
-			"UsersSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"firstName": {
-						"type": "string",
-						"nullable": true
-					},
-					"lastName": {
-						"type": "string",
-						"nullable": true
-					},
-					"email": {
-						"type": "string"
-					},
-					"xcontestId": {
-						"type": "string",
-						"nullable": true
-					},
-					"ognCallsign": {
-						"type": "string",
-						"nullable": true
-					},
-					"ognHex": {
-						"type": "string",
-						"nullable": true
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": ["id", "email", "createdAt", "updatedAt"]
-			},
 			"XcCreateSubmissionSchema": {
 				"type": "object",
 				"properties": {
@@ -2046,41 +2006,6 @@
 				}
 			}
 		},
-		"/users": {
-			"get": {
-				"operationId": "get-users",
-				"summary": "/users",
-				"description": "Fetch all the users",
-				"tags": ["Users"],
-				"parameters": [],
-				"security": [
-					{
-						"BearerAuth": []
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Successful response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "array",
-									"items": {
-										"$ref": "#/components/schemas/UsersSchema"
-									}
-								}
-							}
-						}
-					},
-					"400": {
-						"$ref": "#/components/responses/400"
-					},
-					"500": {
-						"$ref": "#/components/responses/500"
-					}
-				}
-			}
-		},
 		"/xc/edition": {
 			"get": {
 				"operationId": "get-xc-edition",
@@ -2661,9 +2586,6 @@
 		},
 		{
 			"name": "News"
-		},
-		{
-			"name": "Users"
 		},
 		{
 			"name": "Xc"

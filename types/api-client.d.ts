@@ -160,26 +160,6 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	"/users": {
-		parameters: {
-			query?: never;
-			header?: never;
-			path?: never;
-			cookie?: never;
-		};
-		/**
-		 * /users
-		 * @description Fetch all the users
-		 */
-		get: operations["get-users"];
-		put?: never;
-		post?: never;
-		delete?: never;
-		options?: never;
-		head?: never;
-		patch?: never;
-		trace?: never;
-	};
 	"/xc/edition": {
 		parameters: {
 			query?: never;
@@ -657,19 +637,6 @@ export interface components {
 			ognHex?: string | null;
 			medicalExamValidDate?: string | null;
 			registeredAt: string;
-		};
-		UsersSchema: {
-			id: string;
-			firstName?: string | null;
-			lastName?: string | null;
-			email: string;
-			xcontestId?: string | null;
-			ognCallsign?: string | null;
-			ognHex?: string | null;
-			/** Format: date-time */
-			createdAt: string;
-			/** Format: date-time */
-			updatedAt: string;
 		};
 		XcCreateSubmissionSchema: {
 			taskId: string;
@@ -1175,28 +1142,6 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["NewsImageUploadResponseSchema"];
-				};
-			};
-			400: components["responses"]["400"];
-			500: components["responses"]["500"];
-		};
-	};
-	"get-users": {
-		parameters: {
-			query?: never;
-			header?: never;
-			path?: never;
-			cookie?: never;
-		};
-		requestBody?: never;
-		responses: {
-			/** @description Successful response */
-			200: {
-				headers: {
-					[name: string]: unknown;
-				};
-				content: {
-					"application/json": components["schemas"]["UsersSchema"][];
 				};
 			};
 			400: components["responses"]["400"];
