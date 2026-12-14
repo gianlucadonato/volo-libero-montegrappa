@@ -74,7 +74,7 @@ export async function GET(
  * /xc/submissions/[id]
  * @description Delete a submission: removes R2 file, deletes record, recalculates XcProgress
  * @pathParams IdParamsSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 export async function DELETE(

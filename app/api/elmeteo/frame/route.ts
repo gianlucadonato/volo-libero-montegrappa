@@ -17,7 +17,7 @@ const FrameQuerySchema = z.object({
 /**
  * /elmeteo/frame
  * @description Serve one ElMeteo forecast frame as WebP. The source bucket is private, so frames are proxied, converted and cached by the app.
- * @auth required
+ * @auth bearer
  * @openapi
  */
 export const GET = async (request: Request) => {

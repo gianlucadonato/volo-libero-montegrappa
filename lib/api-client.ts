@@ -1,9 +1,10 @@
 import createClient from "openapi-fetch";
+import type { XcCategoryLevel } from "@/prisma/generated/enums";
 import type { paths } from "@/types/api-client.d.ts";
 
 const api = createClient<paths>({ baseUrl: "/api" });
 
-export const getXcTasksByCategoryApi = async (category: string) =>
+export const getXcTasksByCategoryApi = async (category: XcCategoryLevel) =>
 	api.GET("/xc/{category}/tasks", {
 		params: {
 			path: { category },

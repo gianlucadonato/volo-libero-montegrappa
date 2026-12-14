@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { useGetXcEditions, useGetXcLeaderboard } from "@/hooks/use-query-api";
 import { cn } from "@/lib/utils";
+import type { XcCategoryLevel } from "@/prisma/generated/enums";
 import type { XcLeaderboardEntryApi } from "@/types/api-schema";
 
 const categories = [
@@ -44,6 +45,9 @@ export default function CategoryLeaderboardPage() {
 		notFound();
 	}
 
+	// The API's category: the enum value, uppercase (the URL segment is lowercase).
+	const apiCategory = currentLevel.toUpperCase() as XcCategoryLevel;
+
 	const { data: editions } = useGetXcEditions();
 	const editionParam = searchParams.get("edition");
 	const selectedEdition = editionParam
@@ -54,7 +58,7 @@ export default function CategoryLeaderboardPage() {
 		isLoading,
 		data: entries,
 		error,
-	} = useGetXcLeaderboard(currentLevel, selectedEdition);
+	} = useGetXcLeaderboard(apiCategory, selectedEdition);
 
 	const top3 = entries?.slice(0, 3) ?? [];
 	const rest = entries?.slice(3) ?? [];

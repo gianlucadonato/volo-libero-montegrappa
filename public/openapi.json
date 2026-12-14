@@ -24,6 +24,29 @@
 			}
 		},
 		"schemas": {
+			"CategoryQuerySchema": {
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+					}
+				}
+			},
+			"ChangePasswordSchema": {
+				"type": "object",
+				"properties": {
+					"newPassword": {
+						"type": "string",
+						"minLength": 8
+					},
+					"confirmPassword": {
+						"type": "string",
+						"minLength": 8
+					}
+				},
+				"required": ["newPassword", "confirmPassword"]
+			},
 			"EventCoverUploadBodySchema": {
 				"description": "Event cover image (JPEG, PNG or WebP, up to 5 MB)"
 			},
@@ -36,640 +59,50 @@
 				},
 				"required": ["url"]
 			},
-			"LiveMemberTracksResponseSchema": {
+			"EventSchema": {
 				"type": "object",
 				"properties": {
-					"members": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/LiveMemberTrackSchema"
-						}
-					}
-				},
-				"required": ["members"]
-			},
-			"LivePositionsResponseSchema": {
-				"type": "object",
-				"properties": {
-					"aircraft": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/LiveAircraftSchema"
-						}
-					}
-				},
-				"required": ["aircraft"]
-			},
-			"LiveSosResponseSchema": {
-				"type": "object",
-				"properties": {
-					"sos": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/LiveSosSchema"
-						}
-					}
-				},
-				"required": ["sos"]
-			},
-			"LiveTrackQuerySchema": {
-				"type": "object",
-				"properties": {
-					"key": {
-						"type": "string",
-						"pattern": "^[A-Za-z0-9-]{2,16}$",
-						"description": "Callsign the track is recorded under"
-					}
-				},
-				"required": ["key"]
-			},
-			"LiveTrackResponseSchema": {
-				"type": "object",
-				"properties": {
-					"points": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/LiveTrackPointSchema"
-						}
-					}
-				},
-				"required": ["points"]
-			},
-			"NewsImageUploadBodySchema": {
-				"description": "News image (JPEG, PNG or WebP, up to 5 MB)"
-			},
-			"NewsImageUploadResponseSchema": {
-				"type": "object",
-				"properties": {
-					"url": {
-						"type": "string"
-					}
-				},
-				"required": ["url"]
-			},
-			"UsersSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"firstName": {
-						"type": "string",
-						"nullable": true
-					},
-					"lastName": {
-						"type": "string",
-						"nullable": true
-					},
-					"email": {
-						"type": "string"
-					},
-					"xcontestId": {
-						"type": "string",
-						"nullable": true
-					},
-					"ognCallsign": {
-						"type": "string",
-						"nullable": true
-					},
-					"ognHex": {
-						"type": "string",
-						"nullable": true
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": ["id", "email", "createdAt", "updatedAt"]
-			},
-			"QuerySchema": {
-				"type": "object",
-				"properties": {
-					"edition": {
-						"type": "integer"
-					}
-				}
-			},
-			"ParamsSchema": {
-				"type": "object",
-				"properties": {
-					"category": {
-						"type": "string"
-					}
-				},
-				"required": ["category"]
-			},
-			"XcLeaderboardEntrySchema": {
-				"type": "object",
-				"properties": {
-					"rank": {
-						"type": "number"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"firstName": {
-						"type": "string"
-					},
-					"lastName": {
-						"type": "string"
-					},
-					"image": {
-						"type": "string",
-						"nullable": true
-					},
-					"points": {
-						"type": "number"
-					},
-					"totalDistanceKm": {
-						"type": "number"
-					},
-					"flightTimeHrs": {
-						"type": "number"
-					},
-					"maxAltM": {
-						"type": "number"
-					},
-					"completedAt": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					}
-				},
-				"required": [
-					"rank",
-					"userId",
-					"firstName",
-					"lastName",
-					"points",
-					"totalDistanceKm",
-					"flightTimeHrs",
-					"maxAltM"
-				]
-			},
-			"XcProgressSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"edition": {
-						"type": "object",
-						"properties": {
-							"id": {
-								"type": "number"
-							},
-							"title": {
-								"type": "string"
-							}
-						},
-						"required": ["id", "title"]
-					},
-					"category": {
-						"type": "string"
-					},
-					"points": {
-						"type": "number"
-					},
-					"minPoints": {
-						"type": "number"
-					},
-					"totalDistanceKm": {
-						"type": "number"
-					},
-					"flightTimeHrs": {
-						"type": "number"
-					},
-					"maxAltM": {
-						"type": "number"
-					},
-					"completedAt": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": [
-					"id",
-					"edition",
-					"category",
-					"points",
-					"minPoints",
-					"totalDistanceKm",
-					"flightTimeHrs",
-					"maxAltM",
-					"createdAt",
-					"updatedAt"
-				]
-			},
-			"XcSubmissionSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"editionId": {
-						"type": "number"
-					},
-					"taskId": {
-						"type": "string"
-					},
-					"status": {
-						"type": "string",
-						"enum": ["PENDING", "APPROVED", "REJECTED"]
-					},
-					"fileName": {
-						"type": "string"
-					},
-					"checksum": {
-						"type": "string",
-						"nullable": true
-					},
-					"notes": {
-						"type": "string",
-						"nullable": true
-					},
-					"pointsAwarded": {
-						"type": "number"
-					},
-					"validationResult": {
-						"nullable": true
-					},
-					"flightData": {
-						"nullable": true
-					},
-					"reviewedAt": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"reviewedBy": {
-						"type": "string",
-						"nullable": true
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": [
-					"id",
-					"userId",
-					"editionId",
-					"taskId",
-					"status",
-					"fileName",
-					"pointsAwarded",
-					"createdAt",
-					"updatedAt"
-				]
-			},
-			"XcTaskSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"slug": {
-						"type": "string"
-					},
-					"name": {
+					"title": {
 						"type": "string"
 					},
 					"description": {
-						"type": "string",
-						"nullable": true
-					},
-					"category": {
 						"type": "string"
 					},
-					"points": {
-						"type": "number"
-					},
-					"distanceKm": {
-						"type": "number"
-					},
-					"taskFileUrl": {
-						"type": "string",
-						"nullable": true
+					"information": {
+						"type": "string"
 					},
 					"imageUrl": {
-						"type": "string",
-						"nullable": true
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"submissions": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/XcSubmissionSchema"
-						}
-					}
-				},
-				"required": [
-					"id",
-					"slug",
-					"name",
-					"category",
-					"points",
-					"distanceKm",
-					"createdAt",
-					"updatedAt"
-				]
-			},
-			"CategoryQuerySchema": {
-				"type": "object",
-				"properties": {
-					"category": {
 						"type": "string"
-					}
-				}
-			},
-			"XcEditionSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
+					},
+					"eventDate": {
+						"type": "string"
+					},
+					"optionalDate": {
+						"type": "string"
+					},
+					"startTime": {
+						"type": "string"
+					},
+					"endTime": {
+						"type": "string"
+					},
+					"price": {
 						"type": "number"
 					},
-					"title": {
+					"location": {
 						"type": "string"
 					},
-					"description": {
-						"type": "string",
-						"nullable": true
+					"locationUrl": {
+						"type": "string"
 					},
-					"startsAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"endsAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"isActive": {
-						"type": "boolean"
-					},
-					"minPoints": {
+					"maxAvailability": {
 						"type": "number"
 					},
-					"maxPoints": {
-						"type": "number"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"tasks": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/XcTaskSchema"
-						}
-					}
-				},
-				"required": [
-					"id",
-					"title",
-					"startsAt",
-					"endsAt",
-					"isActive",
-					"minPoints",
-					"maxPoints",
-					"createdAt",
-					"updatedAt",
-					"tasks"
-				]
-			},
-			"XcEditionSummarySchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "number"
-					},
-					"title": {
-						"type": "string"
-					},
-					"isActive": {
+					"isMemberOnly": {
 						"type": "boolean"
-					},
-					"startsAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"endsAt": {
-						"type": "string",
-						"format": "date-time"
 					}
 				},
-				"required": ["id", "title", "isActive", "startsAt", "endsAt"]
-			},
-			"XcEnrollmentSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"edition": {
-						"type": "object",
-						"properties": {
-							"id": {
-								"type": "number"
-							},
-							"title": {
-								"type": "string"
-							}
-						},
-						"required": ["id", "title"]
-					},
-					"userId": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": ["id", "edition", "userId", "createdAt", "updatedAt"]
-			},
-			"IdParamsSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					}
-				},
-				"required": ["id"]
-			},
-			"XcTrackResponseSchema": {
-				"type": "object",
-				"properties": {
-					"submissionId": {
-						"type": "string"
-					},
-					"status": {
-						"type": "string",
-						"enum": ["PENDING", "APPROVED", "REJECTED"]
-					},
-					"header": {
-						"$ref": "#/components/schemas/IGCHeaderSchema"
-					},
-					"stats": {
-						"$ref": "#/components/schemas/IGCFlightStatsSchema"
-					},
-					"fixes": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/IGCFixSchema"
-						}
-					}
-				},
-				"required": ["submissionId", "status", "header", "stats", "fixes"],
-				"nullable": true
-			},
-			"XcUploadTrackBodySchema": {
-				"description": "IGC track file (binary)"
-			},
-			"XcUploadTrackResponseSchema": {
-				"type": "object",
-				"properties": {
-					"success": {
-						"type": "boolean"
-					},
-					"filename": {
-						"type": "string"
-					},
-					"objectKey": {
-						"type": "string"
-					},
-					"submissionId": {
-						"type": "string"
-					}
-				},
-				"required": ["success", "filename", "objectKey", "submissionId"]
-			},
-			"XcPilotProfileSchema": {
-				"type": "object",
-				"properties": {
-					"user": {
-						"$ref": "#/components/schemas/XcPilotSummarySchema"
-					},
-					"editions": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/XcPilotEditionSchema"
-						}
-					},
-					"hasJoined": {
-						"type": "boolean"
-					},
-					"edition": {
-						"type": "object",
-						"properties": {
-							"id": {
-								"type": "number"
-							},
-							"title": {
-								"type": "string"
-							},
-							"minPoints": {
-								"type": "number"
-							},
-							"maxPoints": {
-								"type": "number"
-							},
-							"isActive": {
-								"type": "boolean"
-							}
-						},
-						"required": ["id", "title", "minPoints", "maxPoints", "isActive"],
-						"nullable": true
-					},
-					"totals": {
-						"type": "object",
-						"properties": {
-							"points": {
-								"type": "number"
-							},
-							"flights": {
-								"type": "number"
-							},
-							"totalDistanceKm": {
-								"type": "number"
-							},
-							"flightTimeHrs": {
-								"type": "number"
-							},
-							"maxAltM": {
-								"type": "number"
-							},
-							"levelsCompleted": {
-								"type": "number"
-							}
-						},
-						"required": [
-							"points",
-							"flights",
-							"totalDistanceKm",
-							"flightTimeHrs",
-							"maxAltM",
-							"levelsCompleted"
-						]
-					},
-					"categories": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/XcPilotCategoryStatsSchema"
-						}
-					},
-					"flights": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/XcPilotFlightSchema"
-						}
-					}
-				},
-				"required": [
-					"user",
-					"editions",
-					"hasJoined",
-					"edition",
-					"totals",
-					"categories",
-					"flights"
-				]
+				"required": ["title", "description", "eventDate", "isMemberOnly"]
 			},
 			"FrameQuerySchema": {
 				"type": "object",
@@ -683,10 +116,20 @@
 					},
 					"step": {
 						"type": "integer",
-						"minimum": 0
+						"minimum": 0,
+						"maximum": 48
 					}
 				},
 				"required": ["folder", "map", "step"]
+			},
+			"IdParamsSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": ["id"]
 			},
 			"IGCFixSchema": {
 				"type": "object",
@@ -724,32 +167,6 @@
 					"pressureAltitude",
 					"gpsAltitude"
 				]
-			},
-			"IGCHeaderSchema": {
-				"type": "object",
-				"properties": {
-					"date": {
-						"type": "string",
-						"nullable": true
-					},
-					"pilot": {
-						"type": "string",
-						"nullable": true
-					},
-					"gliderType": {
-						"type": "string",
-						"nullable": true
-					},
-					"registration": {
-						"type": "string",
-						"nullable": true
-					},
-					"site": {
-						"type": "string",
-						"nullable": true
-					}
-				},
-				"required": ["date", "pilot", "gliderType", "registration", "site"]
 			},
 			"IGCFlightStatsSchema": {
 				"type": "object",
@@ -792,180 +209,262 @@
 					"fixCount"
 				]
 			},
-			"XcPilotSummarySchema": {
+			"IGCHeaderSchema": {
 				"type": "object",
 				"properties": {
-					"id": {
-						"type": "string"
+					"date": {
+						"type": "string",
+						"nullable": true
 					},
-					"firstName": {
-						"type": "string"
+					"pilot": {
+						"type": "string",
+						"nullable": true
 					},
-					"lastName": {
-						"type": "string"
+					"gliderType": {
+						"type": "string",
+						"nullable": true
 					},
-					"image": {
+					"registration": {
+						"type": "string",
+						"nullable": true
+					},
+					"site": {
 						"type": "string",
 						"nullable": true
 					}
 				},
-				"required": ["id", "firstName", "lastName"]
+				"required": ["date", "pilot", "gliderType", "registration", "site"]
 			},
-			"XcPilotEditionSchema": {
+			"LiveAircraftSchema": {
 				"type": "object",
 				"properties": {
-					"id": {
-						"type": "number"
-					},
-					"title": {
-						"type": "string"
-					},
-					"isActive": {
-						"type": "boolean"
-					}
-				},
-				"required": ["id", "title", "isActive"]
-			},
-			"XcPilotCategoryStatsSchema": {
-				"type": "object",
-				"properties": {
-					"category": {
-						"type": "string",
-						"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
-					},
-					"points": {
-						"type": "number"
-					},
-					"minPoints": {
-						"type": "number"
-					},
-					"maxPoints": {
-						"type": "number"
-					},
-					"rank": {
+					"ts": {
 						"type": "number",
-						"nullable": true
+						"description": "Epoch milliseconds"
 					},
-					"totalPilots": {
+					"lat": {
 						"type": "number"
 					},
-					"tasksCompleted": {
+					"lon": {
 						"type": "number"
 					},
-					"tasksTotal": {
-						"type": "number"
+					"alt": {
+						"type": "number",
+						"description": "Altitude in metres"
 					},
-					"totalDistanceKm": {
-						"type": "number"
+					"spd": {
+						"type": "number",
+						"description": "Ground speed in km/h"
 					},
-					"flightTimeHrs": {
-						"type": "number"
+					"hdg": {
+						"type": "number",
+						"description": "Heading in degrees"
 					},
-					"maxAltM": {
-						"type": "number"
+					"vz": {
+						"type": "number",
+						"description": "Vertical speed in m/s"
 					},
-					"completedAt": {
+					"id": {
+						"type": "string"
+					},
+					"historyKey": {
+						"type": "string"
+					},
+					"label": {
+						"type": "string"
+					},
+					"name": {
 						"type": "string",
-						"format": "date-time",
 						"nullable": true
+					},
+					"member": {
+						"type": "boolean"
+					},
+					"source": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"category",
-					"points",
-					"minPoints",
-					"maxPoints",
-					"rank",
-					"totalPilots",
-					"tasksCompleted",
-					"tasksTotal",
-					"totalDistanceKm",
-					"flightTimeHrs",
-					"maxAltM"
+					"ts",
+					"lat",
+					"lon",
+					"alt",
+					"spd",
+					"hdg",
+					"vz",
+					"id",
+					"historyKey",
+					"label",
+					"name",
+					"member",
+					"source"
 				]
 			},
-			"XcPilotFlightSchema": {
+			"LiveMemberTrackSchema": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string"
 					},
-					"editionId": {
-						"type": "number"
+					"historyKey": {
+						"type": "string"
 					},
-					"pointsAwarded": {
-						"type": "number"
+					"name": {
+						"type": "string"
 					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
+					"label": {
+						"type": "string"
 					},
-					"task": {
-						"type": "object",
-						"properties": {
-							"id": {
-								"type": "string"
-							},
-							"slug": {
-								"type": "string"
-							},
-							"name": {
-								"type": "string"
-							},
-							"category": {
-								"type": "string",
-								"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
-							},
-							"points": {
-								"type": "number"
-							},
-							"distanceKm": {
-								"type": "number",
-								"nullable": true
-							},
-							"taskFileUrl": {
-								"type": "string",
-								"nullable": true
-							}
-						},
-						"required": ["id", "slug", "name", "category", "points"]
-					},
-					"stats": {
-						"type": "object",
-						"properties": {
-							"duration": {
-								"type": "string",
-								"nullable": true
-							},
-							"durationSeconds": {
-								"type": "number",
-								"nullable": true
-							},
-							"totalDistanceKm": {
-								"type": "number",
-								"nullable": true
-							},
-							"maxAltitude": {
-								"type": "number",
-								"nullable": true
-							},
-							"minAltitude": {
-								"type": "number",
-								"nullable": true
-							},
-							"startTime": {
-								"type": "string",
-								"nullable": true
-							},
-							"endTime": {
-								"type": "string",
-								"nullable": true
-							}
-						},
-						"nullable": true
+					"points": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LiveTrackPointSchema"
+						}
 					}
 				},
-				"required": ["id", "editionId", "pointsAwarded", "createdAt", "task"]
+				"required": ["id", "historyKey", "name", "label", "points"]
+			},
+			"LiveMemberTracksResponseSchema": {
+				"type": "object",
+				"properties": {
+					"members": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LiveMemberTrackSchema"
+						}
+					}
+				},
+				"required": ["members"]
+			},
+			"LivePositionsResponseSchema": {
+				"type": "object",
+				"properties": {
+					"aircraft": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LiveAircraftSchema"
+						}
+					}
+				},
+				"required": ["aircraft"]
+			},
+			"LiveSosResponseSchema": {
+				"type": "object",
+				"properties": {
+					"sos": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LiveSosSchema"
+						}
+					}
+				},
+				"required": ["sos"]
+			},
+			"LiveSosSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"keys": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"lat": {
+						"type": "number"
+					},
+					"lon": {
+						"type": "number"
+					},
+					"alt": {
+						"type": "number",
+						"nullable": true
+					},
+					"ts": {
+						"type": "number",
+						"nullable": true
+					},
+					"trail": {
+						"type": "array",
+						"items": {
+							"type": "array",
+							"items": {
+								"oneOf": [
+									{
+										"type": "number"
+									},
+									{
+										"type": "number"
+									}
+								]
+							},
+							"minItems": 2,
+							"maxItems": 2
+						}
+					}
+				},
+				"required": ["id", "name", "keys", "lat", "lon", "alt", "ts", "trail"]
+			},
+			"LiveTrackPointSchema": {
+				"type": "object",
+				"properties": {
+					"ts": {
+						"type": "number",
+						"description": "Epoch milliseconds"
+					},
+					"lat": {
+						"type": "number"
+					},
+					"lon": {
+						"type": "number"
+					},
+					"alt": {
+						"type": "number",
+						"description": "Altitude in metres"
+					},
+					"spd": {
+						"type": "number",
+						"description": "Ground speed in km/h"
+					},
+					"hdg": {
+						"type": "number",
+						"description": "Heading in degrees"
+					},
+					"vz": {
+						"type": "number",
+						"description": "Vertical speed in m/s"
+					}
+				},
+				"required": ["ts", "lat", "lon", "alt", "spd", "hdg", "vz"]
+			},
+			"LiveTrackQuerySchema": {
+				"type": "object",
+				"properties": {
+					"key": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9-]{2,16}$",
+						"description": "Callsign the track is recorded under"
+					}
+				},
+				"required": ["key"]
+			},
+			"LiveTrackResponseSchema": {
+				"type": "object",
+				"properties": {
+					"points": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LiveTrackPointSchema"
+						}
+					}
+				},
+				"required": ["points"]
 			},
 			"LoginSchema": {
 				"type": "object",
@@ -980,6 +479,112 @@
 					}
 				},
 				"required": ["email", "password"]
+			},
+			"NewPasswordSchema": {
+				"type": "object",
+				"properties": {
+					"password": {
+						"type": "string",
+						"minLength": 8
+					},
+					"confirmPassword": {
+						"type": "string",
+						"minLength": 8
+					}
+				},
+				"required": ["password", "confirmPassword"]
+			},
+			"NewsImageUploadBodySchema": {
+				"description": "News image (JPEG, PNG or WebP, up to 5 MB)"
+			},
+			"NewsImageUploadResponseSchema": {
+				"type": "object",
+				"properties": {
+					"url": {
+						"type": "string"
+					}
+				},
+				"required": ["url"]
+			},
+			"NewsSchema": {
+				"type": "object",
+				"properties": {
+					"title": {
+						"type": "string",
+						"minLength": 3,
+						"maxLength": 160
+					},
+					"excerpt": {
+						"type": "string",
+						"maxLength": 280
+					},
+					"coverUrl": {
+						"type": "string"
+					},
+					"content": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": {},
+							"x-jsonschema-propertyNames": {
+								"type": "string"
+							}
+						}
+					},
+					"publishedAt": {
+						"type": "string",
+						"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+					},
+					"draft": {
+						"type": "boolean"
+					}
+				},
+				"required": ["title", "content", "publishedAt", "draft"]
+			},
+			"optionalItalianDate": {
+				"type": "string"
+			},
+			"ParamsSchema": {
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+					}
+				},
+				"required": ["category"]
+			},
+			"QuerySchema": {
+				"type": "object",
+				"properties": {
+					"edition": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					}
+				}
+			},
+			"RegisterMembershipSchema": {
+				"type": "object",
+				"properties": {
+					"privacyPolicy": {
+						"type": "boolean"
+					},
+					"emailConsent": {
+						"type": "boolean"
+					}
+				},
+				"required": ["privacyPolicy", "emailConsent"]
+			},
+			"ResetPasswordSchema": {
+				"type": "object",
+				"properties": {
+					"email": {
+						"type": "string",
+						"format": "email"
+					}
+				},
+				"required": ["email"]
 			},
 			"SignupSchema": {
 				"type": "object",
@@ -1012,44 +617,6 @@
 					"password",
 					"confirmPassword"
 				]
-			},
-			"ResetPasswordSchema": {
-				"type": "object",
-				"properties": {
-					"email": {
-						"type": "string",
-						"format": "email"
-					}
-				},
-				"required": ["email"]
-			},
-			"NewPasswordSchema": {
-				"type": "object",
-				"properties": {
-					"password": {
-						"type": "string",
-						"minLength": 8
-					},
-					"confirmPassword": {
-						"type": "string",
-						"minLength": 8
-					}
-				},
-				"required": ["password", "confirmPassword"]
-			},
-			"ChangePasswordSchema": {
-				"type": "object",
-				"properties": {
-					"newPassword": {
-						"type": "string",
-						"minLength": 8
-					},
-					"confirmPassword": {
-						"type": "string",
-						"minLength": 8
-					}
-				},
-				"required": ["newPassword", "confirmPassword"]
 			},
 			"UserFormSchema": {
 				"type": "object",
@@ -1113,10 +680,10 @@
 						"type": "string"
 					},
 					"vdsReleaseDate": {
-						"type": "string"
+						"$ref": "#/components/schemas/optionalItalianDate"
 					},
 					"medicalExamValidDate": {
-						"type": "string"
+						"$ref": "#/components/schemas/optionalItalianDate"
 					},
 					"fivlNumber": {
 						"type": "string"
@@ -1249,286 +816,45 @@
 					"registeredAt"
 				]
 			},
-			"RegisterMembershipSchema": {
-				"type": "object",
-				"properties": {
-					"privacyPolicy": {
-						"type": "boolean"
-					},
-					"emailConsent": {
-						"type": "boolean"
-					}
-				},
-				"required": ["privacyPolicy", "emailConsent"]
-			},
-			"EventSchema": {
-				"type": "object",
-				"properties": {
-					"title": {
-						"type": "string"
-					},
-					"description": {
-						"type": "string"
-					},
-					"information": {
-						"type": "string"
-					},
-					"imageUrl": {
-						"type": "string"
-					},
-					"eventDate": {
-						"type": "string"
-					},
-					"optionalDate": {
-						"type": "string"
-					},
-					"startTime": {
-						"type": "string"
-					},
-					"endTime": {
-						"type": "string"
-					},
-					"price": {
-						"type": "number"
-					},
-					"location": {
-						"type": "string"
-					},
-					"locationUrl": {
-						"type": "string"
-					},
-					"maxAvailability": {
-						"type": "number"
-					},
-					"isMemberOnly": {
-						"type": "boolean"
-					}
-				},
-				"required": ["title", "description", "eventDate", "isMemberOnly"]
-			},
-			"NewsSchema": {
-				"type": "object",
-				"properties": {
-					"title": {
-						"type": "string",
-						"minLength": 3,
-						"maxLength": 160
-					},
-					"excerpt": {
-						"type": "string",
-						"maxLength": 280
-					},
-					"coverUrl": {
-						"type": "string"
-					},
-					"content": {
-						"type": "array",
-						"items": {
-							"type": "object",
-							"additionalProperties": {
-								"type": "string"
-							}
-						}
-					},
-					"publishedAt": {
-						"type": "string",
-						"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-					},
-					"draft": {
-						"type": "boolean"
-					}
-				},
-				"required": ["title", "content", "publishedAt", "draft"]
-			},
-			"LiveTrackPointSchema": {
-				"type": "object",
-				"properties": {
-					"ts": {
-						"type": "number",
-						"description": "Epoch milliseconds"
-					},
-					"lat": {
-						"type": "number"
-					},
-					"lon": {
-						"type": "number"
-					},
-					"alt": {
-						"type": "number",
-						"description": "Altitude in metres"
-					},
-					"spd": {
-						"type": "number",
-						"description": "Ground speed in km/h"
-					},
-					"hdg": {
-						"type": "number",
-						"description": "Heading in degrees"
-					},
-					"vz": {
-						"type": "number",
-						"description": "Vertical speed in m/s"
-					}
-				},
-				"required": ["ts", "lat", "lon", "alt", "spd", "hdg", "vz"]
-			},
-			"LiveMemberTrackSchema": {
+			"UsersSchema": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string"
 					},
-					"historyKey": {
-						"type": "string"
-					},
-					"name": {
-						"type": "string"
-					},
-					"label": {
-						"type": "string"
-					},
-					"points": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/LiveTrackPointSchema"
-						}
-					}
-				},
-				"required": ["id", "historyKey", "name", "label", "points"]
-			},
-			"LiveSosSchema": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"name": {
+					"firstName": {
 						"type": "string",
 						"nullable": true
 					},
-					"keys": {
-						"type": "array",
-						"items": {
-							"type": "string"
-						}
-					},
-					"lat": {
-						"type": "number"
-					},
-					"lon": {
-						"type": "number"
-					},
-					"alt": {
-						"type": "number",
-						"nullable": true
-					},
-					"ts": {
-						"type": "number",
-						"nullable": true
-					},
-					"trail": {
-						"type": "array",
-						"items": {
-							"type": "array",
-							"items": {
-								"type": "number"
-							}
-						}
-					}
-				},
-				"required": ["id", "name", "keys", "lat", "lon", "alt", "ts", "trail"]
-			},
-			"LiveAircraftSchema": {
-				"type": "object",
-				"properties": {
-					"ts": {
-						"type": "number",
-						"description": "Epoch milliseconds"
-					},
-					"lat": {
-						"type": "number"
-					},
-					"lon": {
-						"type": "number"
-					},
-					"alt": {
-						"type": "number",
-						"description": "Altitude in metres"
-					},
-					"spd": {
-						"type": "number",
-						"description": "Ground speed in km/h"
-					},
-					"hdg": {
-						"type": "number",
-						"description": "Heading in degrees"
-					},
-					"vz": {
-						"type": "number",
-						"description": "Vertical speed in m/s"
-					},
-					"id": {
-						"type": "string"
-					},
-					"historyKey": {
-						"type": "string"
-					},
-					"label": {
-						"type": "string"
-					},
-					"name": {
+					"lastName": {
 						"type": "string",
 						"nullable": true
 					},
-					"member": {
-						"type": "boolean"
-					},
-					"source": {
+					"email": {
 						"type": "string"
+					},
+					"xcontestId": {
+						"type": "string",
+						"nullable": true
+					},
+					"ognCallsign": {
+						"type": "string",
+						"nullable": true
+					},
+					"ognHex": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
 					}
 				},
-				"required": [
-					"ts",
-					"lat",
-					"lon",
-					"alt",
-					"spd",
-					"hdg",
-					"vz",
-					"id",
-					"historyKey",
-					"label",
-					"name",
-					"member",
-					"source"
-				]
-			},
-			"XcEnrollSchema": {
-				"type": "object",
-				"properties": {}
-			},
-			"XcCreateUploadUrlSchema": {
-				"type": "object",
-				"properties": {
-					"taskId": {
-						"type": "string",
-						"minLength": 1
-					},
-					"fileName": {
-						"type": "string",
-						"minLength": 1
-					},
-					"contentType": {
-						"type": "string",
-						"minLength": 1
-					},
-					"sizeBytes": {
-						"type": "integer",
-						"minimum": 0,
-						"exclusiveMinimum": true
-					}
-				},
-				"required": ["taskId", "fileName", "contentType", "sizeBytes"]
+				"required": ["id", "email", "createdAt", "updatedAt"]
 			},
 			"XcCreateSubmissionSchema": {
 				"type": "object",
@@ -1551,8 +877,8 @@
 					},
 					"sizeBytes": {
 						"type": "integer",
-						"minimum": 0,
-						"exclusiveMinimum": true
+						"exclusiveMinimum": true,
+						"minimum": 0
 					},
 					"storageObjectKey": {
 						"type": "string",
@@ -1579,6 +905,524 @@
 					"storageObjectKey"
 				]
 			},
+			"XcCreateUploadUrlSchema": {
+				"type": "object",
+				"properties": {
+					"taskId": {
+						"type": "string",
+						"minLength": 1
+					},
+					"fileName": {
+						"type": "string",
+						"minLength": 1
+					},
+					"contentType": {
+						"type": "string",
+						"minLength": 1
+					},
+					"sizeBytes": {
+						"type": "integer",
+						"exclusiveMinimum": true,
+						"maximum": 26214400,
+						"minimum": 0
+					}
+				},
+				"required": ["taskId", "fileName", "contentType", "sizeBytes"]
+			},
+			"XcEditionSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"title": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"startsAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"endsAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"isActive": {
+						"type": "boolean"
+					},
+					"minPoints": {
+						"type": "number"
+					},
+					"maxPoints": {
+						"type": "number"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"tasks": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/XcTaskSchema"
+						}
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"startsAt",
+					"endsAt",
+					"isActive",
+					"minPoints",
+					"maxPoints",
+					"createdAt",
+					"updatedAt",
+					"tasks"
+				]
+			},
+			"XcEditionSummarySchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"title": {
+						"type": "string"
+					},
+					"isActive": {
+						"type": "boolean"
+					},
+					"startsAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"endsAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": ["id", "title", "isActive", "startsAt", "endsAt"]
+			},
+			"XcEnrollmentSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"edition": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "number"
+							},
+							"title": {
+								"type": "string"
+							}
+						},
+						"required": ["id", "title"]
+					},
+					"userId": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": ["id", "edition", "userId", "createdAt", "updatedAt"]
+			},
+			"XcEnrollSchema": {
+				"type": "object",
+				"properties": {}
+			},
+			"XcLeaderboardEntrySchema": {
+				"type": "object",
+				"properties": {
+					"rank": {
+						"type": "number"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"firstName": {
+						"type": "string"
+					},
+					"lastName": {
+						"type": "string"
+					},
+					"image": {
+						"type": "string",
+						"nullable": true
+					},
+					"points": {
+						"type": "number"
+					},
+					"totalDistanceKm": {
+						"type": "number"
+					},
+					"flightTimeHrs": {
+						"type": "number"
+					},
+					"maxAltM": {
+						"type": "number"
+					},
+					"completedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
+					"rank",
+					"userId",
+					"firstName",
+					"lastName",
+					"points",
+					"totalDistanceKm",
+					"flightTimeHrs",
+					"maxAltM"
+				]
+			},
+			"XcPilotCategoryStatsSchema": {
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+					},
+					"points": {
+						"type": "number"
+					},
+					"minPoints": {
+						"type": "number"
+					},
+					"maxPoints": {
+						"type": "number"
+					},
+					"rank": {
+						"type": "number",
+						"nullable": true
+					},
+					"totalPilots": {
+						"type": "number"
+					},
+					"tasksCompleted": {
+						"type": "number"
+					},
+					"tasksTotal": {
+						"type": "number"
+					},
+					"totalDistanceKm": {
+						"type": "number"
+					},
+					"flightTimeHrs": {
+						"type": "number"
+					},
+					"maxAltM": {
+						"type": "number"
+					},
+					"completedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
+					"category",
+					"points",
+					"minPoints",
+					"maxPoints",
+					"rank",
+					"totalPilots",
+					"tasksCompleted",
+					"tasksTotal",
+					"totalDistanceKm",
+					"flightTimeHrs",
+					"maxAltM"
+				]
+			},
+			"XcPilotEditionSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"title": {
+						"type": "string"
+					},
+					"isActive": {
+						"type": "boolean"
+					}
+				},
+				"required": ["id", "title", "isActive"]
+			},
+			"XcPilotFlightSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"editionId": {
+						"type": "number"
+					},
+					"pointsAwarded": {
+						"type": "number"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"task": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string"
+							},
+							"slug": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"category": {
+								"type": "string",
+								"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+							},
+							"points": {
+								"type": "number"
+							},
+							"distanceKm": {
+								"type": "number",
+								"nullable": true
+							},
+							"taskFileUrl": {
+								"type": "string",
+								"nullable": true
+							}
+						},
+						"required": ["id", "slug", "name", "category", "points"]
+					},
+					"stats": {
+						"type": "object",
+						"properties": {
+							"duration": {
+								"type": "string",
+								"nullable": true
+							},
+							"durationSeconds": {
+								"type": "number",
+								"nullable": true
+							},
+							"totalDistanceKm": {
+								"type": "number",
+								"nullable": true
+							},
+							"maxAltitude": {
+								"type": "number",
+								"nullable": true
+							},
+							"minAltitude": {
+								"type": "number",
+								"nullable": true
+							},
+							"startTime": {
+								"type": "string",
+								"nullable": true
+							},
+							"endTime": {
+								"type": "string",
+								"nullable": true
+							}
+						},
+						"nullable": true
+					}
+				},
+				"required": ["id", "editionId", "pointsAwarded", "createdAt", "task"]
+			},
+			"XcPilotProfileSchema": {
+				"type": "object",
+				"properties": {
+					"user": {
+						"$ref": "#/components/schemas/XcPilotSummarySchema"
+					},
+					"editions": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/XcPilotEditionSchema"
+						}
+					},
+					"hasJoined": {
+						"type": "boolean"
+					},
+					"edition": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "number"
+							},
+							"title": {
+								"type": "string"
+							},
+							"minPoints": {
+								"type": "number"
+							},
+							"maxPoints": {
+								"type": "number"
+							},
+							"isActive": {
+								"type": "boolean"
+							}
+						},
+						"required": ["id", "title", "minPoints", "maxPoints", "isActive"],
+						"nullable": true
+					},
+					"totals": {
+						"type": "object",
+						"properties": {
+							"points": {
+								"type": "number"
+							},
+							"flights": {
+								"type": "number"
+							},
+							"totalDistanceKm": {
+								"type": "number"
+							},
+							"flightTimeHrs": {
+								"type": "number"
+							},
+							"maxAltM": {
+								"type": "number"
+							},
+							"levelsCompleted": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"points",
+							"flights",
+							"totalDistanceKm",
+							"flightTimeHrs",
+							"maxAltM",
+							"levelsCompleted"
+						]
+					},
+					"categories": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/XcPilotCategoryStatsSchema"
+						}
+					},
+					"flights": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/XcPilotFlightSchema"
+						}
+					}
+				},
+				"required": [
+					"user",
+					"editions",
+					"hasJoined",
+					"edition",
+					"totals",
+					"categories",
+					"flights"
+				]
+			},
+			"XcPilotSummarySchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"firstName": {
+						"type": "string"
+					},
+					"lastName": {
+						"type": "string"
+					},
+					"image": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": ["id", "firstName", "lastName"]
+			},
+			"XcProgressSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"edition": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "number"
+							},
+							"title": {
+								"type": "string"
+							}
+						},
+						"required": ["id", "title"]
+					},
+					"category": {
+						"type": "string"
+					},
+					"points": {
+						"type": "number"
+					},
+					"minPoints": {
+						"type": "number"
+					},
+					"totalDistanceKm": {
+						"type": "number"
+					},
+					"flightTimeHrs": {
+						"type": "number"
+					},
+					"maxAltM": {
+						"type": "number"
+					},
+					"completedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"edition",
+					"category",
+					"points",
+					"minPoints",
+					"totalDistanceKm",
+					"flightTimeHrs",
+					"maxAltM",
+					"createdAt",
+					"updatedAt"
+				]
+			},
 			"XcReviewSubmissionSchema": {
 				"type": "object",
 				"properties": {
@@ -1596,6 +1440,181 @@
 					}
 				},
 				"required": ["status"]
+			},
+			"XcSubmissionSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"editionId": {
+						"type": "number"
+					},
+					"taskId": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": ["PENDING", "APPROVED", "REJECTED"]
+					},
+					"fileName": {
+						"type": "string"
+					},
+					"checksum": {
+						"type": "string",
+						"nullable": true
+					},
+					"notes": {
+						"type": "string",
+						"nullable": true
+					},
+					"pointsAwarded": {
+						"type": "number"
+					},
+					"validationResult": {
+						"nullable": true
+					},
+					"flightData": {
+						"nullable": true
+					},
+					"reviewedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"reviewedBy": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"userId",
+					"editionId",
+					"taskId",
+					"status",
+					"fileName",
+					"pointsAwarded",
+					"createdAt",
+					"updatedAt"
+				]
+			},
+			"XcTaskSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"slug": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"category": {
+						"type": "string"
+					},
+					"points": {
+						"type": "number"
+					},
+					"distanceKm": {
+						"type": "number"
+					},
+					"taskFileUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"imageUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"submissions": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/XcSubmissionSchema"
+						}
+					}
+				},
+				"required": [
+					"id",
+					"slug",
+					"name",
+					"category",
+					"points",
+					"distanceKm",
+					"createdAt",
+					"updatedAt"
+				]
+			},
+			"XcTrackResponseSchema": {
+				"type": "object",
+				"properties": {
+					"submissionId": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": ["PENDING", "APPROVED", "REJECTED"]
+					},
+					"header": {
+						"$ref": "#/components/schemas/IGCHeaderSchema"
+					},
+					"stats": {
+						"$ref": "#/components/schemas/IGCFlightStatsSchema"
+					},
+					"fixes": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/IGCFixSchema"
+						}
+					}
+				},
+				"required": ["submissionId", "status", "header", "stats", "fixes"],
+				"nullable": true
+			},
+			"XcUploadTrackBodySchema": {
+				"description": "IGC track file (binary)"
+			},
+			"XcUploadTrackResponseSchema": {
+				"type": "object",
+				"properties": {
+					"success": {
+						"type": "boolean"
+					},
+					"filename": {
+						"type": "string"
+					},
+					"objectKey": {
+						"type": "string"
+					},
+					"submissionId": {
+						"type": "string"
+					}
+				},
+				"required": ["success", "filename", "objectKey", "submissionId"]
 			}
 		},
 		"responses": {
@@ -1728,10 +1747,41 @@
 				"summary": "/elmeteo/frame",
 				"description": "Serve one ElMeteo forecast frame as WebP. The source bucket is private, so frames are proxied, converted and cached by the app.",
 				"tags": ["Elmeteo"],
-				"parameters": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "folder",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$"
+						},
+						"example": "example"
+					},
+					{
+						"in": "query",
+						"name": "map",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"example": "example"
+					},
+					{
+						"in": "query",
+						"name": "step",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 48
+						},
+						"example": 1
+					}
+				],
 				"security": [
 					{
-						"required": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -1773,7 +1823,13 @@
 							"application/json": {
 								"schema": {
 									"type": "object",
-									"properties": {}
+									"properties": {
+										"message": {
+											"type": "string",
+											"enum": ["string"]
+										}
+									},
+									"required": ["message"]
 								}
 							}
 						}
@@ -1796,7 +1852,7 @@
 				"parameters": [],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"requestBody": {
@@ -1925,7 +1981,8 @@
 							"pattern": "^[A-Za-z0-9-]{2,16}$",
 							"description": "Callsign the track is recorded under"
 						},
-						"description": "Callsign the track is recorded under"
+						"description": "Callsign the track is recorded under",
+						"example": "example"
 					}
 				],
 				"responses": {
@@ -1957,7 +2014,7 @@
 				"parameters": [],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"requestBody": {
@@ -1998,7 +2055,7 @@
 				"parameters": [],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2036,8 +2093,10 @@
 						"name": "category",
 						"required": false,
 						"schema": {
-							"type": "string"
-						}
+							"type": "string",
+							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+						},
+						"example": "BASIC"
 					}
 				],
 				"responses": {
@@ -2099,7 +2158,7 @@
 				"parameters": [],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2129,7 +2188,7 @@
 				"parameters": [],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2164,17 +2223,21 @@
 						"name": "edition",
 						"required": false,
 						"schema": {
-							"type": "integer"
-						}
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						},
+						"example": 1
 					},
 					{
 						"in": "path",
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string"
+							"type": "string",
+							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
 						},
-						"example": "example"
+						"example": "BASIC"
 					}
 				],
 				"responses": {
@@ -2212,14 +2275,15 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string"
+							"type": "string",
+							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
 						},
-						"example": "example"
+						"example": "BASIC"
 					}
 				],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2254,14 +2318,15 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string"
+							"type": "string",
+							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
 						},
-						"example": "example"
+						"example": "BASIC"
 					}
 				],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2299,9 +2364,10 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string"
+							"type": "string",
+							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
 						},
-						"example": "example"
+						"example": "BASIC"
 					}
 				],
 				"responses": {
@@ -2381,7 +2447,7 @@
 				],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2453,8 +2519,11 @@
 						"name": "edition",
 						"required": false,
 						"schema": {
-							"type": "integer"
-						}
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						},
+						"example": 1
 					},
 					{
 						"in": "path",
@@ -2505,7 +2574,7 @@
 				],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"responses": {
@@ -2547,7 +2616,7 @@
 				],
 				"security": [
 					{
-						"@openapi": []
+						"BearerAuth": []
 					}
 				],
 				"requestBody": {

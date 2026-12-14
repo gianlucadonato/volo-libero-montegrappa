@@ -16,7 +16,7 @@ const ParamsSchema = z.object({
  * @description Fetch XC progress for a specific category
  * @pathParams ParamsSchema
  * @response XcProgressSchema
- * @auth
+ * @auth bearer
  * @openapi
  */
 

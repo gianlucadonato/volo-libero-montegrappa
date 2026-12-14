@@ -432,10 +432,94 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
 	schemas: {
+		CategoryQuerySchema: {
+			/** @enum {string} */
+			category?: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+		};
+		ChangePasswordSchema: {
+			newPassword: string;
+			confirmPassword: string;
+		};
 		/** @description Event cover image (JPEG, PNG or WebP, up to 5 MB) */
 		EventCoverUploadBodySchema: unknown;
 		EventCoverUploadResponseSchema: {
 			url: string;
+		};
+		EventSchema: {
+			title: string;
+			description: string;
+			information?: string;
+			imageUrl?: string;
+			eventDate: string;
+			optionalDate?: string;
+			startTime?: string;
+			endTime?: string;
+			price?: number;
+			location?: string;
+			locationUrl?: string;
+			maxAvailability?: number;
+			isMemberOnly: boolean;
+		};
+		FrameQuerySchema: {
+			folder: string;
+			map: string;
+			step: number;
+		};
+		IdParamsSchema: {
+			id: string;
+		};
+		IGCFixSchema: {
+			timestamp: number;
+			time: string;
+			latitude: number;
+			longitude: number;
+			valid: boolean;
+			pressureAltitude: number | null;
+			gpsAltitude: number | null;
+		};
+		IGCFlightStatsSchema: {
+			durationSeconds: number;
+			duration: string;
+			maxAltitude: number;
+			minAltitude: number;
+			totalDistanceKm: number;
+			startTime: string | null;
+			endTime: string | null;
+			fixCount: number;
+		};
+		IGCHeaderSchema: {
+			date: string | null;
+			pilot: string | null;
+			gliderType: string | null;
+			registration: string | null;
+			site: string | null;
+		};
+		LiveAircraftSchema: {
+			/** @description Epoch milliseconds */
+			ts: number;
+			lat: number;
+			lon: number;
+			/** @description Altitude in metres */
+			alt: number;
+			/** @description Ground speed in km/h */
+			spd: number;
+			/** @description Heading in degrees */
+			hdg: number;
+			/** @description Vertical speed in m/s */
+			vz: number;
+			id: string;
+			historyKey: string;
+			label: string;
+			name: string | null;
+			member: boolean;
+			source: string;
+		};
+		LiveMemberTrackSchema: {
+			id: string;
+			historyKey: string;
+			name: string;
+			label: string;
+			points: components["schemas"]["LiveTrackPointSchema"][];
 		};
 		LiveMemberTracksResponseSchema: {
 			members: components["schemas"]["LiveMemberTrackSchema"][];
@@ -446,6 +530,30 @@ export interface components {
 		LiveSosResponseSchema: {
 			sos: components["schemas"]["LiveSosSchema"][];
 		};
+		LiveSosSchema: {
+			id: string;
+			name: string | null;
+			keys: string[];
+			lat: number;
+			lon: number;
+			alt: number | null;
+			ts: number | null;
+			trail: number[][];
+		};
+		LiveTrackPointSchema: {
+			/** @description Epoch milliseconds */
+			ts: number;
+			lat: number;
+			lon: number;
+			/** @description Altitude in metres */
+			alt: number;
+			/** @description Ground speed in km/h */
+			spd: number;
+			/** @description Heading in degrees */
+			hdg: number;
+			/** @description Vertical speed in m/s */
+			vz: number;
+		};
 		LiveTrackQuerySchema: {
 			/** @description Callsign the track is recorded under */
 			key: string;
@@ -453,10 +561,102 @@ export interface components {
 		LiveTrackResponseSchema: {
 			points: components["schemas"]["LiveTrackPointSchema"][];
 		};
+		LoginSchema: {
+			/** Format: email */
+			email: string;
+			password: string;
+		};
+		NewPasswordSchema: {
+			password: string;
+			confirmPassword: string;
+		};
 		/** @description News image (JPEG, PNG or WebP, up to 5 MB) */
 		NewsImageUploadBodySchema: unknown;
 		NewsImageUploadResponseSchema: {
 			url: string;
+		};
+		NewsSchema: {
+			title: string;
+			excerpt?: string;
+			coverUrl?: string;
+			content: {
+				[key: string]: unknown;
+			}[];
+			publishedAt: string;
+			draft: boolean;
+		};
+		optionalItalianDate: string;
+		ParamsSchema: {
+			/** @enum {string} */
+			category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+		};
+		QuerySchema: {
+			edition?: number;
+		};
+		RegisterMembershipSchema: {
+			privacyPolicy: boolean;
+			emailConsent: boolean;
+		};
+		ResetPasswordSchema: {
+			/** Format: email */
+			email: string;
+		};
+		SignupSchema: {
+			firstName: string;
+			lastName: string;
+			/** Format: email */
+			email: string;
+			password: string;
+			confirmPassword: string;
+		};
+		UserFormSchema: {
+			firstName: string;
+			lastName: string;
+			dateOfBirth: string;
+			placeOfBirth: string;
+			streetAddress: string;
+			city: string;
+			zipCode: string;
+			province: string;
+			state: string;
+			phone: string;
+			fiscalCode: string;
+			size?: string;
+			gender: string;
+			sport?: string;
+			vdsNumber?: string;
+			vdsReleaseDate?: components["schemas"]["optionalItalianDate"];
+			medicalExamValidDate?: components["schemas"]["optionalItalianDate"];
+			fivlNumber?: string;
+			xcontestId?: string;
+			ognCallsign?: string;
+			ognHex?: string;
+		};
+		UserSchema: {
+			id: string;
+			email: string;
+			firstName: string;
+			lastName: string;
+			dateOfBirth: string;
+			placeOfBirth: string;
+			streetAddress: string;
+			city: string;
+			zipCode: string;
+			province: string;
+			state: string;
+			phone?: string | null;
+			fiscalCode?: string | null;
+			size?: string | null;
+			gender: string;
+			sport?: string | null;
+			vdsNumber?: string | null;
+			vdsReleaseDate?: string | null;
+			fivlNumber?: string | null;
+			xcontestId?: string | null;
+			ognCallsign?: string | null;
+			ognHex?: string | null;
+			medicalExamValidDate?: string | null;
+			registeredAt: string;
 		};
 		UsersSchema: {
 			id: string;
@@ -471,83 +671,22 @@ export interface components {
 			/** Format: date-time */
 			updatedAt: string;
 		};
-		QuerySchema: {
-			edition?: number;
-		};
-		ParamsSchema: {
-			category: string;
-		};
-		XcLeaderboardEntrySchema: {
-			rank: number;
-			userId: string;
-			firstName: string;
-			lastName: string;
-			image?: string | null;
-			points: number;
-			totalDistanceKm: number;
-			flightTimeHrs: number;
-			maxAltM: number;
-			/** Format: date-time */
-			completedAt?: string | null;
-		};
-		XcProgressSchema: {
-			id: string;
-			edition: {
-				id: number;
-				title: string;
-			};
-			category: string;
-			points: number;
-			minPoints: number;
-			totalDistanceKm: number;
-			flightTimeHrs: number;
-			maxAltM: number;
-			/** Format: date-time */
-			completedAt?: string | null;
-			/** Format: date-time */
-			createdAt: string;
-			/** Format: date-time */
-			updatedAt: string;
-		};
-		XcSubmissionSchema: {
-			id: string;
-			userId: string;
-			editionId: number;
+		XcCreateSubmissionSchema: {
 			taskId: string;
-			/** @enum {string} */
-			status: "PENDING" | "APPROVED" | "REJECTED";
+			editionId: string;
 			fileName: string;
-			checksum?: string | null;
-			notes?: string | null;
-			pointsAwarded: number;
-			validationResult?: unknown;
-			flightData?: unknown;
-			/** Format: date-time */
-			reviewedAt?: string | null;
-			reviewedBy?: string | null;
-			/** Format: date-time */
-			createdAt: string;
-			/** Format: date-time */
-			updatedAt: string;
+			mimeType: string;
+			sizeBytes: number;
+			storageObjectKey: string;
+			storageBucket?: string;
+			checksum?: string;
+			notes?: string;
 		};
-		XcTaskSchema: {
-			id: string;
-			slug: string;
-			name: string;
-			description?: string | null;
-			category: string;
-			points: number;
-			distanceKm: number;
-			taskFileUrl?: string | null;
-			imageUrl?: string | null;
-			/** Format: date-time */
-			createdAt: string;
-			/** Format: date-time */
-			updatedAt: string;
-			submissions?: components["schemas"]["XcSubmissionSchema"][];
-		};
-		CategoryQuerySchema: {
-			category?: string;
+		XcCreateUploadUrlSchema: {
+			taskId: string;
+			fileName: string;
+			contentType: string;
+			sizeBytes: number;
 		};
 		XcEditionSchema: {
 			id: number;
@@ -587,88 +726,19 @@ export interface components {
 			/** Format: date-time */
 			updatedAt: string;
 		};
-		IdParamsSchema: {
-			id: string;
-		};
-		XcTrackResponseSchema: {
-			submissionId: string;
-			/** @enum {string} */
-			status: "PENDING" | "APPROVED" | "REJECTED";
-			header: components["schemas"]["IGCHeaderSchema"];
-			stats: components["schemas"]["IGCFlightStatsSchema"];
-			fixes: components["schemas"]["IGCFixSchema"][];
-		} | null;
-		/** @description IGC track file (binary) */
-		XcUploadTrackBodySchema: unknown;
-		XcUploadTrackResponseSchema: {
-			success: boolean;
-			filename: string;
-			objectKey: string;
-			submissionId: string;
-		};
-		XcPilotProfileSchema: {
-			user: components["schemas"]["XcPilotSummarySchema"];
-			editions: components["schemas"]["XcPilotEditionSchema"][];
-			hasJoined: boolean;
-			edition: {
-				id: number;
-				title: string;
-				minPoints: number;
-				maxPoints: number;
-				isActive: boolean;
-			} | null;
-			totals: {
-				points: number;
-				flights: number;
-				totalDistanceKm: number;
-				flightTimeHrs: number;
-				maxAltM: number;
-				levelsCompleted: number;
-			};
-			categories: components["schemas"]["XcPilotCategoryStatsSchema"][];
-			flights: components["schemas"]["XcPilotFlightSchema"][];
-		};
-		FrameQuerySchema: {
-			folder: string;
-			map: string;
-			step: number;
-		};
-		IGCFixSchema: {
-			timestamp: number;
-			time: string;
-			latitude: number;
-			longitude: number;
-			valid: boolean;
-			pressureAltitude: number | null;
-			gpsAltitude: number | null;
-		};
-		IGCHeaderSchema: {
-			date: string | null;
-			pilot: string | null;
-			gliderType: string | null;
-			registration: string | null;
-			site: string | null;
-		};
-		IGCFlightStatsSchema: {
-			durationSeconds: number;
-			duration: string;
-			maxAltitude: number;
-			minAltitude: number;
-			totalDistanceKm: number;
-			startTime: string | null;
-			endTime: string | null;
-			fixCount: number;
-		};
-		XcPilotSummarySchema: {
-			id: string;
+		XcEnrollSchema: Record<string, never>;
+		XcLeaderboardEntrySchema: {
+			rank: number;
+			userId: string;
 			firstName: string;
 			lastName: string;
 			image?: string | null;
-		};
-		XcPilotEditionSchema: {
-			id: number;
-			title: string;
-			isActive: boolean;
+			points: number;
+			totalDistanceKm: number;
+			flightTimeHrs: number;
+			maxAltM: number;
+			/** Format: date-time */
+			completedAt?: string | null;
 		};
 		XcPilotCategoryStatsSchema: {
 			/** @enum {string} */
@@ -685,6 +755,11 @@ export interface components {
 			maxAltM: number;
 			/** Format: date-time */
 			completedAt?: string | null;
+		};
+		XcPilotEditionSchema: {
+			id: number;
+			title: string;
+			isActive: boolean;
 		};
 		XcPilotFlightSchema: {
 			id: string;
@@ -712,183 +787,111 @@ export interface components {
 				endTime?: string | null;
 			} | null;
 		};
-		LoginSchema: {
-			/** Format: email */
-			email: string;
-			password: string;
+		XcPilotProfileSchema: {
+			user: components["schemas"]["XcPilotSummarySchema"];
+			editions: components["schemas"]["XcPilotEditionSchema"][];
+			hasJoined: boolean;
+			edition: {
+				id: number;
+				title: string;
+				minPoints: number;
+				maxPoints: number;
+				isActive: boolean;
+			} | null;
+			totals: {
+				points: number;
+				flights: number;
+				totalDistanceKm: number;
+				flightTimeHrs: number;
+				maxAltM: number;
+				levelsCompleted: number;
+			};
+			categories: components["schemas"]["XcPilotCategoryStatsSchema"][];
+			flights: components["schemas"]["XcPilotFlightSchema"][];
 		};
-		SignupSchema: {
+		XcPilotSummarySchema: {
+			id: string;
 			firstName: string;
 			lastName: string;
-			/** Format: email */
-			email: string;
-			password: string;
-			confirmPassword: string;
+			image?: string | null;
 		};
-		ResetPasswordSchema: {
-			/** Format: email */
-			email: string;
-		};
-		NewPasswordSchema: {
-			password: string;
-			confirmPassword: string;
-		};
-		ChangePasswordSchema: {
-			newPassword: string;
-			confirmPassword: string;
-		};
-		UserFormSchema: {
-			firstName: string;
-			lastName: string;
-			dateOfBirth: string;
-			placeOfBirth: string;
-			streetAddress: string;
-			city: string;
-			zipCode: string;
-			province: string;
-			state: string;
-			phone: string;
-			fiscalCode: string;
-			size?: string;
-			gender: string;
-			sport?: string;
-			vdsNumber?: string;
-			vdsReleaseDate?: string;
-			medicalExamValidDate?: string;
-			fivlNumber?: string;
-			xcontestId?: string;
-			ognCallsign?: string;
-			ognHex?: string;
-		};
-		UserSchema: {
+		XcProgressSchema: {
 			id: string;
-			email: string;
-			firstName: string;
-			lastName: string;
-			dateOfBirth: string;
-			placeOfBirth: string;
-			streetAddress: string;
-			city: string;
-			zipCode: string;
-			province: string;
-			state: string;
-			phone?: string | null;
-			fiscalCode?: string | null;
-			size?: string | null;
-			gender: string;
-			sport?: string | null;
-			vdsNumber?: string | null;
-			vdsReleaseDate?: string | null;
-			fivlNumber?: string | null;
-			xcontestId?: string | null;
-			ognCallsign?: string | null;
-			ognHex?: string | null;
-			medicalExamValidDate?: string | null;
-			registeredAt: string;
-		};
-		RegisterMembershipSchema: {
-			privacyPolicy: boolean;
-			emailConsent: boolean;
-		};
-		EventSchema: {
-			title: string;
-			description: string;
-			information?: string;
-			imageUrl?: string;
-			eventDate: string;
-			optionalDate?: string;
-			startTime?: string;
-			endTime?: string;
-			price?: number;
-			location?: string;
-			locationUrl?: string;
-			maxAvailability?: number;
-			isMemberOnly: boolean;
-		};
-		NewsSchema: {
-			title: string;
-			excerpt?: string;
-			coverUrl?: string;
-			content: {
-				[key: string]: string;
-			}[];
-			publishedAt: string;
-			draft: boolean;
-		};
-		LiveTrackPointSchema: {
-			/** @description Epoch milliseconds */
-			ts: number;
-			lat: number;
-			lon: number;
-			/** @description Altitude in metres */
-			alt: number;
-			/** @description Ground speed in km/h */
-			spd: number;
-			/** @description Heading in degrees */
-			hdg: number;
-			/** @description Vertical speed in m/s */
-			vz: number;
-		};
-		LiveMemberTrackSchema: {
-			id: string;
-			historyKey: string;
-			name: string;
-			label: string;
-			points: components["schemas"]["LiveTrackPointSchema"][];
-		};
-		LiveSosSchema: {
-			id: string;
-			name: string | null;
-			keys: string[];
-			lat: number;
-			lon: number;
-			alt: number | null;
-			ts: number | null;
-			trail: number[][];
-		};
-		LiveAircraftSchema: {
-			/** @description Epoch milliseconds */
-			ts: number;
-			lat: number;
-			lon: number;
-			/** @description Altitude in metres */
-			alt: number;
-			/** @description Ground speed in km/h */
-			spd: number;
-			/** @description Heading in degrees */
-			hdg: number;
-			/** @description Vertical speed in m/s */
-			vz: number;
-			id: string;
-			historyKey: string;
-			label: string;
-			name: string | null;
-			member: boolean;
-			source: string;
-		};
-		XcEnrollSchema: Record<string, never>;
-		XcCreateUploadUrlSchema: {
-			taskId: string;
-			fileName: string;
-			contentType: string;
-			sizeBytes: number;
-		};
-		XcCreateSubmissionSchema: {
-			taskId: string;
-			editionId: string;
-			fileName: string;
-			mimeType: string;
-			sizeBytes: number;
-			storageObjectKey: string;
-			storageBucket?: string;
-			checksum?: string;
-			notes?: string;
+			edition: {
+				id: number;
+				title: string;
+			};
+			category: string;
+			points: number;
+			minPoints: number;
+			totalDistanceKm: number;
+			flightTimeHrs: number;
+			maxAltM: number;
+			/** Format: date-time */
+			completedAt?: string | null;
+			/** Format: date-time */
+			createdAt: string;
+			/** Format: date-time */
+			updatedAt: string;
 		};
 		XcReviewSubmissionSchema: {
 			/** @enum {string} */
 			status: "APPROVED" | "REJECTED";
 			notes?: string;
 			pointsAwarded?: number;
+		};
+		XcSubmissionSchema: {
+			id: string;
+			userId: string;
+			editionId: number;
+			taskId: string;
+			/** @enum {string} */
+			status: "PENDING" | "APPROVED" | "REJECTED";
+			fileName: string;
+			checksum?: string | null;
+			notes?: string | null;
+			pointsAwarded: number;
+			validationResult?: unknown;
+			flightData?: unknown;
+			/** Format: date-time */
+			reviewedAt?: string | null;
+			reviewedBy?: string | null;
+			/** Format: date-time */
+			createdAt: string;
+			/** Format: date-time */
+			updatedAt: string;
+		};
+		XcTaskSchema: {
+			id: string;
+			slug: string;
+			name: string;
+			description?: string | null;
+			category: string;
+			points: number;
+			distanceKm: number;
+			taskFileUrl?: string | null;
+			imageUrl?: string | null;
+			/** Format: date-time */
+			createdAt: string;
+			/** Format: date-time */
+			updatedAt: string;
+			submissions?: components["schemas"]["XcSubmissionSchema"][];
+		};
+		XcTrackResponseSchema: {
+			submissionId: string;
+			/** @enum {string} */
+			status: "PENDING" | "APPROVED" | "REJECTED";
+			header: components["schemas"]["IGCHeaderSchema"];
+			stats: components["schemas"]["IGCFlightStatsSchema"];
+			fixes: components["schemas"]["IGCFixSchema"][];
+		} | null;
+		/** @description IGC track file (binary) */
+		XcUploadTrackBodySchema: unknown;
+		XcUploadTrackResponseSchema: {
+			success: boolean;
+			filename: string;
+			objectKey: string;
+			submissionId: string;
 		};
 	};
 	responses: {
@@ -986,7 +989,14 @@ export type $defs = Record<string, never>;
 export interface operations {
 	"get-elmeteo-frame": {
 		parameters: {
-			query?: never;
+			query: {
+				/** @example example */
+				folder: string;
+				/** @example example */
+				map: string;
+				/** @example 1 */
+				step: number;
+			};
 			header?: never;
 			path?: never;
 			cookie?: never;
@@ -1015,7 +1025,10 @@ export interface operations {
 					[name: string]: unknown;
 				};
 				content: {
-					"application/json": Record<string, never>;
+					"application/json": {
+						/** @enum {string} */
+						message: "string";
+					};
 				};
 			};
 			400: components["responses"]["400"];
@@ -1117,7 +1130,10 @@ export interface operations {
 	"get-live-map-track": {
 		parameters: {
 			query: {
-				/** @description Callsign the track is recorded under */
+				/**
+				 * @description Callsign the track is recorded under
+				 * @example example
+				 */
 				key: string;
 			};
 			header?: never;
@@ -1190,7 +1206,8 @@ export interface operations {
 	"get-xc-edition": {
 		parameters: {
 			query?: {
-				category?: string;
+				/** @example BASIC */
+				category?: "BASIC" | "INTERMEDIATE" | "ADVANCED";
 			};
 			header?: never;
 			path?: never;
@@ -1280,12 +1297,13 @@ export interface operations {
 	"get-xc-{category}-leaderboard": {
 		parameters: {
 			query?: {
+				/** @example 1 */
 				edition?: number;
 			};
 			header?: never;
 			path: {
-				/** @example example */
-				category: string;
+				/** @example BASIC */
+				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
 			};
 			cookie?: never;
 		};
@@ -1309,8 +1327,8 @@ export interface operations {
 			query?: never;
 			header?: never;
 			path: {
-				/** @example example */
-				category: string;
+				/** @example BASIC */
+				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
 			};
 			cookie?: never;
 		};
@@ -1334,8 +1352,8 @@ export interface operations {
 			query?: never;
 			header?: never;
 			path: {
-				/** @example example */
-				category: string;
+				/** @example BASIC */
+				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
 			};
 			cookie?: never;
 		};
@@ -1359,8 +1377,8 @@ export interface operations {
 			query?: never;
 			header?: never;
 			path: {
-				/** @example example */
-				category: string;
+				/** @example BASIC */
+				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
 			};
 			cookie?: never;
 		};
@@ -1457,6 +1475,7 @@ export interface operations {
 	"get-xc-users-{id}": {
 		parameters: {
 			query?: {
+				/** @example 1 */
 				edition?: number;
 			};
 			header?: never;
