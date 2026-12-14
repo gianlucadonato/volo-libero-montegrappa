@@ -11,7 +11,7 @@ export const metadata = constructMetadata({
 
 export default async function NewEventPage() {
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") {
+	if (user?.role !== "ADMIN") {
 		return null;
 	}
 	const t = await getTranslations("NewEventPage");

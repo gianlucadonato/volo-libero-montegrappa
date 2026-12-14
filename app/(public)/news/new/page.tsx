@@ -12,7 +12,7 @@ export const metadata = constructMetadata({
 
 export default async function NewNewsPage() {
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") notFound();
+	if (user?.role !== "ADMIN") notFound();
 
 	const t = await getTranslations("NewNewsPage");
 	return (

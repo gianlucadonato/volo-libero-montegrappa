@@ -25,7 +25,7 @@ type FormData = z.infer<typeof PaymentSchema>;
 export default async function addPayment(input: FormData) {
 	const log = logger.child({ action: "addPayment" });
 	const sessionUser = await getSessionUser();
-	if (!sessionUser || sessionUser.role !== "ADMIN") {
+	if (sessionUser?.role !== "ADMIN") {
 		return undefined;
 	}
 	// A server action is a public endpoint: the form's types are not enforced.

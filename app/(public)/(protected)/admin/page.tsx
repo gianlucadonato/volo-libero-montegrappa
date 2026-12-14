@@ -30,7 +30,7 @@ export default async function AdminPage({
 }) {
 	const t = await getTranslations("AdminPage");
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") redirect("/login");
+	if (user?.role !== "ADMIN") redirect("/login");
 
 	const years = await getAdminYears();
 	// A missing, malformed or unknown year falls back to the year on sale

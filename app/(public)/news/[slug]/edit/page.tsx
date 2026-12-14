@@ -19,7 +19,7 @@ export default async function EditNewsPage({
 	params: Promise<{ slug: string }>;
 }) {
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") notFound();
+	if (user?.role !== "ADMIN") notFound();
 
 	const { slug } = await params;
 	const news = await getNewsBySlug(slug);

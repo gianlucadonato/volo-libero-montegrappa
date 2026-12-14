@@ -128,7 +128,7 @@ export default function XcTaskDetailsPage({ taskId }: XcTaskDetailsPageProps) {
 		);
 	}
 
-	if (!task || !task.name) {
+	if (!task?.name) {
 		return (
 			<section className="pt-5 pb-20 sm:px-4 sm:pt-10">
 				<div className="container mx-auto max-w-5xl">

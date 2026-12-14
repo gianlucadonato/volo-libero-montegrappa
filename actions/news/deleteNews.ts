@@ -8,7 +8,7 @@ import { getSessionUser } from "@/lib/session";
 /** Soft-deletes a news: it disappears from the site but its row is kept. */
 export default async function deleteNews(id: string) {
 	const user = await getSessionUser();
-	if (!user || user.role !== "ADMIN") {
+	if (user?.role !== "ADMIN") {
 		throw new Error("Unauthorized");
 	}
 
