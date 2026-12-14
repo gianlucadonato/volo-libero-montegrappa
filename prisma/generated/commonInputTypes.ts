@@ -192,21 +192,21 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
-export type EnumMembershipTypeNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumMembershipTypeNullableFilter<$PrismaModel> | $Enums.MembershipType | null
+export type EnumMembershipTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipTypeFilter<$PrismaModel> | $Enums.MembershipType
 }
 
-export type EnumMembershipTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumMembershipTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.MembershipType | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumMembershipTypeNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumMembershipTypeNullableFilter<$PrismaModel>
+export type EnumMembershipTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipTypeWithAggregatesFilter<$PrismaModel> | $Enums.MembershipType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipTypeFilter<$PrismaModel>
 }
 
 export type IntNullableFilter<$PrismaModel = never> = {
@@ -634,21 +634,21 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumMembershipTypeNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumMembershipTypeNullableFilter<$PrismaModel> | $Enums.MembershipType | null
+export type NestedEnumMembershipTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipTypeFilter<$PrismaModel> | $Enums.MembershipType
 }
 
-export type NestedEnumMembershipTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumMembershipTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.MembershipType | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumMembershipTypeNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumMembershipTypeNullableFilter<$PrismaModel>
+export type NestedEnumMembershipTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipType | Prisma.EnumMembershipTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipType[] | Prisma.ListEnumMembershipTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipTypeWithAggregatesFilter<$PrismaModel> | $Enums.MembershipType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipTypeFilter<$PrismaModel>
 }
 
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {

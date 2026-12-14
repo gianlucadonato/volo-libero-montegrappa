@@ -141,51 +141,27 @@ enum MembershipType {
 }
 
 model UserMembership {
-  id           Int             @id @default(autoincrement())
-  userId       String
-  /// Unused, going with the `membership` table (#190).
-  membershipId String?
-  year         Int
-  /// Nullable until the contract migration of #190 makes it required.
-  type         MembershipType?
+  id          Int            @id @default(autoincrement())
+  userId      String
+  year        Int
+  type        MembershipType
   /// The payment that bought it. Null on 2025 Flycard rows, which were paid by
   /// the same payment as the club row next to them.
-  paymentId    String?         @unique @map(name: "payment_id")
-  code         String?
-  description  String?
-  status       String?
-  validFrom    DateTime?       @map(name: "valid_from")
-  validUntil   DateTime?       @map(name: "valid_until")
+  paymentId   String?        @unique @map(name: "payment_id")
+  code        String?
+  description String?
+  status      String?
+  validFrom   DateTime?      @map(name: "valid_from")
+  validUntil  DateTime?      @map(name: "valid_until")
 
   createdAt DateTime @default(now()) @map(name: "created_at")
   updatedAt DateTime @default(now()) @map(name: "updated_at")
 
-  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  membership Membership? @relation(fields: [membershipId], references: [id])
-  payment    Payment?    @relation(fields: [paymentId], references: [id])
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payment Payment? @relation(fields: [paymentId], references: [id])
 
-  @@unique([userId, membershipId])
   @@unique([userId, year, type])
   @@map(name: "user_membership")
-}
-
-/// Unused: memberships are defined by their year alone. Dropped by the
-/// contract migration of #190.
-model Membership {
-  id              String    @id @default(cuid())
-  name            String    @unique
-  year            Int
-  slug            String?
-  stripeProductId String?   @map(name: "stripe_product_id")
-  stripePriceId   String?   @map(name: "stripe_price_id")
-  validFrom       DateTime? @map(name: "valid_from")
-  validUntil      DateTime? @map(name: "valid_until")
-  createdAt       DateTime  @default(now()) @map(name: "created_at")
-
-  userMembership UserMembership[]
-
-  @@unique([name, year])
-  @@map(name: "membership")
 }
 
 model Payment {

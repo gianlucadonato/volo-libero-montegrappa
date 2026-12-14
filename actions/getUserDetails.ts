@@ -15,7 +15,7 @@ export default async function getUserDetails() {
 				orderBy: { createdAt: "desc" },
 			},
 			memberships: {
-				orderBy: { membership: { year: "desc" } },
+				orderBy: [{ year: "desc" }, { type: "asc" }],
 			},
 			coupons: {
 				orderBy: { year: "desc" },

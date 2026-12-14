@@ -67,12 +67,6 @@ export type Verification = Prisma.VerificationModel
  */
 export type UserMembership = Prisma.UserMembershipModel
 /**
- * Model Membership
- * Unused: memberships are defined by their year alone. Dropped by the
- * contract migration of #190.
- */
-export type Membership = Prisma.MembershipModel
-/**
  * Model Payment
  * 
  */
