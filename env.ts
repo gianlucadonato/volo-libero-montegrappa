@@ -8,8 +8,10 @@ export const env = createEnv({
 		NEXTAUTH_URL: z.string().optional(),
 		BETTER_AUTH_URL: z.string().optional(),
 		BETTER_AUTH_SECRET: z.string().min(1),
-		GOOGLE_CLIENT_ID: z.string().min(1),
-		GOOGLE_CLIENT_SECRET: z.string().min(1),
+		// Social sign-in. Google is offered only when both values are set
+		// (lib/social-providers.ts); see the README for where they come from.
+		GOOGLE_CLIENT_ID: z.string().min(1).optional(),
+		GOOGLE_CLIENT_SECRET: z.string().min(1).optional(),
 		// Photon geocoder for the profile form's address autocomplete; defaults
 		// to komoot's public instance (lib/address-search.ts).
 		PHOTON_URL: z.string().url().optional(),

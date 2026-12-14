@@ -9,6 +9,7 @@ import { sendVerifyEmail, verifyEmailLanguage } from "@/emails/sendVerifyEmail";
 import { env } from "@/env";
 import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
+import { socialProvidersConfig } from "@/lib/social-providers";
 import type { UserRole } from "@/prisma/generated/enums";
 import getUserById from "./actions/getUserById";
 
@@ -121,6 +122,22 @@ export const auth = betterAuth({
 			}
 		},
 	},
+	socialProviders: socialProvidersConfig(),
+	account: {
+		accountLinking: {
+			enabled: true,
+			// Signing in with Google joins an existing account with the same email
+			// even when that account's email is not verified yet: many accounts
+			// from before verification became mandatory still are. Google has
+			// verified the address, so better-auth marks the account verified on
+			// the way. Accepted trade-off: if someone else registered that address
+			// without proving it, they keep its password and share the account.
+			requireLocalEmailVerified: false,
+			// Linking from the settings page happens inside a session, so the
+			// Google account's email may differ from the one registered here.
+			allowDifferentEmails: true,
+		},
+	},
 	user: {
 		additionalFields,
 	},
@@ -179,6 +196,8 @@ const AUDITED_AUTH_PATHS: Record<string, string> = {
 	"/sign-in/email": "sign-in",
 	"/sign-in/social": "social sign-in started",
 	"/callback/:id": "social sign-in",
+	"/link-social": "social account link started",
+	"/unlink-account": "social account unlink",
 	"/sign-out": "sign-out",
 	"/request-password-reset": "password reset requested",
 	"/reset-password": "password reset",

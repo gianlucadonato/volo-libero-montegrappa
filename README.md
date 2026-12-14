@@ -57,7 +57,6 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `VLM_ENV` | App environment (`development` / `preview` / `production`). Use this, not `NODE_ENV` |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Auth |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required by `env.ts` but not used by any code (leftover of the old Google login); any value works |
 | `PHOTON_URL` | Optional. [Photon](https://github.com/komoot/photon) instance for the address autocomplete in the profile form (`lib/address-search.ts`); defaults to komoot's free public one, `https://photon.komoot.io` |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
 | `STRIPE_API_KEY`, `STRIPE_API_SECRET`, `STRIPE_WEBHOOK_SECRET` | Membership payments |
@@ -71,7 +70,22 @@ public assets, ElMeteo maps, news and event images), `R2_*` (Cloudflare R2: IGC
 tracks), `ELMETEO_*` (forecast scraper, see
 [`docs/elmeteo-scraper.md`](docs/elmeteo-scraper.md)), `TELEGRAM_*` (event and
 news announcements), `OTEL_EXPORTER_ENABLED` / `LOG_*` (logs to PostHog),
-`NEXT_PUBLIC_POSTHOG_*` (analytics).
+`NEXT_PUBLIC_POSTHOG_*` (analytics), `GOOGLE_CLIENT_*` (sign in with
+Google, see below).
+
+### Sign in with Google
+
+The "Continue with Google" button on the login and signup pages, and Settings →
+Connected accounts, show up only when `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET` are both set (`lib/social-providers.ts`). A new account
+gets its name from Google and skips the verification email (Google verifies
+the address), then fills in the profile form like any other. An existing
+account with the same email is joined automatically, even if its email was
+never verified (it becomes verified, since Google vouches for the address).
+
+Create an OAuth client of type *Web application* in Google Cloud Console, with
+the authorized redirect URI `<BETTER_AUTH_URL>/api/auth/callback/google` for
+each environment (production, preview, `http://localhost:3000`).
 
 ## Commands
 

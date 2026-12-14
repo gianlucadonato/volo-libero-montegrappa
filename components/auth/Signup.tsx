@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { AuthLink } from "@/components/auth/AuthLink";
+import { SocialLogin } from "@/components/auth/SocialLogin";
 import { SignupForm } from "@/components/forms/signup-form";
 
 export default function SignupPage() {
@@ -29,6 +30,11 @@ export default function SignupPage() {
 			<Suspense>
 				<div className="container mx-auto px-2">
 					<SignupForm callbackUrl="/profile/edit" />
+				</div>
+			</Suspense>
+			<Suspense>
+				<div className="container mx-auto px-2">
+					<SocialLogin defaultTarget="/profile/edit" />
 				</div>
 			</Suspense>
 			<p className="px-8 text-center text-sm text-muted-foreground">

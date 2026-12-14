@@ -240,6 +240,17 @@
 			}
 		}
 	},
+	"SocialLogin": {
+		"or_continue_with": "Oder weiter mit",
+		"continue_with": "Weiter mit {provider}",
+		"errors": {
+			"title": "Anmeldung fehlgeschlagen",
+			"account_not_linked": "Mit dieser E-Mail existiert bereits ein Konto. Melde dich mit E-Mail und Passwort an und verbinde danach Google in den Einstellungen.",
+			"unable_to_create_session": "Mit diesem Konto ist keine Anmeldung möglich.",
+			"email_not_found": "Der Anbieter hat deine E-Mail-Adresse nicht geteilt: erlaube den Zugriff darauf und versuche es erneut.",
+			"unknown": "Es ist ein Fehler aufgetreten, bitte versuche es später erneut."
+		}
+	},
 	"SignupPage": {
 		"welcome": "Willkommen bei Club Montegrappa! 👋",
 		"create_account": "Ein neues Konto erstellen",
@@ -723,6 +734,21 @@
 			"confirm_delete_account": "Konto-Löschung bestätigen",
 			"deleting_account": "Konto wird gelöscht...",
 			"deleting_success": "Konto erfolgreich gelöscht!"
+		},
+		"linked_accounts": {
+			"title": "Verbundene Konten",
+			"description": "Verbinde Google, um dich ohne Passwort anzumelden.",
+			"connect": "Verbinden",
+			"disconnect": "Trennen",
+			"connected": "Verbunden",
+			"unlinked": "{provider} getrennt",
+			"last_account": "Dies ist der einzige Zugang zu deinem Konto und kann nicht getrennt werden.",
+			"errors": {
+				"title": "Fehler",
+				"account_already_linked_to_different_user": "Dieses Konto ist bereits mit einem anderen Benutzer der Website verbunden.",
+				"session_not_fresh": "Melde dich aus Sicherheitsgründen ab und erneut an, bevor du ein Konto trennst.",
+				"unknown": "Es ist ein Fehler aufgetreten, bitte versuche es später erneut."
+			}
 		}
 	},
 	"ChangePasswordModal": {

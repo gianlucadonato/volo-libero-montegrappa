@@ -240,6 +240,17 @@
 			}
 		}
 	},
+	"SocialLogin": {
+		"or_continue_with": "Oppure continua con",
+		"continue_with": "Continua con {provider}",
+		"errors": {
+			"title": "Accesso non riuscito",
+			"account_not_linked": "Esiste già un account con questa email. Accedi con email e password, poi collega Google dalle Impostazioni.",
+			"unable_to_create_session": "Non è stato possibile accedere a questo account.",
+			"email_not_found": "Il provider non ha condiviso il tuo indirizzo email: consenti l'accesso all'email e riprova.",
+			"unknown": "Si è verificato un errore, riprova più tardi."
+		}
+	},
 	"SignupPage": {
 		"welcome": "Nuovo Account",
 		"create_account": "Benvenuto! Crea un nuovo account",
@@ -719,6 +730,21 @@
 			"confirm_delete_account": "Conferma eliminazione account",
 			"deleting_account": "Operazione in corso...",
 			"deleting_success": "Account eliminato con successo!"
+		},
+		"linked_accounts": {
+			"title": "Account collegati",
+			"description": "Collega Google per accedere senza password.",
+			"connect": "Collega",
+			"disconnect": "Scollega",
+			"connected": "Collegato",
+			"unlinked": "{provider} scollegato",
+			"last_account": "È l'unico modo per accedere al tuo account: non può essere scollegato.",
+			"errors": {
+				"title": "Errore",
+				"account_already_linked_to_different_user": "Questo account è già collegato a un altro utente del sito.",
+				"session_not_fresh": "Per sicurezza, esci e accedi di nuovo prima di scollegare un account.",
+				"unknown": "Si è verificato un errore, riprova più tardi."
+			}
 		}
 	},
 	"ChangePasswordModal": {

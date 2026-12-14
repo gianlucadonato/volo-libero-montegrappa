@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { AuthLink } from "@/components/auth/AuthLink";
+import { SocialLogin } from "@/components/auth/SocialLogin";
 import { LoginForm } from "@/components/forms/login-form";
 
 export default function Login({ onClick }: { onClick?: () => void }) {
 	const t = useTranslations("LoginPage");
+	const pathname = usePathname();
 	return (
 		<div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-87.5">
 			<div className="flex flex-col space-y-2 text-center">
@@ -25,6 +28,10 @@ export default function Login({ onClick }: { onClick?: () => void }) {
 			</div>
 			<Suspense>
 				<LoginForm onClick={onClick} />
+			</Suspense>
+			<Suspense>
+				{/* In the sign-in modal the user stays on the page they are reading. */}
+				<SocialLogin defaultTarget={onClick ? pathname : "/profile"} />
 			</Suspense>
 			<p className="px-8 text-center text-sm text-muted-foreground">
 				<Suspense>

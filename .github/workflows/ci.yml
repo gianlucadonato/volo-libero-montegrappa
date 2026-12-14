@@ -77,8 +77,6 @@ jobs:
           VLM_ENV: production
           NEXT_PUBLIC_APP_URL: http://localhost:3000
           BETTER_AUTH_SECRET: build-placeholder
-          GOOGLE_CLIENT_ID: build-placeholder
-          GOOGLE_CLIENT_SECRET: build-placeholder
           DATABASE_URL: postgresql://build:build@localhost:5432/build
           EMAIL_FROM: build@example.com
           RESEND_API_KEY: build-placeholder

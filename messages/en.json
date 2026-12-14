@@ -207,6 +207,17 @@
 			}
 		}
 	},
+	"SocialLogin": {
+		"or_continue_with": "Or continue with",
+		"continue_with": "Continue with {provider}",
+		"errors": {
+			"title": "Sign-in failed",
+			"account_not_linked": "An account with this email already exists. Sign in with email and password, then connect Google from Settings.",
+			"unable_to_create_session": "This account cannot be signed in.",
+			"email_not_found": "The provider did not share your email address: allow access to it and try again.",
+			"unknown": "Something went wrong, please try again later."
+		}
+	},
 	"SignupPage": {
 		"welcome": "Welcome to Club Montegrappa! 👋",
 		"create_account": "Create a new account",
@@ -681,6 +692,21 @@
 			"confirm_delete_account": "Confirm Delete Account",
 			"deleting_account": "Deleting account...",
 			"deleting_success": "Account deleted successfully!"
+		},
+		"linked_accounts": {
+			"title": "Connected accounts",
+			"description": "Connect Google to sign in without a password.",
+			"connect": "Connect",
+			"disconnect": "Disconnect",
+			"connected": "Connected",
+			"unlinked": "{provider} disconnected",
+			"last_account": "This is the only way into your account, so it cannot be disconnected.",
+			"errors": {
+				"title": "Error",
+				"account_already_linked_to_different_user": "This account is already connected to another user of the site.",
+				"session_not_fresh": "For your security, sign out and back in before disconnecting an account.",
+				"unknown": "Something went wrong, please try again later."
+			}
 		}
 	},
 	"ChangePasswordModal": {
