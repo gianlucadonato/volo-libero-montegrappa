@@ -340,7 +340,7 @@
 		"alert_title": "Attention!",
 		"alert_description": "You are already a member for the year {year}. It is not possible to purchase more than one membership per year!",
 		"closed_title": "Registrations closed",
-		"closed_description": "Registrations for the new year will open soon. Come back then!",
+		"closed_description": "Registrations for the new year open on 1 January {year}. Come back then!",
 		"PricingCard": {
 			"selected": "Membership {year}",
 			"membership_price": "Membership price",
@@ -350,7 +350,7 @@
 			"membership": {
 				"title": "MEMBERSHIP",
 				"description": "Registrations for Club Volo Libero Montegrappa for <strong>{year}</strong> are open. <br></br>To register, you need to <link1>create an account</link1> (free and without obligations) and proceed with payment of the membership fee. Already registered users can <link2>log in</link2> directly to their account and renew their membership.",
-				"description_closed": "Registrations for Club Volo Libero Montegrappa are currently closed and will reopen soon for the new year. <br></br>In the meantime you can <link1>create an account</link1> (free and without obligations), so you can register as soon as they open. Already registered users can <link2>log in</link2> to their account."
+				"description_closed": "Registrations for Club Volo Libero Montegrappa are currently closed and will reopen on 1 January {year}. <br></br>In the meantime you can <link1>create an account</link1> (free and without obligations), so you can register as soon as they open. Already registered users can <link2>log in</link2> to their account."
 			},
 			"flycard": {
 				"title": "FLYCARD",
@@ -457,14 +457,122 @@
 	},
 	"AdminPage": {
 		"header_title": "Admin Panel",
-		"header_description": "Welcome to the Club Montegrappa admin area!",
-		"users": "Users",
+		"header_description": "How the club's season is going",
 		"members": "Members",
-		"not_members": "Not registered",
-		"male": "Male",
-		"female": "Female",
 		"select_year": "Year",
-		"season": "Season {year}"
+		"season": "Season {year}",
+		"kpi": {
+			"members": "Members",
+			"income": "Income",
+			"new_members": "New members",
+			"renewal": "Renewals",
+			"vs_date": "{delta} compared with {date}",
+			"vs_year": "{delta} compared with {year}",
+			"same": "Same as on {date}",
+			"same_year": "Same as in {year}",
+			"no_previous": "No data for {year}",
+			"new_hint": "In their first year with the club",
+			"first_year": "First year on record: everyone counts as new",
+			"renewal_hint": "{renewed} of {of} {previous} members renewed"
+		},
+		"pace": {
+			"title": "Sign-ups over the season",
+			"description": "Members over the season, compared with the year before on the same date.",
+			"members": "Members",
+			"at_date": "on {date}",
+			"summary": "{year} members: {current}. On the same date in {previous}: {previousCount}."
+		},
+		"payments": {
+			"title": "Payment methods",
+			"description": "Payments for the {year} season.",
+			"card": "Card",
+			"cash": "Cash",
+			"bank_transfer": "Bank transfer",
+			"count": "{count, plural, one {# payment} other {# payments}}",
+			"empty": "No payments for {year}.",
+			"view_all": "See all"
+		},
+		"profile": {
+			"title": "The members",
+			"gender": "Men and women",
+			"male": "Men",
+			"female": "Women",
+			"ages": "Age",
+			"ages_missing": "{count, plural, one {# member} other {# members}} without a birth date",
+			"age_groups": {
+				"under30": "Under 30",
+				"30s": "30–39",
+				"40s": "40–49",
+				"50s": "50–59",
+				"60s": "60–69",
+				"70plus": "70 and over"
+			},
+			"provinces": "Where they come from",
+			"other": "Other",
+			"unknown": "Not given",
+			"discipline": "Discipline",
+			"disciplines": {
+				"paragliding": "Paragliding",
+				"hang_gliding": "Hang gliding",
+				"paramotor": "Paramotor",
+				"other": "Other or not given"
+			},
+			"empty": "No members for {year}."
+		},
+		"attention": {
+			"title": "Needs attention",
+			"not_renewed": "Not renewed yet",
+			"not_renewed_description": "{previous} members who are not {year} members.",
+			"all_renewed": "Everyone has renewed.",
+			"copy_emails": "Copy emails",
+			"copied": "Emails copied",
+			"medical": "Expired medical certificate",
+			"medical_description": "{year} members whose certificate has expired by today, according to their profile.",
+			"medical_missing": "{count, plural, one {# member has} other {# members have}} not given an expiry date.",
+			"no_expired": "No expired certificates.",
+			"expired_on": "Expired on {date}"
+		},
+		"activity": {
+			"title": "Club activity",
+			"events": "Upcoming events",
+			"registered": "{count, plural, =0 {No registrations} one {# registered} other {# registered}}",
+			"places": "{registered} of {places} places",
+			"no_events": "No upcoming events.",
+			"new_event": "New event",
+			"news": "Latest news",
+			"draft": "Draft",
+			"scheduled": "Scheduled",
+			"new_news": "New news",
+			"no_news": "No news yet."
+		},
+		"xc": {
+			"title": "XC certificate",
+			"overview": "At a glance",
+			"open": "Open XC Montegrappa",
+			"enrolled": "Enrolled",
+			"pilots": "Pilots with valid flights",
+			"certificates": "Certificates earned",
+			"approved": "Valid tracks",
+			"rejected": "Invalid tracks",
+			"km": "Validated km",
+			"levels": "Levels",
+			"levels_description": "Pilots with points in each level, and certificates earned.",
+			"level": {
+				"BASIC": "Basic",
+				"INTERMEDIATE": "Intermediate",
+				"ADVANCED": "Advanced"
+			},
+			"level_detail": "{completed, plural, =0 {no certificates} one {# certificate} other {# certificates}}",
+			"pilots_title": "Enrolled pilots",
+			"pilots_description": "By points. A tick marks a certificate earned.",
+			"tracks": "{count, plural, =0 {No valid tracks} one {# valid track} other {# valid tracks}}",
+			"enrolled_on": "enrolled on {date}",
+			"points": "{points}/{min}",
+			"earned": "certificate earned",
+			"no_points": "No points yet",
+			"no_xc": "No XC edition for {year}.",
+			"none_enrolled": "No pilots enrolled."
+		}
 	},
 	"UsersList": {
 		"name": "Name",
@@ -496,22 +604,18 @@
 				"failed": "Something went wrong, try again"
 			}
 		},
-		"select_all": "Select all",
-		"select_row": "Select row",
 		"open_menu": "Open menu",
 		"actions": "Actions",
 		"details": "Details",
 		"header": {
 			"name": "Name",
 			"created_at": "Data Iscrizione",
-			"role": "Ruolo",
 			"first_name": "First Name",
 			"last_name": "Last Name",
 			"phone": "Phone",
 			"city": "City",
 			"sport": "Sport",
 			"vds_number": "VDS Number",
-			"renewed_at": "Renewal date",
 			"fiscal_code": "Fiscal Code",
 			"date_of_birth": "Date of Birth",
 			"place_of_birth": "Place of Birth",
@@ -527,21 +631,12 @@
 			"xcontest_id": "XContest Id",
 			"ogn_callsign": "OGN Callsign",
 			"ogn_hex": "OGN Hex",
-			"status": "Status"
+			"status": "Status",
+			"membership": "Membership {season}",
+			"membership_date": "Membership date {season}"
 		},
 		"columns": "Columns",
 		"columns_hint": "Fields to show",
-		"download_excel": "Download Excel",
-		"filter_by_email": "Filter by email",
-		"filter_by_name": "Filter by name",
-		"filter_by_role": "Filter by role",
-		"role": {
-			"member": "Member",
-			"user": "Not Member",
-			"MEMBER": "member",
-			"USER": "not member",
-			"all": "Reset"
-		},
 		"no_results": "Nessun risultato trovato.",
 		"previous": "Previous",
 		"next": "Next",
@@ -552,13 +647,49 @@
 			"submit": "Inserisci Pagamento"
 		},
 		"user": "Utente",
-		"filter_by_status": "Filter by status",
 		"status": {
 			"complete": "Complete",
 			"incomplete": "Incomplete profile",
-			"unverified": "Email not verified",
-			"all": "All statuses"
-		}
+			"unverified": "Email not verified"
+		},
+		"search": "Search by name, email or ID",
+		"download_excel_count": "{count, plural, =0 {No users to download} other {Download Excel (#)}}",
+		"filters": {
+			"membership": "Membership",
+			"signup": "Signed up in",
+			"status": "Profile",
+			"any": "All",
+			"reset": "Reset filters"
+		},
+		"membership_filter": {
+			"members": "Members {season}",
+			"new": "New members {season}",
+			"renewed": "Renewals {season}",
+			"lapsed": "{previous} members not renewed",
+			"non_members": "Not members {season}"
+		},
+		"standing": {
+			"new": "New member",
+			"renewed": "Renewal",
+			"lapsed": "Not renewed",
+			"none": "Not a member"
+		},
+		"summary": {
+			"count": "{count, plural, =0 {No users} one {# user} other {# users}}",
+			"all": "all users, deleted ones excluded",
+			"signup": "signed up on the site in {year}",
+			"status": "profile: {status}",
+			"search": "matching “{search}”",
+			"with_deleted": "deleted included",
+			"membership": {
+				"members": "{season} members, new and renewed",
+				"new": "members for the first time in {season}",
+				"renewed": "{season} members who were members in an earlier season",
+				"lapsed": "{previous} members who did not renew for {season}",
+				"non_members": "without a {season} membership"
+			}
+		},
+		"page": "Page {page} of {pages}"
 	},
 	"AdminUsersPage": {
 		"header_title": "User/Member Management",
@@ -595,8 +726,6 @@
 		"creator": "Creator"
 	},
 	"DataTable": {
-		"select_all": "Select all",
-		"select_row": "Select row",
 		"open_menu": "Open menu",
 		"actions": "Actions",
 		"details": "Details",
@@ -627,7 +756,8 @@
 			"title": "Insert payment details",
 			"description": "This operation will make the user a member of the club",
 			"submit": "Insert Payment"
-		}
+		},
+		"page": "Page {page} of {pages}"
 	},
 	"CardsPage": {
 		"your_memberships": "My membership cards",
@@ -652,8 +782,6 @@
 	"PaymentsPage": {
 		"header_title": "Payments",
 		"header_description": "View an manage all payments made by users",
-		"select_all": "Select all",
-		"select_row": "Select row",
 		"title": "Payments",
 		"card": "Card",
 		"bank_transfer": "Bank Transfer",
@@ -665,8 +793,11 @@
 			"description": "Description",
 			"note": "Note",
 			"createdAt": "Payment Date",
-			"createdBy": "Added by"
-		}
+			"createdBy": "Added by",
+			"year": "Year"
+		},
+		"all_years": "All years",
+		"download_excel": "{count, plural, =0 {No payments to download} one {Download Excel (# payment)} other {Download Excel (# payments)}}"
 	},
 	"SociPage": {
 		"header_title": "Members",
@@ -698,14 +829,6 @@
 	"SettingsPage": {
 		"header_title": "Settings",
 		"header_description": "Manage account and website settings.",
-		"theme": {
-			"title": "Theme",
-			"description": "Select your preferred theme.",
-			"select_theme": "Select theme",
-			"light": "Light Theme",
-			"dark": "Dark Theme",
-			"system": "System"
-		},
 		"changePasswordForm": {
 			"title": "Change Password",
 			"description": "Update your account password.",

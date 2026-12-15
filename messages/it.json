@@ -371,7 +371,7 @@
 		"alert_title": "Attenzione!",
 		"alert_description": "Sei già socio per l'anno {year}. Non è possibile acquistare più di un'iscrizione per anno!",
 		"closed_title": "Iscrizioni chiuse",
-		"closed_description": "Le iscrizioni per il nuovo anno apriranno a breve. Torna a trovarci!",
+		"closed_description": "Le iscrizioni per il nuovo anno apriranno il 1 gennaio {year}. Torna a trovarci!",
 		"PricingCard": {
 			"selected": "Tessera {year}",
 			"membership_price": "Quota iscrizione",
@@ -381,7 +381,7 @@
 			"membership": {
 				"title": "TESSERAMENTO",
 				"description": "Sono aperte le iscrizioni al Club Volo Libero Montegrappa per il <strong>{year}</strong>. <br></br>Per iscriverti è necessario <link1>creare un account</link1> (gratuito e senza vincoli) e procedere al pagamento della quota associativa. Gli utenti già registrati possono <link2>accedere</link2> direttamente al proprio account e rinnovare l'iscrizione.",
-				"description_closed": "Al momento le iscrizioni al Club Volo Libero Montegrappa sono chiuse: riapriranno a breve per il nuovo anno. <br></br>Nel frattempo puoi <link1>creare un account</link1> (gratuito e senza vincoli), così potrai iscriverti appena si aprono. Gli utenti già registrati possono <link2>accedere</link2> al proprio account."
+				"description_closed": "Al momento le iscrizioni al Club Volo Libero Montegrappa sono chiuse: riapriranno il 1 gennaio {year}. <br></br>Nel frattempo puoi <link1>creare un account</link1> (gratuito e senza vincoli), così potrai iscriverti appena si aprono. Gli utenti già registrati possono <link2>accedere</link2> al proprio account."
 			},
 			"flycard": {
 				"title": "FLYCARD",
@@ -488,14 +488,122 @@
 	},
 	"AdminPage": {
 		"header_title": "Amministrazione",
-		"header_description": "Benvenuto nell'area amministrativa del Club Montegrappa",
-		"users": "Utenti",
+		"header_description": "Come sta andando la stagione del club",
 		"members": "Soci",
-		"not_members": "Non iscritti",
-		"male": "Uomini",
-		"female": "Donne",
 		"select_year": "Anno",
-		"season": "Stagione {year}"
+		"season": "Stagione {year}",
+		"kpi": {
+			"members": "Soci",
+			"income": "Incassi",
+			"new_members": "Nuovi soci",
+			"renewal": "Rinnovi",
+			"vs_date": "{delta} rispetto al {date}",
+			"vs_year": "{delta} rispetto al {year}",
+			"same": "Come al {date}",
+			"same_year": "Come nel {year}",
+			"no_previous": "Nessun dato per il {year}",
+			"new_hint": "Al primo anno nel club",
+			"first_year": "Primo anno registrato: tutti risultano nuovi",
+			"renewal_hint": "{renewed} soci {previous} su {of} hanno rinnovato"
+		},
+		"pace": {
+			"title": "Andamento iscrizioni",
+			"description": "Soci iscritti nel corso della stagione, rispetto all'anno prima alla stessa data.",
+			"members": "Soci",
+			"at_date": "al {date}",
+			"summary": "Soci {year}: {current}. Alla stessa data del {previous}: {previousCount}."
+		},
+		"payments": {
+			"title": "Metodi di pagamento",
+			"description": "Pagamenti per la stagione {year}.",
+			"card": "Carta",
+			"cash": "Contanti",
+			"bank_transfer": "Bonifico",
+			"count": "{count, plural, one {# pagamento} other {# pagamenti}}",
+			"empty": "Nessun pagamento per il {year}.",
+			"view_all": "Vedi tutti"
+		},
+		"profile": {
+			"title": "I soci",
+			"gender": "Uomini e donne",
+			"male": "Uomini",
+			"female": "Donne",
+			"ages": "Età",
+			"ages_missing": "{count, plural, one {# socio} other {# soci}} senza data di nascita",
+			"age_groups": {
+				"under30": "Under 30",
+				"30s": "30–39",
+				"40s": "40–49",
+				"50s": "50–59",
+				"60s": "60–69",
+				"70plus": "70 e oltre"
+			},
+			"provinces": "Provenienza",
+			"other": "Altre",
+			"unknown": "Non indicata",
+			"discipline": "Disciplina",
+			"disciplines": {
+				"paragliding": "Parapendio",
+				"hang_gliding": "Deltaplano",
+				"paramotor": "Paramotore",
+				"other": "Altro o non indicata"
+			},
+			"empty": "Nessun socio per il {year}."
+		},
+		"attention": {
+			"title": "Da seguire",
+			"not_renewed": "Non hanno ancora rinnovato",
+			"not_renewed_description": "Soci {previous} che non sono soci {year}.",
+			"all_renewed": "Hanno rinnovato tutti.",
+			"copy_emails": "Copia le email",
+			"copied": "Email copiate",
+			"medical": "Certificato medico scaduto",
+			"medical_description": "Soci {year} con il certificato scaduto a oggi, secondo il loro profilo.",
+			"medical_missing": "{count, plural, one {# socio non ha} other {# soci non hanno}} indicato la scadenza.",
+			"no_expired": "Nessun certificato scaduto.",
+			"expired_on": "Scaduto il {date}"
+		},
+		"activity": {
+			"title": "Attività del club",
+			"events": "Prossimi eventi",
+			"registered": "{count, plural, =0 {Nessun iscritto} one {# iscritto} other {# iscritti}}",
+			"places": "{registered} su {places} posti",
+			"no_events": "Nessun evento in programma.",
+			"new_event": "Nuovo evento",
+			"news": "Ultime news",
+			"draft": "Bozza",
+			"scheduled": "Programmata",
+			"new_news": "Nuova news",
+			"no_news": "Nessuna news."
+		},
+		"xc": {
+			"title": "Brevetto XC",
+			"overview": "In sintesi",
+			"open": "Apri il Brevetto XC",
+			"enrolled": "Iscritti",
+			"pilots": "Piloti con voli validi",
+			"certificates": "Brevetti conseguiti",
+			"approved": "Tracce valide",
+			"rejected": "Tracce non valide",
+			"km": "Km validati",
+			"levels": "Livelli",
+			"levels_description": "Piloti con punti in ogni livello e brevetti conseguiti.",
+			"level": {
+				"BASIC": "Basico",
+				"INTERMEDIATE": "Intermedio",
+				"ADVANCED": "Avanzato"
+			},
+			"level_detail": "{completed, plural, =0 {nessun brevetto} one {# brevetto} other {# brevetti}}",
+			"pilots_title": "Piloti iscritti",
+			"pilots_description": "Ordinati per punti. Il segno di spunta indica il brevetto conseguito.",
+			"tracks": "{count, plural, =0 {Nessuna traccia valida} one {# traccia valida} other {# tracce valide}}",
+			"enrolled_on": "iscritto il {date}",
+			"points": "{points}/{min}",
+			"earned": "brevetto conseguito",
+			"no_points": "Ancora nessun punto",
+			"no_xc": "Nessuna edizione XC per il {year}.",
+			"none_enrolled": "Nessun pilota iscritto."
+		}
 	},
 	"UsersList": {
 		"name": "Nome",
@@ -543,8 +651,6 @@
 		"creator": "Aggiunto da"
 	},
 	"DataTable": {
-		"select_all": "Seleziona tutto",
-		"select_row": "Seleziona riga",
 		"open_menu": "Apri menu",
 		"actions": "Azioni",
 		"details": "Dettagli",
@@ -582,7 +688,8 @@
 			"description": "Questa operazione renderà l'utente socio del club",
 			"submit": "Inserisci Pagamento"
 		},
-		"user": "Utente"
+		"user": "Utente",
+		"page": "Pagina {page} di {pages}"
 	},
 	"UsersDataTable": {
 		"deleted": {
@@ -604,22 +711,18 @@
 				"failed": "Operazione non riuscita, riprova"
 			}
 		},
-		"select_all": "Seleziona tutto",
-		"select_row": "Seleziona riga",
 		"open_menu": "Apri menu",
 		"actions": "Azioni",
 		"details": "Dettagli",
 		"header": {
 			"name": "Nome",
 			"created_at": "Data Iscrizione",
-			"role": "Ruolo",
 			"first_name": "Nome",
 			"last_name": "Cognome",
 			"phone": "Telefono",
 			"city": "Città",
 			"sport": "Sport",
 			"vds_number": "Numero VDS",
-			"renewed_at": "Data rinnovo",
 			"fiscal_code": "Codice Fiscale",
 			"date_of_birth": "Data di Nascita",
 			"place_of_birth": "Luogo di Nascita",
@@ -635,21 +738,12 @@
 			"xcontest_id": "XContest ID",
 			"ogn_callsign": "OGN Callsign",
 			"ogn_hex": "OGN Hex",
-			"status": "Stato"
+			"status": "Stato",
+			"membership": "Tesseramento {season}",
+			"membership_date": "Data tesseramento {season}"
 		},
 		"columns": "Colonne",
 		"columns_hint": "Campi da mostrare",
-		"download_excel": "Scarica Excel",
-		"filter_by_email": "Filtra per email",
-		"filter_by_name": "Filtra per nome",
-		"filter_by_role": "Filtra per ruolo",
-		"role": {
-			"member": "Socio",
-			"user": "Non Iscritto",
-			"MEMBER": "socio",
-			"USER": "non iscritto",
-			"all": "Tutti"
-		},
 		"no_results": "Nessun risultato trovato.",
 		"previous": "Previous",
 		"next": "Next",
@@ -660,13 +754,49 @@
 			"submit": "Inserisci Pagamento"
 		},
 		"user": "Utente",
-		"filter_by_status": "Filtra per stato",
 		"status": {
 			"complete": "Completo",
 			"incomplete": "Profilo incompleto",
-			"unverified": "Email non verificata",
-			"all": "Tutti gli stati"
-		}
+			"unverified": "Email non verificata"
+		},
+		"search": "Cerca per nome, email o ID",
+		"download_excel_count": "{count, plural, =0 {Nessun utente da scaricare} other {Scarica Excel (#)}}",
+		"filters": {
+			"membership": "Tesseramento",
+			"signup": "Iscritti al sito nel",
+			"status": "Profilo",
+			"any": "Tutti",
+			"reset": "Reimposta filtri"
+		},
+		"membership_filter": {
+			"members": "Soci {season}",
+			"new": "Nuovi soci {season}",
+			"renewed": "Rinnovi {season}",
+			"lapsed": "Soci {previous} non rinnovati",
+			"non_members": "Non soci {season}"
+		},
+		"standing": {
+			"new": "Nuovo socio",
+			"renewed": "Rinnovo",
+			"lapsed": "Non rinnovato",
+			"none": "Non socio"
+		},
+		"summary": {
+			"count": "{count, plural, =0 {Nessun utente} one {# utente} other {# utenti}}",
+			"all": "tutti gli utenti, esclusi gli eliminati",
+			"signup": "iscritti al sito nel {year}",
+			"status": "profilo: {status}",
+			"search": "che contengono “{search}”",
+			"with_deleted": "eliminati inclusi",
+			"membership": {
+				"members": "soci {season}, nuovi e rinnovi",
+				"new": "al primo tesseramento nel {season}",
+				"renewed": "soci {season} già tesserati in una stagione precedente",
+				"lapsed": "soci {previous} che non hanno rinnovato per il {season}",
+				"non_members": "senza tessera {season}"
+			}
+		},
+		"page": "Pagina {page} di {pages}"
 	},
 	"CardsPage": {
 		"your_memberships": "Le mie tessere",
@@ -690,8 +820,6 @@
 	"PaymentsPage": {
 		"header_title": "Pagamenti",
 		"header_description": "Visualizza e gestisci i pagamenti degli utenti",
-		"select_all": "Seleziona tutti",
-		"select_row": "Seleziona riga",
 		"title": "Pagamenti effettuati",
 		"card": "Carta",
 		"bank_transfer": "Bonifico",
@@ -703,8 +831,11 @@
 			"description": "Descrizione",
 			"note": "Nota",
 			"createdAt": "Data Pagamento",
-			"createdBy": "Aggiunto da"
-		}
+			"createdBy": "Aggiunto da",
+			"year": "Anno"
+		},
+		"all_years": "Tutti gli anni",
+		"download_excel": "{count, plural, =0 {Nessun pagamento da scaricare} one {Scarica Excel (# pagamento)} other {Scarica Excel (# pagamenti)}}"
 	},
 	"SociPage": {
 		"header_title": "Soci",
@@ -736,14 +867,6 @@
 	"SettingsPage": {
 		"header_title": "Impostazioni",
 		"header_description": "Gestisci le impostazioni dell'account e del sito web.",
-		"theme": {
-			"title": "Tema",
-			"description": "Scegli il tema del sito web",
-			"select_theme": "Seleziona il tema",
-			"light": "Tema Chiaro",
-			"dark": "Tema Scuro",
-			"system": "Sistema"
-		},
 		"changePasswordForm": {
 			"title": "Cambia Password",
 			"description": "Cambia la password del tuo account.",

@@ -254,7 +254,7 @@ export function ForecastTable({
 								{showPrecipitation && (
 									<TableCell className="text-center tabular-nums">
 										{hour.precipitationMm ? (
-											<span className="inline-flex items-center gap-1 font-medium text-blue-600 dark:text-blue-400">
+											<span className="inline-flex items-center gap-1 font-medium text-blue-600">
 												<CloudRain className="size-3" />
 												{hour.precipitationMm}
 											</span>
@@ -269,7 +269,7 @@ export function ForecastTable({
 										{maxFlight === null ? (
 											<Empty />
 										) : (
-											<span className="font-medium text-sky-700 dark:text-sky-400">
+											<span className="font-medium text-sky-700">
 												{maxFlight}
 											</span>
 										)}
@@ -284,7 +284,7 @@ export function ForecastTable({
 										// this column a pilot must not mistake for a ceiling, so it
 										// is worded rather than reduced to its upper bound.
 										<span
-											className="font-medium text-amber-700 dark:text-amber-400"
+											className="font-medium text-amber-700"
 											title={t("cloud_base_below_take_off")}
 										>
 											≤ {t("take_off")}
@@ -550,7 +550,7 @@ function ThermalsCell({
 					)}
 				</>
 			}
-			className="font-medium text-emerald-700 dark:text-emerald-400"
+			className="font-medium text-emerald-700"
 			label={`${topM} m`}
 		>
 			<ul className="divide-y text-sm">
@@ -562,9 +562,7 @@ function ThermalsCell({
 						<span
 							className={cn(
 								"font-medium tabular-nums",
-								updraft.reachable
-									? "text-emerald-700 dark:text-emerald-400"
-									: "text-red-700 dark:text-red-400",
+								updraft.reachable ? "text-emerald-700" : "text-red-700",
 							)}
 						>
 							{updraft.altitudeM} m{updraft.inInversion && "*"}
@@ -648,17 +646,17 @@ function StableLayerCell({ hour }: { hour: ForecastHourView }) {
 const riskStyles = {
 	low: {
 		Icon: CircleCheck,
-		className: "text-emerald-700 dark:text-emerald-400",
+		className: "text-emerald-700",
 		label: "risk_low",
 	},
 	medium: {
 		Icon: CircleAlert,
-		className: "text-amber-700 dark:text-amber-400",
+		className: "text-amber-700",
 		label: "risk_medium",
 	},
 	high: {
 		Icon: OctagonX,
-		className: "font-medium text-red-700 dark:text-red-400",
+		className: "font-medium text-red-700",
 		label: "risk_high",
 	},
 } as const;

@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -16,10 +15,17 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { isSocio } from "@/helpers/isSocio";
 import { type OnboardingStatus, onboardingStatus } from "@/helpers/onboarding";
+import {
+	italianYear,
+	type MembershipFilter,
+	matchesMembershipFilter,
+	type SeasonStanding,
+	seasonMembershipDate,
+	seasonStanding,
+} from "@/lib/admin-users";
 import type { DataTableFeatures } from "@/lib/data-table";
-import type { UserWithMemberships } from "@/types";
+import type { AdminUser } from "@/types";
 import { USER_FIELDS } from "./user-table-fields";
 
 const STATUS_BADGE: Record<
@@ -31,47 +37,38 @@ const STATUS_BADGE: Record<
 	unverified: "destructive",
 };
 
+const STANDING_BADGE: Record<
+	SeasonStanding,
+	"default" | "secondary" | "destructive" | "outline"
+> = {
+	new: "default",
+	renewed: "outline",
+	lapsed: "destructive",
+	none: "secondary",
+};
+
 export default function UsersDataTableColumns({
 	setOpen,
 	setDialogUser,
+	season,
 	yearOnSale,
 	onDelete,
 	onRestore,
 }: {
 	setOpen: (open: boolean) => void;
-	setDialogUser: (user: UserWithMemberships) => void;
+	setDialogUser: (user: AdminUser) => void;
+	/** The season the membership columns and filter talk about. */
+	season: number;
 	/** The membership year on sale, which a recorded payment is for. */
 	yearOnSale: number;
 	/** Asks to delete the user (the table confirms first). */
-	onDelete: (user: UserWithMemberships) => void;
+	onDelete: (user: AdminUser) => void;
 	/** Restores a soft-deleted user. */
-	onRestore: (user: UserWithMemberships) => void;
+	onRestore: (user: AdminUser) => void;
 }) {
 	const t = useTranslations("UsersDataTable");
 
-	const columns: ColumnDef<DataTableFeatures, UserWithMemberships>[] = [
-		{
-			id: "select",
-			header: ({ table }) => (
-				<Checkbox
-					checked={
-						table.getIsAllPageRowsSelected() ||
-						(table.getIsSomePageRowsSelected() && "indeterminate")
-					}
-					onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-					aria-label={t("select_all")}
-				/>
-			),
-			cell: ({ row }) => (
-				<Checkbox
-					checked={row.getIsSelected()}
-					onCheckedChange={(value) => row.toggleSelected(!!value)}
-					aria-label={t("select_row")}
-				/>
-			),
-			enableSorting: false,
-			enableHiding: false,
-		},
+	const columns: ColumnDef<DataTableFeatures, AdminUser>[] = [
 		{
 			accessorKey: "memberId",
 			meta: {
@@ -106,11 +103,17 @@ export default function UsersDataTableColumns({
 				return (
 					<Link
 						href={`/admin/users/${row.original.id}`}
-						className="flex items-center gap-2"
+						// Capped on phones: the column is pinned, so a long name would
+						// leave no room for the columns scrolling past it.
+						className="flex max-w-28 items-center gap-2 sm:max-w-none"
 					>
-						<div className="capitalize">{row.getValue("fullName")}</div>
+						<div className="truncate capitalize">
+							{row.getValue("fullName")}
+						</div>
 						{row.original.deletedAt && (
-							<Badge variant="destructive">{t("deleted.badge")}</Badge>
+							<Badge variant="destructive" className="shrink-0">
+								{t("deleted.badge")}
+							</Badge>
 						)}
 					</Link>
 				);
@@ -122,6 +125,16 @@ export default function UsersDataTableColumns({
 			id: "deleted",
 			accessorFn: (row) => (row.deletedAt ? "deleted" : "active"),
 			filterFn: "equalsString",
+			enableHiding: false,
+			enableSorting: false,
+		},
+		{
+			// Never shown: the search box filters on it, so one box finds a user by
+			// name, email or member id.
+			id: "search",
+			accessorFn: (row) =>
+				`${row.firstName} ${row.lastName} ${row.email} ${row.memberId}`,
+			filterFn: "includesString",
 			enableHiding: false,
 			enableSorting: false,
 		},
@@ -167,65 +180,112 @@ export default function UsersDataTableColumns({
 			},
 		},
 		{
-			// Accessed through `isSocio` rather than off `user.role`, so the filter,
-			// the badge below and the Excel export all answer the same question:
-			// does this user hold a membership for the current year.
-			id: "role",
-			accessorFn: (row) => (isSocio(row) ? "MEMBER" : "USER"),
-			filterFn: "equalsString",
+			// Where the user stands for the season picked at the top of the page:
+			// new member, renewal, lapsed (member the season before) or none. The
+			// membership filter narrows on it.
+			id: "membership",
+			accessorFn: (row) => seasonStanding(row.memberships, season),
+			filterFn: (row, columnId, filter: MembershipFilter) =>
+				matchesMembershipFilter(filter, row.getValue(columnId)),
 			meta: {
-				exportLabel: t("header.role"),
+				exportLabel: t("header.membership", { season }),
 				exportValue: (user) =>
-					isSocio(user) ? t("role.member") : t("role.user"),
+					t(`standing.${seasonStanding(user.memberships, season)}`),
 			},
-			header: () => <div>{t("header.role")}</div>,
+			header: () => <div>{t("header.membership", { season })}</div>,
 			cell: ({ row }) => {
-				const isMember = isSocio(row.original);
+				const standing = seasonStanding(row.original.memberships, season);
 				return (
-					<Badge variant={isMember ? "outline" : "default"}>
-						{isMember ? t(`role.member`) : t(`role.user`)}
+					<Badge
+						variant={STANDING_BADGE[standing]}
+						className="whitespace-nowrap"
+					>
+						{t(`standing.${standing}`)}
 					</Badge>
 				);
 			},
 		},
 		{
+			// The day the user became a member for the season: the day they paid,
+			// for a new member and a renewal alike.
+			id: "membershipDate",
+			accessorFn: (row) => seasonMembershipDate(row, season)?.getTime(),
+			sortUndefined: "last",
+			meta: {
+				exportLabel: t("header.membership_date", { season }),
+				exportValue: (user) => {
+					const date = seasonMembershipDate(user, season);
+					return date ? format(date, "dd/MM/yyyy") : "";
+				},
+			},
+			header: ({ column }) => (
+				<Button
+					variant="ghost"
+					className="m-0 p-0"
+					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+				>
+					{t("header.membership_date", { season })}
+					<ArrowUpDown className="ml-2 size-4" />
+				</Button>
+			),
+			cell: ({ row }) => {
+				const date = seasonMembershipDate(row.original, season);
+				return (
+					<div className="font-medium whitespace-nowrap">
+						{date ? format(date, "dd/MM/yyyy") : "—"}
+					</div>
+				);
+			},
+		},
+		{
+			// The day the account was opened on the site. The signup filter keeps
+			// the users who opened it in one year.
 			accessorKey: "createdAt",
+			filterFn: (row, _columnId, year: number) =>
+				italianYear(row.original.createdAt) === year,
 			meta: {
 				exportLabel: t("header.created_at"),
 				exportValue: (user) => format(user.createdAt, "dd/MM/yyyy HH:mm"),
 			},
-			header: () => <div>{t("header.created_at")}</div>,
+			header: ({ column }) => (
+				<Button
+					variant="ghost"
+					className="m-0 p-0"
+					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+				>
+					{t("header.created_at")}
+					<ArrowUpDown className="ml-2 size-4" />
+				</Button>
+			),
 			cell: ({ row }) => {
 				const date = format(row.getValue("createdAt"), "dd/MM/yyyy");
-				return <div className="font-medium">{date}</div>;
+				return <div className="font-medium whitespace-nowrap">{date}</div>;
 			},
 		},
 		// Everything the admin can switch on from the column menu. Generated from
 		// one registry so a field cannot appear in the table without also being
 		// filterable and exportable.
-		...USER_FIELDS.map<ColumnDef<DataTableFeatures, UserWithMemberships>>(
-			(field) => ({
-				id: field.id,
-				accessorFn: field.value,
-				meta: {
-					exportLabel: t(field.label),
-					exportValue: field.value,
-				},
-				header: ({ column }) => (
-					<Button
-						variant="ghost"
-						className="m-0 p-0"
-						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-					>
-						{t(field.label)}
-						<ArrowUpDown className="ml-2 size-4" />
-					</Button>
-				),
-				cell: ({ row }) => (
-					<div className="whitespace-nowrap">{field.value(row.original)}</div>
-				),
-			}),
-		),
+		...USER_FIELDS.map<ColumnDef<DataTableFeatures, AdminUser>>((field) => ({
+			id: field.id,
+			accessorFn: field.value,
+			meta: {
+				exportLabel: t(field.label),
+				exportValue: field.value,
+			},
+			header: ({ column }) => (
+				<Button
+					variant="ghost"
+					className="m-0 p-0"
+					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+				>
+					{t(field.label)}
+					<ArrowUpDown className="ml-2 size-4" />
+				</Button>
+			),
+			cell: ({ row }) => (
+				<div className="whitespace-nowrap">{field.value(row.original)}</div>
+			),
+		})),
 		{
 			id: "actions",
 			enableHiding: false,

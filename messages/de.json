@@ -373,7 +373,7 @@
 		"alert_title": "Achtung!",
 		"alert_description": "Du bist bereits Mitglied für das Jahr {year}. Es ist nicht möglich, mehr als eine Mitgliedschaft pro Jahr zu erwerben!",
 		"closed_title": "Anmeldungen geschlossen",
-		"closed_description": "Die Anmeldungen für das neue Jahr öffnen bald. Schau dann wieder vorbei!",
+		"closed_description": "Die Anmeldungen für das neue Jahr öffnen am 1. Januar {year}. Schau dann wieder vorbei!",
 		"PricingCard": {
 			"selected": "Mitgliedschaft {year}",
 			"membership_price": "Mitgliedsbeitrag",
@@ -383,7 +383,7 @@
 			"membership": {
 				"title": "MITGLIEDSCHAFT",
 				"description": "Die Anmeldungen für den Club Volo Libero Montegrappa für <strong>{year}</strong> sind geöffnet. <br></br>Um dich anzumelden, musst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich) und mit der Zahlung des Mitgliedsbeitrags fortfahren. Bereits registrierte Benutzer können sich direkt <link2>in ihr Konto einloggen</link2> und ihre Mitgliedschaft verlängern.",
-				"description_closed": "Die Anmeldungen für den Club Volo Libero Montegrappa sind derzeit geschlossen und öffnen bald wieder für das neue Jahr. <br></br>In der Zwischenzeit kannst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich), damit du dich anmelden kannst, sobald sie geöffnet sind. Bereits registrierte Benutzer können sich <link2>in ihr Konto einloggen</link2>."
+				"description_closed": "Die Anmeldungen für den Club Volo Libero Montegrappa sind derzeit geschlossen und öffnen am 1. Januar {year} wieder. <br></br>In der Zwischenzeit kannst du <link1>ein Konto erstellen</link1> (kostenlos und unverbindlich), damit du dich anmelden kannst, sobald sie geöffnet sind. Bereits registrierte Benutzer können sich <link2>in ihr Konto einloggen</link2>."
 			},
 			"flycard": {
 				"title": "FLYCARD",
@@ -490,14 +490,122 @@
 	},
 	"AdminPage": {
 		"header_title": "Admin-Panel",
-		"header_description": "Willkommen im Admin-Bereich des Club Montegrappa!",
-		"users": "Benutzer",
+		"header_description": "Wie die Saison des Vereins läuft",
 		"members": "Mitglieder",
-		"not_members": "Nicht registriert",
-		"male": "Männlich",
-		"female": "Weiblich",
 		"select_year": "Jahr",
-		"season": "Saison {year}"
+		"season": "Saison {year}",
+		"kpi": {
+			"members": "Mitglieder",
+			"income": "Einnahmen",
+			"new_members": "Neue Mitglieder",
+			"renewal": "Verlängerungen",
+			"vs_date": "{delta} im Vergleich zum {date}",
+			"vs_year": "{delta} im Vergleich zu {year}",
+			"same": "Wie am {date}",
+			"same_year": "Wie {year}",
+			"no_previous": "Keine Daten für {year}",
+			"new_hint": "Im ersten Jahr im Verein",
+			"first_year": "Erstes erfasstes Jahr: Alle zählen als neu",
+			"renewal_hint": "{renewed} von {of} Mitgliedern aus {previous} haben verlängert"
+		},
+		"pace": {
+			"title": "Anmeldungen im Saisonverlauf",
+			"description": "Mitglieder im Lauf der Saison, verglichen mit dem Vorjahr am selben Datum.",
+			"members": "Mitglieder",
+			"at_date": "am {date}",
+			"summary": "Mitglieder {year}: {current}. Am selben Datum {previous}: {previousCount}."
+		},
+		"payments": {
+			"title": "Zahlungsarten",
+			"description": "Zahlungen für die Saison {year}.",
+			"card": "Karte",
+			"cash": "Bar",
+			"bank_transfer": "Überweisung",
+			"count": "{count, plural, one {# Zahlung} other {# Zahlungen}}",
+			"empty": "Keine Zahlungen für {year}.",
+			"view_all": "Alle ansehen"
+		},
+		"profile": {
+			"title": "Die Mitglieder",
+			"gender": "Männer und Frauen",
+			"male": "Männer",
+			"female": "Frauen",
+			"ages": "Alter",
+			"ages_missing": "{count, plural, one {# Mitglied} other {# Mitglieder}} ohne Geburtsdatum",
+			"age_groups": {
+				"under30": "Unter 30",
+				"30s": "30–39",
+				"40s": "40–49",
+				"50s": "50–59",
+				"60s": "60–69",
+				"70plus": "70 und älter"
+			},
+			"provinces": "Herkunft",
+			"other": "Andere",
+			"unknown": "Nicht angegeben",
+			"discipline": "Disziplin",
+			"disciplines": {
+				"paragliding": "Gleitschirm",
+				"hang_gliding": "Drachen",
+				"paramotor": "Motorschirm",
+				"other": "Andere oder nicht angegeben"
+			},
+			"empty": "Keine Mitglieder für {year}."
+		},
+		"attention": {
+			"title": "Zu beachten",
+			"not_renewed": "Noch nicht verlängert",
+			"not_renewed_description": "Mitglieder aus {previous}, die {year} keine Mitglieder sind.",
+			"all_renewed": "Alle haben verlängert.",
+			"copy_emails": "E-Mails kopieren",
+			"copied": "E-Mails kopiert",
+			"medical": "Abgelaufenes ärztliches Attest",
+			"medical_description": "Mitglieder {year}, deren Attest laut Profil heute abgelaufen ist.",
+			"medical_missing": "{count, plural, one {# Mitglied hat} other {# Mitglieder haben}} kein Ablaufdatum angegeben.",
+			"no_expired": "Keine abgelaufenen Atteste.",
+			"expired_on": "Abgelaufen am {date}"
+		},
+		"activity": {
+			"title": "Vereinsleben",
+			"events": "Nächste Veranstaltungen",
+			"registered": "{count, plural, =0 {Keine Anmeldungen} one {# Anmeldung} other {# Anmeldungen}}",
+			"places": "{registered} von {places} Plätzen",
+			"no_events": "Keine geplanten Veranstaltungen.",
+			"new_event": "Neue Veranstaltung",
+			"news": "Neueste Nachrichten",
+			"draft": "Entwurf",
+			"scheduled": "Geplant",
+			"new_news": "Neue Nachricht",
+			"no_news": "Noch keine Nachrichten."
+		},
+		"xc": {
+			"title": "XC-Zertifikat",
+			"overview": "Auf einen Blick",
+			"open": "XC Montegrappa öffnen",
+			"enrolled": "Angemeldet",
+			"pilots": "Piloten mit gültigen Flügen",
+			"certificates": "Erreichte Zertifikate",
+			"approved": "Gültige Tracks",
+			"rejected": "Ungültige Tracks",
+			"km": "Validierte km",
+			"levels": "Stufen",
+			"levels_description": "Piloten mit Punkten in jeder Stufe und erreichte Zertifikate.",
+			"level": {
+				"BASIC": "Basis",
+				"INTERMEDIATE": "Mittel",
+				"ADVANCED": "Fortgeschritten"
+			},
+			"level_detail": "{completed, plural, =0 {kein Zertifikat} one {# Zertifikat} other {# Zertifikate}}",
+			"pilots_title": "Angemeldete Piloten",
+			"pilots_description": "Nach Punkten sortiert. Ein Haken steht für ein erreichtes Zertifikat.",
+			"tracks": "{count, plural, =0 {Keine gültigen Tracks} one {# gültiger Track} other {# gültige Tracks}}",
+			"enrolled_on": "angemeldet am {date}",
+			"points": "{points}/{min}",
+			"earned": "Zertifikat erreicht",
+			"no_points": "Noch keine Punkte",
+			"no_xc": "Keine XC-Ausgabe für {year}.",
+			"none_enrolled": "Keine Piloten angemeldet."
+		}
 	},
 	"UsersList": {
 		"name": "Name",
@@ -546,8 +654,6 @@
 		"creator": "Ersteller"
 	},
 	"DataTable": {
-		"select_all": "Alle auswählen",
-		"select_row": "Zeile auswählen",
 		"open_menu": "Menü öffnen",
 		"actions": "Aktionen",
 		"details": "Details",
@@ -585,7 +691,8 @@
 			"description": "Diese Aktion macht den Benutzer zum Mitglied des Clubs",
 			"submit": "Zahlung einfügen"
 		},
-		"user": "Benutzer"
+		"user": "Benutzer",
+		"page": "Seite {page} von {pages}"
 	},
 	"UsersDataTable": {
 		"deleted": {
@@ -607,22 +714,18 @@
 				"failed": "Etwas ist schiefgelaufen, versuche es erneut"
 			}
 		},
-		"select_all": "Alle auswählen",
-		"select_row": "Zeile auswählen",
 		"open_menu": "Menü öffnen",
 		"actions": "Aktionen",
 		"details": "Details",
 		"header": {
 			"name": "Name",
 			"created_at": "Anmeldedatum",
-			"role": "Rolle",
 			"first_name": "Vorname",
 			"last_name": "Nachname",
 			"phone": "Telefon",
 			"city": "Stadt",
 			"sport": "Sportart",
 			"vds_number": "VDS-Nummer",
-			"renewed_at": "Erneuerungsdatum",
 			"fiscal_code": "Steuernummer",
 			"date_of_birth": "Geburtsdatum",
 			"place_of_birth": "Geburtsort",
@@ -638,21 +741,12 @@
 			"xcontest_id": "XContest-ID",
 			"ogn_callsign": "OGN-Rufzeichen",
 			"ogn_hex": "OGN Hex",
-			"status": "Status"
+			"status": "Status",
+			"membership": "Mitgliedschaft {season}",
+			"membership_date": "Mitglied seit {season}"
 		},
 		"columns": "Spalten",
 		"columns_hint": "Anzuzeigende Felder",
-		"download_excel": "Excel herunterladen",
-		"filter_by_email": "Nach E-Mail filtern",
-		"filter_by_name": "Nach Name filtern",
-		"filter_by_role": "Nach Rolle filtern",
-		"role": {
-			"member": "Mitglied",
-			"user": "Kein Mitglied",
-			"MEMBER": "Mitglied",
-			"USER": "Kein Mitglied",
-			"all": "Zurücksetzen"
-		},
 		"no_results": "Keine Ergebnisse gefunden.",
 		"previous": "Zurück",
 		"next": "Weiter",
@@ -663,13 +757,49 @@
 			"submit": "Zahlung einfügen"
 		},
 		"user": "Benutzer",
-		"filter_by_status": "Nach Status filtern",
 		"status": {
 			"complete": "Vollständig",
 			"incomplete": "Profil unvollständig",
-			"unverified": "E-Mail nicht bestätigt",
-			"all": "Alle Status"
-		}
+			"unverified": "E-Mail nicht bestätigt"
+		},
+		"search": "Nach Name, E-Mail oder ID suchen",
+		"download_excel_count": "{count, plural, =0 {Keine Benutzer zum Herunterladen} other {Excel herunterladen (#)}}",
+		"filters": {
+			"membership": "Mitgliedschaft",
+			"signup": "Registriert im Jahr",
+			"status": "Profil",
+			"any": "Alle",
+			"reset": "Filter zurücksetzen"
+		},
+		"membership_filter": {
+			"members": "Mitglieder {season}",
+			"new": "Neue Mitglieder {season}",
+			"renewed": "Verlängerungen {season}",
+			"lapsed": "Mitglieder {previous} ohne Verlängerung",
+			"non_members": "Keine Mitglieder {season}"
+		},
+		"standing": {
+			"new": "Neues Mitglied",
+			"renewed": "Verlängerung",
+			"lapsed": "Nicht verlängert",
+			"none": "Kein Mitglied"
+		},
+		"summary": {
+			"count": "{count, plural, =0 {Keine Benutzer} one {# Benutzer} other {# Benutzer}}",
+			"all": "alle Benutzer, ohne gelöschte",
+			"signup": "auf der Website registriert {year}",
+			"status": "Profil: {status}",
+			"search": "mit „{search}“",
+			"with_deleted": "gelöschte eingeschlossen",
+			"membership": {
+				"members": "Mitglieder {season}, neu und verlängert",
+				"new": "{season} zum ersten Mal Mitglied",
+				"renewed": "Mitglieder {season}, die schon in einer früheren Saison Mitglied waren",
+				"lapsed": "Mitglieder {previous}, die für {season} nicht verlängert haben",
+				"non_members": "ohne Mitgliedschaft {season}"
+			}
+		},
+		"page": "Seite {page} von {pages}"
 	},
 	"CardsPage": {
 		"your_memberships": "Meine Mitgliedskarten",
@@ -694,8 +824,6 @@
 	"PaymentsPage": {
 		"header_title": "Zahlungen",
 		"header_description": "Alle von Benutzern getätigten Zahlungen anzeigen und verwalten",
-		"select_all": "Alle auswählen",
-		"select_row": "Zeile auswählen",
 		"title": "Zahlungen",
 		"card": "Karte",
 		"bank_transfer": "Banküberweisung",
@@ -707,8 +835,11 @@
 			"description": "Beschreibung",
 			"note": "Notiz",
 			"createdAt": "Zahlungsdatum",
-			"createdBy": "Hinzugefügt von"
-		}
+			"createdBy": "Hinzugefügt von",
+			"year": "Jahr"
+		},
+		"all_years": "Alle Jahre",
+		"download_excel": "{count, plural, =0 {Keine Zahlungen zum Herunterladen} one {Excel herunterladen (# Zahlung)} other {Excel herunterladen (# Zahlungen)}}"
 	},
 	"SociPage": {
 		"header_title": "Mitglieder",
@@ -740,14 +871,6 @@
 	"SettingsPage": {
 		"header_title": "Einstellungen",
 		"header_description": "Konto- und Website-Einstellungen verwalten.",
-		"theme": {
-			"title": "Theme",
-			"description": "Wähle dein bevorzugtes Theme.",
-			"select_theme": "Theme auswählen",
-			"light": "Helles Theme",
-			"dark": "Dunkles Theme",
-			"system": "System"
-		},
 		"changePasswordForm": {
 			"title": "Passwort ändern",
 			"description": "Aktualisiere dein Konto-Passwort.",

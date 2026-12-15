@@ -36,16 +36,19 @@ import PaymentsDataTableColumns from "./PaymentsDataTableColumns";
 
 export default function PaymentsDataTable({
 	data,
+	year,
 }: {
 	data: PaymentWithUser[];
+	/** The year the page is filtered on (server side), named in the file. */
+	year: number | "all";
 }) {
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 	const [columnVisibility, setColumnVisibility] =
 		useState<ColumnVisibilityState>({});
-	const [rowSelection, setRowSelection] = useState({});
 	const [isDownloading, setIsDownloading] = useState(false);
 	const t = useTranslations("DataTable");
+	const tPayments = useTranslations("PaymentsPage");
 
 	const columns = PaymentsDataTableColumns();
 
@@ -56,12 +59,10 @@ export default function PaymentsDataTable({
 		onSortingChange: setSorting,
 		onColumnFiltersChange: setColumnFilters,
 		onColumnVisibilityChange: setColumnVisibility,
-		onRowSelectionChange: setRowSelection,
 		state: {
 			sorting,
 			columnFilters,
 			columnVisibility,
-			rowSelection,
 		},
 		initialState: {
 			pagination: {
@@ -71,20 +72,30 @@ export default function PaymentsDataTable({
 		},
 	});
 
+	// What the table shows, before paging: the year chosen on the page plus the
+	// name and method filters and the sort order. The download exports exactly
+	// these rows, so the file always matches the screen.
+	const exportRows = table.getPrePaginatedRowModel().rows;
+
 	const downloadExcel = async () => {
 		setIsDownloading(true);
 		try {
 			const date = format(new Date(), "ddMMyyyy");
+			const period = year === "all" ? "tutti" : year;
 
 			await exportJsonAsXlsx(
-				data.map((payment) => ({
+				exportRows.map(({ original: payment }) => ({
 					Nome: payment.user.firstName,
 					Cognome: payment.user.lastName,
 					Email: payment.user.email,
-					"Metodo Di Pagamento": payment.paymentMethod,
-					"Data Iscrizione": format(payment.createdAt, "dd/MM/yyyy HH:mm"),
+					Anno: payment.year,
+					"Metodo Di Pagamento": tPayments(payment.paymentMethod),
+					"Importo (€)": payment.amount / 100,
+					Descrizione: payment.description ?? "",
+					Nota: payment.note ?? "",
+					"Data Pagamento": format(payment.createdAt, "dd/MM/yyyy HH:mm"),
 				})),
-				`vml_iscritti_${date}.xlsx`,
+				`vlm_pagamenti_${period}_${date}.xlsx`,
 			);
 		} finally {
 			setIsDownloading(false);
@@ -149,9 +160,12 @@ export default function PaymentsDataTable({
 							className="w-full md:w-auto"
 							variant="outline"
 							onClick={downloadExcel}
+							disabled={exportRows.length === 0}
 						>
 							<Download className="mr-2 size-4" />
-							<span>Download Excel</span>
+							<span>
+								{tPayments("download_excel", { count: exportRows.length })}
+							</span>
 						</Button>
 					</div>
 				</div>
@@ -179,10 +193,7 @@ export default function PaymentsDataTable({
 					<TableBody>
 						{table.getRowModel().rows?.length ? (
 							table.getRowModel().rows.map((row) => (
-								<TableRow
-									key={row.id}
-									data-state={row.getIsSelected() && "selected"}
-								>
+								<TableRow key={row.id}>
 									{row.getVisibleCells().map((cell) => (
 										<TableCell key={cell.id}>
 											{flexRender(
@@ -208,8 +219,10 @@ export default function PaymentsDataTable({
 			</div>
 			<div className="flex items-center justify-end space-x-2 py-4">
 				<div className="flex-1 text-sm text-muted-foreground">
-					{table.getFilteredSelectedRowModel().rows.length} of{" "}
-					{table.getFilteredRowModel().rows.length} row(s) selected.
+					{t("page", {
+						page: table.store.state.pagination.pageIndex + 1,
+						pages: Math.max(table.getPageCount(), 1),
+					})}
 				</div>
 				<div className="space-x-2">
 					<Button

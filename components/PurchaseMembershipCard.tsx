@@ -169,7 +169,9 @@ export default function PurchaseMembershipCard({
 								<Alert>
 									<CalendarClock className="size-4" />
 									<AlertTitle>{t("closed_title")}</AlertTitle>
-									<AlertDescription>{t("closed_description")}</AlertDescription>
+									<AlertDescription>
+										{t("closed_description", { year })}
+									</AlertDescription>
 								</Alert>
 							</div>
 						)}

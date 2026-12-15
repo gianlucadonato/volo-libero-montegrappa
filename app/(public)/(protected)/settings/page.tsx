@@ -5,7 +5,6 @@ import { DashboardHeader } from "@/components/dashboard/header";
 import { DeleteAccountSection } from "@/components/settings/delete-account";
 import { LanguageSettings } from "@/components/settings/language-settings";
 import { LinkedAccountsSection } from "@/components/settings/linked-accounts";
-import { ThemeSettings } from "@/components/settings/theme-settings";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
 
@@ -27,7 +26,6 @@ export default async function SettingsPage() {
 			/>
 			<div className="divide-y divide-muted pb-10">
 				<LanguageSettings />
-				<ThemeSettings />
 				<Suspense>
 					<LinkedAccountsSection />
 				</Suspense>

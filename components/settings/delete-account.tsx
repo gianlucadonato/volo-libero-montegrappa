@@ -15,7 +15,7 @@ export function DeleteAccountSection() {
 		<>
 			<DeleteAccountModal />
 			<SectionColumns title={t("title")} description={t("description")}>
-				<div className="flex flex-col gap-4 rounded-xl border border-red-400 p-4 dark:border-red-900">
+				<div className="flex flex-col gap-4 rounded-xl border border-red-400 p-4">
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center gap-2">
 							<span className="text-[15px] font-medium">
@@ -23,7 +23,7 @@ export function DeleteAccountSection() {
 							</span>
 
 							{userPaidPlan ? (
-								<div className="flex items-center gap-1 rounded-md bg-red-600/10 p-1 pr-2 text-xs font-medium text-red-600 dark:bg-red-500/10 dark:text-red-500">
+								<div className="flex items-center gap-1 rounded-md bg-red-600/10 p-1 pr-2 text-xs font-medium text-red-600">
 									<div className="m-0.5 rounded-full bg-red-600 p-[3px]">
 										<X size={10} className="text-background" />
 									</div>

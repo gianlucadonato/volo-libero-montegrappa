@@ -58,4 +58,7 @@ export type UserWithMemberships = User & {
 	memberships: UserMembership[];
 };
 
+/** A user as the admin users table gets it: every membership and payment. */
+export type AdminUser = UserWithMemberships & { payments: Payment[] };
+
 export type PaymentWithUser = Payment & { user: User; creator?: User };

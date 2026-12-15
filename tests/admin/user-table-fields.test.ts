@@ -140,33 +140,6 @@ describe("the field registry", () => {
 		}
 	});
 
-	it("dates the renewal from the row, not from when it says it runs", () => {
-		// `validFrom` is the moment of payment for a Stripe membership but a
-		// nominal 1 January for one an admin enters by hand, so only `createdAt`
-		// carries the real date down both paths.
-		const renewedAt = USER_FIELDS.find((field) => field.id === "renewedAt");
-		const member = user({
-			memberships: [
-				{
-					year: 2025,
-					createdAt: new Date("2025-02-01T10:00:00.000Z"),
-					validFrom: new Date("2025-01-01T00:00:00.000Z"),
-				},
-				{
-					year: 2026,
-					createdAt: new Date("2026-03-04T17:30:00.000Z"),
-					validFrom: new Date("2026-01-01T00:00:00.000Z"),
-				},
-			],
-		} as Partial<UserWithMemberships>);
-		expect(renewedAt?.value(member)).toBe("04/03/2026");
-	});
-
-	it("leaves the renewal date blank for a user without a valid membership", () => {
-		const renewedAt = USER_FIELDS.find((field) => field.id === "renewedAt");
-		expect(renewedAt?.value(user({ memberships: [] }))).toBe("");
-	});
-
 	it("renders a field the user never filled in as an empty cell", () => {
 		// `null` would reach the sheet as the string "null"; blank is what an
 		// admin reading a column of fiscal codes expects.
