@@ -17,13 +17,13 @@ import { ProfilePayments } from "./profile/ProfilePayments";
 
 type Member = User & {
 	payments: Payment[];
-	memberships: UserMembership[];
-	coupons: Coupon[];
+	memberships: (UserMembership & { coupon: Coupon | null })[];
 };
 
 /**
  * The member's own profile: their details (editable in place) and payments on
- * the left, their membership cards and Flycard coupon on the right. On phones
+ * the left, their membership card for each year and its Flycard coupon on the
+ * right. On phones
  * the cards come first, since showing the card is what the page is opened for
  * most often.
  */
@@ -32,6 +32,8 @@ export default function ProfileView({
 	yearOnSale,
 	canBuy,
 	firstYear,
+	latestYear,
+	signupYear,
 }: {
 	user: Member;
 	/** The membership year on sale. */
@@ -40,6 +42,10 @@ export default function ProfileView({
 	canBuy: boolean;
 	/** The first season the user was a member, or null if never. */
 	firstYear: number | null;
+	/** The newest season the card selector offers. */
+	latestYear: number;
+	/** The year the account was opened: the oldest season offered. */
+	signupYear: number;
 }) {
 	const t = useTranslations("ProfileView");
 	const [editMode, setEditMode] = useState(false);
@@ -47,9 +53,7 @@ export default function ProfileView({
 
 	return (
 		<div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
-			{/* Between phone and desktop the column is the full page width: the card
-			    and the coupons share it side by side instead of stretching. */}
-			<aside className="grid gap-10 md:grid-cols-2 md:items-start lg:sticky lg:top-24 lg:order-2 lg:grid-cols-1 lg:self-start">
+			<aside className="lg:sticky lg:top-24 lg:order-2 lg:self-start">
 				<ProfileCards
 					userId={user.id}
 					firstName={profile.firstName}
@@ -57,9 +61,10 @@ export default function ProfileView({
 					memberId={user.memberId}
 					firstYear={firstYear}
 					memberships={user.memberships}
-					coupons={user.coupons}
 					yearOnSale={yearOnSale}
 					canBuy={canBuy}
+					latestYear={latestYear}
+					signupYear={signupYear}
 				/>
 			</aside>
 

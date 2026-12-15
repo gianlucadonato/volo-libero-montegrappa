@@ -50,3 +50,23 @@ function startOfUtcDay(date: Date): Date {
 		Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
 	);
 }
+
+/**
+ * The seasons the profile card selector offers, newest first: from
+ * `latestYear` (the year on sale while sales are open, otherwise the current
+ * year) back to the year the account was opened, with no gaps. A season the
+ * user holds a card for is always included, even outside that range.
+ */
+export function profileCardYears({
+	latestYear,
+	signupYear,
+	heldYears,
+}: {
+	latestYear: number;
+	signupYear: number;
+	heldYears: number[];
+}): number[] {
+	const newest = Math.max(latestYear, ...heldYears);
+	const oldest = Math.min(signupYear, newest, ...heldYears);
+	return Array.from({ length: newest - oldest + 1 }, (_, i) => newest - i);
+}

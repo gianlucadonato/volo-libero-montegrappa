@@ -6,6 +6,7 @@ import { highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
 import ProfileView from "@/components/ProfileView";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { italianYear } from "@/lib/admin-users";
 import {
 	membershipSalesOpen,
 	membershipYearOnSale,
@@ -35,6 +36,9 @@ export default async function ProfilePage() {
 	// Offer the year on sale only to who does not hold it yet, and only while
 	// it can actually be bought.
 	const canBuy = salesOpen && !cards.some((m) => m.year === yearOnSale);
+	// The newest season the card selector offers: the one on sale while it can
+	// be bought, otherwise the current year.
+	const latestYear = salesOpen ? yearOnSale : italianYear(new Date());
 
 	return (
 		<>
@@ -86,6 +90,8 @@ export default async function ProfilePage() {
 				user={user}
 				yearOnSale={yearOnSale}
 				canBuy={canBuy}
+				latestYear={latestYear}
+				signupYear={italianYear(user.createdAt)}
 				firstYear={firstYear}
 			/>
 		</>

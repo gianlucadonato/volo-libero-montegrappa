@@ -167,6 +167,8 @@ model UserMembership {
   /// (`deletedAt`) rather than removed (#187).
   user    User     @relation(fields: [userId], references: [id], onDelete: Restrict)
   payment Payment? @relation(fields: [paymentId], references: [id])
+  /// The Flycard coupon that came with this membership, if any.
+  coupon  Coupon?
 
   @@unique([userId, year, type])
   @@map(name: "user_membership")
@@ -310,7 +312,13 @@ model Coupon {
   /// Restrict, not the default SetNull: a coupon freed by a deleted user
   /// would go back to the pool, and `claimCoupon` would hand its code, already
   /// used, to the next member (#187).
-  user User? @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user         User?           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// The membership the coupon was handed out with. `userId` stays as well:
+  /// it is what marks a code as taken, including the few duplicate codes a
+  /// user received before claims were deduplicated, which belong to no
+  /// membership but must never go back to the pool.
+  membershipId Int?            @unique @map(name: "membership_id")
+  membership   UserMembership? @relation(fields: [membershipId], references: [id], onDelete: Restrict)
 
   @@map(name: "coupon")
 }

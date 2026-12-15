@@ -14,11 +14,12 @@ export default async function getUserDetails() {
 			payments: {
 				orderBy: { createdAt: "desc" },
 			},
+			// Each membership with the Flycard coupon it came with: the profile
+			// shows the coupon of the card being looked at, not every code the
+			// user holds.
 			memberships: {
 				orderBy: [{ year: "desc" }, { type: "asc" }],
-			},
-			coupons: {
-				orderBy: { year: "desc" },
+				include: { coupon: true },
 			},
 		},
 	});
