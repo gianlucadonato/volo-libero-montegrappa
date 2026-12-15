@@ -2,16 +2,19 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 /** Copies `value` to the clipboard and confirms it for a moment. */
 export default function CopyButton({
 	value,
 	label,
 	copiedLabel,
+	className,
 }: {
 	value: string;
 	label: string;
 	copiedLabel: string;
+	className?: string;
 }) {
 	const [copied, setCopied] = useState(false);
 
@@ -35,7 +38,10 @@ export default function CopyButton({
 		<button
 			type="button"
 			onClick={copy}
-			className="inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 font-semibold transition-colors hover:border-brand-lime hover:bg-brand-lime hover:text-brand-ink focus-visible:ring-4 focus-visible:ring-brand-navy/30 focus-visible:outline-none"
+			className={cn(
+				"inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 font-semibold transition-colors hover:border-brand-lime hover:bg-brand-lime hover:text-brand-ink focus-visible:ring-4 focus-visible:ring-brand-navy/30 focus-visible:outline-none",
+				className,
+			)}
 		>
 			{copied ? (
 				<Check className="size-5" aria-hidden="true" />

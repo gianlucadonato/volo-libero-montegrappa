@@ -457,14 +457,100 @@
 	},
 	"AdminPage": {
 		"header_title": "Admin Panel",
-		"header_description": "Welcome to the Club Montegrappa admin area!",
-		"users": "Users",
+		"header_description": "How the club's season is going",
 		"members": "Members",
-		"not_members": "Not registered",
-		"male": "Male",
-		"female": "Female",
 		"select_year": "Year",
-		"season": "Season {year}"
+		"season": "Season {year}",
+		"kpi": {
+			"members": "Members",
+			"income": "Income",
+			"new_members": "New members",
+			"renewal": "Renewals",
+			"vs_date": "{delta} compared with {date}",
+			"vs_year": "{delta} compared with {year}",
+			"same": "Same as on {date}",
+			"same_year": "Same as in {year}",
+			"no_previous": "No data for {year}",
+			"new_hint": "In their first year with the club",
+			"first_year": "First year on record: everyone counts as new",
+			"renewal_hint": "{renewed} of {of} {previous} members renewed"
+		},
+		"pace": {
+			"title": "Sign-ups over the season",
+			"description": "Members over the season, compared with the year before on the same date.",
+			"members": "Members",
+			"at_date": "on {date}",
+			"summary": "{year} members: {current}. On the same date in {previous}: {previousCount}."
+		},
+		"payments": {
+			"title": "Payment methods",
+			"description": "Payments for the {year} season.",
+			"card": "Card",
+			"cash": "Cash",
+			"bank_transfer": "Bank transfer",
+			"count": "{count, plural, one {# payment} other {# payments}}",
+			"empty": "No payments for {year}."
+		},
+		"profile": {
+			"title": "The members",
+			"gender": "Men and women",
+			"male": "Men",
+			"female": "Women",
+			"ages": "Age",
+			"ages_missing": "{count, plural, one {# member} other {# members}} without a birth date",
+			"age_groups": {
+				"under30": "Under 30",
+				"30s": "30–39",
+				"40s": "40–49",
+				"50s": "50–59",
+				"60s": "60–69",
+				"70plus": "70 and over"
+			},
+			"provinces": "Where they come from",
+			"other": "Other",
+			"unknown": "Not given",
+			"discipline": "Discipline",
+			"disciplines": {
+				"paragliding": "Paragliding",
+				"hang_gliding": "Hang gliding",
+				"paramotor": "Paramotor",
+				"other": "Other or not given"
+			},
+			"empty": "No members for {year}."
+		},
+		"attention": {
+			"title": "Needs attention",
+			"not_renewed": "Not renewed yet",
+			"not_renewed_description": "{previous} members who are not {year} members.",
+			"all_renewed": "Everyone has renewed.",
+			"copy_emails": "Copy emails",
+			"copied": "Emails copied",
+			"medical": "Expired medical certificate",
+			"medical_description": "{year} members whose certificate has expired by today, according to their profile.",
+			"medical_missing": "{count, plural, one {# member has} other {# members have}} not given an expiry date.",
+			"no_expired": "No expired certificates.",
+			"expired_on": "Expired on {date}"
+		},
+		"activity": {
+			"title": "Club activity",
+			"events": "Upcoming events",
+			"registered": "{count, plural, =0 {No registrations} one {# registered} other {# registered}}",
+			"places": "{registered} of {places} places",
+			"no_events": "No upcoming events.",
+			"new_event": "New event",
+			"xc": "XC certificate",
+			"enrolled": "Enrolled",
+			"pilots": "Pilots with valid flights",
+			"approved": "Valid tracks",
+			"rejected": "Invalid tracks",
+			"no_xc": "No XC edition for {year}.",
+			"open_xc": "Open XC Montegrappa",
+			"news": "Latest news",
+			"draft": "Draft",
+			"scheduled": "Scheduled",
+			"new_news": "New news",
+			"no_news": "No news yet."
+		}
 	},
 	"UsersList": {
 		"name": "Name",

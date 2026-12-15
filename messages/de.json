@@ -490,14 +490,100 @@
 	},
 	"AdminPage": {
 		"header_title": "Admin-Panel",
-		"header_description": "Willkommen im Admin-Bereich des Club Montegrappa!",
-		"users": "Benutzer",
+		"header_description": "Wie die Saison des Vereins läuft",
 		"members": "Mitglieder",
-		"not_members": "Nicht registriert",
-		"male": "Männlich",
-		"female": "Weiblich",
 		"select_year": "Jahr",
-		"season": "Saison {year}"
+		"season": "Saison {year}",
+		"kpi": {
+			"members": "Mitglieder",
+			"income": "Einnahmen",
+			"new_members": "Neue Mitglieder",
+			"renewal": "Verlängerungen",
+			"vs_date": "{delta} im Vergleich zum {date}",
+			"vs_year": "{delta} im Vergleich zu {year}",
+			"same": "Wie am {date}",
+			"same_year": "Wie {year}",
+			"no_previous": "Keine Daten für {year}",
+			"new_hint": "Im ersten Jahr im Verein",
+			"first_year": "Erstes erfasstes Jahr: Alle zählen als neu",
+			"renewal_hint": "{renewed} von {of} Mitgliedern aus {previous} haben verlängert"
+		},
+		"pace": {
+			"title": "Anmeldungen im Saisonverlauf",
+			"description": "Mitglieder im Lauf der Saison, verglichen mit dem Vorjahr am selben Datum.",
+			"members": "Mitglieder",
+			"at_date": "am {date}",
+			"summary": "Mitglieder {year}: {current}. Am selben Datum {previous}: {previousCount}."
+		},
+		"payments": {
+			"title": "Zahlungsarten",
+			"description": "Zahlungen für die Saison {year}.",
+			"card": "Karte",
+			"cash": "Bar",
+			"bank_transfer": "Überweisung",
+			"count": "{count, plural, one {# Zahlung} other {# Zahlungen}}",
+			"empty": "Keine Zahlungen für {year}."
+		},
+		"profile": {
+			"title": "Die Mitglieder",
+			"gender": "Männer und Frauen",
+			"male": "Männer",
+			"female": "Frauen",
+			"ages": "Alter",
+			"ages_missing": "{count, plural, one {# Mitglied} other {# Mitglieder}} ohne Geburtsdatum",
+			"age_groups": {
+				"under30": "Unter 30",
+				"30s": "30–39",
+				"40s": "40–49",
+				"50s": "50–59",
+				"60s": "60–69",
+				"70plus": "70 und älter"
+			},
+			"provinces": "Herkunft",
+			"other": "Andere",
+			"unknown": "Nicht angegeben",
+			"discipline": "Disziplin",
+			"disciplines": {
+				"paragliding": "Gleitschirm",
+				"hang_gliding": "Drachen",
+				"paramotor": "Motorschirm",
+				"other": "Andere oder nicht angegeben"
+			},
+			"empty": "Keine Mitglieder für {year}."
+		},
+		"attention": {
+			"title": "Zu beachten",
+			"not_renewed": "Noch nicht verlängert",
+			"not_renewed_description": "Mitglieder aus {previous}, die {year} keine Mitglieder sind.",
+			"all_renewed": "Alle haben verlängert.",
+			"copy_emails": "E-Mails kopieren",
+			"copied": "E-Mails kopiert",
+			"medical": "Abgelaufenes ärztliches Attest",
+			"medical_description": "Mitglieder {year}, deren Attest laut Profil heute abgelaufen ist.",
+			"medical_missing": "{count, plural, one {# Mitglied hat} other {# Mitglieder haben}} kein Ablaufdatum angegeben.",
+			"no_expired": "Keine abgelaufenen Atteste.",
+			"expired_on": "Abgelaufen am {date}"
+		},
+		"activity": {
+			"title": "Vereinsleben",
+			"events": "Nächste Veranstaltungen",
+			"registered": "{count, plural, =0 {Keine Anmeldungen} one {# Anmeldung} other {# Anmeldungen}}",
+			"places": "{registered} von {places} Plätzen",
+			"no_events": "Keine geplanten Veranstaltungen.",
+			"new_event": "Neue Veranstaltung",
+			"xc": "XC-Zertifikat",
+			"enrolled": "Angemeldet",
+			"pilots": "Piloten mit gültigen Flügen",
+			"approved": "Gültige Tracks",
+			"rejected": "Ungültige Tracks",
+			"no_xc": "Keine XC-Ausgabe für {year}.",
+			"open_xc": "XC Montegrappa öffnen",
+			"news": "Neueste Nachrichten",
+			"draft": "Entwurf",
+			"scheduled": "Geplant",
+			"new_news": "Neue Nachricht",
+			"no_news": "Noch keine Nachrichten."
+		}
 	},
 	"UsersList": {
 		"name": "Name",
