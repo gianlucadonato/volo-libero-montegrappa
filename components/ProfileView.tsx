@@ -47,7 +47,9 @@ export default function ProfileView({
 
 	return (
 		<div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
-			<aside className="space-y-10 lg:sticky lg:top-24 lg:order-2 lg:self-start">
+			{/* Between phone and desktop the column is the full page width: the card
+			    and the coupons share it side by side instead of stretching. */}
+			<aside className="grid gap-10 md:grid-cols-2 md:items-start lg:sticky lg:top-24 lg:order-2 lg:grid-cols-1 lg:self-start">
 				<ProfileCards
 					userId={user.id}
 					firstName={profile.firstName}

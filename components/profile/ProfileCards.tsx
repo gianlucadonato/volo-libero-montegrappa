@@ -61,7 +61,10 @@ export function ProfileCards({
 
 	return (
 		<>
-			<section aria-labelledby="profile-card">
+			<section
+				aria-labelledby="profile-card"
+				className="w-full max-w-md md:max-w-none"
+			>
 				<h2
 					id="profile-card"
 					className="font-heading text-2xl uppercase md:text-3xl"
@@ -134,7 +137,10 @@ export function ProfileCards({
 			</section>
 
 			{coupons.length > 0 && (
-				<section aria-labelledby="profile-coupons" className="space-y-4">
+				<section
+					aria-labelledby="profile-coupons"
+					className="w-full max-w-md space-y-4 md:max-w-none"
+				>
 					<h2
 						id="profile-coupons"
 						className="font-heading text-xl uppercase md:text-2xl"
