@@ -82,8 +82,7 @@ export default function HeroVideo() {
 				</div>
 
 				<h1 className="mt-6 max-w-4xl font-heading text-[clamp(2.25rem,10vw,6rem)] leading-[0.95] tracking-tight text-balance uppercase">
-					Volo Libero{" "}
-					<span className="highlight highlight-on-dark">Montegrappa</span>
+					Volo Libero <span className="text-brand-lime">Montegrappa</span>
 				</h1>
 
 				<p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">

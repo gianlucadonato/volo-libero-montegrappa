@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { highlightOnDark } from "@/components/Highlight";
 
 export default async function JoinSection() {
 	const t = await getTranslations("Homepage");
@@ -24,7 +23,7 @@ export default async function JoinSection() {
 						{t("join.eyebrow")}
 					</p>
 					<h2 className="mt-3 font-heading text-4xl leading-tight uppercase md:text-6xl">
-						{t.rich("join.title", { hl: highlightOnDark })}
+						{t("join.title")}
 					</h2>
 					<p className="mt-6 text-lg leading-relaxed text-white/85">
 						{t("join.description")}

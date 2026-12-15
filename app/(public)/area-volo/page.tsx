@@ -55,6 +55,10 @@ const TANDEM_LINKS = [
 		label: "Airsports Montegrappa",
 		href: "https://www.airsportsmontegrappa.it",
 	},
+	{
+		label: "Tandem Fly Montegrappa",
+		href: "https://www.tandemflymontegrappa.com/",
+	},
 ];
 
 const SCHOOL_LINKS = [
