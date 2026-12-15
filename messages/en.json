@@ -970,7 +970,8 @@
 			"wind": "Wind",
 			"speed": "{speed} <unit>km/h</unit>",
 			"gust": "gust {speed} <unit>km/h</unit>"
-		}
+		},
+		"partner": "Forecasts in partnership with"
 	},
 	"TaskPage": {
 		"back": "Back",

@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { highlightOnDark } from "@/components/Highlight";
@@ -7,6 +6,7 @@ import LocationCard, { MESSAGE_GROUPS } from "@/components/LocationCard";
 import LocationsMapLoader from "@/components/locations/LocationsMapLoader";
 import type { LocationKind } from "@/components/locations/location-kinds";
 import { allLocationPins } from "@/components/locations/location-pins";
+import PageBanner from "@/components/PageBanner";
 import { LANDINGS } from "@/config/landings";
 import { TAKEOFFS } from "@/config/takeoffs";
 
@@ -28,25 +28,10 @@ export default function LocationsPage({ kind }: { kind: LocationKind }) {
 
 	return (
 		<div>
-			<section className="relative isolate overflow-hidden bg-brand-ink text-white">
-				<Image
-					src="/bg-montegrappa.webp"
-					alt=""
-					fill
-					priority
-					sizes="100vw"
-					className="-z-20 object-cover"
-				/>
-				<div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-ink/90 via-brand-ink/60 to-brand-ink/20" />
-				<div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-					<h1 className="font-heading text-4xl uppercase md:text-6xl">
-						{highlightOnDark(t(`${page}.title`))}
-					</h1>
-					<p className="mt-4 max-w-xl text-lg text-white/85">
-						{t(`${page}.subtitle`)}
-					</p>
-				</div>
-			</section>
+			<PageBanner
+				title={highlightOnDark(t(`${page}.title`))}
+				subtitle={t(`${page}.subtitle`)}
+			/>
 
 			<section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">
 				<LocationsMapLoader pins={pins} focus={kind} />

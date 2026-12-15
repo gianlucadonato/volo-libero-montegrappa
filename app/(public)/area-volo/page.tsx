@@ -11,6 +11,7 @@ import { LuRadioTower } from "react-icons/lu";
 import { MdFlight } from "react-icons/md";
 import { TiWeatherPartlySunny } from "react-icons/ti";
 import { highlight, highlightOnDark } from "@/components/Highlight";
+import PageBanner from "@/components/PageBanner";
 import SectionTitle from "@/components/SectionTitle";
 import { PUBLIC_MEDIA_BASE_URL } from "@/config/constants";
 
@@ -162,25 +163,10 @@ export default function AreadiVolo() {
 
 	return (
 		<div>
-			<section className="relative isolate overflow-hidden bg-brand-ink text-white">
-				<Image
-					src="/bg-montegrappa.webp"
-					alt=""
-					fill
-					priority
-					sizes="100vw"
-					className="-z-20 object-cover"
-				/>
-				<div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-ink/90 via-brand-ink/60 to-brand-ink/20" />
-				<div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-					<h1 className="font-heading text-4xl uppercase md:text-6xl">
-						{t.rich("banner.title", { hl: highlightOnDark })}
-					</h1>
-					<p className="mt-4 max-w-xl text-lg text-white/85">
-						{t("banner.subtitle")}
-					</p>
-				</div>
-			</section>
+			<PageBanner
+				title={t.rich("banner.title", { hl: highlightOnDark })}
+				subtitle={t("banner.subtitle")}
+			/>
 
 			<section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
 				<SectionTitle

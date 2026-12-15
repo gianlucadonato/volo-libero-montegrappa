@@ -1010,7 +1010,8 @@
 			"wind": "Vento",
 			"speed": "{speed} <unit>km/h</unit>",
 			"gust": "raff. {speed} <unit>km/h</unit>"
-		}
+		},
+		"partner": "Previsioni in collaborazione con"
 	},
 	"TaskPage": {
 		"back": "Indietro",
