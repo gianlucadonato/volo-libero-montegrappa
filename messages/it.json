@@ -1010,7 +1010,8 @@
 			"wind": "Vento",
 			"speed": "{speed} <unit>km/h</unit>",
 			"gust": "raff. {speed} <unit>km/h</unit>"
-		}
+		},
+		"partner": "Previsioni in collaborazione con"
 	},
 	"TaskPage": {
 		"back": "Indietro",
@@ -1658,7 +1659,10 @@
 			"paradiso": {
 				"description": "L'atterraggio Paradiso è situato nella frazione di Semonzo, in via Casale Nuovo, all'incrocio con via Giovanni da Semonzo.<br></br>È adatto solo ed esclusivamente per gli atterraggi in parapendio. Si raccomanda di prestare particolare attenzione alla rete elettrica e telefonica situata a sud del campo, così come ai vigneti e alberi che lo circondano. Nella foto, sono indicate le aree atterrabili contrassegnate con le lettere A e B.<br></br>Si invita a rispettare le aree private e, in caso di atterraggio fuori campo, uscire senza arrecare danni.<br></br>L'atterraggio dispone di un ampio parcheggio, di servizi igienici e di aree di ristoro a poche centinaia di metri di distanza, raggiungibili a piedi."
 			}
-		}
+		},
+		"copyGps": "Copia coordinate",
+		"copied": "Coordinate copiate",
+		"jumpTo": "Vai a"
 	},
 	"FlyingAreaPage": {
 		"banner": {
@@ -1724,14 +1728,18 @@
 	},
 	"DirectionsPage": {
 		"banner": {
-			"title": "Come Arrivare",
+			"title": "Come <hl>arrivare</hl>",
 			"subtitle": "Visualizza le indicazioni per arrivare alla nostra sede"
 		},
 		"headquarters": {
 			"kicker": "Posizione",
-			"title": "La nostra sede",
+			"title": "La nostra <hl>sede</hl>",
 			"description": "La nostra sede si trova presso la casetta dell'Atterraggio Garden Relais.",
-			"place": "“Casetta del club” presso Atterraggio Garden Relais"
+			"place": "“Casetta del club” presso Atterraggio Garden Relais",
+			"open_maps": "Apri in Google Maps",
+			"copy_gps": "Copia coordinate",
+			"copied": "Coordinate copiate",
+			"map_alt": "Vista satellitare della sede presso l'Atterraggio Garden Relais"
 		},
 		"table": {
 			"where": "Dove",
@@ -1745,7 +1753,7 @@
 			"flyingArea": "Area di volo"
 		},
 		"howTo": {
-			"title": "Come Arrivare",
+			"title": "In treno, aereo o <hl>auto</hl>",
 			"train": {
 				"title": "In Treno",
 				"text": "La stazione più vicina è quella di Bassano del Grappa, raggiungibile da Padova, Venezia (Santa Lucia) e Trento. Per maggiori informazioni visitare il sito <link>Trenitalia</link>"

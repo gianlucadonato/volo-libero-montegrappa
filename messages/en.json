@@ -970,7 +970,8 @@
 			"wind": "Wind",
 			"speed": "{speed} <unit>km/h</unit>",
 			"gust": "gust {speed} <unit>km/h</unit>"
-		}
+		},
+		"partner": "Forecasts in partnership with"
 	},
 	"TaskPage": {
 		"back": "Back",
@@ -1615,7 +1616,10 @@
 			"paradiso": {
 				"description": "The Paradiso landing is in Semonzo, in via Casale Nuovo, at the junction with via Giovanni da Semonzo.<br></br>It is for paragliders only. Take particular care with the power and telephone lines south of the field, and with the vineyards and trees around it. The landing areas are marked A and B in the photo.<br></br>Please respect private property and, if you land outside the field, leave without causing damage.<br></br>The landing has a large car park, toilets, and places to eat and drink a few hundred metres away, within walking distance."
 			}
-		}
+		},
+		"copyGps": "Copy coordinates",
+		"copied": "Coordinates copied",
+		"jumpTo": "Jump to"
 	},
 	"FlyingAreaPage": {
 		"banner": {
@@ -1681,14 +1685,18 @@
 	},
 	"DirectionsPage": {
 		"banner": {
-			"title": "Getting Here",
+			"title": "Getting <hl>here</hl>",
 			"subtitle": "Directions to our clubhouse"
 		},
 		"headquarters": {
 			"kicker": "Location",
-			"title": "Our clubhouse",
+			"title": "Our <hl>clubhouse</hl>",
 			"description": "Our clubhouse is the small house at the Garden Relais landing field.",
-			"place": "The “club house” at the Garden Relais landing"
+			"place": "The “club house” at the Garden Relais landing",
+			"open_maps": "Open in Google Maps",
+			"copy_gps": "Copy coordinates",
+			"copied": "Coordinates copied",
+			"map_alt": "Satellite view of the clubhouse at the Garden Relais landing field"
 		},
 		"table": {
 			"where": "Where",
@@ -1702,7 +1710,7 @@
 			"flyingArea": "Flying area"
 		},
 		"howTo": {
-			"title": "Getting Here",
+			"title": "By train, plane or <hl>car</hl>",
 			"train": {
 				"title": "By train",
 				"text": "The nearest station is Bassano del Grappa, reachable from Padua, Venice (Santa Lucia) and Trento. For more information, visit the <link>Trenitalia</link> website."
@@ -1715,10 +1723,10 @@
 			},
 			"car": {
 				"title": "By car",
-				"vicenza": "<strong>From Vicenza</strong>, follow the signs for Bassano del Grappa – Trento. Once on the SS47 Gasparona, near the mountains, take the exit signposted ROMANO D’EZZELINO CENTRO – CIMA GRAPPA – ZONA INDUSTRIALE NORD. At the first roundabout take the first exit, and at the second roundabout take the first exit again, towards SAN GIACOMO. The Centro Operativo is shortly after on the right, in Via Benedetto Marcello.",
-				"trento": "<strong>From Trento</strong>, follow the signs for Padua. Past the villages of Solagna and Pove del Grappa, follow the signs for ROMANO D’EZZELINO CENTRO – CIMA GRAPPA - ZONA INDUSTRIALE NORD. At the first roundabout take the first exit, and at the second roundabout take the first exit again, towards SAN GIACOMO. The Centro Operativo is shortly after on the right, in Via Benedetto Marcello.",
-				"padova": "<strong>From Padua</strong>, follow the signs for CITTADELLA – BASSANO DEL GRAPPA. Past the traffic lights in Rosà, follow the signs for Trento; once on the expressway, take the exit signposted ROMANO D’EZZELINO CENTRO – CIMA GRAPPA - ZONA INDUSTRIALE NORD. At the first roundabout take the first exit, and at the second roundabout take the first exit again, towards SAN GIACOMO. The Centro Operativo is shortly after on the right, in Via Benedetto Marcello.",
-				"treviso": "<strong>From Treviso</strong>, follow the signs for CASTELFRANCO VENETO and then for ASOLO. In Asolo, follow the signs for BASSANO DEL GRAPPA. At the SPIN traffic lights, turn right towards SAN GIACOMO. Continue for about 1 km, then turn left into Via Benedetto Marcello. The Centro Operativo is at the sports facilities."
+				"vicenza": "<strong>From Vicenza</strong> follow the signs for Bassano del Grappa – Trento. Once on the SS47 Gasparona, near the mountains, take the exit signposted ROMANO D’EZZELINO CENTRO – CIMA GRAPPA – ZONA INDUSTRIALE NORD. At the first roundabout take the first exit, and at the second roundabout take the first exit again, towards SAN GIACOMO. The Centro Operativo is shortly after on the right, in Via Benedetto Marcello.",
+				"trento": "<strong>From Trento</strong> follow the signs for Padua. Past the villages of Solagna and Pove del Grappa, follow the signs for ROMANO D’EZZELINO CENTRO – CIMA GRAPPA - ZONA INDUSTRIALE NORD. At the first roundabout take the first exit, and at the second roundabout take the first exit again, towards SAN GIACOMO. The Centro Operativo is shortly after on the right, in Via Benedetto Marcello.",
+				"padova": "<strong>From Padua</strong> follow the signs for CITTADELLA – BASSANO DEL GRAPPA. Past the traffic lights in Rosà, follow the signs for Trento; once on the expressway, take the exit signposted ROMANO D’EZZELINO CENTRO – CIMA GRAPPA - ZONA INDUSTRIALE NORD. At the first roundabout take the first exit, and at the second roundabout take the first exit again, towards SAN GIACOMO. The Centro Operativo is shortly after on the right, in Via Benedetto Marcello.",
+				"treviso": "<strong>From Treviso</strong> follow the signs for CASTELFRANCO VENETO and then for ASOLO. In Asolo, follow the signs for BASSANO DEL GRAPPA. At the SPIN traffic lights, turn right towards SAN GIACOMO. Continue for about 1 km, then turn left into Via Benedetto Marcello. The Centro Operativo is at the sports facilities."
 			}
 		}
 	},

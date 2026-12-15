@@ -2,11 +2,13 @@ import { ArrowLeft, Clock, Lock } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import getElmeteoRuns from "@/actions/getElmeteoRuns";
+import { highlightOnDark } from "@/components/Highlight";
 import { MeteoMaps } from "@/components/meteo/MeteoMaps";
 import {
 	RefreshButton,
 	UploadStatusDot,
 } from "@/components/meteo/RefreshStatus";
+import PageBanner from "@/components/PageBanner";
 import { buttonVariants } from "@/components/ui/button";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { withCallbackUrl } from "@/helpers/authRedirect";
@@ -68,21 +70,11 @@ export default async function MeteoPage() {
 
 	return (
 		<div>
-			<div className="overflow-hidden rounded font-mono">
-				<div className="flex h-[20vh] flex-col bg-slate-50 bg-[url('/bg-montegrappa.webp')] bg-cover bg-top">
-					<div
-						style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
-						className="flex h-full flex-col items-center justify-center px-2"
-					>
-						<h1 className="font-bold text-2xl text-white">
-							{t("header_title")}
-						</h1>
-						<h3 className="pt-2 text-center text-sm text-white">
-							{t("dashboard_description")}
-						</h3>
-					</div>
-				</div>
-			</div>
+			<PageBanner
+				compact
+				title={highlightOnDark(t("maps_card_title"))}
+				subtitle={t("dashboard_description")}
+			/>
 
 			<div className="container mb-16">
 				<div className="mt-6">
@@ -202,9 +194,9 @@ function LoginGate({
 	login: string;
 }) {
 	return (
-		<div className="flex flex-col items-center gap-4 rounded-xl border border-dashed px-6 py-16 text-center">
-			<div className="rounded-full bg-muted p-3">
-				<Lock className="size-5 text-muted-foreground" />
+		<div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed px-6 py-16 text-center">
+			<div className="rounded-full bg-brand-lime/25 p-3">
+				<Lock className="size-5 text-brand-navy" aria-hidden="true" />
 			</div>
 			<div className="max-w-md space-y-1">
 				<p className="font-medium">{title}</p>
@@ -214,7 +206,7 @@ function LoginGate({
 			    instead of landing on the profile or on the hub. */}
 			<Link
 				href={withCallbackUrl("/login", "/meteo/maps")}
-				className={buttonVariants()}
+				className="inline-flex h-12 items-center justify-center rounded-full bg-brand-navy px-7 font-bold text-white transition-colors hover:bg-brand-ink focus-visible:ring-4 focus-visible:ring-brand-navy/40 focus-visible:outline-none"
 			>
 				{login}
 			</Link>
@@ -230,7 +222,7 @@ function EmptyState({
 	description: string;
 }) {
 	return (
-		<div className="rounded-xl border border-dashed px-6 py-16 text-center">
+		<div className="rounded-3xl border border-dashed px-6 py-16 text-center">
 			<p className="font-medium">{title}</p>
 			<p className="mt-1 text-muted-foreground text-sm">{description}</p>
 		</div>
