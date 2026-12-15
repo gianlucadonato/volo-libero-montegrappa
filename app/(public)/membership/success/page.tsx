@@ -85,7 +85,11 @@ export default async function MembershipSuccessPage({
 				) : (
 					<>
 						<PurchaseSuccessCard alreadyMember={alreadyMember} />
-						<CouponCodeCard couponCode={result.couponCode} />
+						<CouponCodeCard
+							couponCode={result.couponCode}
+							couponNotice={result.couponNotice}
+							year={result.payment.year}
+						/>
 					</>
 				)}
 				<div>

@@ -395,7 +395,9 @@
 				"title": "ATTENZIONE!",
 				"description": "Il tesseramento al Club Volo Libero Montegrappa non dà automaticamente diritto immediato ad usufruire della promozione. Si consiglia quindi di effettuare l'acquisto della Flycard con alcuni giorni di anticipo rispetto alla data prevista di utilizzo.<br></br> Per condizioni di acquisto e regolamento si rimanda al sito del Consorzio Vivere il Grappa <link1>https://flycard.vivereilgrappa.it/rules</link1>.<br></br><br></br>⚠️ Per i piloti stranieri sprovvisti di Codice Fiscale italiano: per richiedere l'iscrizione al Club Volo Libero Montegrappa e usufruire della promozione Flycard, è necessario inviare una richiesta via email a <strong>info@vololiberomontegrappa.it</strong>."
 			}
-		}
+		},
+		"flycard_closed_title": "Coupon Flycard {year} non più disponibili",
+		"flycard_closed": "I coupon sconto per la Flycard {year} erano disponibili fino al {date}. Puoi comunque iscriverti al club: la tessera vale per tutto il {year}, ma non comprende più il coupon."
 	},
 	"PurchaseButton": {
 		"submit": "ESEGUI PAGAMENTO ONLINE",
@@ -1958,5 +1960,11 @@
 		"message": "Questo sito è disponibile anche in italiano.",
 		"switch": "Passa all'italiano",
 		"stay": "Continua in italiano"
+	},
+	"FlycardCoupon": {
+		"too_late_title": "Coupon Flycard {year} non disponibile",
+		"too_late": "I coupon sconto per la Flycard {year} erano disponibili fino al {date}: la tua iscrizione è arrivata dopo questa data, quindi non è stato possibile assegnartene uno. La tua tessera del club resta valida per tutto il {year}.",
+		"pending_title": "Coupon Flycard {year} in arrivo",
+		"pending": "Il club ti invierà il tuo coupon Flycard {year} appena possibile."
 	}
 }

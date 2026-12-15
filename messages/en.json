@@ -364,7 +364,9 @@
 				"title": "ATTENTION!",
 				"description": "Membership to Club Volo Libero Montegrappa does not automatically grant immediate right to use the promotion. It is therefore recommended to purchase the Flycard several days in advance of the expected date of use.<br></br> For purchase conditions and regulations, please refer to the Vivere il Grappa Consortium website <link1>https://flycard.vivereilgrappa.it/rules</link1>.<br></br><br></br>⚠️ For foreign pilots without an Italian Tax Code: to request membership to Club Volo Libero Montegrappa and take advantage of the Flycard promotion, it is necessary to send a request via email to <strong>info@vololiberomontegrappa.it</strong>."
 			}
-		}
+		},
+		"flycard_closed_title": "Flycard {year} coupons are no longer available",
+		"flycard_closed": "Flycard {year} discount coupons were available until {date}. You can still join the club: the card is valid for the whole of {year}, but it no longer includes the coupon."
 	},
 	"PurchaseButton": {
 		"submit": "PAY NOW",
@@ -1915,5 +1917,11 @@
 		"message": "This site is also available in English.",
 		"switch": "Switch to English",
 		"stay": "Continue in Italian"
+	},
+	"FlycardCoupon": {
+		"too_late_title": "No Flycard {year} coupon",
+		"too_late": "Flycard {year} discount coupons were available until {date}. You joined after that date, so we couldn't give you one. Your club card is still valid for the whole of {year}.",
+		"pending_title": "Flycard {year} coupon on its way",
+		"pending": "The club will send you your Flycard {year} coupon as soon as possible."
 	}
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BadgeCheck, Ticket } from "lucide-react";
+import { ArrowRight, BadgeCheck, Ticket, TicketX } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
@@ -13,6 +13,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { couponNotice, isCouponOver } from "@/lib/flycard-coupon";
 import { isMembershipValid, profileCardYears } from "@/lib/membership-year";
 import { cn } from "@/lib/utils";
 import type { Coupon, UserMembership } from "@/prisma/generated/client";
@@ -42,6 +43,7 @@ export function ProfileCards({
 	canBuy,
 	latestYear,
 	signupYear,
+	couponDeadlines,
 }: {
 	userId: string;
 	firstName: string;
@@ -53,6 +55,7 @@ export function ProfileCards({
 	canBuy: boolean;
 	latestYear: number;
 	signupYear: number;
+	couponDeadlines: Record<number, Date | null>;
 }) {
 	const t = useTranslations("ProfileView");
 	const titleId = useId();
@@ -186,6 +189,13 @@ export function ProfileCards({
 							{t("flycard.included_text", { year: selected })}
 						</p>
 					</div>
+				) : membership ? (
+					<MissingCoupon
+						year={selected}
+						deadline={couponDeadlines[selected] ?? null}
+						joinedAt={membership.validFrom ?? membership.createdAt}
+						current={valid}
+					/>
 				) : null}
 			</div>
 		</section>
@@ -202,8 +212,8 @@ function CouponCard({ coupon }: { coupon: Coupon }) {
 			year: "numeric",
 			timeZone: "UTC",
 		});
-	const expired =
-		coupon.validUntil !== null && new Date(coupon.validUntil) < new Date();
+	// The last valid day counts in full (`lib/flycard-coupon.ts`).
+	const expired = isCouponOver(coupon.validUntil);
 
 	return (
 		<div
@@ -247,6 +257,52 @@ function CouponCard({ coupon }: { coupon: Coupon }) {
 					className="mt-4 h-10 w-full text-sm"
 				/>
 			)}
+		</div>
+	);
+}
+
+/**
+ * A card without a coupon. Joined after that year's coupons expired: say so,
+ * for good. Otherwise the codes ran out and the club sends one by hand, which
+ * is only worth saying while the card is current.
+ */
+function MissingCoupon({
+	year,
+	deadline,
+	joinedAt,
+	current,
+}: {
+	year: number;
+	deadline: Date | null;
+	joinedAt: Date;
+	current: boolean;
+}) {
+	const t = useTranslations("FlycardCoupon");
+	const format = useFormatter();
+	const notice = couponNotice(deadline, joinedAt);
+	if (notice.kind === "pending" && !current) return null;
+
+	return (
+		<div className="rounded-2xl border border-dashed border-muted-foreground/25 bg-slate-50 p-5">
+			<p className="flex items-center gap-2 text-sm font-medium">
+				<TicketX className="size-4 text-muted-foreground" aria-hidden />
+				{notice.kind === "too_late"
+					? t("too_late_title", { year })
+					: t("pending_title", { year })}
+			</p>
+			<p className="mt-2 text-sm text-muted-foreground">
+				{notice.kind === "too_late"
+					? t("too_late", {
+							year,
+							date: format.dateTime(notice.until, {
+								day: "numeric",
+								month: "long",
+								year: "numeric",
+								timeZone: "Europe/Rome",
+							}),
+						})
+					: t("pending", { year })}
+			</p>
 		</div>
 	);
 }

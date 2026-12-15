@@ -1,5 +1,6 @@
 import { render } from "@react-email/components";
 import { PaymentConfirmationEmail } from "@/emails/template/payment-confirmation-email";
+import type { CouponNotice } from "@/lib/flycard-coupon";
 import { logger } from "@/lib/logger";
 import { sendMail } from "@/lib/sendMail";
 import type { Payment, User } from "@/prisma/generated/client";
@@ -9,11 +10,13 @@ export const sendPaymentConfirmationEmail = async ({
 	payment,
 	year,
 	couponCode,
+	couponNotice,
 }: {
 	user: User;
 	payment: Payment;
 	year: number;
 	couponCode: string | null;
+	couponNotice: CouponNotice | null;
 }) => {
 	if (!user) {
 		logger.error("payment confirmation email skipped: user not found");
@@ -28,10 +31,22 @@ export const sendPaymentConfirmationEmail = async ({
 	}
 
 	const emailHtml = await render(
-		PaymentConfirmationEmail({ user, payment, year, couponCode }),
+		PaymentConfirmationEmail({
+			user,
+			payment,
+			year,
+			couponCode,
+			couponNotice,
+		}),
 	);
 	const text = await render(
-		PaymentConfirmationEmail({ user, payment, year, couponCode }),
+		PaymentConfirmationEmail({
+			user,
+			payment,
+			year,
+			couponCode,
+			couponNotice,
+		}),
 		{ plainText: true },
 	);
 
