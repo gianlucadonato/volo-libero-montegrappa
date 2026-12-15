@@ -32,7 +32,7 @@ export function Panel({
 				</div>
 				{action}
 			</div>
-			<div className="mt-5 flex-1">{children}</div>
+			<div className="mt-5 flex min-h-0 flex-1 flex-col">{children}</div>
 		</section>
 	);
 }

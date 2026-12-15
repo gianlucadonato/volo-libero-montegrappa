@@ -13,7 +13,12 @@ export function PeopleList({
 		return <p className="text-sm text-muted-foreground">{empty}</p>;
 	}
 	return (
-		<ul className="-mx-2 max-h-80 divide-y overflow-y-auto">
+		// Side by side (lg), cards in a row share the tallest one's height: the
+		// list fills its card instead of stopping at 20rem, which stays its
+		// minimum. Stacked on smaller screens, 20rem is the cap. The basis is
+		// 0px, not flex-1's 0%: a percentage counts as the content size while
+		// the card's height is unknown, and the whole list would set it.
+		<ul className="-mx-2 max-h-80 divide-y overflow-y-auto lg:max-h-none lg:min-h-80 lg:grow lg:basis-0">
 			{people.map((person) => (
 				<li key={person.id}>
 					<Link
