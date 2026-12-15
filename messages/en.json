@@ -489,7 +489,8 @@
 			"cash": "Cash",
 			"bank_transfer": "Bank transfer",
 			"count": "{count, plural, one {# payment} other {# payments}}",
-			"empty": "No payments for {year}."
+			"empty": "No payments for {year}.",
+			"view_all": "See all"
 		},
 		"profile": {
 			"title": "The members",
@@ -772,8 +773,11 @@
 			"description": "Description",
 			"note": "Note",
 			"createdAt": "Payment Date",
-			"createdBy": "Added by"
-		}
+			"createdBy": "Added by",
+			"year": "Year"
+		},
+		"all_years": "All years",
+		"download_excel": "{count, plural, =0 {No payments to download} one {Download Excel (# payment)} other {Download Excel (# payments)}}"
 	},
 	"SociPage": {
 		"header_title": "Members",

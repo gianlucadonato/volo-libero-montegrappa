@@ -522,7 +522,8 @@
 			"cash": "Bar",
 			"bank_transfer": "Überweisung",
 			"count": "{count, plural, one {# Zahlung} other {# Zahlungen}}",
-			"empty": "Keine Zahlungen für {year}."
+			"empty": "Keine Zahlungen für {year}.",
+			"view_all": "Alle ansehen"
 		},
 		"profile": {
 			"title": "Die Mitglieder",
@@ -814,8 +815,11 @@
 			"description": "Beschreibung",
 			"note": "Notiz",
 			"createdAt": "Zahlungsdatum",
-			"createdBy": "Hinzugefügt von"
-		}
+			"createdBy": "Hinzugefügt von",
+			"year": "Jahr"
+		},
+		"all_years": "Alle Jahre",
+		"download_excel": "{count, plural, =0 {Keine Zahlungen zum Herunterladen} one {Excel herunterladen (# Zahlung)} other {Excel herunterladen (# Zahlungen)}}"
 	},
 	"SociPage": {
 		"header_title": "Mitglieder",

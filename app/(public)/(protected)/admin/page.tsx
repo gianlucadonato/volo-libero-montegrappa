@@ -189,6 +189,11 @@ export default async function AdminPage({
 				<Panel
 					title={t("payments.title")}
 					description={t("payments.description", { year })}
+					action={
+						<Link href={`/admin/payments?year=${year}`} className={LINK_CLASS}>
+							{t("payments.view_all")}
+						</Link>
+					}
 				>
 					{data.paymentMethods.length === 0 ? (
 						<p className="text-sm text-muted-foreground">

@@ -520,7 +520,8 @@
 			"cash": "Contanti",
 			"bank_transfer": "Bonifico",
 			"count": "{count, plural, one {# pagamento} other {# pagamenti}}",
-			"empty": "Nessun pagamento per il {year}."
+			"empty": "Nessun pagamento per il {year}.",
+			"view_all": "Vedi tutti"
 		},
 		"profile": {
 			"title": "I soci",
@@ -810,8 +811,11 @@
 			"description": "Descrizione",
 			"note": "Nota",
 			"createdAt": "Data Pagamento",
-			"createdBy": "Aggiunto da"
-		}
+			"createdBy": "Aggiunto da",
+			"year": "Anno"
+		},
+		"all_years": "Tutti gli anni",
+		"download_excel": "{count, plural, =0 {Nessun pagamento da scaricare} one {Scarica Excel (# pagamento)} other {Scarica Excel (# pagamenti)}}"
 	},
 	"SociPage": {
 		"header_title": "Soci",

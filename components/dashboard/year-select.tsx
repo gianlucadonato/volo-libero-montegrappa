@@ -22,7 +22,20 @@ import {
  * picker: on an admin page the year the figures belong to should always be
  * readable, not just changeable.
  */
-export function YearSelect({ year, years }: { year: number; years: number[] }) {
+export function YearSelect({
+	year,
+	years,
+	path = "/admin",
+	allLabel,
+}: {
+	/** The selected year, or `"all"` when `allLabel` offers every year at once. */
+	year: number | "all";
+	years: number[];
+	/** The page the `year` query parameter is set on. */
+	path?: string;
+	/** When given, adds an entry for every year, sent as `year=all`. */
+	allLabel?: string;
+}) {
 	const t = useTranslations("AdminPage");
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -32,15 +45,16 @@ export function YearSelect({ year, years }: { year: number; years: number[] }) {
 		next.set("year", value);
 		// `replace`, so flicking through seasons does not bury the page the admin
 		// arrived from under a stack of history entries.
-		router.replace(`/admin?${next.toString()}`, { scroll: false });
+		router.replace(`${path}?${next.toString()}`, { scroll: false });
 	};
 
 	return (
 		<Select value={String(year)} onValueChange={handleYearChange}>
-			<SelectTrigger className="w-36" aria-label={t("select_year")}>
+			<SelectTrigger className="w-40" aria-label={t("select_year")}>
 				<SelectValue placeholder={t("select_year")} />
 			</SelectTrigger>
 			<SelectContent>
+				{allLabel && <SelectItem value="all">{allLabel}</SelectItem>}
 				{years.map((value) => (
 					<SelectItem key={value} value={String(value)}>
 						{t("season", { year: value })}

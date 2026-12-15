@@ -60,6 +60,15 @@ export default function UsersDataTableColumns() {
 			},
 		},
 		{
+			accessorKey: "year",
+			header: () => <div className="text-right">{t("header.year")}</div>,
+			cell: ({ row }) => (
+				<div className="text-right font-medium tabular-nums">
+					{row.getValue("year")}
+				</div>
+			),
+		},
+		{
 			accessorKey: "amount",
 			header: () => <div className="text-right">{t("header.amount")}</div>,
 			cell: ({ row }) => {
