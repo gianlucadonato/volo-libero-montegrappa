@@ -1658,7 +1658,10 @@
 			"paradiso": {
 				"description": "L'atterraggio Paradiso è situato nella frazione di Semonzo, in via Casale Nuovo, all'incrocio con via Giovanni da Semonzo.<br></br>È adatto solo ed esclusivamente per gli atterraggi in parapendio. Si raccomanda di prestare particolare attenzione alla rete elettrica e telefonica situata a sud del campo, così come ai vigneti e alberi che lo circondano. Nella foto, sono indicate le aree atterrabili contrassegnate con le lettere A e B.<br></br>Si invita a rispettare le aree private e, in caso di atterraggio fuori campo, uscire senza arrecare danni.<br></br>L'atterraggio dispone di un ampio parcheggio, di servizi igienici e di aree di ristoro a poche centinaia di metri di distanza, raggiungibili a piedi."
 			}
-		}
+		},
+		"copyGps": "Copia coordinate",
+		"copied": "Coordinate copiate",
+		"jumpTo": "Vai a"
 	},
 	"FlyingAreaPage": {
 		"banner": {

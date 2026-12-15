@@ -1615,7 +1615,10 @@
 			"paradiso": {
 				"description": "The Paradiso landing is in Semonzo, in via Casale Nuovo, at the junction with via Giovanni da Semonzo.<br></br>It is for paragliders only. Take particular care with the power and telephone lines south of the field, and with the vineyards and trees around it. The landing areas are marked A and B in the photo.<br></br>Please respect private property and, if you land outside the field, leave without causing damage.<br></br>The landing has a large car park, toilets, and places to eat and drink a few hundred metres away, within walking distance."
 			}
-		}
+		},
+		"copyGps": "Copy coordinates",
+		"copied": "Coordinates copied",
+		"jumpTo": "Jump to"
 	},
 	"FlyingAreaPage": {
 		"banner": {
