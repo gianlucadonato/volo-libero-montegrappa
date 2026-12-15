@@ -28,10 +28,12 @@ export type AggregateCoupon = {
 
 export type CouponAvgAggregateOutputType = {
   year: number | null
+  membershipId: number | null
 }
 
 export type CouponSumAggregateOutputType = {
   year: number | null
+  membershipId: number | null
 }
 
 export type CouponMinAggregateOutputType = {
@@ -43,6 +45,7 @@ export type CouponMinAggregateOutputType = {
   validFrom: Date | null
   validUntil: Date | null
   createdAt: Date | null
+  membershipId: number | null
 }
 
 export type CouponMaxAggregateOutputType = {
@@ -54,6 +57,7 @@ export type CouponMaxAggregateOutputType = {
   validFrom: Date | null
   validUntil: Date | null
   createdAt: Date | null
+  membershipId: number | null
 }
 
 export type CouponCountAggregateOutputType = {
@@ -65,16 +69,19 @@ export type CouponCountAggregateOutputType = {
   validFrom: number
   validUntil: number
   createdAt: number
+  membershipId: number
   _all: number
 }
 
 
 export type CouponAvgAggregateInputType = {
   year?: true
+  membershipId?: true
 }
 
 export type CouponSumAggregateInputType = {
   year?: true
+  membershipId?: true
 }
 
 export type CouponMinAggregateInputType = {
@@ -86,6 +93,7 @@ export type CouponMinAggregateInputType = {
   validFrom?: true
   validUntil?: true
   createdAt?: true
+  membershipId?: true
 }
 
 export type CouponMaxAggregateInputType = {
@@ -97,6 +105,7 @@ export type CouponMaxAggregateInputType = {
   validFrom?: true
   validUntil?: true
   createdAt?: true
+  membershipId?: true
 }
 
 export type CouponCountAggregateInputType = {
@@ -108,6 +117,7 @@ export type CouponCountAggregateInputType = {
   validFrom?: true
   validUntil?: true
   createdAt?: true
+  membershipId?: true
   _all?: true
 }
 
@@ -206,6 +216,7 @@ export type CouponGroupByOutputType = {
   validFrom: Date | null
   validUntil: Date | null
   createdAt: Date
+  membershipId: number | null
   _count: CouponCountAggregateOutputType | null
   _avg: CouponAvgAggregateOutputType | null
   _sum: CouponSumAggregateOutputType | null
@@ -240,7 +251,9 @@ export type CouponWhereInput = {
   validFrom?: Prisma.DateTimeNullableFilter<"Coupon"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableFilter<"Coupon"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
+  membershipId?: Prisma.IntNullableFilter<"Coupon"> | number | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  membership?: Prisma.XOR<Prisma.UserMembershipNullableScalarRelationFilter, Prisma.UserMembershipWhereInput> | null
 }
 
 export type CouponOrderByWithRelationInput = {
@@ -252,12 +265,15 @@ export type CouponOrderByWithRelationInput = {
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  membership?: Prisma.UserMembershipOrderByWithRelationInput
 }
 
 export type CouponWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  membershipId?: number
   AND?: Prisma.CouponWhereInput | Prisma.CouponWhereInput[]
   OR?: Prisma.CouponWhereInput[]
   NOT?: Prisma.CouponWhereInput | Prisma.CouponWhereInput[]
@@ -268,7 +284,8 @@ export type CouponWhereUniqueInput = Prisma.AtLeast<{
   validUntil?: Prisma.DateTimeNullableFilter<"Coupon"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id" | "code">
+  membership?: Prisma.XOR<Prisma.UserMembershipNullableScalarRelationFilter, Prisma.UserMembershipWhereInput> | null
+}, "id" | "code" | "membershipId">
 
 export type CouponOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -279,6 +296,7 @@ export type CouponOrderByWithAggregationInput = {
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CouponCountOrderByAggregateInput
   _avg?: Prisma.CouponAvgOrderByAggregateInput
   _max?: Prisma.CouponMaxOrderByAggregateInput
@@ -298,6 +316,7 @@ export type CouponScalarWhereWithAggregatesInput = {
   validFrom?: Prisma.DateTimeNullableWithAggregatesFilter<"Coupon"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Coupon"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Coupon"> | Date | string
+  membershipId?: Prisma.IntNullableWithAggregatesFilter<"Coupon"> | number | null
 }
 
 export type CouponCreateInput = {
@@ -309,6 +328,7 @@ export type CouponCreateInput = {
   validUntil?: Date | string | null
   createdAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutCouponsInput
+  membership?: Prisma.UserMembershipCreateNestedOneWithoutCouponInput
 }
 
 export type CouponUncheckedCreateInput = {
@@ -320,6 +340,7 @@ export type CouponUncheckedCreateInput = {
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
+  membershipId?: number | null
 }
 
 export type CouponUpdateInput = {
@@ -331,6 +352,7 @@ export type CouponUpdateInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutCouponsNestedInput
+  membership?: Prisma.UserMembershipUpdateOneWithoutCouponNestedInput
 }
 
 export type CouponUncheckedUpdateInput = {
@@ -342,6 +364,7 @@ export type CouponUncheckedUpdateInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membershipId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CouponCreateManyInput = {
@@ -353,6 +376,7 @@ export type CouponCreateManyInput = {
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
+  membershipId?: number | null
 }
 
 export type CouponUpdateManyMutationInput = {
@@ -374,6 +398,7 @@ export type CouponUncheckedUpdateManyInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membershipId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CouponListRelationFilter = {
@@ -386,6 +411,11 @@ export type CouponOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type CouponNullableScalarRelationFilter = {
+  is?: Prisma.CouponWhereInput | null
+  isNot?: Prisma.CouponWhereInput | null
+}
+
 export type CouponCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
@@ -395,10 +425,12 @@ export type CouponCountOrderByAggregateInput = {
   validFrom?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
 }
 
 export type CouponAvgOrderByAggregateInput = {
   year?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
 }
 
 export type CouponMaxOrderByAggregateInput = {
@@ -410,6 +442,7 @@ export type CouponMaxOrderByAggregateInput = {
   validFrom?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
 }
 
 export type CouponMinOrderByAggregateInput = {
@@ -421,10 +454,12 @@ export type CouponMinOrderByAggregateInput = {
   validFrom?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
 }
 
 export type CouponSumOrderByAggregateInput = {
   year?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
 }
 
 export type CouponCreateNestedManyWithoutUserInput = {
@@ -469,6 +504,38 @@ export type CouponUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
 }
 
+export type CouponCreateNestedOneWithoutMembershipInput = {
+  create?: Prisma.XOR<Prisma.CouponCreateWithoutMembershipInput, Prisma.CouponUncheckedCreateWithoutMembershipInput>
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutMembershipInput
+  connect?: Prisma.CouponWhereUniqueInput
+}
+
+export type CouponUncheckedCreateNestedOneWithoutMembershipInput = {
+  create?: Prisma.XOR<Prisma.CouponCreateWithoutMembershipInput, Prisma.CouponUncheckedCreateWithoutMembershipInput>
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutMembershipInput
+  connect?: Prisma.CouponWhereUniqueInput
+}
+
+export type CouponUpdateOneWithoutMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.CouponCreateWithoutMembershipInput, Prisma.CouponUncheckedCreateWithoutMembershipInput>
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutMembershipInput
+  upsert?: Prisma.CouponUpsertWithoutMembershipInput
+  disconnect?: Prisma.CouponWhereInput | boolean
+  delete?: Prisma.CouponWhereInput | boolean
+  connect?: Prisma.CouponWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CouponUpdateToOneWithWhereWithoutMembershipInput, Prisma.CouponUpdateWithoutMembershipInput>, Prisma.CouponUncheckedUpdateWithoutMembershipInput>
+}
+
+export type CouponUncheckedUpdateOneWithoutMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.CouponCreateWithoutMembershipInput, Prisma.CouponUncheckedCreateWithoutMembershipInput>
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutMembershipInput
+  upsert?: Prisma.CouponUpsertWithoutMembershipInput
+  disconnect?: Prisma.CouponWhereInput | boolean
+  delete?: Prisma.CouponWhereInput | boolean
+  connect?: Prisma.CouponWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CouponUpdateToOneWithWhereWithoutMembershipInput, Prisma.CouponUpdateWithoutMembershipInput>, Prisma.CouponUncheckedUpdateWithoutMembershipInput>
+}
+
 export type CouponCreateWithoutUserInput = {
   id?: string
   code: string
@@ -477,6 +544,7 @@ export type CouponCreateWithoutUserInput = {
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
+  membership?: Prisma.UserMembershipCreateNestedOneWithoutCouponInput
 }
 
 export type CouponUncheckedCreateWithoutUserInput = {
@@ -487,6 +555,7 @@ export type CouponUncheckedCreateWithoutUserInput = {
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
+  membershipId?: number | null
 }
 
 export type CouponCreateOrConnectWithoutUserInput = {
@@ -527,6 +596,67 @@ export type CouponScalarWhereInput = {
   validFrom?: Prisma.DateTimeNullableFilter<"Coupon"> | Date | string | null
   validUntil?: Prisma.DateTimeNullableFilter<"Coupon"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
+  membershipId?: Prisma.IntNullableFilter<"Coupon"> | number | null
+}
+
+export type CouponCreateWithoutMembershipInput = {
+  id?: string
+  code: string
+  year: number
+  type?: string | null
+  validFrom?: Date | string | null
+  validUntil?: Date | string | null
+  createdAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutCouponsInput
+}
+
+export type CouponUncheckedCreateWithoutMembershipInput = {
+  id?: string
+  code: string
+  year: number
+  type?: string | null
+  userId?: string | null
+  validFrom?: Date | string | null
+  validUntil?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type CouponCreateOrConnectWithoutMembershipInput = {
+  where: Prisma.CouponWhereUniqueInput
+  create: Prisma.XOR<Prisma.CouponCreateWithoutMembershipInput, Prisma.CouponUncheckedCreateWithoutMembershipInput>
+}
+
+export type CouponUpsertWithoutMembershipInput = {
+  update: Prisma.XOR<Prisma.CouponUpdateWithoutMembershipInput, Prisma.CouponUncheckedUpdateWithoutMembershipInput>
+  create: Prisma.XOR<Prisma.CouponCreateWithoutMembershipInput, Prisma.CouponUncheckedCreateWithoutMembershipInput>
+  where?: Prisma.CouponWhereInput
+}
+
+export type CouponUpdateToOneWithWhereWithoutMembershipInput = {
+  where?: Prisma.CouponWhereInput
+  data: Prisma.XOR<Prisma.CouponUpdateWithoutMembershipInput, Prisma.CouponUncheckedUpdateWithoutMembershipInput>
+}
+
+export type CouponUpdateWithoutMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutCouponsNestedInput
+}
+
+export type CouponUncheckedUpdateWithoutMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CouponCreateManyUserInput = {
@@ -537,6 +667,7 @@ export type CouponCreateManyUserInput = {
   validFrom?: Date | string | null
   validUntil?: Date | string | null
   createdAt?: Date | string
+  membershipId?: number | null
 }
 
 export type CouponUpdateWithoutUserInput = {
@@ -547,6 +678,7 @@ export type CouponUpdateWithoutUserInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membership?: Prisma.UserMembershipUpdateOneWithoutCouponNestedInput
 }
 
 export type CouponUncheckedUpdateWithoutUserInput = {
@@ -557,6 +689,7 @@ export type CouponUncheckedUpdateWithoutUserInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membershipId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CouponUncheckedUpdateManyWithoutUserInput = {
@@ -567,6 +700,7 @@ export type CouponUncheckedUpdateManyWithoutUserInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  membershipId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -580,7 +714,9 @@ export type CouponSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
+  membershipId?: boolean
   user?: boolean | Prisma.Coupon$userArgs<ExtArgs>
+  membership?: boolean | Prisma.Coupon$membershipArgs<ExtArgs>
 }, ExtArgs["result"]["coupon"]>
 
 export type CouponSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -592,7 +728,9 @@ export type CouponSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
+  membershipId?: boolean
   user?: boolean | Prisma.Coupon$userArgs<ExtArgs>
+  membership?: boolean | Prisma.Coupon$membershipArgs<ExtArgs>
 }, ExtArgs["result"]["coupon"]>
 
 export type CouponSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -604,7 +742,9 @@ export type CouponSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
+  membershipId?: boolean
   user?: boolean | Prisma.Coupon$userArgs<ExtArgs>
+  membership?: boolean | Prisma.Coupon$membershipArgs<ExtArgs>
 }, ExtArgs["result"]["coupon"]>
 
 export type CouponSelectScalar = {
@@ -616,17 +756,21 @@ export type CouponSelectScalar = {
   validFrom?: boolean
   validUntil?: boolean
   createdAt?: boolean
+  membershipId?: boolean
 }
 
-export type CouponOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "year" | "type" | "userId" | "validFrom" | "validUntil" | "createdAt", ExtArgs["result"]["coupon"]>
+export type CouponOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "year" | "type" | "userId" | "validFrom" | "validUntil" | "createdAt" | "membershipId", ExtArgs["result"]["coupon"]>
 export type CouponInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Coupon$userArgs<ExtArgs>
+  membership?: boolean | Prisma.Coupon$membershipArgs<ExtArgs>
 }
 export type CouponIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Coupon$userArgs<ExtArgs>
+  membership?: boolean | Prisma.Coupon$membershipArgs<ExtArgs>
 }
 export type CouponIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Coupon$userArgs<ExtArgs>
+  membership?: boolean | Prisma.Coupon$membershipArgs<ExtArgs>
 }
 
 export type $CouponPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -638,6 +782,7 @@ export type $CouponPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
      * used, to the next member (#187).
      */
     user: Prisma.$UserPayload<ExtArgs> | null
+    membership: Prisma.$UserMembershipPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -648,6 +793,13 @@ export type $CouponPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     validFrom: Date | null
     validUntil: Date | null
     createdAt: Date
+    /**
+     * The membership the coupon was handed out with. `userId` stays as well:
+     * it is what marks a code as taken, including the few duplicate codes a
+     * user received before claims were deduplicated, which belong to no
+     * membership but must never go back to the pool.
+     */
+    membershipId: number | null
   }, ExtArgs["result"]["coupon"]>
   composites: {}
 }
@@ -1043,6 +1195,7 @@ readonly fields: CouponFieldRefs;
 export interface Prisma__CouponClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.Coupon$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Coupon$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  membership<T extends Prisma.Coupon$membershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Coupon$membershipArgs<ExtArgs>>): Prisma.Prisma__UserMembershipClient<runtime.Types.Result.GetResult<Prisma.$UserMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1080,6 +1233,7 @@ export interface CouponFieldRefs {
   readonly validFrom: Prisma.FieldRef<"Coupon", 'DateTime'>
   readonly validUntil: Prisma.FieldRef<"Coupon", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Coupon", 'DateTime'>
+  readonly membershipId: Prisma.FieldRef<"Coupon", 'Int'>
 }
     
 
@@ -1497,6 +1651,25 @@ export type Coupon$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Coupon.membership
+ */
+export type Coupon$membershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserMembership
+   */
+  select?: Prisma.UserMembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserMembership
+   */
+  omit?: Prisma.UserMembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserMembershipInclude<ExtArgs> | null
+  where?: Prisma.UserMembershipWhereInput
 }
 
 /**

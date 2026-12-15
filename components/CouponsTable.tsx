@@ -26,6 +26,7 @@ export default function CouponsTable({ coupons }: { coupons: Coupon[] }) {
 							<TableHead>Anno</TableHead>
 							<TableHead>Inizio validità</TableHead>
 							<TableHead>Fine Validità</TableHead>
+							<TableHead>Tessera</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
@@ -44,6 +45,13 @@ export default function CouponsTable({ coupons }: { coupons: Coupon[] }) {
 								<TableCell>
 									{coupon.validUntil &&
 										format(coupon.validUntil.toString(), "dd/MM/yyyy")}
+								</TableCell>
+								{/* Extra codes some users received before claims were
+								    deduplicated belong to no membership. */}
+								<TableCell>
+									{coupon.membershipId
+										? `Tessera ${coupon.year}`
+										: "Codice extra"}
 								</TableCell>
 							</TableRow>
 						))}

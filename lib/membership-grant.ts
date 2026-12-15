@@ -114,7 +114,7 @@ export async function grantMembership({
 				};
 			}
 
-			await tx.userMembership.create({
+			const membership = await tx.userMembership.create({
 				data: {
 					userId,
 					year,
@@ -129,7 +129,7 @@ export async function grantMembership({
 			return {
 				status: "granted" as const,
 				payment,
-				couponCode: await claimCoupon(tx, userId, year),
+				couponCode: await claimCoupon(tx, userId, year, membership.id),
 			};
 		});
 	} catch (error) {
@@ -182,19 +182,29 @@ export async function grantMembership({
 }
 
 /**
- * Assigns one free Flycard coupon to the user, or returns the one they already
- * hold for that year. The row is locked and skipped by concurrent claims, so
- * two payments at the same moment never receive the same code.
+ * Gives the new membership its Flycard coupon: the one the user already holds
+ * for that year if any (linked to the membership if it was not yet), otherwise
+ * a free one from the pool. The pool row is locked and skipped by concurrent
+ * claims, so two payments at the same moment never receive the same code.
  */
 async function claimCoupon(
 	tx: Tx,
 	userId: string,
 	year: number,
+	membershipId: number,
 ): Promise<string | null> {
-	const held = await findCouponCode(tx, userId, year);
-	if (held) return held;
+	const held = await findCoupon(tx, userId, year);
+	if (held) {
+		if (held.membershipId === null) {
+			await tx.coupon.update({
+				where: { id: held.id },
+				data: { membershipId },
+			});
+		}
+		return held.code;
+	}
 	const claimed = await tx.$queryRaw<{ code: string }[]>`
-		UPDATE coupon SET "userId" = ${userId}
+		UPDATE coupon SET "userId" = ${userId}, membership_id = ${membershipId}
 		WHERE id = (
 			SELECT id FROM coupon
 			WHERE "userId" IS NULL AND year = ${year} AND type = 'socio'
@@ -226,11 +236,23 @@ async function findCouponCode(
 	userId: string,
 	year: number,
 ): Promise<string | null> {
-	const coupon = await db.coupon.findFirst({
+	return (await findCoupon(db, userId, year))?.code ?? null;
+}
+
+/**
+ * The user's coupon for the year: the one linked to their membership first,
+ * then the oldest unlinked one (a few users hold extra codes from before
+ * claims were deduplicated).
+ */
+function findCoupon(db: Tx | typeof prisma, userId: string, year: number) {
+	return db.coupon.findFirst({
 		where: { userId, year, type: "socio" },
-		orderBy: { createdAt: "asc" },
+		orderBy: [
+			{ membershipId: { sort: "asc", nulls: "last" } },
+			{ createdAt: "asc" },
+		],
+		select: { id: true, code: true, membershipId: true },
 	});
-	return coupon?.code ?? null;
 }
 
 /**

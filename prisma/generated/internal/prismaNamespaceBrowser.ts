@@ -296,7 +296,8 @@ export const CouponScalarFieldEnum = {
   userId: 'userId',
   validFrom: 'validFrom',
   validUntil: 'validUntil',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  membershipId: 'membershipId'
 } as const
 
 export type CouponScalarFieldEnum = (typeof CouponScalarFieldEnum)[keyof typeof CouponScalarFieldEnum]

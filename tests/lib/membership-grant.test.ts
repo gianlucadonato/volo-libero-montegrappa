@@ -14,7 +14,7 @@ const db = vi.hoisted(() => ({
 	$queryRaw: vi.fn(),
 	payment: { findUnique: vi.fn(), create: vi.fn() },
 	userMembership: { findUnique: vi.fn(), create: vi.fn() },
-	coupon: { findFirst: vi.fn() },
+	coupon: { findFirst: vi.fn(), update: vi.fn() },
 	user: { findUniqueOrThrow: vi.fn() },
 }));
 vi.mock("@/lib/prisma", () => ({ prisma: db }));
@@ -76,6 +76,7 @@ beforeEach(() => {
 					: held,
 			),
 	);
+	db.userMembership.create.mockResolvedValue({ id: 7 });
 	db.coupon.findFirst.mockResolvedValue(null);
 	db.user.findUniqueOrThrow.mockResolvedValue({ id: "u1" });
 	couponsLeft(["FLY-1"]);
@@ -189,14 +190,32 @@ describe("grantMembership", () => {
 		);
 	});
 
-	it("reuses the coupon a user already holds for that year", async () => {
-		db.coupon.findFirst.mockResolvedValue({ code: "FLY-OLD" });
+	it("links the claimed coupon to the new membership", async () => {
+		await grantMembership({ userId: "u1", year: 2027, payment: card });
+		const claim = db.$queryRaw.mock.calls.find(([strings]) =>
+			sql(strings).includes("UPDATE coupon"),
+		);
+		expect(sql(claim?.[0] as TemplateStringsArray)).toContain("membership_id");
+		// Values follow the template strings: user, membership, then the year.
+		expect(claim?.slice(1, 3)).toEqual(["u1", 7]);
+	});
+
+	it("reuses the coupon a user already holds for that year, linking it", async () => {
+		db.coupon.findFirst.mockResolvedValue({
+			id: "c1",
+			code: "FLY-OLD",
+			membershipId: null,
+		});
 		const result = await grantMembership({
 			userId: "u1",
 			year: 2027,
 			payment: card,
 		});
 		expect(result.couponCode).toBe("FLY-OLD");
+		expect(db.coupon.update).toHaveBeenCalledWith({
+			where: { id: "c1" },
+			data: { membershipId: 7 },
+		});
 		const claims = db.$queryRaw.mock.calls.filter(([strings]) =>
 			sql(strings).includes("UPDATE coupon"),
 		);
