@@ -340,7 +340,7 @@
 		"alert_title": "Attention!",
 		"alert_description": "You are already a member for the year {year}. It is not possible to purchase more than one membership per year!",
 		"closed_title": "Registrations closed",
-		"closed_description": "Registrations for the new year will open soon. Come back then!",
+		"closed_description": "Registrations for the new year open on 1 January {year}. Come back then!",
 		"PricingCard": {
 			"selected": "Membership {year}",
 			"membership_price": "Membership price",
@@ -350,7 +350,7 @@
 			"membership": {
 				"title": "MEMBERSHIP",
 				"description": "Registrations for Club Volo Libero Montegrappa for <strong>{year}</strong> are open. <br></br>To register, you need to <link1>create an account</link1> (free and without obligations) and proceed with payment of the membership fee. Already registered users can <link2>log in</link2> directly to their account and renew their membership.",
-				"description_closed": "Registrations for Club Volo Libero Montegrappa are currently closed and will reopen soon for the new year. <br></br>In the meantime you can <link1>create an account</link1> (free and without obligations), so you can register as soon as they open. Already registered users can <link2>log in</link2> to their account."
+				"description_closed": "Registrations for Club Volo Libero Montegrappa are currently closed and will reopen on 1 January {year}. <br></br>In the meantime you can <link1>create an account</link1> (free and without obligations), so you can register as soon as they open. Already registered users can <link2>log in</link2> to their account."
 			},
 			"flycard": {
 				"title": "FLYCARD",
