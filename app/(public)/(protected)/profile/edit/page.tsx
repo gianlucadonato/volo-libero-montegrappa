@@ -49,7 +49,7 @@ export default async function ProfileEditPage({
 					</CardHeader>
 					<CardContent>
 						{!isComplete && (
-							<div className="mb-6 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+							<div className="mb-6 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
 								<p className="font-semibold">{t("complete_profile_title")}</p>
 								<p>{t("complete_profile_description")}</p>
 							</div>

@@ -94,7 +94,7 @@ function DeleteAccountModal({
 				<div>
 					<label htmlFor="verification" className="block text-sm">
 						{t("verify_text_1")}{" "}
-						<span className="font-semibold text-black dark:text-white">
+						<span className="font-semibold text-black">
 							{t("verify_text_type")}
 						</span>{" "}
 						{t("verify_text_2")}

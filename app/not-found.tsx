@@ -13,7 +13,7 @@ export default function NotFound() {
 				alt="404"
 				width={400}
 				height={400}
-				className="pointer-events-none mb-5 mt-6 dark:invert"
+				className="pointer-events-none mb-5 mt-6"
 			/>
 			<p className="text-balance px-4 text-center text-2xl font-medium">
 				{t("description")}

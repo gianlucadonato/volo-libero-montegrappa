@@ -18,14 +18,14 @@ export default function RegisterCTA() {
 				<div className="z-10 whitespace-pre-wrap">
 					<div
 						className={cn(
-							"group rounded-full border border-black/5 bg-white text-base text-white transition-all ease-in hover:cursor-pointer hover:bg-neutral-50 dark:border-white/5 dark:bg-neutral-900 dark:hover:bg-neutral-800",
+							"group rounded-full border border-black/5 bg-white text-base text-white transition-all ease-in hover:cursor-pointer hover:bg-neutral-50",
 						)}
 					>
-						<AnimatedShinyText className="inline-flex items-center justify-center px-4 py-1 text-sm transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400">
+						<AnimatedShinyText className="inline-flex items-center justify-center px-4 py-1 text-sm transition ease-out hover:text-neutral-600 hover:duration-300">
 							<span>🎉 Iscrizioni {year} aperte!</span>
 						</AnimatedShinyText>
 					</div>
-					<div className="mt-4 text-center tracking-tighter text-black dark:text-white">
+					<div className="mt-4 text-center tracking-tighter text-black">
 						<Link href="/membership">
 							<ShimmerButton
 								background="#1e40af"

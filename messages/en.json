@@ -698,14 +698,6 @@
 	"SettingsPage": {
 		"header_title": "Settings",
 		"header_description": "Manage account and website settings.",
-		"theme": {
-			"title": "Theme",
-			"description": "Select your preferred theme.",
-			"select_theme": "Select theme",
-			"light": "Light Theme",
-			"dark": "Dark Theme",
-			"system": "System"
-		},
 		"changePasswordForm": {
 			"title": "Change Password",
 			"description": "Update your account password.",

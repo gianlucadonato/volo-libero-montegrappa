@@ -27,31 +27,25 @@ type UploadedFile = {
 	uploadedAt: Date;
 };
 
-const fileTypeDetails: Record<
-	FileType,
-	{ icon: JSX.Element; color: string; darkColor: string }
-> = {
-	"application/pdf": {
-		icon: <File className="size-4 text-gray-600 dark:text-white" />,
-		color: "bg-gray-50",
-		darkColor: "dark:bg-gray-800",
-	},
-	"image/jpeg": {
-		icon: <ImageIcon className="size-4 text-gray-600 dark:text-white" />,
-		color: "bg-gray-50",
-		darkColor: "dark:bg-gray-800",
-	},
-	"image/png": {
-		icon: <ImageIcon className="size-4 text-gray-600 dark:text-white" />,
-		color: "bg-gray-50",
-		darkColor: "dark:bg-gray-800",
-	},
-	default: {
-		icon: <File className="size-4 text-gray-600 dark:text-white" />,
-		color: "bg-gray-50",
-		darkColor: "dark:bg-gray-800",
-	},
-};
+const fileTypeDetails: Record<FileType, { icon: JSX.Element; color: string }> =
+	{
+		"application/pdf": {
+			icon: <File className="size-4 text-gray-600" />,
+			color: "bg-gray-50",
+		},
+		"image/jpeg": {
+			icon: <ImageIcon className="size-4 text-gray-600" />,
+			color: "bg-gray-50",
+		},
+		"image/png": {
+			icon: <ImageIcon className="size-4 text-gray-600" />,
+			color: "bg-gray-50",
+		},
+		default: {
+			icon: <File className="size-4 text-gray-600" />,
+			color: "bg-gray-50",
+		},
+	};
 
 const formatFileSize = (bytes: number) => {
 	if (bytes === 0) return "0 Bytes";

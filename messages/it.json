@@ -736,14 +736,6 @@
 	"SettingsPage": {
 		"header_title": "Impostazioni",
 		"header_description": "Gestisci le impostazioni dell'account e del sito web.",
-		"theme": {
-			"title": "Tema",
-			"description": "Scegli il tema del sito web",
-			"select_theme": "Seleziona il tema",
-			"light": "Tema Chiaro",
-			"dark": "Tema Scuro",
-			"system": "Sistema"
-		},
 		"changePasswordForm": {
 			"title": "Cambia Password",
 			"description": "Cambia la password del tuo account.",

@@ -1,6 +1,5 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
-import { ThemeProvider } from "next-themes";
 import { SocialProvidersProvider } from "@/components/auth/SocialProvidersContext";
 import ModalProvider from "@/components/modals/providers";
 import QueryProvider from "@/components/providers/QueryProvider";
@@ -24,7 +23,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
 	const messages = await getMessages();
 
 	return (
-		<html lang={locale} suppressHydrationWarning>
+		<html lang={locale}>
 			<head>
 				<meta
 					name="viewport"
@@ -41,25 +40,18 @@ export default async function RootLayout({ children }: RootLayoutProps) {
 			>
 				<QueryProvider>
 					<NextIntlClientProvider messages={messages}>
-						<ThemeProvider
-							attribute="class"
-							defaultTheme="light"
-							enableSystem
-							disableTransitionOnChange
-						>
-							<TooltipProvider delayDuration={0}>
-								<SocialProvidersProvider providers={enabledSocialProviders()}>
-									<ModalProvider>{children}</ModalProvider>
-								</SocialProvidersProvider>
-							</TooltipProvider>
-							<Toaster
-								toastOptions={{ style: { marginTop: "60px" } }}
-								position="top-right"
-								richColors
-								closeButton
-							/>
-							<TailwindIndicator />
-						</ThemeProvider>
+						<TooltipProvider delayDuration={0}>
+							<SocialProvidersProvider providers={enabledSocialProviders()}>
+								<ModalProvider>{children}</ModalProvider>
+							</SocialProvidersProvider>
+						</TooltipProvider>
+						<Toaster
+							toastOptions={{ style: { marginTop: "60px" } }}
+							position="top-right"
+							richColors
+							closeButton
+						/>
+						<TailwindIndicator />
 					</NextIntlClientProvider>
 				</QueryProvider>
 			</body>

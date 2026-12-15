@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 /** Colours matching the bands elmeteo.it prints in its own tables. */
 const bandClass = {
 	calm: "text-foreground",
-	moderate: "text-orange-600 dark:text-orange-400",
-	strong: "text-red-600 dark:text-red-400",
+	moderate: "text-orange-600",
+	strong: "text-red-600",
 } as const;
 
 /**

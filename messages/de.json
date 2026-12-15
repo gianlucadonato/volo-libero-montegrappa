@@ -740,14 +740,6 @@
 	"SettingsPage": {
 		"header_title": "Einstellungen",
 		"header_description": "Konto- und Website-Einstellungen verwalten.",
-		"theme": {
-			"title": "Theme",
-			"description": "Wähle dein bevorzugtes Theme.",
-			"select_theme": "Theme auswählen",
-			"light": "Helles Theme",
-			"dark": "Dunkles Theme",
-			"system": "System"
-		},
 		"changePasswordForm": {
 			"title": "Passwort ändern",
 			"description": "Aktualisiere dein Konto-Passwort.",
