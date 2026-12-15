@@ -14,7 +14,7 @@ const db = vi.hoisted(() => ({
 	$queryRaw: vi.fn(),
 	payment: { findUnique: vi.fn(), create: vi.fn() },
 	userMembership: { findUnique: vi.fn(), create: vi.fn() },
-	coupon: { findFirst: vi.fn(), update: vi.fn() },
+	coupon: { findFirst: vi.fn(), update: vi.fn(), aggregate: vi.fn() },
 	user: { findUniqueOrThrow: vi.fn() },
 }));
 vi.mock("@/lib/prisma", () => ({ prisma: db }));
@@ -78,6 +78,7 @@ beforeEach(() => {
 	);
 	db.userMembership.create.mockResolvedValue({ id: 7 });
 	db.coupon.findFirst.mockResolvedValue(null);
+	db.coupon.aggregate.mockResolvedValue({ _max: { validUntil: null } });
 	db.user.findUniqueOrThrow.mockResolvedValue({ id: "u1" });
 	couponsLeft(["FLY-1"]);
 });
@@ -184,10 +185,90 @@ describe("grantMembership", () => {
 			year: 2027,
 			payment: card,
 		});
-		expect(result).toMatchObject({ status: "granted", couponCode: null });
+		expect(result).toMatchObject({
+			status: "granted",
+			couponCode: null,
+			couponNotice: { kind: "pending" },
+		});
 		expect(sendEmail).toHaveBeenCalledWith(
-			expect.objectContaining({ couponCode: null }),
+			expect.objectContaining({
+				couponCode: null,
+				couponNotice: { kind: "pending" },
+			}),
 		);
+	});
+
+	it("only claims a coupon still valid on the day of joining", async () => {
+		await grantMembership({ userId: "u1", year: 2027, payment: card });
+		const claim = db.$queryRaw.mock.calls.find(([strings]) =>
+			sql(strings).includes("UPDATE coupon"),
+		);
+		expect(sql(claim?.[0] as TemplateStringsArray)).toContain("valid_until");
+		// The day of the payment, in Italy.
+		expect(claim).toContain("2026-12-20");
+	});
+
+	it("tells a member who joined after the coupons expired why there is none", async () => {
+		const lateAt = new Date("2027-03-02T09:00:00Z");
+		const until = new Date("2027-03-01T00:00:36Z");
+		db.payment.create.mockResolvedValue({ ...payment, createdAt: lateAt });
+		db.coupon.aggregate.mockResolvedValue({ _max: { validUntil: until } });
+		couponsLeft([]);
+		const result = await grantMembership({
+			userId: "u1",
+			year: 2027,
+			payment: card,
+		});
+		expect(result).toMatchObject({
+			status: "granted",
+			couponCode: null,
+			couponNotice: { kind: "too_late", until },
+		});
+		expect(sendEmail).toHaveBeenCalledWith(
+			expect.objectContaining({
+				couponCode: null,
+				couponNotice: { kind: "too_late", until },
+			}),
+		);
+	});
+
+	it("counts the last valid day of the coupons in full", async () => {
+		// 21:00 in Italy on 1 March: still the coupons' last day.
+		db.payment.create.mockResolvedValue({
+			...payment,
+			createdAt: new Date("2027-03-01T20:00:00Z"),
+		});
+		db.coupon.aggregate.mockResolvedValue({
+			_max: { validUntil: new Date("2027-03-01T00:00:36Z") },
+		});
+		couponsLeft([]);
+		const result = await grantMembership({
+			userId: "u1",
+			year: 2027,
+			payment: card,
+		});
+		expect(result.couponNotice).toEqual({ kind: "pending" });
+	});
+
+	it("does not hand out an expired coupon the user already holds", async () => {
+		db.payment.create.mockResolvedValue({
+			...payment,
+			createdAt: new Date("2027-04-01T09:00:00Z"),
+		});
+		db.coupon.findFirst.mockResolvedValue({
+			id: "c1",
+			code: "FLY-OLD",
+			membershipId: null,
+			validUntil: new Date("2027-03-01T00:00:36Z"),
+		});
+		couponsLeft([]);
+		const result = await grantMembership({
+			userId: "u1",
+			year: 2027,
+			payment: card,
+		});
+		expect(result.couponCode).toBeNull();
+		expect(db.coupon.update).not.toHaveBeenCalled();
 	});
 
 	it("links the claimed coupon to the new membership", async () => {

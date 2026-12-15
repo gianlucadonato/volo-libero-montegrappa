@@ -12,6 +12,7 @@ import {
 	membershipYearOnSale,
 } from "@/lib/membership-sale";
 import { isMembershipValid } from "@/lib/membership-year";
+import { couponDeadlines } from "@/store/coupons";
 
 export const metadata = constructMetadata({
 	title: `Profilo - ${siteConfig.name}`,
@@ -39,6 +40,8 @@ export default async function ProfilePage() {
 	// The newest season the card selector offers: the one on sale while it can
 	// be bought, otherwise the current year.
 	const latestYear = salesOpen ? yearOnSale : italianYear(new Date());
+	// To say why a card came without a coupon: joined after they expired.
+	const deadlines = await couponDeadlines(cards.map((m) => m.year));
 
 	return (
 		<>
@@ -92,6 +95,7 @@ export default async function ProfilePage() {
 				canBuy={canBuy}
 				latestYear={latestYear}
 				signupYear={italianYear(user.createdAt)}
+				couponDeadlines={deadlines}
 				firstYear={firstYear}
 			/>
 		</>

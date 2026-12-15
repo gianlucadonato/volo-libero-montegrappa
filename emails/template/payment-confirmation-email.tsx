@@ -12,6 +12,7 @@ import {
 	Tailwind,
 	Text,
 } from "@react-email/components";
+import type { CouponNotice } from "@/lib/flycard-coupon";
 import type { Payment, User } from "@/prisma/generated/client";
 
 type Props = {
@@ -19,8 +20,9 @@ type Props = {
 	payment: Payment;
 	/** The membership year paid for, not the one on sale when the email goes out. */
 	year: number;
-	/** Null when the Flycard coupons have run out: the club sends it later. */
+	/** Null when there is no Flycard coupon: `couponNotice` says why. */
 	couponCode: string | null;
+	couponNotice: CouponNotice | null;
 };
 
 export function PaymentConfirmationEmail({
@@ -28,6 +30,7 @@ export function PaymentConfirmationEmail({
 	payment,
 	year,
 	couponCode,
+	couponNotice,
 }: Props) {
 	return (
 		<Html>
@@ -60,9 +63,26 @@ export function PaymentConfirmationEmail({
 										</Link>
 									</Text>
 									{couponCode ? (
+										<>
+											<Text>
+												Il tuo codice coupon per l&apos;acquisto della flycard
+												è: <b>{couponCode}</b>
+											</Text>
+											<Text>
+												Usa questo codice per ottenere uno sconto
+												sull&apos;acquisto della flycard (10euro) sul sito{" "}
+												<a href="https://flycard.vivereilgrappa.it/">
+													www.flycard.vivereilgrappa.it
+												</a>
+											</Text>
+										</>
+									) : couponNotice?.kind === "too_late" ? (
 										<Text>
-											Il tuo codice coupon per l&apos;acquisto della flycard è:{" "}
-											<b>{couponCode}</b>
+											I coupon sconto per la Flycard {year} erano disponibili
+											fino al {italianDate(couponNotice.until)}: la tua
+											iscrizione è arrivata dopo questa data, quindi non è stato
+											possibile assegnartene uno. La tua tessera del club resta
+											valida per tutto il {year}.
 										</Text>
 									) : (
 										<Text>
@@ -70,13 +90,6 @@ export function PaymentConfirmationEmail({
 											verrà inviato a breve dal club.
 										</Text>
 									)}
-									<Text>
-										Usa questo codice per ottenere uno sconto sull&apos;acquisto
-										della flycard (10euro) sul sito{" "}
-										<a href="https://flycard.vivereilgrappa.it/">
-											www.flycard.vivereilgrappa.it
-										</a>
-									</Text>
 
 									<Text>Ecco i tuoi dati di pagamento:</Text>
 									<Text>
@@ -115,6 +128,16 @@ export function PaymentConfirmationEmail({
 			</Tailwind>
 		</Html>
 	);
+}
+
+/** "1 marzo 2027": the email is in Italian whatever the reader's language. */
+function italianDate(date: Date) {
+	return new Intl.DateTimeFormat("it-IT", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+		timeZone: "Europe/Rome",
+	}).format(date);
 }
 
 function getPaymentMethod(paymentMethod?: string | null) {

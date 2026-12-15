@@ -34,6 +34,7 @@ export default function ProfileView({
 	firstYear,
 	latestYear,
 	signupYear,
+	couponDeadlines,
 }: {
 	user: Member;
 	/** The membership year on sale. */
@@ -46,6 +47,8 @@ export default function ProfileView({
 	latestYear: number;
 	/** The year the account was opened: the oldest season offered. */
 	signupYear: number;
+	/** The last valid day of each held year's coupons (`store/coupons.ts`). */
+	couponDeadlines: Record<number, Date | null>;
 }) {
 	const t = useTranslations("ProfileView");
 	const [editMode, setEditMode] = useState(false);
@@ -65,6 +68,7 @@ export default function ProfileView({
 					canBuy={canBuy}
 					latestYear={latestYear}
 					signupYear={signupYear}
+					couponDeadlines={couponDeadlines}
 				/>
 			</aside>
 

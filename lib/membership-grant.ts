@@ -1,9 +1,16 @@
 import "server-only";
 
 import { sendPaymentConfirmationEmail } from "@/emails/sendPaymentConfirmationEmail";
+import {
+	type CouponNotice,
+	couponNotice,
+	isCouponOver,
+	italianDay,
+} from "@/lib/flycard-coupon";
 import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { type Payment, Prisma } from "@/prisma/generated/client";
+import { couponDeadline } from "@/store/coupons";
 
 /** The payment that pays for a membership, minus what the grant fills in. */
 export type MembershipPaymentInput = Omit<
@@ -11,21 +18,27 @@ export type MembershipPaymentInput = Omit<
 	"userId" | "year" | "id" | "createdAt" | "updatedAt"
 >;
 
+/**
+ * The membership's Flycard coupon: its code, or why there is none (too late
+ * in the year, or none left).
+ */
+export type CouponOutcome =
+	| { couponCode: string; couponNotice: null }
+	| { couponCode: null; couponNotice: CouponNotice };
+
 export type GrantResult =
 	/** New member: payment, membership and coupon written, email sent. */
-	| { status: "granted"; payment: Payment; couponCode: string | null }
-	/**
-	 * This Checkout Session was already recorded: nothing written again.
-	 * `duplicate` when it was recorded as `already_member` (refund needed).
-	 */
-	| {
-			status: "already_processed";
-			payment: Payment;
-			couponCode: string | null;
-			duplicate: boolean;
-	  }
-	/** Paid, but already a member for that year: payment kept for a refund. */
-	| { status: "already_member"; payment: Payment; couponCode: string | null };
+	(
+		| { status: "granted"; payment: Payment }
+		/**
+		 * This Checkout Session was already recorded: nothing written again.
+		 * `duplicate` when it was recorded as `already_member` (refund needed).
+		 */
+		| { status: "already_processed"; payment: Payment; duplicate: boolean }
+		/** Paid, but already a member for that year: payment kept for a refund. */
+		| { status: "already_member"; payment: Payment }
+	) &
+		CouponOutcome;
 
 type Tx = Prisma.TransactionClient;
 
@@ -84,8 +97,8 @@ export async function grantMembership({
 					return {
 						status: "already_processed" as const,
 						payment: existing,
-						couponCode: await findCouponCode(tx, userId, year),
 						duplicate: await isDuplicate(tx, existing),
+						...(await heldCoupon(tx, userId, year, existing.createdAt)),
 					};
 				}
 			}
@@ -110,7 +123,7 @@ export async function grantMembership({
 				return {
 					status: "already_member" as const,
 					payment,
-					couponCode: await findCouponCode(tx, userId, year),
+					...(await heldCoupon(tx, userId, year, held.validFrom)),
 				};
 			}
 
@@ -129,7 +142,12 @@ export async function grantMembership({
 			return {
 				status: "granted" as const,
 				payment,
-				couponCode: await claimCoupon(tx, userId, year, membership.id),
+				...(await claimCoupon(tx, {
+					userId,
+					year,
+					membershipId: membership.id,
+					joinedAt: payment.createdAt,
+				})),
 			};
 		});
 	} catch (error) {
@@ -145,8 +163,8 @@ export async function grantMembership({
 			return {
 				status: "already_processed",
 				payment,
-				couponCode: await findCouponCode(prisma, userId, year),
 				duplicate: await isDuplicate(prisma, payment),
+				...(await heldCoupon(prisma, userId, year, payment.createdAt)),
 			};
 		}
 		throw error;
@@ -171,13 +189,14 @@ export async function grantMembership({
 			paymentId: grant.payment.id,
 			year: year,
 			couponAssigned: Boolean(grant.couponCode),
+			couponNotice: grant.couponNotice?.kind,
 		},
 		"membership: granted",
 	);
-	if (!grant.couponCode) {
+	if (grant.couponNotice?.kind === "pending") {
 		log.warn({ year: year }, "membership: no Flycard coupon left to assign");
 	}
-	await sendConfirmation(grant.payment, year, grant.couponCode);
+	await sendConfirmation(grant.payment, year, grant);
 	return grant;
 }
 
@@ -186,34 +205,77 @@ export async function grantMembership({
  * for that year if any (linked to the membership if it was not yet), otherwise
  * a free one from the pool. The pool row is locked and skipped by concurrent
  * claims, so two payments at the same moment never receive the same code.
+ *
+ * Only a code still valid on the day of joining is handed out (its last valid
+ * day counts in full, in Italian time): joining later in the year grants the
+ * membership without a coupon, and the notice says why.
  */
 async function claimCoupon(
 	tx: Tx,
-	userId: string,
-	year: number,
-	membershipId: number,
-): Promise<string | null> {
+	{
+		userId,
+		year,
+		membershipId,
+		joinedAt,
+	}: { userId: string; year: number; membershipId: number; joinedAt: Date },
+): Promise<CouponOutcome> {
 	const held = await findCoupon(tx, userId, year);
-	if (held) {
+	if (held && !isCouponOver(held.validUntil, joinedAt)) {
 		if (held.membershipId === null) {
 			await tx.coupon.update({
 				where: { id: held.id },
 				data: { membershipId },
 			});
 		}
-		return held.code;
+		return { couponCode: held.code, couponNotice: null };
 	}
 	const claimed = await tx.$queryRaw<{ code: string }[]>`
 		UPDATE coupon SET "userId" = ${userId}, membership_id = ${membershipId}
 		WHERE id = (
 			SELECT id FROM coupon
 			WHERE "userId" IS NULL AND year = ${year} AND type = 'socio'
+				AND (
+					valid_until IS NULL
+					OR (valid_until AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Rome')::date
+						>= ${italianDay(joinedAt)}::date
+				)
 			ORDER BY created_at, id
 			LIMIT 1
 			FOR UPDATE SKIP LOCKED
 		)
 		RETURNING code`;
-	return claimed[0]?.code ?? null;
+	const code = claimed[0]?.code;
+	if (code) return { couponCode: code, couponNotice: null };
+	return {
+		couponCode: null,
+		couponNotice: couponNotice(await couponDeadline(year, tx), joinedAt),
+	};
+}
+
+/**
+ * The coupon of a membership granted earlier, or why it has none. The notice
+ * is worked out from the day the membership started (`joinedAt` when the row
+ * carries no date).
+ */
+async function heldCoupon(
+	db: Tx | typeof prisma,
+	userId: string,
+	year: number,
+	joinedAt: Date | null,
+): Promise<CouponOutcome> {
+	const coupon = await findCoupon(db, userId, year);
+	if (coupon) return { couponCode: coupon.code, couponNotice: null };
+	const membership = await db.userMembership.findUnique({
+		where: { userId_year_type: { userId, year, type: "CLUB" } },
+		select: { validFrom: true },
+	});
+	return {
+		couponCode: null,
+		couponNotice: couponNotice(
+			await couponDeadline(year, db),
+			membership?.validFrom ?? joinedAt ?? new Date(),
+		),
+	};
 }
 
 /**
@@ -231,14 +293,6 @@ async function isDuplicate(
 	return !granted;
 }
 
-async function findCouponCode(
-	db: Tx | typeof prisma,
-	userId: string,
-	year: number,
-): Promise<string | null> {
-	return (await findCoupon(db, userId, year))?.code ?? null;
-}
-
 /**
  * The user's coupon for the year: the one linked to their membership first,
  * then the oldest unlinked one (a few users hold extra codes from before
@@ -251,7 +305,7 @@ function findCoupon(db: Tx | typeof prisma, userId: string, year: number) {
 			{ membershipId: { sort: "asc", nulls: "last" } },
 			{ createdAt: "asc" },
 		],
-		select: { id: true, code: true, membershipId: true },
+		select: { id: true, code: true, membershipId: true, validUntil: true },
 	});
 }
 
@@ -263,13 +317,19 @@ function findCoupon(db: Tx | typeof prisma, userId: string, year: number) {
 async function sendConfirmation(
 	payment: Payment,
 	year: number,
-	couponCode: string | null,
+	coupon: CouponOutcome,
 ) {
 	try {
 		const user = await prisma.user.findUniqueOrThrow({
 			where: { id: payment.userId },
 		});
-		await sendPaymentConfirmationEmail({ user, payment, year, couponCode });
+		await sendPaymentConfirmationEmail({
+			user,
+			payment,
+			year,
+			couponCode: coupon.couponCode,
+			couponNotice: coupon.couponNotice,
+		});
 	} catch (error) {
 		logger.error(
 			{ err: error, paymentId: payment.id, userId: payment.userId },

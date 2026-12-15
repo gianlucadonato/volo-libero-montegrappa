@@ -10,6 +10,7 @@ import {
 import { requireOnboardedUser } from "@/lib/onboarding";
 import { getSessionUser } from "@/lib/session";
 import { type MembershipPrice, membershipPriceForDisplay } from "@/lib/stripe";
+import { couponDeadline } from "@/store/coupons";
 
 export const metadata = constructMetadata({
 	title: `Membership - ${siteConfig.name}`,
@@ -26,6 +27,7 @@ export default async function MembershipPage() {
 	const year = membershipYearOnSale();
 	const membership = await getUserMembership({ userId: user?.id, year });
 	const price = await loadPrice();
+	const deadline = await couponDeadline(year);
 
 	return (
 		<div>
@@ -52,6 +54,7 @@ export default async function MembershipPage() {
 						year={year}
 						salesOpen={membershipSalesOpen()}
 						price={price}
+						couponDeadline={deadline}
 					/>
 				</div>
 			</div>

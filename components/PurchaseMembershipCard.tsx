@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, CalendarClock, Landmark } from "lucide-react";
+import { AlertCircle, CalendarClock, Landmark, TicketX } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
@@ -16,6 +16,7 @@ import {
 	DialogTrigger,
 } from "@/components/ui/dialog";
 import { useAuthHref } from "@/hooks/use-auth-href";
+import { isCouponOver } from "@/lib/flycard-coupon";
 import type { MembershipPrice } from "@/lib/stripe";
 import type { UserMembership } from "@/prisma/generated/client";
 
@@ -29,6 +30,7 @@ export default function PurchaseMembershipCard({
 	year,
 	salesOpen,
 	price,
+	couponDeadline,
 }: {
 	user?: SessionUser;
 	membership: UserMembership | null;
@@ -38,6 +40,8 @@ export default function PurchaseMembershipCard({
 	salesOpen: boolean;
 	/** The Stripe membership price; null when it could not be loaded. */
 	price: MembershipPrice | null;
+	/** The last valid day of this year's Flycard coupons (`store/coupons.ts`). */
+	couponDeadline: Date | null;
 }) {
 	const t = useTranslations("PurchaseMembershipCard");
 	// Signing up or logging in from here returns to the membership page, where
@@ -52,9 +56,14 @@ export default function PurchaseMembershipCard({
 			})
 		: null;
 
+	// Joining stays open all year, but past their last valid day the coupons
+	// are no longer handed out: the offer drops them and says so.
+	const couponsOver = isCouponOver(couponDeadline);
 	const features = [
 		{ title: t("membership_club", { year }) },
-		{ title: t("membership_flycard", { year }), info: true },
+		...(couponsOver
+			? []
+			: [{ title: t("membership_flycard", { year }), info: true }]),
 	];
 
 	return (
@@ -171,6 +180,25 @@ export default function PurchaseMembershipCard({
 									<AlertTitle>{t("closed_title")}</AlertTitle>
 									<AlertDescription>
 										{t("closed_description", { year })}
+									</AlertDescription>
+								</Alert>
+							</div>
+						)}
+						{salesOpen && !membership && couponsOver && couponDeadline && (
+							<div className="mb-4">
+								<Alert>
+									<TicketX className="size-4" />
+									<AlertTitle>{t("flycard_closed_title", { year })}</AlertTitle>
+									<AlertDescription>
+										{t("flycard_closed", {
+											year,
+											date: format.dateTime(couponDeadline, {
+												day: "numeric",
+												month: "long",
+												year: "numeric",
+												timeZone: "Europe/Rome",
+											}),
+										})}
 									</AlertDescription>
 								</Alert>
 							</div>
