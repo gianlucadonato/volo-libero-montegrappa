@@ -1,4 +1,4 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -364,8 +364,152 @@ export default async function AdminPage({
 				</DashboardSection>
 			)}
 
+			<DashboardSection title={data.xc?.title ?? t("xc.title")}>
+				{data.xc ? (
+					<div className="grid gap-4 lg:grid-cols-3">
+						<div className="flex flex-col gap-4">
+							<Panel
+								title={t("xc.overview")}
+								action={
+									<Link href="/xc" className={LINK_CLASS}>
+										{t("xc.open")}
+										<ArrowRight className="size-4" aria-hidden />
+									</Link>
+								}
+							>
+								<dl className="grid grid-cols-2 gap-3">
+									{(
+										[
+											["enrolled", format.number(data.xc.enrolled)],
+											["pilots", format.number(data.xc.pilotsWithFlights)],
+											["certificates", format.number(data.xc.certificates)],
+											["approved", format.number(data.xc.approved)],
+											["rejected", format.number(data.xc.rejected)],
+											[
+												"km",
+												format.number(
+													data.xc.pilots.reduce((sum, p) => sum + p.totalKm, 0),
+													{ maximumFractionDigits: 0 },
+												),
+											],
+										] as const
+									).map(([key, value]) => (
+										<div key={key} className="rounded-xl bg-slate-50 p-3">
+											<dt className="text-xs text-muted-foreground">
+												{t(`xc.${key}`)}
+											</dt>
+											<dd className="mt-1 text-2xl font-semibold tabular-nums">
+												{value}
+											</dd>
+										</div>
+									))}
+								</dl>
+							</Panel>
+							<Panel
+								title={t("xc.levels")}
+								description={t("xc.levels_description")}
+							>
+								<MeterList
+									max={data.xc.enrolled}
+									rows={data.xc.categories.map((c) => ({
+										key: c.category,
+										label: t(`xc.level.${c.category}`),
+										value: c.active,
+										extra: t("xc.level_detail", { completed: c.completed }),
+									}))}
+								/>
+							</Panel>
+						</div>
+
+						<Panel
+							className="lg:col-span-2"
+							title={`${t("xc.pilots_title")} · ${data.xc.pilots.length}`}
+							description={t("xc.pilots_description")}
+							action={
+								data.xc.pilots.length > 0 && (
+									<CopyButton
+										value={data.xc.pilots.map((p) => p.email).join(", ")}
+										label={t("attention.copy_emails")}
+										copiedLabel={t("attention.copied")}
+										className="h-9 px-4 text-sm"
+									/>
+								)
+							}
+						>
+							{data.xc.pilots.length === 0 ? (
+								<p className="text-sm text-muted-foreground">
+									{t("xc.none_enrolled")}
+								</p>
+							) : (
+								<ul className="-mx-2 max-h-[34rem] divide-y overflow-y-auto">
+									{data.xc.pilots.map((pilot) => (
+										<li
+											key={pilot.id}
+											className="flex flex-col gap-2 px-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+										>
+											<div className="min-w-0">
+												<Link
+													href={`/xc/users/${pilot.id}`}
+													className="font-medium hover:underline"
+												>
+													{pilot.name}
+												</Link>
+												<p className="text-sm text-muted-foreground">
+													{t("xc.tracks", { count: pilot.validTracks })}
+													{pilot.totalKm > 0 &&
+														` · ${format.number(pilot.totalKm, { maximumFractionDigits: 0 })} km`}
+													{` · ${t("xc.enrolled_on", { date: shortDate(pilot.enrolledAt) })}`}
+												</p>
+											</div>
+											{pilot.categories.length === 0 ? (
+												<span className="shrink-0 text-sm text-muted-foreground">
+													{t("xc.no_points")}
+												</span>
+											) : (
+												<ul className="flex shrink-0 flex-wrap gap-1.5">
+													{pilot.categories.map((c) => (
+														<li
+															key={c.category}
+															className={
+																c.completed
+																	? "inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900"
+																	: "inline-flex items-center gap-1 rounded-full border bg-slate-50 px-2.5 py-1 text-xs font-medium"
+															}
+														>
+															{c.completed && (
+																<Check className="size-3.5" aria-hidden />
+															)}
+															{t(`xc.level.${c.category}`)}
+															<span className="tabular-nums text-muted-foreground">
+																{t("xc.points", {
+																	points: c.points,
+																	min: c.minPoints,
+																})}
+															</span>
+															{c.completed && (
+																<span className="sr-only">
+																	{t("xc.earned")}
+																</span>
+															)}
+														</li>
+													))}
+												</ul>
+											)}
+										</li>
+									))}
+								</ul>
+							)}
+						</Panel>
+					</div>
+				) : (
+					<p className="text-sm text-muted-foreground">
+						{t("xc.no_xc", { year })}
+					</p>
+				)}
+			</DashboardSection>
+
 			<DashboardSection title={t("activity.title")}>
-				<div className="grid gap-4 lg:grid-cols-3">
+				<div className="grid gap-4 lg:grid-cols-2">
 					<Panel
 						title={t("activity.events")}
 						action={
@@ -431,42 +575,6 @@ export default async function AdminPage({
 									</li>
 								))}
 							</ul>
-						)}
-					</Panel>
-
-					<Panel
-						title={data.xc?.title ?? t("activity.xc")}
-						action={
-							<Link href="/xc" className={LINK_CLASS}>
-								{t("activity.open_xc")}
-								<ArrowRight className="size-4" aria-hidden />
-							</Link>
-						}
-					>
-						{data.xc ? (
-							<dl className="grid grid-cols-2 gap-3">
-								{(
-									[
-										["enrolled", data.xc.enrolled],
-										["pilots", data.xc.pilotsWithFlights],
-										["approved", data.xc.approved],
-										["rejected", data.xc.rejected],
-									] as const
-								).map(([key, value]) => (
-									<div key={key} className="rounded-xl bg-slate-50 p-3">
-										<dt className="text-xs text-muted-foreground">
-											{t(`activity.${key}`)}
-										</dt>
-										<dd className="mt-1 text-2xl font-semibold tabular-nums">
-											{format.number(value)}
-										</dd>
-									</div>
-								))}
-							</dl>
-						) : (
-							<p className="text-sm text-muted-foreground">
-								{t("activity.no_xc", { year })}
-							</p>
 						)}
 					</Panel>
 

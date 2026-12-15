@@ -66,19 +66,43 @@ export type AdminDashboard = {
 		registered: number;
 		places: number | null;
 	}[];
-	xc: {
-		title: string;
-		enrolled: number;
-		approved: number;
-		rejected: number;
-		pilotsWithFlights: number;
-	} | null;
+	xc: XcSummary | null;
 	news: {
 		slug: string;
 		title: string;
 		publishedAt: Date;
 		draft: boolean;
 	}[];
+};
+
+export const XC_CATEGORIES = ["BASIC", "INTERMEDIATE", "ADVANCED"] as const;
+export type XcCategory = (typeof XC_CATEGORIES)[number];
+
+export type XcPilot = PersonRow & {
+	enrolledAt: Date;
+	validTracks: number;
+	totalPoints: number;
+	totalKm: number;
+	/** One entry per level the pilot has scored in. */
+	categories: {
+		category: XcCategory;
+		points: number;
+		minPoints: number;
+		completed: boolean;
+	}[];
+};
+
+export type XcSummary = {
+	title: string;
+	enrolled: number;
+	approved: number;
+	rejected: number;
+	pilotsWithFlights: number;
+	/** Certificates earned, all levels together. */
+	certificates: number;
+	categories: { category: XcCategory; active: number; completed: number }[];
+	/** Every enrolled pilot, most points first. */
+	pilots: XcPilot[];
 };
 
 const personName = (u: { firstName: string; lastName: string }) =>
@@ -164,10 +188,7 @@ export async function getAdminDashboard(
 			}),
 			prisma.xcEdition.findUnique({
 				where: { id: year },
-				select: {
-					title: true,
-					_count: { select: { enrollments: true } },
-				},
+				select: { title: true },
 			}),
 			prisma.news.findMany({
 				where: { deletedAt: null },
@@ -259,28 +280,7 @@ export async function getAdminDashboard(
 			}
 		: null;
 
-	let xc: AdminDashboard["xc"] = null;
-	if (edition) {
-		const submissions = await prisma.xcTrackSubmission.groupBy({
-			by: ["status"],
-			where: { editionId: year },
-			_count: true,
-		});
-		const pilots = await prisma.xcTrackSubmission.findMany({
-			where: { editionId: year, status: "APPROVED" },
-			distinct: ["userId"],
-			select: { userId: true },
-		});
-		const count = (status: string) =>
-			submissions.find((s) => s.status === status)?._count ?? 0;
-		xc = {
-			title: edition.title,
-			enrolled: edition._count.enrollments,
-			approved: count("APPROVED"),
-			rejected: count("REJECTED"),
-			pilotsWithFlights: pilots.length,
-		};
-	}
+	const xc = edition ? await getXcSummary(year, edition.title) : null;
 
 	return {
 		year,
@@ -364,5 +364,101 @@ export async function getAdminDashboard(
 		})),
 		xc,
 		news,
+	};
+}
+
+/**
+ * The XC competition for one edition: totals, each level, and every enrolled
+ * pilot with their progress. Points and km come from `xc_progress`, which the
+ * track validator keeps per pilot and level.
+ */
+async function getXcSummary(
+	editionId: number,
+	title: string,
+): Promise<XcSummary> {
+	const [enrollments, progress, submissions] = await Promise.all([
+		prisma.xcEnrollment.findMany({
+			where: { editionId, user: { deletedAt: null } },
+			select: {
+				createdAt: true,
+				user: {
+					select: { id: true, firstName: true, lastName: true, email: true },
+				},
+			},
+		}),
+		prisma.xcProgress.findMany({
+			where: { editionId },
+			select: {
+				userId: true,
+				category: true,
+				points: true,
+				minPoints: true,
+				totalDistanceKm: true,
+				completedAt: true,
+			},
+		}),
+		prisma.xcTrackSubmission.groupBy({
+			by: ["userId", "status"],
+			where: { editionId },
+			_count: true,
+		}),
+	]);
+
+	const validTracks = new Map<string, number>();
+	let approved = 0;
+	let rejected = 0;
+	for (const row of submissions) {
+		if (row.status === "APPROVED") {
+			approved += row._count;
+			validTracks.set(row.userId, row._count);
+		} else if (row.status === "REJECTED") {
+			rejected += row._count;
+		}
+	}
+
+	const pilots: XcPilot[] = enrollments.map(({ user, createdAt }) => {
+		const rows = progress
+			.filter((p) => p.userId === user.id && p.points > 0)
+			.sort(
+				(a, b) =>
+					XC_CATEGORIES.indexOf(a.category) - XC_CATEGORIES.indexOf(b.category),
+			);
+		return {
+			id: user.id,
+			name: personName(user),
+			email: user.email,
+			enrolledAt: createdAt,
+			validTracks: validTracks.get(user.id) ?? 0,
+			totalPoints: rows.reduce((sum, p) => sum + p.points, 0),
+			totalKm: rows.reduce((sum, p) => sum + p.totalDistanceKm, 0),
+			categories: rows.map((p) => ({
+				category: p.category,
+				points: p.points,
+				minPoints: p.minPoints,
+				completed: p.completedAt !== null,
+			})),
+		};
+	});
+	pilots.sort((a, b) => b.totalPoints - a.totalPoints || byName(a, b));
+
+	const enrolledIds = new Set(pilots.map((p) => p.id));
+	const scored = progress.filter(
+		(p) => p.points > 0 && enrolledIds.has(p.userId),
+	);
+
+	return {
+		title,
+		enrolled: pilots.length,
+		approved,
+		rejected,
+		pilotsWithFlights: pilots.filter((p) => p.validTracks > 0).length,
+		certificates: scored.filter((p) => p.completedAt).length,
+		categories: XC_CATEGORIES.map((category) => ({
+			category,
+			active: scored.filter((p) => p.category === category).length,
+			completed: scored.filter((p) => p.category === category && p.completedAt)
+				.length,
+		})),
+		pilots,
 	};
 }
