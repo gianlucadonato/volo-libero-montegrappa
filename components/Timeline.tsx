@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import ExpandableText from "@/components/ExpandableText";
 import { Timeline } from "@/components/ui/timeline";
 
 // Each period's heading and text live in messages/*.json under
@@ -17,29 +18,39 @@ const periods = [
 ] as const;
 
 export default function TimelineBox() {
-	const t = useTranslations("ClubPage.history");
+	const t = useTranslations("ClubPage");
 
 	const data = periods.map(({ id, years, image }) => ({
 		title: years,
 		content: (
-			<div>
-				<h1 className="mb-2 text-2xl font-bold italic">{t(`${id}.title`)}</h1>
-				<p className="mb-8 text-neutral-800 dark:text-neutral-200">
-					{t.rich(`${id}.body`, {
-						strong: (chunks) => <strong>{chunks}</strong>,
-						br: () => <br />,
-					})}
-				</p>
-				<div className="grid grid-cols-1 gap-4">
-					<Image src={image} alt={`STORIA_${years}`} width={500} height={400} />
+			<article className="max-w-2xl">
+				<h3 className="font-heading text-2xl uppercase md:text-3xl">
+					{t(`history.${id}.title`)}
+				</h3>
+				<Image
+					src={image}
+					alt={t(`history.${id}.title`)}
+					width={500}
+					height={400}
+					sizes="(max-width: 640px) 100vw, 448px"
+					// The files carry their own lime frame and margin.
+					className="mt-6 w-full max-w-md"
+				/>
+				<div className="mt-6">
+					<ExpandableText moreLabel={t("read_more")} lessLabel={t("read_less")}>
+						<p className="leading-relaxed text-muted-foreground">
+							{t.rich(`history.${id}.body`, {
+								strong: (chunks) => (
+									<strong className="text-foreground">{chunks}</strong>
+								),
+								br: () => <br />,
+							})}
+						</p>
+					</ExpandableText>
 				</div>
-			</div>
+			</article>
 		),
 	}));
 
-	return (
-		<div className="w-full">
-			<Timeline data={data} />
-		</div>
-	);
+	return <Timeline data={data} />;
 }

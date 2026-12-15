@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { highlight } from "@/components/Highlight";
 import NewsCard from "@/components/news/NewsCard";
 import { cn } from "@/lib/utils";
 import { listPublishedNews } from "@/store/news";
@@ -15,14 +16,19 @@ export default async function LatestNews() {
 	if (news.length === 0) return null;
 
 	return (
-		<section className="container mx-auto px-4 py-10 sm:py-16">
-			<div className="mb-8 flex items-center justify-between gap-4">
-				<h2 className="font-heading text-2xl uppercase md:text-3xl">
-					{t("title")}
-				</h2>
+		<section className="mx-auto max-w-6xl px-4 py-20 md:py-28">
+			<div className="mb-12 flex items-end justify-between gap-4">
+				<div>
+					<p className="text-sm font-semibold tracking-[0.18em] text-brand-navy uppercase">
+						{t("eyebrow")}
+					</p>
+					<h2 className="mt-3 font-heading text-3xl uppercase md:text-4xl">
+						{t.rich("title", { hl: highlight })}
+					</h2>
+				</div>
 				<Link
 					href="/news"
-					className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+					className="inline-flex shrink-0 items-center gap-1 rounded-sm font-semibold text-brand-navy underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-4 focus-visible:outline-none"
 				>
 					{t("view_all")}
 					<ArrowRight className="h-4 w-4" />

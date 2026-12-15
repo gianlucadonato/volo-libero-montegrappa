@@ -81,7 +81,7 @@
 		"club": "Il Club",
 		"flying_area": {
 			"title": "Area di Volo",
-			"description": "Informazioni pratiche per volare sul Grappa"
+			"description": "Informazioni pratiche per volare sul Monte Grappa"
 		},
 		"takeoffs": {
 			"title": "Decolli",
@@ -127,36 +127,73 @@
 		"signup": "Registrati"
 	},
 	"Homepage": {
-		"header_subtitle": "anni tra le nuvole",
 		"join_the_club": "Iscriviti al Club",
-		"info_1": {
-			"title": "IL PUNTO DI RIFERIMENTO",
-			"title_2": "PER IL VOLO LIBERO IN VENETO",
-			"description": "L'ASD Volo Libero Montegrappa nasce nel 1979 da un gruppo di amici e piloti, con l'obiettivo di promuovere il volo libero nei dintorni di Borso Del Grappa, area che negli anni si è confermata come meta indiscussa di migliaia di piloti italiani e stranieri. Fin dagli anni '70, con i primi deltaplani, e poi dalla fine degli anni '80 con il parapendio, Borso del Grappa ha visto nascere molti piloti e li ha aiutati a crescere in questo sport grazie alle speciali caratteristiche aerologiche dell'area, ai suoi ampi decolli facilmente raggiungibili, alla quasi totale assenza di vento forte. Caratteristiche perfette sia per i principianti, sia per i piloti più esperti che intendono affrontare voli di cross e competizioni."
+		"hero": {
+			"eyebrow": "ASD · Borso del Grappa · dal 1979",
+			"tagline": "Un club di piloti che vola, impara e cresce insieme, in uno dei siti di volo libero più amati d'Europa.",
+			"cta_primary": "Diventa socio",
+			"cta_secondary": "Scopri dove volare",
+			"pause_video": "Metti in pausa il video",
+			"play_video": "Riproduci il video"
 		},
-		"info_2": {
-			"title": "Informazioni utili",
-			"description": "",
-			"weather": {
-				"title": "Meteo",
-				"description": "Consulta i dati meteo e pianifica il tuo volo in sicurezza"
+		"about": {
+			"eyebrow": "Il club",
+			"title": "Il punto di riferimento per il <hl>volo libero</hl> in Veneto",
+			"description": "L'ASD Volo Libero Montegrappa nasce nel 1979 da un gruppo di amici e piloti, con l'obiettivo di promuovere il volo libero nei dintorni di Borso del Grappa: un'area che negli anni è diventata meta di migliaia di piloti italiani e stranieri. Prima con i deltaplani, negli anni '70, poi con il parapendio dalla fine degli anni '80, qui sono nati e cresciuti tantissimi piloti.",
+			"highlights": {
+				"takeoffs": {
+					"title": "Decolli ampi e accessibili",
+					"description": "Facili da raggiungere, adatti a ogni livello."
+				},
+				"wind": {
+					"title": "Aerologia generosa",
+					"description": "Condizioni favorevoli e quasi totale assenza di vento forte."
+				},
+				"xc": {
+					"title": "Dal primo volo al cross",
+					"description": "Perfetto per chi inizia e per chi punta a cross e gare."
+				}
 			},
+			"since": "dal",
+			"history_link": "Scopri la nostra storia",
+			"image_alt": "Parapendii in volo sopra la cima del Monte Grappa"
+		},
+		"explore": {
+			"eyebrow": "Prima di decollare",
+			"title": "Tutto quello che serve per volare sul <hl>Monte Grappa</hl>",
 			"fly_area": {
 				"title": "Area di volo",
-				"description": "Decolli, atterraggi e informazioni pratiche per volare sul Grappa"
+				"description": "Regole, spazi aerei e informazioni pratiche per volare in sicurezza."
 			},
-			"info": {
-				"title": "Info pratiche",
-				"description": "Tutte le informazioni per i soci: iscrizioni, rinnovi, visite mediche…"
+			"takeoffs": {
+				"title": "Decolli e atterraggi",
+				"description": "Dove decollare, dove atterrare e come arrivarci."
+			},
+			"weather": {
+				"title": "Meteo",
+				"description": "Stazioni e previsioni per pianificare il volo."
+			},
+			"events": {
+				"title": "Eventi",
+				"description": "Raduni, gare e appuntamenti del club."
 			}
 		},
+		"join": {
+			"eyebrow": "Diventa socio",
+			"title": "Vola con noi",
+			"description": "Iscriversi al club vuol dire sostenere il volo libero sul Grappa, partecipare agli eventi e a XC Montegrappa, e far parte di una comunità di piloti che condivide la stessa passione.",
+			"cta_secondary": "Eventi in programma",
+			"image_alt": "I soci del club festeggiano sul podio del Campionato Triveneto"
+		},
 		"latest_news": {
-			"title": "Ultime News",
+			"eyebrow": "Dal club",
+			"title": "Ultime <hl>news</hl>",
 			"view_all": "Vedi tutte"
 		},
 		"partners": {
 			"title": "In collaborazione con"
-		}
+		},
+		"panorama_alt": "Vista panoramica del massiccio del Grappa"
 	},
 	"SidebarLinks": {
 		"menu": "Menu",
@@ -1398,7 +1435,6 @@
 	},
 	"ClubPage": {
 		"title_line1": "L'ASSOCIAZIONE",
-		"title_line2": "VOLO LIBERO MONTEGRAPPA",
 		"intro": "L'ASD Volo Libero Montegrappa nasce nel 1979 da un gruppo di amici e piloti, con l'obiettivo di promuovere il volo libero nei dintorni di Borso Del Grappa, area che negli anni si è confermata come meta indiscussa di migliaia di piloti italiani e stranieri.<br></br><br></br>Fin dagli anni '70, con i primi deltaplani, e poi dalla fine degli anni '80 con il parapendio, Borso del Grappa ha visto nascere molti piloti e li ha aiutati a crescere in questo sport grazie alle speciali caratteristiche aerologiche dell'area, ai suoi ampi decolli facilmente raggiungibili, alla quasi totale assenza di vento forte. Caratteristiche perfette sia per i principianti, sia per i piloti più esperti che intendono affrontare voli di cross e competizioni.",
 		"our_seat": "LA NOSTRA SEDE",
 		"board_title_line1": "CONSIGLIO",
@@ -1431,13 +1467,18 @@
 			},
 			"story_continues": {
 				"title": "LA STORIA CONTINUA",
-				"body": "Cosa potevamo inventarci ancora? Pareva già tutto fatto un po' come quando i piloti dicono “le vele moderne sono il top, come potranno mai migliorarle?” Effettivamente è stata dura riuscire anche solo a tenere gli standard raggiunti!<br></br><br></br>Il <strong>Trofeo Expo Montegrappa</strong>, anche grazie all'impegno di sponsor importanti come Infinity Fly, Garden Relais e Alpstation Bassano è cresciuto costantemente in quantità e qualità di piloti, espositori e presenze. È stata come di consueto una grande festa per gli amanti della nostra disciplina aprendosi anche ad altre attività sportive. Purtroppo però nel 2014 ha subito una improvvisa e radicale battuta d'arresto. Non era mai successo dal 1979 che l'appuntamento pasquale alle pendici del Grappa saltasse completamente ma questa volta il sormontarsi di una serie di problemi ci ha costretti a lasciare. Torneremo più forti di prima nel 2015, vedrete!<br></br><br></br>Le gare sono da sempre un punto di forza del nostro club e fino al 2012 a tenerne alto il nome è stato il <strong>Team Gare Montegrappa</strong>, composto da alcuni dei piloti più forti nel panorama nazionale. Ricchissimo il palmares di vittorie e piazzamenti tra i quali ricordiamo il titolo di Campione italiano nel 2008 a San Potito Sannitico, e nel 2009 proprio a Borso del Grappa, nel 2010 vice campione Italiano a Poggio Bustone e nel 2011 di nuovo campione Italiano ad Assisi.<br></br><br></br>Gli stessi piloti che vincono le gare più importanti si sono però anche resi disponibili come tutor per le giornate di Cross di gruppo, in cui ciascuno prende sotto la propria ala “gonfiabile” un paio di “pulcini” e li aiuta a crescere nel volo di distanza.<br></br><br></br>Negli anni successivi il testimone del Team Gare viene raccolto dal <strong>Ravana Team</strong>, nato per scherzo da un gruppo di neobrevettati per sfidarsi al Triveneto, negli anni cresce al punto di vincerlo davvero il Triveneto, ovviamente sotto l'egida dell'AeC Montegrappa.<br></br><br></br>E che dire dell'impegno per la formazione e l'aggiornamento? <strong>Nel 2009 la nostra zona ospita il corso istruttori</strong> a cui partecipano una trentina di esperti piloti. L'anno successivo, assieme al Montegrappa Tandem Team, organizziamo il primo stage nazionale piloti tandem. Due giorni di intenso lavoro e confronto tra bipostisti provenienti da tutta Italia. Appuntamento che replicheremo nell'autunno 2014.<br></br><br></br>Nel frattempo cerchiamo di tenere attivi i soci anche nel periodo invernale. Grazie alla collaborazione con AlpStation Bassano Montura organizziamo degli incontri con alcuni dei più forti piloti al mondo Alex Ploner, pluricampione mondiale di deltaplano; Nicole Fedele e Jimmy Pacher, campioni europei e vincitori della coppa del mondo di parapendio; Michael Nesler, progettista di fama mondiale; Peter Gebhard, concorrente appena fuori dal podio alla X-Alps 2013.<br></br><br></br>Nel 2011, proprio sulla scia del grande successo della Red Bull X-Alps, nasce la più nostrana <strong>X-Grasp. Al motto di “Chi bara ce l'ha piccolo”</strong> facciamo una prova senza strumentazione: salita a piedi, breve percorso in volo e rientro al Garden nuovamente a piedi. Non ricordo i nomi dei vincitori, ma ci siamo divertiti un sacco.<br></br><br></br>Ovviamente non di sole conferenze vive il pilota ed ecco quindi le gettonatissime feste in malga ed il <strong>campeggio volante</strong> (serata di festa con notte in tenda e volo mattutino). Un altro classico, saltato quest'anno per problemi al campetto di Camol, è la giornata di prova organizzata con la ASD Manta, frequentata da decine e decine di curiosi che vogliono provare e diventata una festa per tutti i piloti che danno una mano e portano amici e parenti. Anche se il dubbio è che vengano più che altro per il minestrone di Franco… Cresciuta nel tempo anche la collaborazione proprio con la scuola Manta che, parallelamente al Montegrappa Tandem Team, completa il percorso di un aspirante pilota: il team lo infetta col virus del volo, la scuola lo cura e il club… lo mantiene sano e volante!! 🙂<br></br><br></br>Un'altra bella collaborazione è nata con il <strong>gruppo volo di San Floriano</strong>, che poi sono sempre soci dell'AeC Montegrappa in trasferta. Ogni anno a fine estate anche qui si organizza una festa che diventa sempre grande (nel 2014 c'era pure la spina per la birra).<br></br><br></br>Non tutti positivi purtroppo gli eventi che ci hanno visto protagonisti: in questi anni abbiamo anche dovuto lottare per conservare la possibilità di volare sul Grappa. Nonostante il grande afflusso di turismo e di lavoro che il volo genera, nella nostra zona ci sono ancora persone che provano a farci andar via e conservare i nostri spazi è spesso più difficile di quello che si possa pensare. Il Consorzio Turistico Vivere il Grappa oltre a collaborare con noi nelle belle occasioni ci affianca anche in queste battaglie!<br></br><br></br>Ad ogni modo il bello dell'AeC Montegrappa è quello di rigenerarsi continuamente, di avere forze nuove e desiderose di inventare nuovi modi per condividere la passione per il volo e divertirsi in compagnia. Ne sono prova, proprio nel 2014, le prime edizioni del <strong>CarnevalVolando</strong> a febbraio e del <strong>Tri-Grasp-Thlon</strong> proprio in occasione della festa sociale (evento clou di fine stagione). I gruppi e gli eventi vanno e vengono, meteore o stelle fisse dipende dal fato. Ma c'è sempre qualcuno pronto a raccogliere il testimone e a proporre nuove idee. Cari soci: siete la nostra forza, grazie a tutti! …e la storia continua!"
+				"body": "Cosa potevamo inventarci ancora? Pareva già tutto fatto un po' come quando i piloti dicono “le vele moderne sono il top, come potranno mai migliorarle?” Effettivamente è stata dura riuscire anche solo a tenere gli standard raggiunti!<br></br><br></br>Il <strong>Trofeo Expo Montegrappa</strong>, anche grazie all'impegno di sponsor importanti come Infinity Fly, Garden Relais e Alpstation Bassano è cresciuto costantemente in quantità e qualità di piloti, espositori e presenze. È stata come di consueto una grande festa per gli amanti della nostra disciplina aprendosi anche ad altre attività sportive. Purtroppo però nel 2014 ha subito una improvvisa e radicale battuta d'arresto. Non era mai successo dal 1979 che l'appuntamento pasquale alle pendici del Grappa saltasse completamente ma questa volta il sormontarsi di una serie di problemi ci ha costretti a lasciare. Torneremo più forti di prima nel 2015, vedrete!<br></br><br></br>Le gare sono da sempre un punto di forza del nostro club e fino al 2012 a tenerne alto il nome è stato il <strong>Team Gare Montegrappa</strong>, composto da alcuni dei piloti più forti nel panorama nazionale. Ricchissimo il palmares di vittorie e piazzamenti tra i quali ricordiamo il titolo di Campione italiano nel 2008 a San Potito Sannitico, e nel 2009 proprio a Borso del Grappa, nel 2010 vice campione Italiano a Poggio Bustone e nel 2011 di nuovo campione Italiano ad Assisi.<br></br><br></br>Gli stessi piloti che vincono le gare più importanti si sono però anche resi disponibili come tutor per le giornate di Cross di gruppo, in cui ciascuno prende sotto la propria ala “gonfiabile” un paio di “pulcini” e li aiuta a crescere nel volo di distanza.<br></br><br></br>Negli anni successivi il testimone del Team Gare viene raccolto dal <strong>Ravana Team</strong>, nato per scherzo da un gruppo di neobrevettati per sfidarsi al Triveneto, negli anni cresce al punto di vincerlo davvero il Triveneto, ovviamente sotto l'egida dell'AeC Montegrappa.<br></br><br></br>E che dire dell'impegno per la formazione e l'aggiornamento? <strong>Nel 2009 la nostra zona ospita il corso istruttori</strong> a cui partecipano una trentina di esperti piloti. L'anno successivo, assieme al Montegrappa Tandem Team, organizziamo il primo stage nazionale piloti tandem. Due giorni di intenso lavoro e confronto tra bipostisti provenienti da tutta Italia. Appuntamento che replicheremo nell'autunno 2014.<br></br><br></br>Nel frattempo cerchiamo di tenere attivi i soci anche nel periodo invernale. Grazie alla collaborazione con AlpStation Bassano Montura organizziamo degli incontri con alcuni dei più forti piloti al mondo Alex Ploner, pluricampione mondiale di deltaplano; Nicole Fedele e Jimmy Pacher, campioni europei e vincitori della coppa del mondo di parapendio; Michael Nesler, progettista di fama mondiale; Peter Gebhard, concorrente appena fuori dal podio alla X-Alps 2013.<br></br><br></br>Nel 2011, proprio sulla scia del grande successo della Red Bull X-Alps, nasce la più nostrana <strong>X-Grasp. Al motto di “Chi bara ce l'ha piccolo”</strong> facciamo una prova senza strumentazione: salita a piedi, breve percorso in volo e rientro al Garden nuovamente a piedi. Non ricordo i nomi dei vincitori, ma ci siamo divertiti un sacco.<br></br><br></br>Ovviamente non di sole conferenze vive il pilota ed ecco quindi le gettonatissime feste in malga ed il <strong>campeggio volante</strong> (serata di festa con notte in tenda e volo mattutino). Un altro classico, saltato quest'anno per problemi al campetto di Camol, è la giornata di prova organizzata con la ASD Manta, frequentata da decine e decine di curiosi che vogliono provare e diventata una festa per tutti i piloti che danno una mano e portano amici e parenti. Anche se il dubbio è che vengano più che altro per il minestrone di Franco… Cresciuta nel tempo anche la collaborazione proprio con la scuola Manta che, parallelamente al Montegrappa Tandem Team, completa il percorso di un aspirante pilota: il team lo infetta col virus del volo, la scuola lo cura e il club… lo mantiene sano e volante!! 🙂<br></br><br></br>Un'altra bella collaborazione è nata con il <strong>gruppo volo di San Floriano</strong>, che poi sono sempre soci dell'AeC Montegrappa in trasferta. Ogni anno a fine estate anche qui si organizza una festa che diventa sempre grande (nel 2014 c'era pure la spina per la birra).<br></br><br></br>Non tutti positivi purtroppo gli eventi che ci hanno visto protagonisti: in questi anni abbiamo anche dovuto lottare per conservare la possibilità di volare sul Monte Grappa. Nonostante il grande afflusso di turismo e di lavoro che il volo genera, nella nostra zona ci sono ancora persone che provano a farci andar via e conservare i nostri spazi è spesso più difficile di quello che si possa pensare. Il Consorzio Turistico Vivere il Grappa oltre a collaborare con noi nelle belle occasioni ci affianca anche in queste battaglie!<br></br><br></br>Ad ogni modo il bello dell'AeC Montegrappa è quello di rigenerarsi continuamente, di avere forze nuove e desiderose di inventare nuovi modi per condividere la passione per il volo e divertirsi in compagnia. Ne sono prova, proprio nel 2014, le prime edizioni del <strong>CarnevalVolando</strong> a febbraio e del <strong>Tri-Grasp-Thlon</strong> proprio in occasione della festa sociale (evento clou di fine stagione). I gruppi e gli eventi vanno e vengono, meteore o stelle fisse dipende dal fato. Ma c'è sempre qualcuno pronto a raccogliere il testimone e a proporre nuove idee. Cari soci: siete la nostra forza, grazie a tutti! …e la storia continua!"
 			},
 			"farewell": {
 				"title": "VOLI, SORRISI e UN ARRIVEDERCI",
 				"body": "Sono già passati 5 anni ed eccoci qui per l'aggiornamento 2019!<br></br><br></br><strong>Nel 2015 torna il Trofeo Montegrappa con una grandiosa edizione di Expo presso le piscine Conca Verde.</strong> Purtroppo le difficoltà non sono finite e negli anni successivi abbiamo avuto parecchi problemi a organizzarlo. Ad aggravare la situazione il rapporto con AeCI si è andato deteriorando al punto che <strong>il Montegrappa è tornato ad essere ASD Volo libero Montegrappa.</strong><br></br>L'impegno però è stato premiato e nel 2019 abbiamo avuto una delle edizioni più memorabili della storia, con una task di quasi 160 km nelle Dolomiti.<br></br><br></br>Nel 2017 la nostra zona ha ospitato anche alcune manche del Mondiale di parapendio di Feltre, un grande successo dei nostri cugini. Onorando la propria tradizione (ne siamo stati tra i fondatori) il club ha ospitato ogni anni una tappa del Triveneto, se non la finale. Nel 2018 abbiamo avuto anche una tappa della Dolomiti Superfly. Il palmares dei nostri migliori piloti si arricchisce di vittorie e piazzamenti prestigiosi: nel 2017 Valentino Baù vince con la nazionale Italiana il Mondiale di deltaplano in Brasile, nel 2018 Loris Berta si piazza secondo al Campionato Italiano di parapendio a Poggio Bustone e primo al Trofeo Guarnieri di Feltre (British Open). In fine Gianfranco Crestani arriva secondo al Trofeo Montegrappa 2019 classe serial.<br></br><br></br>Come oramai sapete però il club si occupa solo marginalmente di gare, il nostro vero target è il volo e il divertimento che esso può portare. Per esempio nel 2017 alla cena sociale abbiamo avuto in concerto Chiara Dello Iacovo, star di The Voice e Sanremo Giovani. La festa di fine estate “in trasferta” a Valle San Floriano diventa ogni anno più bella e coinvolge sempre nuovi amici. La festa sociale è l'appuntamento più gettonato e il “premio pannocchia” uno dei più ambiti.<br></br><br></br>In questi anni abbiamo curato anche la preparazione e l'aggiornamento dei piloti. Nell'elenco di questa parte figura l'incontro con Marius Ganthaler che ci ha parlato del suo approccio diversamente abile al volo. Con la supervisione del Montegrappa Tandem Team nell'autunno 2018 si è svolto il nuovo stage piloti biposto, organizzato nella cornice degli istituti Filippin di Paderno, che ha visto la partecipazione di 150 piloti provenienti da tutta Italia. Nel gennaio 2019 un intrigante e impegnativo corso sulla meteo e il volo di cross svolto al Garden Relais da Damiano Zanocco.<br></br><br></br>Da segnalare anche la nascita di un nuovo gruppo di neobrevettati molto attivo. Nel 2017 sono nati i Parazoo che in soli due anni hanno già dato molto al club, non ultima una seconda festa a Valle San Floriano 🙂<br></br><br></br>In questi anni dopo l'esperimento X-grasp e la più complessa e rinomata Tri-Grasp-Thlon l'amore per l'hike and fly è cresciuto anche da noi e sempre più spesso sui sentieri del Grappa si incontrano piloti più o meno sudati dotati di attrezzature meno o più leggere.<br></br><br></br>Continua la “lotta” con la burocrazia per tenere aperto il sito di volo e di questo bisogna sicuramente ringraziare il Consorzio Vivere il Grappa per l'aiuto che sta dando al nuovo consiglio direttivo del club. Una notizia simbolica molto positiva in questo senso: nel 2019 per la prima volta un sindaco di Borso (Flavio Dall'Agnol) ha volato in tandem col parapendio e all'atterraggio era molto contento! Se son rose fioriranno, ne avremmo davvero bisogno per sistemare finalmente i decolli in maniera decorosa.<br></br><br></br>Nell'estate del 2019 in collaborazione con la ASD Manta abbiamo festeggiato i i 40 anni del club e i 30 della scuola con una bella festa in piscina.<br></br><br></br>Purtroppo dobbiamo concludere la narrazione di questo quinquennio con una notizia molto triste. Nel giugno 2018 infatti il nostro Flavio ci ha lasciato, vittima di un incidente di volo proprio nei cieli di Semonzo. È stato uno shock ma siamo certi che ora abbiamo <strong>un angelo in più a vegliare su tutti noi</strong>."
 			}
-		}
+		},
+		"intro_image_alt": "I soci del club alla premiazione del Campionato Triveneto",
+		"read_more": "Continua a leggere",
+		"read_less": "Mostra meno",
+		"closing_text": "La prossima pagina la scriviamo insieme.",
+		"closing_cta": "Diventa socio"
 	},
 	"ContactsPage": {
 		"title": "Contatti",
@@ -1621,8 +1662,8 @@
 	},
 	"FlyingAreaPage": {
 		"banner": {
-			"title": "Area di Volo",
-			"subtitle": "Informazioni pratiche per volare sul Grappa"
+			"title": "Area di <hl>volo</hl>",
+			"subtitle": "Informazioni pratiche per volare sul Monte Grappa"
 		},
 		"essentials": {
 			"title": "L'essenziale per",

@@ -1,46 +1,128 @@
 "use client";
 
+import { ArrowRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { PUBLIC_MEDIA_BASE_URL } from "@/config/constants";
-import { useMediaQuery } from "@/hooks/use-media-query";
+
+// The video is heavy and decorative: load it only on wide screens, and never
+// when the visitor asked for reduced motion. Everyone else sees the photo.
+const VIDEO_QUERY =
+	"(min-width: 1280px) and (prefers-reduced-motion: no-preference)";
 
 export default function HeroVideo() {
-	const { isSm, isMobile } = useMediaQuery();
-	const t = useTranslations("Homepage");
+	const t = useTranslations("Homepage.hero");
+	const videoRef = useRef<HTMLVideoElement>(null);
+	const [showVideo, setShowVideo] = useState(false);
+	const [paused, setPaused] = useState(false);
+
+	useEffect(() => {
+		const query = window.matchMedia(VIDEO_QUERY);
+		const update = () => setShowVideo(query.matches);
+		update();
+		query.addEventListener("change", update);
+		return () => query.removeEventListener("change", update);
+	}, []);
+
+	const toggleVideo = () => {
+		const video = videoRef.current;
+		if (!video) return;
+		if (video.paused) {
+			void video.play();
+			setPaused(false);
+		} else {
+			video.pause();
+			setPaused(true);
+		}
+	};
 
 	return (
-		<section className="relative flex h-[550px] flex-col items-center justify-center bg-[url('/bg-montegrappa.webp')] bg-cover bg-left text-center">
-			<div className="video-docker absolute left-0 top-0 size-full overflow-hidden">
+		<section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-brand-ink text-white md:max-h-[920px]">
+			<Image
+				src="/bg-montegrappa.webp"
+				alt=""
+				fill
+				priority
+				sizes="100vw"
+				className="-z-20 object-cover"
+			/>
+			{showVideo && (
 				<video
-					className="absolute hidden min-h-full min-w-full object-cover xl:block"
-					controls
-					preload="none"
-					autoPlay={!(isMobile || isSm)}
+					ref={videoRef}
+					className="absolute inset-0 -z-20 size-full object-cover"
+					autoPlay
 					muted
 					loop
+					playsInline
 				>
 					<source
 						src={`${PUBLIC_MEDIA_BASE_URL}/videos/bg-video.mp4`}
 						type="video/mp4"
 					/>
 				</video>
-			</div>
-			<div className="video-content z-10 flex flex-col items-center justify-center space-y-2 px-2 text-white">
-				<Image src="/logo/LOGO_CLUB.png" alt="logo" width={120} height={120} />
-				<h1 className="text-balance text-4xl font-extrabold italic tracking-tight sm:text-5xl md:text-6xl lg:text-[66px]">
-					<span className="text-gradient_blue-green mb-2 block text-3xl font-extrabold">
-						ASD
-					</span>
-					<span className="text-gradient_blue-green block font-extrabold">
-						VOLO LIBERO MONTEGRAPPA
-					</span>
+			)}
+			{/* Darkens the bottom, where the text sits, and keeps the sky visible. */}
+			<div className="absolute inset-0 -z-10 bg-linear-to-t from-brand-ink via-brand-ink/60 to-brand-ink/10" />
+			<div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-ink/70 to-transparent" />
+
+			<div className="mx-auto w-full max-w-6xl px-4 pt-24 pb-16 md:pb-24">
+				<div className="flex items-center gap-3">
+					<Image
+						src="/logo/LOGO_CLUB.png"
+						alt=""
+						width={56}
+						height={56}
+						className="size-12 rounded-xl bg-white p-1.5 md:size-14"
+					/>
+					<p className="text-sm font-semibold tracking-[0.18em] text-brand-lime uppercase">
+						{t("eyebrow")}
+					</p>
+				</div>
+
+				<h1 className="mt-6 max-w-4xl font-heading text-[clamp(2.25rem,10vw,6rem)] leading-[0.95] tracking-tight text-balance uppercase">
+					Volo Libero <span className="text-brand-lime">Montegrappa</span>
 				</h1>
-				<h3 className="pt-2 text-2xl font-bold text-muted md:text-3xl">
-					1979-{new Date().getFullYear()}, {new Date().getFullYear() - 1979}{" "}
-					{t("header_subtitle")}
-				</h3>
+
+				<p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
+					{t("tagline")}
+				</p>
+
+				<div className="mt-10 flex flex-col gap-3 sm:flex-row">
+					<Link
+						href="/membership"
+						className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-lime px-7 font-bold text-brand-ink transition-colors hover:bg-white focus-visible:ring-4 focus-visible:ring-brand-lime/50 focus-visible:outline-none"
+					>
+						{t("cta_primary")}
+						<ArrowRight
+							className="size-5 transition-transform motion-safe:group-hover:translate-x-1"
+							aria-hidden="true"
+						/>
+					</Link>
+					<Link
+						href="/area-volo"
+						className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-7 font-semibold backdrop-blur-sm transition-colors hover:border-white hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:outline-none"
+					>
+						{t("cta_secondary")}
+					</Link>
+				</div>
 			</div>
+
+			{showVideo && (
+				<button
+					type="button"
+					onClick={toggleVideo}
+					aria-label={paused ? t("play_video") : t("pause_video")}
+					className="absolute right-4 bottom-4 flex size-11 items-center justify-center rounded-full border border-white/30 bg-brand-ink/40 text-white backdrop-blur-sm transition-colors hover:bg-brand-ink/70 focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:outline-none md:right-8 md:bottom-8"
+				>
+					{paused ? (
+						<Play className="size-4" aria-hidden="true" />
+					) : (
+						<Pause className="size-4" aria-hidden="true" />
+					)}
+				</button>
+			)}
 		</section>
 	);
 }

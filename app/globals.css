@@ -42,6 +42,16 @@
 	--color-card-foreground: var(--card-foreground);
 	--color-card: var(--card);
 
+	/* Club brand colours, taken from the logo. Lime only goes on dark
+	   backgrounds or under dark text: on white it fails contrast. */
+	--color-brand-lime: #c2e71f;
+	--color-brand-green: #4cae4f;
+	--color-brand-sky: #2ba6de;
+	--color-brand-navy: #1e3a8a;
+	--color-brand-violet: #6b2d8f;
+	/* Deep night-sky navy for the dark sections of the home page. */
+	--color-brand-ink: #0b1733;
+
 	/* Bronze color palette — base: #CD7F32 */
 	--color-bronze-50: oklch(0.97 0.02 60);
 	--color-bronze-100: oklch(0.93 0.04 60);
@@ -197,6 +207,13 @@
 	width: 100%;
 	height: 0.5em;
 	z-index: -1;
+}
+
+/* On dark backgrounds the text is white, which is unreadable over a thick lime
+   bar: a thinner stroke under the letters keeps the same accent. */
+.highlight-on-dark:after {
+	height: 0.16em;
+	bottom: -0.02em;
 }
 
 .text-lime {
