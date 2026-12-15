@@ -127,36 +127,73 @@
 		"signup": "Registrati"
 	},
 	"Homepage": {
-		"header_subtitle": "anni tra le nuvole",
 		"join_the_club": "Iscriviti al Club",
-		"info_1": {
-			"title": "IL PUNTO DI RIFERIMENTO",
-			"title_2": "PER IL VOLO LIBERO IN VENETO",
-			"description": "L'ASD Volo Libero Montegrappa nasce nel 1979 da un gruppo di amici e piloti, con l'obiettivo di promuovere il volo libero nei dintorni di Borso Del Grappa, area che negli anni si è confermata come meta indiscussa di migliaia di piloti italiani e stranieri. Fin dagli anni '70, con i primi deltaplani, e poi dalla fine degli anni '80 con il parapendio, Borso del Grappa ha visto nascere molti piloti e li ha aiutati a crescere in questo sport grazie alle speciali caratteristiche aerologiche dell'area, ai suoi ampi decolli facilmente raggiungibili, alla quasi totale assenza di vento forte. Caratteristiche perfette sia per i principianti, sia per i piloti più esperti che intendono affrontare voli di cross e competizioni."
+		"hero": {
+			"eyebrow": "ASD · Borso del Grappa · dal 1979",
+			"tagline": "Un club di piloti che vola, impara e cresce insieme, in uno dei siti di volo libero più amati d'Europa.",
+			"cta_primary": "Diventa socio",
+			"cta_secondary": "Scopri dove volare",
+			"pause_video": "Metti in pausa il video",
+			"play_video": "Riproduci il video"
 		},
-		"info_2": {
-			"title": "Informazioni utili",
-			"description": "",
-			"weather": {
-				"title": "Meteo",
-				"description": "Consulta i dati meteo e pianifica il tuo volo in sicurezza"
+		"about": {
+			"eyebrow": "Il club",
+			"title": "Il punto di riferimento per il <hl>volo libero</hl> in Veneto",
+			"description": "L'ASD Volo Libero Montegrappa nasce nel 1979 da un gruppo di amici e piloti, con l'obiettivo di promuovere il volo libero nei dintorni di Borso del Grappa: un'area che negli anni è diventata meta di migliaia di piloti italiani e stranieri. Prima con i deltaplani, negli anni '70, poi con il parapendio dalla fine degli anni '80, qui sono nati e cresciuti tantissimi piloti.",
+			"highlights": {
+				"takeoffs": {
+					"title": "Decolli ampi e accessibili",
+					"description": "Facili da raggiungere, adatti a ogni livello."
+				},
+				"wind": {
+					"title": "Aerologia generosa",
+					"description": "Condizioni favorevoli e quasi totale assenza di vento forte."
+				},
+				"xc": {
+					"title": "Dal primo volo al cross",
+					"description": "Perfetto per chi inizia e per chi punta a cross e gare."
+				}
 			},
+			"since": "dal",
+			"history_link": "Scopri la nostra storia",
+			"image_alt": "Parapendii in volo sopra la cima del Monte Grappa"
+		},
+		"explore": {
+			"eyebrow": "Prima di decollare",
+			"title": "Tutto quello che serve per volare sul <hl>Grappa</hl>",
 			"fly_area": {
 				"title": "Area di volo",
-				"description": "Decolli, atterraggi e informazioni pratiche per volare sul Grappa"
+				"description": "Regole, spazi aerei e informazioni pratiche per volare in sicurezza."
 			},
-			"info": {
-				"title": "Info pratiche",
-				"description": "Tutte le informazioni per i soci: iscrizioni, rinnovi, visite mediche…"
+			"takeoffs": {
+				"title": "Decolli e atterraggi",
+				"description": "Dove decollare, dove atterrare e come arrivarci."
+			},
+			"weather": {
+				"title": "Meteo",
+				"description": "Stazioni e previsioni per pianificare il volo."
+			},
+			"events": {
+				"title": "Eventi",
+				"description": "Raduni, gare e appuntamenti del club."
 			}
 		},
+		"join": {
+			"eyebrow": "Diventa socio",
+			"title": "Vola <hl>con noi</hl>",
+			"description": "Iscriversi al club vuol dire sostenere il volo libero sul Grappa, partecipare agli eventi e a XC Montegrappa, e far parte di una comunità di piloti che condivide la stessa passione.",
+			"cta_secondary": "Eventi in programma",
+			"image_alt": "I soci del club festeggiano sul podio del Campionato Triveneto"
+		},
 		"latest_news": {
-			"title": "Ultime News",
+			"eyebrow": "Dal club",
+			"title": "Ultime <hl>news</hl>",
 			"view_all": "Vedi tutte"
 		},
 		"partners": {
 			"title": "In collaborazione con"
-		}
+		},
+		"panorama_alt": "Vista panoramica del massiccio del Grappa"
 	},
 	"SidebarLinks": {
 		"menu": "Menu",
@@ -1621,7 +1658,7 @@
 	},
 	"FlyingAreaPage": {
 		"banner": {
-			"title": "Area di Volo",
+			"title": "Area di <hl>volo</hl>",
 			"subtitle": "Informazioni pratiche per volare sul Grappa"
 		},
 		"essentials": {

@@ -95,36 +95,73 @@
 		"signup": "Join the club!"
 	},
 	"Homepage": {
-		"header_subtitle": "years in the clouds",
 		"join_the_club": "Join the club",
-		"info_1": {
-			"title": "THE REFERENCE POINT",
-			"title_2": "FOR FREE FLIGHT IN VENETO",
-			"description": "The ASD Volo Libero Montegrappa was founded in 1979 by a group of friends and pilots, with the aim of promoting free flight around Borso Del Grappa, an area that over the years has established itself as the undisputed destination for thousands of Italian and foreign pilots. Since the 1970s, with the first hang gliders, and then from the late 1980s with paragliding, Borso del Grappa has seen many pilots born and helped them grow in this sport thanks to the special aerological characteristics of the area, its wide take-offs easily accessible, and the almost total absence of strong winds. Perfect characteristics both for beginners and for more experienced pilots who intend to undertake cross-country flights and competitions."
+		"hero": {
+			"eyebrow": "ASD · Borso del Grappa · since 1979",
+			"tagline": "A club of pilots who fly, learn and grow together, at one of Europe's best-loved free flight sites.",
+			"cta_primary": "Become a member",
+			"cta_secondary": "Where to fly",
+			"pause_video": "Pause the video",
+			"play_video": "Play the video"
 		},
-		"info_2": {
-			"title": "Useful information",
-			"description": "",
-			"weather": {
-				"title": "Weather",
-				"description": "Check the weather data and plan your flight safely"
+		"about": {
+			"eyebrow": "The club",
+			"title": "The reference point for <hl>free flight</hl> in Veneto",
+			"description": "ASD Volo Libero Montegrappa was founded in 1979 by a group of friends and pilots to promote free flight around Borso del Grappa, an area that over the years has drawn thousands of Italian and foreign pilots. First with hang gliders in the 1970s, then with paragliders from the late 1980s, many pilots were born and grew up here.",
+			"highlights": {
+				"takeoffs": {
+					"title": "Wide, easy take-offs",
+					"description": "Easy to reach and suited to every level."
+				},
+				"wind": {
+					"title": "Generous aerology",
+					"description": "Friendly conditions with almost no strong wind."
+				},
+				"xc": {
+					"title": "From first flight to cross-country",
+					"description": "Great for beginners and for pilots chasing XC and competitions."
+				}
 			},
+			"since": "since",
+			"history_link": "Discover our history",
+			"image_alt": "Paragliders flying above the summit of Monte Grappa"
+		},
+		"explore": {
+			"eyebrow": "Before you take off",
+			"title": "Everything you need to fly the <hl>Grappa</hl>",
 			"fly_area": {
 				"title": "Flying area",
-				"description": "Take-offs, landings, and practical information for flying on Grappa"
+				"description": "Rules, airspace and practical information to fly safely."
 			},
-			"info": {
-				"title": "Practical information",
-				"description": "All the information for members: registrations, renewals, medical visits..."
+			"takeoffs": {
+				"title": "Take-offs and landings",
+				"description": "Where to take off, where to land and how to get there."
+			},
+			"weather": {
+				"title": "Weather",
+				"description": "Stations and forecasts to plan your flight."
+			},
+			"events": {
+				"title": "Events",
+				"description": "Meetups, competitions and club gatherings."
 			}
 		},
+		"join": {
+			"eyebrow": "Become a member",
+			"title": "Fly <hl>with us</hl>",
+			"description": "Joining the club means supporting free flight on the Grappa, taking part in events and XC Montegrappa, and belonging to a community of pilots who share the same passion.",
+			"cta_secondary": "Upcoming events",
+			"image_alt": "Club members celebrating on the Triveneto Championship podium"
+		},
 		"latest_news": {
-			"title": "Latest News",
+			"eyebrow": "From the club",
+			"title": "Latest <hl>news</hl>",
 			"view_all": "View all"
 		},
 		"partners": {
-			"title": "In collaboration with"
-		}
+			"title": "In partnership with"
+		},
+		"panorama_alt": "Panoramic view of the Grappa massif"
 	},
 	"SidebarLinks": {
 		"menu": "Menu",
@@ -1578,7 +1615,7 @@
 	},
 	"FlyingAreaPage": {
 		"banner": {
-			"title": "Flying Area",
+			"title": "Flying <hl>area</hl>",
 			"subtitle": "Practical information for flying on the Grappa"
 		},
 		"essentials": {
