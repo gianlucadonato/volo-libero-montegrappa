@@ -429,7 +429,6 @@
 		"coupon_pending": "I codici sconto Flycard sono esauriti: il club ti invierà il tuo appena possibile."
 	},
 	"ProfilePage": {
-		"member_from": "Membro dal",
 		"pilot_profile": "Profilo Pilota",
 		"notifications": {
 			"ok": "OK",
@@ -445,12 +444,47 @@
 	"ProfileView": {
 		"profile_details": "Dati personali",
 		"edit": "Modifica",
-		"save": "Salva",
 		"cancel": "Annulla",
-		"member_cards": "Le mie tessere",
-		"your_memberships": "Le mie tessere",
-		"your_memberships_description": "Visualizza tutte le tue tessere socio attive",
-		"payments": "Pagamenti"
+		"payments": "Pagamenti",
+		"hero": {
+			"member_since": "Socio dal {year} · Tessera n° {number}",
+			"registered_since": "Registrato dal {date}",
+			"active": "Socio {year} · tessera attiva",
+			"no_active": "Nessuna tessera attiva",
+			"renew": "Rinnova per il {year}",
+			"join": "Diventa socio {year}"
+		},
+		"sections": {
+			"contact": "Contatti",
+			"personal": "Dati anagrafici",
+			"address": "Residenza",
+			"pilot": "Pilota"
+		},
+		"not_set": "Non indicato",
+		"vds_released": "rilasciato il {date}",
+		"medical": {
+			"valid": "Valida",
+			"expiring": "In scadenza",
+			"expired": "Scaduta"
+		},
+		"card": {
+			"title": "La mia tessera",
+			"hint": "Tocca la tessera per aprirla a schermo intero, verificarla o stamparla.",
+			"none": "Non hai una tessera attiva.",
+			"buy_title": "Tessera {year}",
+			"buy_text": "Le iscrizioni per il {year} sono aperte.",
+			"previous": "{count, plural, one {Tessera precedente} other {Tessere precedenti (#)}}"
+		},
+		"coupon": {
+			"title": "Coupon Flycard",
+			"year": "Flycard {year}",
+			"valid": "Valido dal {from} al {until}",
+			"expired": "Scaduto",
+			"copy": "Copia codice",
+			"copied": "Copiato"
+		},
+		"receipt": "Ricevuta",
+		"payment_fallback": "Pagamento"
 	},
 	"ProfileDetails": {
 		"email": "Email",
@@ -1502,14 +1536,10 @@
 	},
 	"MembershipCard": {
 		"tessera_socio": "Tessera Socio",
-		"la_mia_tessera": "La mia tessera",
-		"tessere_precedenti": "Tessere precedenti",
 		"socio_dal": "Socio dal",
 		"numero": "N°",
 		"attiva": "Attiva",
 		"scaduta": "Scaduta",
-		"nessuna_tessera": "Non hai ancora una tessera per il {year}.",
-		"iscriviti_cta": "Iscriviti ora",
 		"apri_tessera": "Apri la tessera a schermo intero",
 		"stampa": "Stampa tessera",
 		"verifica": "Verifica"

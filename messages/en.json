@@ -398,7 +398,6 @@
 		"coupon_pending": "The Flycard discount codes have run out: the club will send you yours as soon as possible."
 	},
 	"ProfilePage": {
-		"member_from": "Member since",
 		"pilot_profile": "Pilot Details",
 		"notifications": {
 			"ok": "OK",
@@ -414,12 +413,47 @@
 	"ProfileView": {
 		"profile_details": "Personal details",
 		"edit": "Edit",
-		"save": "Save",
 		"cancel": "Cancel",
-		"member_cards": "My membership cards",
-		"your_memberships": "My membership cards",
-		"your_memberships_description": "View all your active membership cards",
-		"payments": "Payments"
+		"payments": "Payments",
+		"hero": {
+			"member_since": "Member since {year} · Card no. {number}",
+			"registered_since": "Registered since {date}",
+			"active": "{year} member · card active",
+			"no_active": "No active card",
+			"renew": "Renew for {year}",
+			"join": "Become a member for {year}"
+		},
+		"sections": {
+			"contact": "Contact",
+			"personal": "Personal details",
+			"address": "Address",
+			"pilot": "Pilot"
+		},
+		"not_set": "Not provided",
+		"vds_released": "issued on {date}",
+		"medical": {
+			"valid": "Valid",
+			"expiring": "Expiring soon",
+			"expired": "Expired"
+		},
+		"card": {
+			"title": "My card",
+			"hint": "Tap the card to open it full screen, verify it or print it.",
+			"none": "You have no active card.",
+			"buy_title": "{year} card",
+			"buy_text": "Registrations for {year} are open.",
+			"previous": "{count, plural, one {Previous card} other {Previous cards (#)}}"
+		},
+		"coupon": {
+			"title": "Flycard coupons",
+			"year": "Flycard {year}",
+			"valid": "Valid from {from} to {until}",
+			"expired": "Expired",
+			"copy": "Copy code",
+			"copied": "Copied"
+		},
+		"receipt": "Receipt",
+		"payment_fallback": "Payment"
 	},
 	"ProfileDetails": {
 		"email": "Email",
@@ -1459,14 +1493,10 @@
 	},
 	"MembershipCard": {
 		"tessera_socio": "Member Card",
-		"la_mia_tessera": "My card",
-		"tessere_precedenti": "Previous cards",
 		"socio_dal": "Member since",
 		"numero": "No.",
 		"attiva": "Active",
 		"scaduta": "Expired",
-		"nessuna_tessera": "You don't have a {year} membership card yet.",
-		"iscriviti_cta": "Join now",
 		"apri_tessera": "Open card fullscreen",
 		"stampa": "Print card",
 		"verifica": "Verify"
