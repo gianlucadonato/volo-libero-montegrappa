@@ -651,8 +651,6 @@
 		"creator": "Aggiunto da"
 	},
 	"DataTable": {
-		"select_all": "Seleziona tutto",
-		"select_row": "Seleziona riga",
 		"open_menu": "Apri menu",
 		"actions": "Azioni",
 		"details": "Dettagli",
@@ -690,7 +688,8 @@
 			"description": "Questa operazione renderà l'utente socio del club",
 			"submit": "Inserisci Pagamento"
 		},
-		"user": "Utente"
+		"user": "Utente",
+		"page": "Pagina {page} di {pages}"
 	},
 	"UsersDataTable": {
 		"deleted": {
@@ -712,8 +711,6 @@
 				"failed": "Operazione non riuscita, riprova"
 			}
 		},
-		"select_all": "Seleziona tutto",
-		"select_row": "Seleziona riga",
 		"open_menu": "Apri menu",
 		"actions": "Azioni",
 		"details": "Dettagli",
@@ -798,7 +795,8 @@
 				"lapsed": "soci {previous} che non hanno rinnovato per il {season}",
 				"non_members": "senza tessera {season}"
 			}
-		}
+		},
+		"page": "Pagina {page} di {pages}"
 	},
 	"CardsPage": {
 		"your_memberships": "Le mie tessere",
@@ -822,8 +820,6 @@
 	"PaymentsPage": {
 		"header_title": "Pagamenti",
 		"header_description": "Visualizza e gestisci i pagamenti degli utenti",
-		"select_all": "Seleziona tutti",
-		"select_row": "Seleziona riga",
 		"title": "Pagamenti effettuati",
 		"card": "Carta",
 		"bank_transfer": "Bonifico",

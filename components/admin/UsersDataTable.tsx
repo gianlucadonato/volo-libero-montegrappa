@@ -69,6 +69,18 @@ import {
 
 const DEFAULT_FILTER = { id: "deleted", value: "active" };
 
+// Pinned while the rest of the table scrolls sideways: the name on the left,
+// the actions menu on the right. Pinned cells need a solid
+// background, so they repaint the row's hover and selected tints themselves;
+// a hairline shadow marks the edge the other columns slide under (a border
+// would not stay put on a sticky cell in a collapsed-border table).
+const PINNED_BG =
+	"bg-card group-hover/row:bg-[color-mix(in_oklab,var(--color-muted)_50%,var(--color-card))]";
+const PINNED: Record<string, string> = {
+	fullName: `sticky left-0 z-10 shadow-[inset_-1px_0_0_var(--color-border)] ${PINNED_BG}`,
+	actions: `sticky right-0 z-10 w-12 shadow-[inset_1px_0_0_var(--color-border)] ${PINNED_BG}`,
+};
+
 export default function UsersDataTable({
 	data,
 	season,
@@ -92,8 +104,10 @@ export default function UsersDataTable({
 			...DEFAULT_FIELD_VISIBILITY,
 			deleted: false,
 			search: false,
+			// Still a checkbox away in the column menu, and the search box finds
+			// users by it.
+			memberId: false,
 		});
-	const [rowSelection, setRowSelection] = useState({});
 	const t = useTranslations("UsersDataTable");
 	const [isDownloading, setIsDownloading] = useState(false);
 
@@ -173,12 +187,10 @@ export default function UsersDataTable({
 		onSortingChange: setSorting,
 		onColumnFiltersChange: setColumnFilters,
 		onColumnVisibilityChange: setColumnVisibility,
-		onRowSelectionChange: setRowSelection,
 		state: {
 			sorting,
 			columnFilters,
 			columnVisibility,
-			rowSelection,
 		},
 		initialState: {
 			pagination: {
@@ -450,14 +462,17 @@ export default function UsersDataTable({
 					{summary.join(" · ")}
 				</p>
 			</div>
-			<div className="rounded-md border">
+			<div className="overflow-hidden rounded-md border">
 				<Table>
 					<TableHeader>
 						{table.getHeaderGroups().map((headerGroup) => (
-							<TableRow key={headerGroup.id}>
+							<TableRow key={headerGroup.id} className="group/row">
 								{headerGroup.headers.map((header) => {
 									return (
-										<TableHead key={header.id}>
+										<TableHead
+											key={header.id}
+											className={PINNED[header.column.id]}
+										>
 											{header.isPlaceholder
 												? null
 												: flexRender(
@@ -473,12 +488,9 @@ export default function UsersDataTable({
 					<TableBody>
 						{table.getRowModel().rows?.length ? (
 							table.getRowModel().rows.map((row) => (
-								<TableRow
-									key={row.id}
-									data-state={row.getIsSelected() && "selected"}
-								>
+								<TableRow key={row.id} className="group/row">
 									{row.getVisibleCells().map((cell) => (
-										<TableCell key={cell.id}>
+										<TableCell key={cell.id} className={PINNED[cell.column.id]}>
 											{flexRender(
 												cell.column.columnDef.cell,
 												cell.getContext(),
@@ -502,8 +514,10 @@ export default function UsersDataTable({
 			</div>
 			<div className="flex items-center justify-end space-x-2 py-4">
 				<div className="flex-1 text-sm text-muted-foreground">
-					{table.getFilteredSelectedRowModel().rows.length} of{" "}
-					{table.getFilteredRowModel().rows.length} row(s) selected.
+					{t("page", {
+						page: table.store.state.pagination.pageIndex + 1,
+						pages: Math.max(table.getPageCount(), 1),
+					})}
 				</div>
 				<div className="space-x-2">
 					<Button

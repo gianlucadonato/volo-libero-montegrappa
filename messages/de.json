@@ -654,8 +654,6 @@
 		"creator": "Ersteller"
 	},
 	"DataTable": {
-		"select_all": "Alle auswählen",
-		"select_row": "Zeile auswählen",
 		"open_menu": "Menü öffnen",
 		"actions": "Aktionen",
 		"details": "Details",
@@ -693,7 +691,8 @@
 			"description": "Diese Aktion macht den Benutzer zum Mitglied des Clubs",
 			"submit": "Zahlung einfügen"
 		},
-		"user": "Benutzer"
+		"user": "Benutzer",
+		"page": "Seite {page} von {pages}"
 	},
 	"UsersDataTable": {
 		"deleted": {
@@ -715,8 +714,6 @@
 				"failed": "Etwas ist schiefgelaufen, versuche es erneut"
 			}
 		},
-		"select_all": "Alle auswählen",
-		"select_row": "Zeile auswählen",
 		"open_menu": "Menü öffnen",
 		"actions": "Aktionen",
 		"details": "Details",
@@ -801,7 +798,8 @@
 				"lapsed": "Mitglieder {previous}, die für {season} nicht verlängert haben",
 				"non_members": "ohne Mitgliedschaft {season}"
 			}
-		}
+		},
+		"page": "Seite {page} von {pages}"
 	},
 	"CardsPage": {
 		"your_memberships": "Meine Mitgliedskarten",
@@ -826,8 +824,6 @@
 	"PaymentsPage": {
 		"header_title": "Zahlungen",
 		"header_description": "Alle von Benutzern getätigten Zahlungen anzeigen und verwalten",
-		"select_all": "Alle auswählen",
-		"select_row": "Zeile auswählen",
 		"title": "Zahlungen",
 		"card": "Karte",
 		"bank_transfer": "Banküberweisung",

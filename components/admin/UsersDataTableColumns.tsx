@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -71,28 +70,6 @@ export default function UsersDataTableColumns({
 
 	const columns: ColumnDef<DataTableFeatures, AdminUser>[] = [
 		{
-			id: "select",
-			header: ({ table }) => (
-				<Checkbox
-					checked={
-						table.getIsAllPageRowsSelected() ||
-						(table.getIsSomePageRowsSelected() && "indeterminate")
-					}
-					onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-					aria-label={t("select_all")}
-				/>
-			),
-			cell: ({ row }) => (
-				<Checkbox
-					checked={row.getIsSelected()}
-					onCheckedChange={(value) => row.toggleSelected(!!value)}
-					aria-label={t("select_row")}
-				/>
-			),
-			enableSorting: false,
-			enableHiding: false,
-		},
-		{
 			accessorKey: "memberId",
 			meta: {
 				exportLabel: "ID",
@@ -126,11 +103,17 @@ export default function UsersDataTableColumns({
 				return (
 					<Link
 						href={`/admin/users/${row.original.id}`}
-						className="flex items-center gap-2"
+						// Capped on phones: the column is pinned, so a long name would
+						// leave no room for the columns scrolling past it.
+						className="flex max-w-28 items-center gap-2 sm:max-w-none"
 					>
-						<div className="capitalize">{row.getValue("fullName")}</div>
+						<div className="truncate capitalize">
+							{row.getValue("fullName")}
+						</div>
 						{row.original.deletedAt && (
-							<Badge variant="destructive">{t("deleted.badge")}</Badge>
+							<Badge variant="destructive" className="shrink-0">
+								{t("deleted.badge")}
+							</Badge>
 						)}
 					</Link>
 				);

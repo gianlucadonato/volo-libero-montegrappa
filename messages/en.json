@@ -604,8 +604,6 @@
 				"failed": "Something went wrong, try again"
 			}
 		},
-		"select_all": "Select all",
-		"select_row": "Select row",
 		"open_menu": "Open menu",
 		"actions": "Actions",
 		"details": "Details",
@@ -690,7 +688,8 @@
 				"lapsed": "{previous} members who did not renew for {season}",
 				"non_members": "without a {season} membership"
 			}
-		}
+		},
+		"page": "Page {page} of {pages}"
 	},
 	"AdminUsersPage": {
 		"header_title": "User/Member Management",
@@ -727,8 +726,6 @@
 		"creator": "Creator"
 	},
 	"DataTable": {
-		"select_all": "Select all",
-		"select_row": "Select row",
 		"open_menu": "Open menu",
 		"actions": "Actions",
 		"details": "Details",
@@ -759,7 +756,8 @@
 			"title": "Insert payment details",
 			"description": "This operation will make the user a member of the club",
 			"submit": "Insert Payment"
-		}
+		},
+		"page": "Page {page} of {pages}"
 	},
 	"CardsPage": {
 		"your_memberships": "My membership cards",
@@ -784,8 +782,6 @@
 	"PaymentsPage": {
 		"header_title": "Payments",
 		"header_description": "View an manage all payments made by users",
-		"select_all": "Select all",
-		"select_row": "Select row",
 		"title": "Payments",
 		"card": "Card",
 		"bank_transfer": "Bank Transfer",

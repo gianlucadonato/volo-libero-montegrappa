@@ -46,7 +46,6 @@ export default function PaymentsDataTable({
 	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 	const [columnVisibility, setColumnVisibility] =
 		useState<ColumnVisibilityState>({});
-	const [rowSelection, setRowSelection] = useState({});
 	const [isDownloading, setIsDownloading] = useState(false);
 	const t = useTranslations("DataTable");
 	const tPayments = useTranslations("PaymentsPage");
@@ -60,12 +59,10 @@ export default function PaymentsDataTable({
 		onSortingChange: setSorting,
 		onColumnFiltersChange: setColumnFilters,
 		onColumnVisibilityChange: setColumnVisibility,
-		onRowSelectionChange: setRowSelection,
 		state: {
 			sorting,
 			columnFilters,
 			columnVisibility,
-			rowSelection,
 		},
 		initialState: {
 			pagination: {
@@ -196,10 +193,7 @@ export default function PaymentsDataTable({
 					<TableBody>
 						{table.getRowModel().rows?.length ? (
 							table.getRowModel().rows.map((row) => (
-								<TableRow
-									key={row.id}
-									data-state={row.getIsSelected() && "selected"}
-								>
+								<TableRow key={row.id}>
 									{row.getVisibleCells().map((cell) => (
 										<TableCell key={cell.id}>
 											{flexRender(
@@ -225,8 +219,10 @@ export default function PaymentsDataTable({
 			</div>
 			<div className="flex items-center justify-end space-x-2 py-4">
 				<div className="flex-1 text-sm text-muted-foreground">
-					{table.getFilteredSelectedRowModel().rows.length} of{" "}
-					{table.getFilteredRowModel().rows.length} row(s) selected.
+					{t("page", {
+						page: table.store.state.pagination.pageIndex + 1,
+						pages: Math.max(table.getPageCount(), 1),
+					})}
 				</div>
 				<div className="space-x-2">
 					<Button
