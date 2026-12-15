@@ -12,7 +12,7 @@ export function DashboardHeader({
 	children,
 }: DashboardHeaderProps) {
 	return (
-		<div className="flex items-center justify-between">
+		<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 			<div>
 				<h1 className="highlight mb-1 font-heading text-3xl uppercase">
 					{heading}

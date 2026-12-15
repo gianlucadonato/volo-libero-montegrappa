@@ -40,7 +40,7 @@ export default function Navbar() {
 		<section className="w-full bg-white py-4">
 			<div className="px-4">
 				<nav className="flex items-center justify-between">
-					<div className="flex items-center gap-6">
+					<div className="flex items-center gap-4 xl:gap-6">
 						<div className="flex items-center gap-2">
 							<Link href="/">
 								<Image
@@ -114,12 +114,18 @@ export default function Navbar() {
 									</Link>
 								);
 							})}
+							<div className="ml-2">
+								<LocaleSwitcher />
+							</div>
 						</div>
 					</div>
-					{/* Language first, then the account (desktop only: on mobile it
-					    lives in the sidebar); the menu button follows in the layout. */}
+					{/* On mobile the language sits by the menu button; the account
+					    lives in the sidebar. On desktop the language follows the
+					    links instead. */}
 					<div className="flex flex-1 items-center justify-end gap-2">
-						<LocaleSwitcher />
+						<div className="lg:hidden">
+							<LocaleSwitcher />
+						</div>
 						<div className="hidden lg:flex">
 							<NavbarUser />
 						</div>
