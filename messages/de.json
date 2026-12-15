@@ -431,7 +431,6 @@
 		"coupon_pending": "Die Flycard-Rabattcodes sind aufgebraucht: Der Club schickt dir deinen so bald wie möglich."
 	},
 	"ProfilePage": {
-		"member_from": "Mitglied seit",
 		"pilot_profile": "Piloten-Details",
 		"notifications": {
 			"ok": "OK",
@@ -447,12 +446,47 @@
 	"ProfileView": {
 		"profile_details": "Persönliche Daten",
 		"edit": "Bearbeiten",
-		"save": "Speichern",
 		"cancel": "Abbrechen",
-		"member_cards": "Meine Mitgliedskarten",
-		"your_memberships": "Meine Mitgliedskarten",
-		"your_memberships_description": "Alle deine aktiven Mitgliedskarten ansehen",
-		"payments": "Zahlungen"
+		"payments": "Zahlungen",
+		"hero": {
+			"member_since": "Mitglied seit {year} · Ausweis Nr. {number}",
+			"registered_since": "Registriert seit {date}",
+			"active": "Mitglied {year} · Ausweis gültig",
+			"no_active": "Kein gültiger Ausweis",
+			"renew": "Für {year} verlängern",
+			"join": "Mitglied {year} werden"
+		},
+		"sections": {
+			"contact": "Kontakt",
+			"personal": "Persönliche Daten",
+			"address": "Anschrift",
+			"pilot": "Pilot"
+		},
+		"not_set": "Nicht angegeben",
+		"vds_released": "ausgestellt am {date}",
+		"medical": {
+			"valid": "Gültig",
+			"expiring": "Läuft bald ab",
+			"expired": "Abgelaufen"
+		},
+		"card": {
+			"title": "Mein Ausweis",
+			"hint": "Tippe auf den Ausweis, um ihn im Vollbild zu öffnen, zu prüfen oder zu drucken.",
+			"none": "Du hast keinen gültigen Ausweis.",
+			"buy_title": "Ausweis {year}",
+			"buy_text": "Die Anmeldungen für {year} sind offen.",
+			"previous": "{count, plural, one {Früherer Ausweis} other {Frühere Ausweise (#)}}"
+		},
+		"coupon": {
+			"title": "Flycard-Gutscheine",
+			"year": "Flycard {year}",
+			"valid": "Gültig vom {from} bis {until}",
+			"expired": "Abgelaufen",
+			"copy": "Code kopieren",
+			"copied": "Kopiert"
+		},
+		"receipt": "Beleg",
+		"payment_fallback": "Zahlung"
 	},
 	"ProfileDetails": {
 		"email": "E-Mail",
@@ -1486,14 +1520,10 @@
 	},
 	"MembershipCard": {
 		"tessera_socio": "Mitgliedskarte",
-		"la_mia_tessera": "Meine Karte",
-		"tessere_precedenti": "Frühere Karten",
 		"socio_dal": "Mitglied seit",
 		"numero": "Nr.",
 		"attiva": "Aktiv",
 		"scaduta": "Abgelaufen",
-		"nessuna_tessera": "Du hast noch keine Mitgliedskarte für {year}.",
-		"iscriviti_cta": "Jetzt beitreten",
 		"apri_tessera": "Karte im Vollbild öffnen",
 		"stampa": "Karte drucken",
 		"verifica": "Überprüfen"
