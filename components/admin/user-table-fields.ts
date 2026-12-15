@@ -1,5 +1,4 @@
 import type { CellData, RowData, TableFeatures } from "@tanstack/react-table";
-import { format } from "date-fns";
 import { formatItalianDate } from "@/lib/italian-date";
 import type { UserWithMemberships } from "@/types";
 
@@ -25,28 +24,6 @@ export type UserField = {
 };
 
 const text = (value: string | null | undefined) => value ?? "";
-
-/**
- * The day the user's newest valid membership was taken out.
- *
- * `createdAt` on the `user_membership` row, not its `validFrom`: Stripe stamps
- * `validFrom` with the moment of payment, but a membership an admin enters by
- * hand gets a nominal 1 January instead, so `validFrom` only carries the real
- * date for the two thirds of members who paid online. `createdAt` is written
- * the same way down both paths.
- *
- * Empty for a lapsed member: the rows are loaded filtered to the valid ones
- * (`validMembershipWhere`), so they have none.
- */
-const renewedOn = (user: UserWithMemberships) => {
-	const membership = user.memberships.reduce<
-		UserWithMemberships["memberships"][number] | undefined
-	>(
-		(newest, entry) => (!newest || entry.year > newest.year ? entry : newest),
-		undefined,
-	);
-	return membership ? format(membership.createdAt, "dd/MM/yyyy") : "";
-};
 
 export const USER_FIELDS: UserField[] = [
 	// The table shows one "Nome" column, but the spreadsheet used to carry the
@@ -81,11 +58,6 @@ export const USER_FIELDS: UserField[] = [
 		id: "vdsNumber",
 		label: "header.vds_number",
 		value: (user) => text(user.vdsNumber),
-	},
-	{
-		id: "renewedAt",
-		label: "header.renewed_at",
-		value: renewedOn,
 	},
 	{
 		id: "fiscalCode",
@@ -181,9 +153,9 @@ export const DEFAULT_FIELD_VISIBILITY: Record<string, boolean> =
  * Kept apart from the component so the sheet is a value that can be asserted
  * against rather than a side effect of a download.
  */
-export function toExportRows(
-	columns: ExportableColumn[],
-	users: UserWithMemberships[],
+export function toExportRows<TUser>(
+	columns: ExportableColumn<TUser>[],
+	users: TUser[],
 ) {
 	return users.map((user) =>
 		Object.fromEntries(
@@ -193,20 +165,20 @@ export function toExportRows(
 }
 
 /** A column that knows how to render itself into a spreadsheet cell. */
-export type ExportableColumn = {
+export type ExportableColumn<TUser = UserWithMemberships> = {
 	exportLabel: string;
-	exportValue: (user: UserWithMemberships) => string;
+	exportValue: (user: TUser) => string;
 };
 
 /**
  * Drops the columns that carry no spreadsheet identity — the row checkbox and
  * the actions menu — and narrows the rest to a shape the export can rely on.
  */
-export function exportableColumns(
-	metas: (ExportableColumn | Partial<ExportableColumn> | undefined)[],
+export function exportableColumns<TUser>(
+	metas: (Partial<ExportableColumn<TUser>> | undefined)[],
 ) {
 	return metas.filter(
-		(meta): meta is ExportableColumn =>
+		(meta): meta is ExportableColumn<TUser> =>
 			typeof meta?.exportLabel === "string" &&
 			typeof meta?.exportValue === "function",
 	);
@@ -222,6 +194,6 @@ declare module "@tanstack/react-table" {
 		TValue extends CellData = CellData,
 	> {
 		exportLabel?: string;
-		exportValue?: (user: UserWithMemberships) => string;
+		exportValue?: (row: TData) => string;
 	}
 }

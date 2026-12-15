@@ -720,14 +720,12 @@
 		"header": {
 			"name": "Nome",
 			"created_at": "Data Iscrizione",
-			"role": "Ruolo",
 			"first_name": "Nome",
 			"last_name": "Cognome",
 			"phone": "Telefono",
 			"city": "Città",
 			"sport": "Sport",
 			"vds_number": "Numero VDS",
-			"renewed_at": "Data rinnovo",
 			"fiscal_code": "Codice Fiscale",
 			"date_of_birth": "Data di Nascita",
 			"place_of_birth": "Luogo di Nascita",
@@ -743,21 +741,12 @@
 			"xcontest_id": "XContest ID",
 			"ogn_callsign": "OGN Callsign",
 			"ogn_hex": "OGN Hex",
-			"status": "Stato"
+			"status": "Stato",
+			"membership": "Tesseramento {season}",
+			"membership_date": "Data tesseramento {season}"
 		},
 		"columns": "Colonne",
 		"columns_hint": "Campi da mostrare",
-		"download_excel": "Scarica Excel",
-		"filter_by_email": "Filtra per email",
-		"filter_by_name": "Filtra per nome",
-		"filter_by_role": "Filtra per ruolo",
-		"role": {
-			"member": "Socio",
-			"user": "Non Iscritto",
-			"MEMBER": "socio",
-			"USER": "non iscritto",
-			"all": "Tutti"
-		},
 		"no_results": "Nessun risultato trovato.",
 		"previous": "Previous",
 		"next": "Next",
@@ -768,12 +757,47 @@
 			"submit": "Inserisci Pagamento"
 		},
 		"user": "Utente",
-		"filter_by_status": "Filtra per stato",
 		"status": {
 			"complete": "Completo",
 			"incomplete": "Profilo incompleto",
-			"unverified": "Email non verificata",
-			"all": "Tutti gli stati"
+			"unverified": "Email non verificata"
+		},
+		"search": "Cerca per nome, email o ID",
+		"download_excel_count": "{count, plural, =0 {Nessun utente da scaricare} other {Scarica Excel (#)}}",
+		"filters": {
+			"membership": "Tesseramento",
+			"signup": "Iscritti al sito nel",
+			"status": "Profilo",
+			"any": "Tutti",
+			"reset": "Reimposta filtri"
+		},
+		"membership_filter": {
+			"members": "Soci {season}",
+			"new": "Nuovi soci {season}",
+			"renewed": "Rinnovi {season}",
+			"lapsed": "Soci {previous} non rinnovati",
+			"non_members": "Non soci {season}"
+		},
+		"standing": {
+			"new": "Nuovo socio",
+			"renewed": "Rinnovo",
+			"lapsed": "Non rinnovato",
+			"none": "Non socio"
+		},
+		"summary": {
+			"count": "{count, plural, =0 {Nessun utente} one {# utente} other {# utenti}}",
+			"all": "tutti gli utenti, esclusi gli eliminati",
+			"signup": "iscritti al sito nel {year}",
+			"status": "profilo: {status}",
+			"search": "che contengono “{search}”",
+			"with_deleted": "eliminati inclusi",
+			"membership": {
+				"members": "soci {season}, nuovi e rinnovi",
+				"new": "al primo tesseramento nel {season}",
+				"renewed": "soci {season} già tesserati in una stagione precedente",
+				"lapsed": "soci {previous} che non hanno rinnovato per il {season}",
+				"non_members": "senza tessera {season}"
+			}
 		}
 	},
 	"CardsPage": {

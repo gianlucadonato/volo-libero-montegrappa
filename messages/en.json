@@ -612,14 +612,12 @@
 		"header": {
 			"name": "Name",
 			"created_at": "Data Iscrizione",
-			"role": "Ruolo",
 			"first_name": "First Name",
 			"last_name": "Last Name",
 			"phone": "Phone",
 			"city": "City",
 			"sport": "Sport",
 			"vds_number": "VDS Number",
-			"renewed_at": "Renewal date",
 			"fiscal_code": "Fiscal Code",
 			"date_of_birth": "Date of Birth",
 			"place_of_birth": "Place of Birth",
@@ -635,21 +633,12 @@
 			"xcontest_id": "XContest Id",
 			"ogn_callsign": "OGN Callsign",
 			"ogn_hex": "OGN Hex",
-			"status": "Status"
+			"status": "Status",
+			"membership": "Membership {season}",
+			"membership_date": "Membership date {season}"
 		},
 		"columns": "Columns",
 		"columns_hint": "Fields to show",
-		"download_excel": "Download Excel",
-		"filter_by_email": "Filter by email",
-		"filter_by_name": "Filter by name",
-		"filter_by_role": "Filter by role",
-		"role": {
-			"member": "Member",
-			"user": "Not Member",
-			"MEMBER": "member",
-			"USER": "not member",
-			"all": "Reset"
-		},
 		"no_results": "Nessun risultato trovato.",
 		"previous": "Previous",
 		"next": "Next",
@@ -660,12 +649,47 @@
 			"submit": "Inserisci Pagamento"
 		},
 		"user": "Utente",
-		"filter_by_status": "Filter by status",
 		"status": {
 			"complete": "Complete",
 			"incomplete": "Incomplete profile",
-			"unverified": "Email not verified",
-			"all": "All statuses"
+			"unverified": "Email not verified"
+		},
+		"search": "Search by name, email or ID",
+		"download_excel_count": "{count, plural, =0 {No users to download} other {Download Excel (#)}}",
+		"filters": {
+			"membership": "Membership",
+			"signup": "Signed up in",
+			"status": "Profile",
+			"any": "All",
+			"reset": "Reset filters"
+		},
+		"membership_filter": {
+			"members": "Members {season}",
+			"new": "New members {season}",
+			"renewed": "Renewals {season}",
+			"lapsed": "{previous} members not renewed",
+			"non_members": "Not members {season}"
+		},
+		"standing": {
+			"new": "New member",
+			"renewed": "Renewal",
+			"lapsed": "Not renewed",
+			"none": "Not a member"
+		},
+		"summary": {
+			"count": "{count, plural, =0 {No users} one {# user} other {# users}}",
+			"all": "all users, deleted ones excluded",
+			"signup": "signed up on the site in {year}",
+			"status": "profile: {status}",
+			"search": "matching “{search}”",
+			"with_deleted": "deleted included",
+			"membership": {
+				"members": "{season} members, new and renewed",
+				"new": "members for the first time in {season}",
+				"renewed": "{season} members who were members in an earlier season",
+				"lapsed": "{previous} members who did not renew for {season}",
+				"non_members": "without a {season} membership"
+			}
 		}
 	},
 	"AdminUsersPage": {

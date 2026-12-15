@@ -723,14 +723,12 @@
 		"header": {
 			"name": "Name",
 			"created_at": "Anmeldedatum",
-			"role": "Rolle",
 			"first_name": "Vorname",
 			"last_name": "Nachname",
 			"phone": "Telefon",
 			"city": "Stadt",
 			"sport": "Sportart",
 			"vds_number": "VDS-Nummer",
-			"renewed_at": "Erneuerungsdatum",
 			"fiscal_code": "Steuernummer",
 			"date_of_birth": "Geburtsdatum",
 			"place_of_birth": "Geburtsort",
@@ -746,21 +744,12 @@
 			"xcontest_id": "XContest-ID",
 			"ogn_callsign": "OGN-Rufzeichen",
 			"ogn_hex": "OGN Hex",
-			"status": "Status"
+			"status": "Status",
+			"membership": "Mitgliedschaft {season}",
+			"membership_date": "Mitglied seit {season}"
 		},
 		"columns": "Spalten",
 		"columns_hint": "Anzuzeigende Felder",
-		"download_excel": "Excel herunterladen",
-		"filter_by_email": "Nach E-Mail filtern",
-		"filter_by_name": "Nach Name filtern",
-		"filter_by_role": "Nach Rolle filtern",
-		"role": {
-			"member": "Mitglied",
-			"user": "Kein Mitglied",
-			"MEMBER": "Mitglied",
-			"USER": "Kein Mitglied",
-			"all": "Zurücksetzen"
-		},
 		"no_results": "Keine Ergebnisse gefunden.",
 		"previous": "Zurück",
 		"next": "Weiter",
@@ -771,12 +760,47 @@
 			"submit": "Zahlung einfügen"
 		},
 		"user": "Benutzer",
-		"filter_by_status": "Nach Status filtern",
 		"status": {
 			"complete": "Vollständig",
 			"incomplete": "Profil unvollständig",
-			"unverified": "E-Mail nicht bestätigt",
-			"all": "Alle Status"
+			"unverified": "E-Mail nicht bestätigt"
+		},
+		"search": "Nach Name, E-Mail oder ID suchen",
+		"download_excel_count": "{count, plural, =0 {Keine Benutzer zum Herunterladen} other {Excel herunterladen (#)}}",
+		"filters": {
+			"membership": "Mitgliedschaft",
+			"signup": "Registriert im Jahr",
+			"status": "Profil",
+			"any": "Alle",
+			"reset": "Filter zurücksetzen"
+		},
+		"membership_filter": {
+			"members": "Mitglieder {season}",
+			"new": "Neue Mitglieder {season}",
+			"renewed": "Verlängerungen {season}",
+			"lapsed": "Mitglieder {previous} ohne Verlängerung",
+			"non_members": "Keine Mitglieder {season}"
+		},
+		"standing": {
+			"new": "Neues Mitglied",
+			"renewed": "Verlängerung",
+			"lapsed": "Nicht verlängert",
+			"none": "Kein Mitglied"
+		},
+		"summary": {
+			"count": "{count, plural, =0 {Keine Benutzer} one {# Benutzer} other {# Benutzer}}",
+			"all": "alle Benutzer, ohne gelöschte",
+			"signup": "auf der Website registriert {year}",
+			"status": "Profil: {status}",
+			"search": "mit „{search}“",
+			"with_deleted": "gelöschte eingeschlossen",
+			"membership": {
+				"members": "Mitglieder {season}, neu und verlängert",
+				"new": "{season} zum ersten Mal Mitglied",
+				"renewed": "Mitglieder {season}, die schon in einer früheren Saison Mitglied waren",
+				"lapsed": "Mitglieder {previous}, die für {season} nicht verlängert haben",
+				"non_members": "ohne Mitgliedschaft {season}"
+			}
 		}
 	},
 	"CardsPage": {
