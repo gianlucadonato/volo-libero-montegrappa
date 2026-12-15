@@ -68,7 +68,7 @@ export default function ClubPage() {
 							/>
 						</Link>
 					</div>
-					<div className="relative mx-2 sm:mx-6 lg:mx-0">
+					<div className="relative mx-2 sm:mx-6 lg:ml-0 lg:mr-5">
 						<div
 							className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-4 border-brand-lime sm:translate-x-5 sm:translate-y-5"
 							aria-hidden="true"

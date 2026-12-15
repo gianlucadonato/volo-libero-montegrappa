@@ -1050,15 +1050,12 @@
 	},
 	"XcMontegrappaPage": {
 		"banner": {
-			"title": "XC Montegrappa",
+			"title": "XC <hl>Montegrappa</hl>",
 			"subtitle": "Brevetto Cross Country Montegrappa"
 		},
 		"categoryCards": {
-			"title": "Scegli la tua Sfida",
+			"title": "Scegli la tua <hl>sfida</hl>",
 			"subtitle": "Conquista i cieli e guadagna i tuoi brevetti."
-		},
-		"hero": {
-			"title": "XC Montegrappa"
 		},
 		"intro": "L'iniziativa è organizzata e promossa dal <strong>Club Volo Libero Montegrappa</strong>.<br></br>Non è una competizione, ma una sfida personale che riconosce l'impegno e la capacità del pilota nel raggiungere obiettivi di volo cross-country.<br></br>I percorsi hanno come riferimento l'area di volo del Monte Grappa, con decollo e atterraggio all'interno delle zone stabilite.<br></br>Ogni pilota potrà decidere liberamente i giorni in cui volare durante tutta la stagione: ogni stagione inizia il <strong>1° ottobre</strong> e termina il <strong>30 settembre</strong> dell'anno successivo.",
 		"objectives": {
@@ -1076,8 +1073,6 @@
 			"readRegulations": "Leggi il regolamento"
 		},
 		"levels": {
-			"title": "LIVELLI DI BREVETTO",
-			"lead": "I brevetti si suddividono in tre livelli, con difficoltà crescente:",
 			"viewTasks": "Vedi percorsi",
 			"basic": {
 				"title": "BREVETTO BASICO",
@@ -1150,8 +1145,8 @@
 				"answer": "Nel mese di ottobre, in occasione della cena sociale del Volo Libero Montegrappa, verranno consegnati gli attestati di conseguimento del Brevetto Volo di Cross dal Grappa."
 			},
 			"prizes": {
-				"question": "Sono previsti premi in palio?",
-				"answer": "Il Brevetto Volo di Cross dal Grappa non è un evento competitivo e non prevede alcun tipo di classifica finalizzata all'ottenimento di premi specifici; tuttavia, in concomitanza con la cena sociale, verranno estratti a sorteggio dei premi di valore tra tutti i piloti che hanno conseguito il Brevetto Volo di Cross dal Grappa in qualsiasi livello. Riconoscimenti speciali verranno riconosciuti per i piloti che riusciranno a completare più brevetti nel corso della stessa stagione. I premi a sorteggio verranno consegnati solo ai piloti presenti."
+				"question": "Ci sono premi in palio?",
+				"answer": "Sì! Il Brevetto XC Montegrappa non è una gara e non ha classifiche: ogni brevetto conquistato è già un traguardo. Alla cena sociale, però, mettiamo in palio dei bei premi, estratti a sorte tra tutti i piloti che hanno ottenuto il brevetto in qualsiasi livello: basta anche il Brevetto Basico per partecipare all'estrazione. Chi completa più brevetti nella stessa stagione riceverà anche un riconoscimento speciale. Un'ultima cosa: i premi vengono consegnati solo ai piloti presenti, quindi non mancare alla cena!"
 			}
 		}
 	},
@@ -1795,5 +1790,10 @@
 	},
 	"StripeCheckout": {
 		"submit_message": "Iscrizione al club per l'anno {year}."
+	},
+	"LanguageBanner": {
+		"message": "Questo sito è disponibile anche in italiano.",
+		"switch": "Passa all'italiano",
+		"stay": "Continua in italiano"
 	}
 }

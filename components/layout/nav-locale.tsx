@@ -15,8 +15,7 @@ import {
 import { type Locale, localeFlags, locales } from "@/i18n/config";
 import { setUserLocale } from "@/i18n/locale";
 
-/** Language picker for the sidebar, where the navbar's switcher is hidden
- * (mobile). */
+/** Language picker for the sidebar, next to the rest of the menu. */
 export function NavLocale() {
 	const t = useTranslations("LocaleSwitcher");
 	const currentLocale = useLocale();

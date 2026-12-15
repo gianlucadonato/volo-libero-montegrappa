@@ -11,6 +11,7 @@ export default function LocaleSwitcher() {
 	return (
 		<LocaleToggle
 			defaultValue={locale}
+			label={t("label")}
 			items={locales.map((value) => ({ value, label: t(value) }))}
 		/>
 	);
