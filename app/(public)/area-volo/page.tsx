@@ -11,6 +11,7 @@ import { LuRadioTower } from "react-icons/lu";
 import { MdFlight } from "react-icons/md";
 import { TiWeatherPartlySunny } from "react-icons/ti";
 import { highlight, highlightOnDark } from "@/components/Highlight";
+import SectionTitle from "@/components/SectionTitle";
 import { PUBLIC_MEDIA_BASE_URL } from "@/config/constants";
 
 /** One card of the page; texts in FlyingAreaPage.<key> (title, text, link). */
@@ -105,21 +106,6 @@ function InfoBlockCard({ block }: { block: InfoBlock }) {
 				</span>
 			</span>
 		</Link>
-	);
-}
-
-function SectionTitle({
-	title,
-	highlight,
-}: {
-	title: string;
-	highlight: string;
-}) {
-	return (
-		<h2 className="text-center font-heading text-2xl uppercase sm:text-3xl">
-			<span className="block">{title}</span>
-			<span className="highlight">{highlight}</span>
-		</h2>
 	);
 }
 
