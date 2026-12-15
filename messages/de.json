@@ -127,36 +127,73 @@
 		"signup": "Dem Verein beitreten!"
 	},
 	"Homepage": {
-		"header_subtitle": "Jahre in den Wolken",
 		"join_the_club": "Dem Verein beitreten",
-		"info_1": {
-			"title": "DER BEZUGSPUNKT",
-			"title_2": "FÜR DEN FREIEN FLUG IN VENETIEN",
-			"description": "Der ASD Volo Libero Montegrappa wurde 1979 von einer Gruppe von Freunden und Piloten gegründet, mit dem Ziel, den freien Flug rund um Borso Del Grappa zu fördern, ein Gebiet, das sich im Laufe der Jahre als unbestrittenes Ziel für Tausende italienischer und ausländischer Piloten etabliert hat. Seit den 1970er Jahren, mit den ersten Drachen, und dann ab den späten 1980er Jahren mit dem Gleitschirm, hat Borso del Grappa viele Piloten geboren sehen und ihnen geholfen, in diesem Sport zu wachsen, dank der besonderen aerologischen Eigenschaften des Gebiets, seiner breiten, leicht zugänglichen Startplätze und der nahezu vollständigen Abwesenheit starker Winde. Perfekte Eigenschaften sowohl für Anfänger als auch für erfahrenere Piloten, die Streckenflüge und Wettbewerbe unternehmen möchten."
+		"hero": {
+			"eyebrow": "ASD · Borso del Grappa · seit 1979",
+			"tagline": "Ein Verein von Piloten, die gemeinsam fliegen, lernen und wachsen, an einem der beliebtesten Freiflug-Gebiete Europas.",
+			"cta_primary": "Mitglied werden",
+			"cta_secondary": "Wo fliegen",
+			"pause_video": "Video pausieren",
+			"play_video": "Video abspielen"
 		},
-		"info_2": {
-			"title": "Nützliche Informationen",
-			"description": "",
-			"weather": {
-				"title": "Wetter",
-				"description": "Prüfe die Wetterdaten und plane deinen Flug sicher"
+		"about": {
+			"eyebrow": "Der Verein",
+			"title": "Der Bezugspunkt für den <hl>Freiflug</hl> in Venetien",
+			"description": "Die ASD Volo Libero Montegrappa wurde 1979 von einer Gruppe befreundeter Piloten gegründet, um den Freiflug rund um Borso del Grappa zu fördern, ein Gebiet, das im Laufe der Jahre Tausende italienische und ausländische Piloten angezogen hat. Zuerst mit Drachen in den Siebzigerjahren, dann ab Ende der Achtzigerjahre mit Gleitschirmen: Viele Piloten haben hier angefangen und sind hier gewachsen.",
+			"highlights": {
+				"takeoffs": {
+					"title": "Weite, einfache Startplätze",
+					"description": "Leicht erreichbar und für jedes Niveau geeignet."
+				},
+				"wind": {
+					"title": "Großzügige Thermik",
+					"description": "Freundliche Bedingungen, fast ohne starken Wind."
+				},
+				"xc": {
+					"title": "Vom ersten Flug bis zum Streckenflug",
+					"description": "Ideal für Anfänger und für Piloten, die Streckenflüge und Wettkämpfe suchen."
+				}
 			},
+			"since": "seit",
+			"history_link": "Entdecke unsere Geschichte",
+			"image_alt": "Gleitschirme über dem Gipfel des Monte Grappa"
+		},
+		"explore": {
+			"eyebrow": "Bevor du startest",
+			"title": "Alles, was du zum Fliegen am <hl>Monte Grappa</hl> brauchst",
 			"fly_area": {
 				"title": "Fluggebiet",
-				"description": "Startplätze, Landeplätze und praktische Informationen zum Fliegen am Grappa"
+				"description": "Regeln, Luftraum und praktische Infos, um sicher zu fliegen."
 			},
-			"info": {
-				"title": "Praktische Informationen",
-				"description": "Alle Informationen für Mitglieder: Anmeldungen, Verlängerungen, ärztliche Untersuchungen..."
+			"takeoffs": {
+				"title": "Start- und Landeplätze",
+				"description": "Wo starten, wo landen und wie man hinkommt."
+			},
+			"weather": {
+				"title": "Wetter",
+				"description": "Stationen und Vorhersagen, um deinen Flug zu planen."
+			},
+			"events": {
+				"title": "Veranstaltungen",
+				"description": "Treffen, Wettkämpfe und Vereinsabende."
 			}
 		},
+		"join": {
+			"eyebrow": "Mitglied werden",
+			"title": "Flieg mit uns",
+			"description": "Mitglied im Verein zu werden heißt, den Freiflug am Grappa zu unterstützen, bei den Veranstaltungen und bei XC Montegrappa dabei zu sein und Teil einer Gemeinschaft von Piloten mit derselben Leidenschaft zu werden.",
+			"cta_secondary": "Kommende Veranstaltungen",
+			"image_alt": "Vereinsmitglieder feiern auf dem Podium der Triveneto-Meisterschaft"
+		},
 		"latest_news": {
-			"title": "Neueste Nachrichten",
-			"view_all": "Alle ansehen"
+			"title": "Neueste <hl>Nachrichten</hl>",
+			"view_all": "Alle ansehen",
+			"eyebrow": "Aus dem Verein"
 		},
 		"partners": {
 			"title": "In Zusammenarbeit mit"
-		}
+		},
+		"panorama_alt": "Panoramablick auf das Grappa-Massiv"
 	},
 	"SidebarLinks": {
 		"menu": "Menü",
@@ -957,7 +994,8 @@
 			"wind": "Wind",
 			"speed": "{speed} <unit>km/h</unit>",
 			"gust": "Böe {speed} <unit>km/h</unit>"
-		}
+		},
+		"partner": "Vorhersagen in Zusammenarbeit mit"
 	},
 	"TaskPage": {
 		"back": "Zurück",
@@ -996,15 +1034,12 @@
 	},
 	"XcMontegrappaPage": {
 		"banner": {
-			"title": "XC Montegrappa",
+			"title": "XC <hl>Montegrappa</hl>",
 			"subtitle": "XC Montegrappa Streckenflug-Zertifikat"
 		},
 		"categoryCards": {
-			"title": "Wähle deine Herausforderung",
+			"title": "Wähle deine <hl>Herausforderung</hl>",
 			"subtitle": "Erobere den Himmel und verdiene dir deine Zertifikate."
-		},
-		"hero": {
-			"title": "XC Montegrappa"
 		},
 		"intro": "Diese Initiative wird organisiert und gefördert vom <strong>Club Volo Libero Montegrappa</strong>.<br></br>Es ist kein Wettbewerb, sondern eine persönliche Herausforderung, die das Engagement und die Fähigkeit jedes Piloten anerkennt, Streckenflugziele zu erreichen.<br></br>Die Routen basieren im Monte Grappa-Fluggebiet, mit Start und Landung innerhalb der ausgewiesenen Zonen.<br></br>Jeder Pilot kann das ganze Jahr über frei wählen, wann er fliegt, beginnend ab dem <strong>1. April {year}</strong>.",
 		"objectives": {
@@ -1022,8 +1057,6 @@
 			"readRegulations": "Reglement lesen"
 		},
 		"levels": {
-			"title": "ZERTIFIKATSSTUFEN",
-			"lead": "Zertifikate sind in drei ansteigende Schwierigkeitsstufen unterteilt:",
 			"viewTasks": "Aufgaben ansehen",
 			"basic": {
 				"title": "BASIC-ZERTIFIKAT",
@@ -1096,8 +1129,8 @@
 				"answer": "Im Oktober, beim gesellschaftlichen Abendessen des Volo Libero Montegrappa, werden die Zertifikate an Piloten verliehen, die das XC-Zertifikat vom Grappa erreicht haben."
 			},
 			"prizes": {
-				"question": "Gibt es Preise?",
-				"answer": "Das XC-Zertifikat vom Grappa ist keine Wettbewerbsveranstaltung und hat keine Rangliste für spezifische Preise. Beim gesellschaftlichen Abendessen werden jedoch Preise unter allen Piloten verlost, die das Zertifikat auf beliebiger Stufe erreicht haben. Besondere Anerkennungen werden Piloten gewährt, die mehrere Zertifikate in derselben Saison absolvieren. Verloste Preise werden nur an anwesende Piloten vergeben."
+				"question": "Gibt es etwas zu gewinnen?",
+				"answer": "Ja! XC Montegrappa ist kein Wettkampf und hat keine Rangliste: Jedes Zertifikat, das du erreichst, ist schon ein Erfolg. Beim geselligen Vereinsabendessen verlosen wir aber schöne Preise unter allen Piloten, die ein Zertifikat auf einer beliebigen Stufe erreicht haben: Schon das Basis-Zertifikat bringt dich in die Verlosung. Wer in derselben Saison mehr als ein Zertifikat abschließt, erhält zusätzlich eine besondere Auszeichnung. Noch eins: Die Preise werden nur an anwesende Piloten übergeben, also verpasse das Abendessen nicht!"
 			}
 		}
 	},
@@ -1382,7 +1415,6 @@
 	},
 	"ClubPage": {
 		"title_line1": "DER VEREIN",
-		"title_line2": "VOLO LIBERO MONTEGRAPPA",
 		"intro": "Die ASD Volo Libero Montegrappa wurde 1979 von einer Gruppe von Freunden und Piloten gegründet, mit dem Ziel, den Gleitschirm- und Drachenflug in der Umgebung von Borso Del Grappa zu fördern – einem Gebiet, das sich im Laufe der Jahre als unbestrittenes Ziel für Tausende italienischer und ausländischer Piloten etabliert hat.<br></br><br></br>Seit den 70er Jahren mit den ersten Hängegleitern und dann ab Ende der 80er Jahre mit dem Gleitschirm hat Borso del Grappa viele Piloten hervorbracht und ihnen geholfen, in diesem Sport zu wachsen – dank der besonderen aerologischen Eigenschaften des Gebiets, seiner weitläufigen und leicht erreichbaren Startplätze und der nahezu vollständigen Abwesenheit von Starkwind. Perfekte Bedingungen sowohl für Anfänger als auch für erfahrene Piloten, die Streckenflüge und Wettbewerbe in Angriff nehmen möchten.",
 		"our_seat": "UNSER SITZ",
 		"board_title_line1": "VORSTAND",
@@ -1415,13 +1447,18 @@
 			},
 			"story_continues": {
 				"title": "DIE GESCHICHTE GEHT WEITER",
-				"body": "Was könnten wir noch erfinden? Es schien schon alles gemacht, ein bisschen wie wenn die Piloten sagen \"die modernen Segel sind top, wie könnten sie sie jemals verbessern?\" Tatsächlich war es schwer, auch nur die erreichten Standards zu halten!<br></br><br></br>Der <strong>Trofeo Expo Montegrappa</strong> ist auch dank des Engagements wichtiger Sponsoren wie Infinity Fly, Garden Relais und Alpstation Bassano stetig in Quantität und Qualität von Piloten, Ausstellern und Besuchern gewachsen. Es war wie gewohnt ein großes Fest für die Liebhaber unserer Disziplin und öffnete sich auch für andere Sportarten. Leider erlitt er 2014 einen plötzlichen und radikalen Rückschlag. Es war seit 1979 nie vorgekommen, dass der Ostertermin am Fuße des Grappa komplett ausfiel, aber diesmal zwang uns das Zusammentreffen einer Reihe von Problemen aufzugeben. Wir werden 2015 stärker zurückkommen, ihr werdet sehen!<br></br><br></br>Wettbewerbe sind seit jeher eine Stärke unseres Clubs, und bis 2012 hielt das <strong>Team Gare Montegrappa</strong> seinen Namen hoch, bestehend aus einigen der stärksten Piloten auf nationaler Ebene. Sehr reich ist die Siegesliste und Platzierungen, unter denen wir den Titel des italienischen Meisters 2008 in San Potito Sannitico und 2009 genau in Borso del Grappa erinnern, 2010 Vize-Italienmeister in Poggio Bustone und 2011 wieder italienischer Meister in Assisi.<br></br><br></br>Dieselben Piloten, die die wichtigsten Wettbewerbe gewinnen, haben sich jedoch auch als Tutoren für die Gruppen-Streckenflug-Tage zur Verfügung gestellt, bei denen jeder ein paar \"Küken\" unter seinen \"aufblasbaren\" Flügel nimmt und ihnen hilft, im Streckenflug zu wachsen.<br></br><br></br>In den folgenden Jahren wird das Staffelholz des Team Gare vom <strong>Ravana Team</strong> übernommen, das im Scherz aus einer Gruppe frisch zertifizierter Piloten entstand, um sich beim Triveneto herauszufordern – über die Jahre wächst es so weit, dass es tatsächlich den Triveneto gewinnt, natürlich unter der Schirmherrschaft der AeC Montegrappa.<br></br><br></br>Und was ist mit dem Engagement für Ausbildung und Weiterbildung? <strong>2009 veranstaltet unsere Gegend den Fluglehrerkurs</strong>, an dem etwa dreißig erfahrene Piloten teilnehmen. Im folgenden Jahr organisieren wir zusammen mit dem Montegrappa Tandem Team das erste nationale Tandem-Piloten-Seminar. Zwei Tage intensiver Arbeit und Austausch zwischen Tandem-Piloten aus ganz Italien. Ein Termin, den wir im Herbst 2014 wiederholen werden.<br></br><br></br>In der Zwischenzeit versuchen wir, die Mitglieder auch im Winter aktiv zu halten. Dank der Zusammenarbeit mit AlpStation Bassano Montura organisieren wir Treffen mit einigen der stärksten Piloten der Welt: Alex Ploner, mehrfacher Hängegleiter-Weltmeister; Nicole Fedele und Jimmy Pacher, Europameister und Gewinner des Gleitschirm-Weltcups; Michael Nesler, weltbekannter Designer; Peter Gebhard, Teilnehmer knapp außerhalb des Podiums bei den X-Alps 2013.<br></br><br></br>2011, genau in der Folge des großen Erfolgs der Red Bull X-Alps, entsteht die heimischere <strong>X-Grasp. Unter dem Motto \"Wer schummelt, hat's klein\"</strong> machen wir einen Versuch ohne Instrumentierung: Aufstieg zu Fuß, kurzer Flug und Rückkehr zum Garden wieder zu Fuß. Ich erinnere mich nicht an die Namen der Gewinner, aber wir hatten großen Spaß.<br></br><br></br>Natürlich lebt der Pilot nicht nur von Konferenzen, und so gibt es die sehr beliebten Almfeste und das <strong>fliegende Camping</strong> (Festabend mit Übernachtung im Zelt und morgendlichem Flug). Ein weiterer Klassiker, der dieses Jahr wegen Problemen mit dem Campingplatz Camol ausgefallen ist, ist der Probetag, der mit der ASD Manta organisiert wird und von Dutzenden und Dutzenden von Neugierigen besucht wird, die es ausprobieren wollen, und ein Fest für alle Piloten geworden ist, die helfen und Freunde und Verwandte mitbringen. Obwohl der Verdacht besteht, dass sie vor allem wegen Francos Minestrone kommen... Im Laufe der Zeit ist auch die Zusammenarbeit mit der Schule Manta gewachsen, die parallel zum Montegrappa Tandem Team den Weg eines angehenden Piloten vervollständigt: Das Team infiziert ihn mit dem Flugvirus, die Schule heilt ihn und der Club... hält ihn gesund und fliegend!! 🙂<br></br><br></br>Eine weitere schöne Zusammenarbeit ist mit der <strong>Fluggruppe von San Floriano</strong> entstanden, die eigentlich immer Mitglieder der AeC Montegrappa auf Reisen sind. Jedes Jahr Ende Sommer wird auch hier ein Fest organisiert, das immer größer wird (2014 gab es sogar Bier vom Fass).<br></br><br></br>Leider waren nicht alle Ereignisse, bei denen wir Protagonisten waren, positiv: In diesen Jahren mussten wir auch kämpfen, um die Möglichkeit zu bewahren, am Grappa zu fliegen. Trotz des großen Zustroms von Tourismus und Arbeit, den das Fliegen generiert, gibt es in unserer Gegend immer noch Menschen, die versuchen, uns zu vertreiben, und unsere Räume zu erhalten ist oft schwieriger als man denkt. Das Consorzio Turistico Vivere il Grappa steht uns nicht nur bei den schönen Gelegenheiten zur Seite, sondern auch in diesen Kämpfen!<br></br><br></br>Jedenfalls ist das Schöne an der AeC Montegrappa, dass sie sich ständig erneuert, neue Kräfte hat, die begierig darauf sind, neue Wege zu erfinden, um die Leidenschaft für das Fliegen zu teilen und gemeinsam Spaß zu haben. Beweis dafür sind genau 2014 die ersten Ausgaben von <strong>CarnevalVolando</strong> im Februar und <strong>Tri-Grasp-Thlon</strong> genau anlässlich des Vereinsfestes (Höhepunkt am Ende der Saison). Gruppen und Veranstaltungen kommen und gehen, Meteore oder Fixsterne hängt vom Schicksal ab. Aber es gibt immer jemanden, der bereit ist, das Staffelholz zu übernehmen und neue Ideen vorzuschlagen. Liebe Mitglieder: Ihr seid unsere Stärke, danke an alle! ...und die Geschichte geht weiter!"
+				"body": "Was könnten wir noch erfinden? Es schien schon alles gemacht, ein bisschen wie wenn die Piloten sagen \"die modernen Segel sind top, wie könnten sie sie jemals verbessern?\" Tatsächlich war es schwer, auch nur die erreichten Standards zu halten!<br></br><br></br>Der <strong>Trofeo Expo Montegrappa</strong> ist auch dank des Engagements wichtiger Sponsoren wie Infinity Fly, Garden Relais und Alpstation Bassano stetig in Quantität und Qualität von Piloten, Ausstellern und Besuchern gewachsen. Es war wie gewohnt ein großes Fest für die Liebhaber unserer Disziplin und öffnete sich auch für andere Sportarten. Leider erlitt er 2014 einen plötzlichen und radikalen Rückschlag. Es war seit 1979 nie vorgekommen, dass der Ostertermin am Fuße des Grappa komplett ausfiel, aber diesmal zwang uns das Zusammentreffen einer Reihe von Problemen aufzugeben. Wir werden 2015 stärker zurückkommen, ihr werdet sehen!<br></br><br></br>Wettbewerbe sind seit jeher eine Stärke unseres Clubs, und bis 2012 hielt das <strong>Team Gare Montegrappa</strong> seinen Namen hoch, bestehend aus einigen der stärksten Piloten auf nationaler Ebene. Sehr reich ist die Siegesliste und Platzierungen, unter denen wir den Titel des italienischen Meisters 2008 in San Potito Sannitico und 2009 genau in Borso del Grappa erinnern, 2010 Vize-Italienmeister in Poggio Bustone und 2011 wieder italienischer Meister in Assisi.<br></br><br></br>Dieselben Piloten, die die wichtigsten Wettbewerbe gewinnen, haben sich jedoch auch als Tutoren für die Gruppen-Streckenflug-Tage zur Verfügung gestellt, bei denen jeder ein paar \"Küken\" unter seinen \"aufblasbaren\" Flügel nimmt und ihnen hilft, im Streckenflug zu wachsen.<br></br><br></br>In den folgenden Jahren wird das Staffelholz des Team Gare vom <strong>Ravana Team</strong> übernommen, das im Scherz aus einer Gruppe frisch zertifizierter Piloten entstand, um sich beim Triveneto herauszufordern – über die Jahre wächst es so weit, dass es tatsächlich den Triveneto gewinnt, natürlich unter der Schirmherrschaft der AeC Montegrappa.<br></br><br></br>Und was ist mit dem Engagement für Ausbildung und Weiterbildung? <strong>2009 veranstaltet unsere Gegend den Fluglehrerkurs</strong>, an dem etwa dreißig erfahrene Piloten teilnehmen. Im folgenden Jahr organisieren wir zusammen mit dem Montegrappa Tandem Team das erste nationale Tandem-Piloten-Seminar. Zwei Tage intensiver Arbeit und Austausch zwischen Tandem-Piloten aus ganz Italien. Ein Termin, den wir im Herbst 2014 wiederholen werden.<br></br><br></br>In der Zwischenzeit versuchen wir, die Mitglieder auch im Winter aktiv zu halten. Dank der Zusammenarbeit mit AlpStation Bassano Montura organisieren wir Treffen mit einigen der stärksten Piloten der Welt: Alex Ploner, mehrfacher Hängegleiter-Weltmeister; Nicole Fedele und Jimmy Pacher, Europameister und Gewinner des Gleitschirm-Weltcups; Michael Nesler, weltbekannter Designer; Peter Gebhard, Teilnehmer knapp außerhalb des Podiums bei den X-Alps 2013.<br></br><br></br>2011, genau in der Folge des großen Erfolgs der Red Bull X-Alps, entsteht die heimischere <strong>X-Grasp. Unter dem Motto \"Wer schummelt, hat's klein\"</strong> machen wir einen Versuch ohne Instrumentierung: Aufstieg zu Fuß, kurzer Flug und Rückkehr zum Garden wieder zu Fuß. Ich erinnere mich nicht an die Namen der Gewinner, aber wir hatten großen Spaß.<br></br><br></br>Natürlich lebt der Pilot nicht nur von Konferenzen, und so gibt es die sehr beliebten Almfeste und das <strong>fliegende Camping</strong> (Festabend mit Übernachtung im Zelt und morgendlichem Flug). Ein weiterer Klassiker, der dieses Jahr wegen Problemen mit dem Campingplatz Camol ausgefallen ist, ist der Probetag, der mit der ASD Manta organisiert wird und von Dutzenden und Dutzenden von Neugierigen besucht wird, die es ausprobieren wollen, und ein Fest für alle Piloten geworden ist, die helfen und Freunde und Verwandte mitbringen. Obwohl der Verdacht besteht, dass sie vor allem wegen Francos Minestrone kommen... Im Laufe der Zeit ist auch die Zusammenarbeit mit der Schule Manta gewachsen, die parallel zum Montegrappa Tandem Team den Weg eines angehenden Piloten vervollständigt: Das Team infiziert ihn mit dem Flugvirus, die Schule heilt ihn und der Club... hält ihn gesund und fliegend!! 🙂<br></br><br></br>Eine weitere schöne Zusammenarbeit ist mit der <strong>Fluggruppe von San Floriano</strong> entstanden, die eigentlich immer Mitglieder der AeC Montegrappa auf Reisen sind. Jedes Jahr Ende Sommer wird auch hier ein Fest organisiert, das immer größer wird (2014 gab es sogar Bier vom Fass).<br></br><br></br>Leider waren nicht alle Ereignisse, bei denen wir Protagonisten waren, positiv: In diesen Jahren mussten wir auch kämpfen, um die Möglichkeit zu bewahren, am Monte Grappa zu fliegen. Trotz des großen Zustroms von Tourismus und Arbeit, den das Fliegen generiert, gibt es in unserer Gegend immer noch Menschen, die versuchen, uns zu vertreiben, und unsere Räume zu erhalten ist oft schwieriger als man denkt. Das Consorzio Turistico Vivere il Grappa steht uns nicht nur bei den schönen Gelegenheiten zur Seite, sondern auch in diesen Kämpfen!<br></br><br></br>Jedenfalls ist das Schöne an der AeC Montegrappa, dass sie sich ständig erneuert, neue Kräfte hat, die begierig darauf sind, neue Wege zu erfinden, um die Leidenschaft für das Fliegen zu teilen und gemeinsam Spaß zu haben. Beweis dafür sind genau 2014 die ersten Ausgaben von <strong>CarnevalVolando</strong> im Februar und <strong>Tri-Grasp-Thlon</strong> genau anlässlich des Vereinsfestes (Höhepunkt am Ende der Saison). Gruppen und Veranstaltungen kommen und gehen, Meteore oder Fixsterne hängt vom Schicksal ab. Aber es gibt immer jemanden, der bereit ist, das Staffelholz zu übernehmen und neue Ideen vorzuschlagen. Liebe Mitglieder: Ihr seid unsere Stärke, danke an alle! ...und die Geschichte geht weiter!"
 			},
 			"farewell": {
 				"title": "FLÜGE, LÄCHELN UND EIN AUF WIEDERSEHEN",
 				"body": "Es sind bereits 5 Jahre vergangen, und hier sind wir für das Update 2019!<br></br><br></br><strong>2015 kehrt der Trofeo Montegrappa mit einer großartigen Expo-Ausgabe bei den Schwimmbädern Conca Verde zurück.</strong> Leider waren die Schwierigkeiten nicht zu Ende, und in den folgenden Jahren hatten wir erhebliche Probleme bei der Organisation. Verschärft wurde die Situation dadurch, dass sich die Beziehung zu AeCI verschlechterte, bis <strong>der Montegrappa wieder zur ASD Volo libero Montegrappa wurde.</strong><br></br>Das Engagement wurde jedoch belohnt, und 2019 hatten wir eine der denkwürdigsten Ausgaben der Geschichte mit einer Aufgabe von fast 160 km in den Dolomiten.<br></br><br></br>2017 veranstaltete unsere Gegend auch einige Wertungen der Gleitschirm-Weltmeisterschaft von Feltre, ein großer Erfolg unserer Vettern. In Erinnerung an die eigene Tradition (wir gehörten zu den Gründern) veranstaltete der Club jedes Jahr eine Etappe des Triveneto, wenn nicht das Finale. 2018 hatten wir auch eine Etappe der Dolomiti Superfly. Die Siegesliste unserer besten Piloten wird um Siege und prestigeträchtige Platzierungen bereichert: 2017 gewinnt Valentino Baù mit der italienischen Nationalmannschaft die Hängegleiter-Weltmeisterschaft in Brasilien, 2018 belegt Loris Berta den zweiten Platz bei der italienischen Gleitschirmmeisterschaft in Poggio Bustone und den ersten beim Trofeo Guarnieri in Feltre (British Open). Schließlich belegt Gianfranco Crestani den zweiten Platz beim Trofeo Montegrappa 2019 in der Serial-Klasse.<br></br><br></br>Wie ihr aber wisst, befasst sich der Club nur am Rande mit Wettbewerben, unser wahres Ziel ist das Fliegen und der Spaß, den es bringen kann. Zum Beispiel hatten wir beim Vereinsessen 2017 Chiara Dello Iacovo im Konzert, Star von The Voice und Sanremo Giovani. Das Sommerfest \"auf Reisen\" in Valle San Floriano wird jedes Jahr schöner und bezieht immer neue Freunde mit ein. Das Vereinsfest ist der begehrteste Termin, und der \"premio pannocchia\" einer der begehrtesten Preise.<br></br><br></br>In diesen Jahren haben wir uns auch um die Ausbildung und Weiterbildung der Piloten gekümmert. In der Liste dieses Teils steht das Treffen mit Marius Ganthaler, der uns von seinem anders befähigten Ansatz zum Fliegen erzählte. Unter der Aufsicht des Montegrappa Tandem Team fand im Herbst 2018 das neue Tandem-Piloten-Seminar statt, organisiert im Rahmen der Instituti Filippin in Paderno, an dem 150 Piloten aus ganz Italien teilnahmen. Im Januar 2019 ein faszinierender und anspruchsvoller Kurs über Meteorologie und Streckenflug, durchgeführt im Garden Relais von Damiano Zanocco.<br></br><br></br>Zu erwähnen ist auch die Entstehung einer neuen, sehr aktiven Gruppe frisch zertifizierter Piloten. 2017 wurden die Parazoo geboren, die in nur zwei Jahren dem Club schon viel gegeben haben, nicht zuletzt ein zweites Fest in Valle San Floriano 🙂<br></br><br></br>In diesen Jahren ist nach dem Experiment X-grasp und dem komplexeren und bekannteren Tri-Grasp-Thlon auch bei uns die Liebe zum Hike and Fly gewachsen, und immer öfter trifft man auf den Wegen des Grappa mehr oder weniger verschwitzte Piloten mit mehr oder weniger leichter Ausrüstung.<br></br><br></br>Der \"Kampf\" mit der Bürokratie geht weiter, um den Flugplatz offen zu halten, und dafür muss man sicherlich dem Consorzio Vivere il Grappa für die Hilfe danken, die es dem neuen Vorstand des Clubs gibt. Eine sehr positive symbolische Nachricht in dieser Hinsicht: 2019 ist zum ersten Mal ein Bürgermeister von Borso (Flavio Dall'Agnol) im Tandem mit dem Gleitschirm geflogen, und bei der Landung war er sehr zufrieden! Wenn es Rosen sind, werden sie blühen, wir bräuchten es wirklich, um die Startplätze endlich ordentlich herzurichten.<br></br><br></br>Im Sommer 2019 feierten wir in Zusammenarbeit mit der ASD Manta die 40 Jahre des Clubs und die 30 der Schule mit einem schönen Fest im Schwimmbad.<br></br><br></br>Leider müssen wir die Erzählung dieser fünf Jahre mit einer sehr traurigen Nachricht abschließen. Im Juni 2018 hat uns unser Flavio verlassen, Opfer eines Flugunfalls genau am Himmel von Semonzo. Es war ein Schock, aber wir sind sicher, dass wir jetzt <strong>einen Engel mehr haben, der über uns alle wacht</strong>."
 			}
-		}
+		},
+		"intro_image_alt": "Vereinsmitglieder bei der Preisverleihung der Triveneto-Meisterschaft",
+		"read_more": "Weiterlesen",
+		"read_less": "Weniger anzeigen",
+		"closing_text": "Die nächste Seite schreiben wir gemeinsam.",
+		"closing_cta": "Mitglied werden"
 	},
 	"ContactsPage": {
 		"title": "Kontakt",
@@ -1601,12 +1638,15 @@
 			"paradiso": {
 				"description": "Der Landeplatz Paradiso liegt in Semonzo, in der Via Casale Nuovo, an der Kreuzung mit der Via Giovanni da Semonzo.<br></br>Er ist ausschließlich für Gleitschirme. Besondere Vorsicht bei den Strom- und Telefonleitungen südlich des Platzes sowie bei den Weinbergen und Bäumen rundherum. Die Landeflächen sind auf dem Foto mit A und B markiert.<br></br>Bitte respektiere Privatgrund und verlasse bei einer Außenlandung das Gelände, ohne Schaden anzurichten.<br></br>Der Landeplatz hat einen großen Parkplatz, Toiletten sowie Einkehrmöglichkeiten wenige hundert Meter entfernt, zu Fuß erreichbar."
 			}
-		}
+		},
+		"copyGps": "Koordinaten kopieren",
+		"copied": "Koordinaten kopiert",
+		"jumpTo": "Springe zu"
 	},
 	"FlyingAreaPage": {
 		"banner": {
-			"title": "Fluggebiet",
-			"subtitle": "Praktische Infos zum Fliegen am Grappa"
+			"title": "Flug<hl>gebiet</hl>",
+			"subtitle": "Praktische Infos zum Fliegen am Monte Grappa"
 		},
 		"essentials": {
 			"title": "Das Wichtigste, um",
@@ -1667,14 +1707,18 @@
 	},
 	"DirectionsPage": {
 		"banner": {
-			"title": "Anfahrt",
+			"title": "<hl>Anfahrt</hl>",
 			"subtitle": "So kommst du zu unserem Vereinshaus"
 		},
 		"headquarters": {
 			"kicker": "Lage",
-			"title": "Unser Vereinshaus",
+			"title": "Unser <hl>Vereinshaus</hl>",
 			"description": "Unser Vereinshaus ist das kleine Haus am Landeplatz Garden Relais.",
-			"place": "„Vereinshäuschen“ am Landeplatz Garden Relais"
+			"place": "„Vereinshäuschen“ am Landeplatz Garden Relais",
+			"open_maps": "In Google Maps öffnen",
+			"copy_gps": "Koordinaten kopieren",
+			"copied": "Koordinaten kopiert",
+			"map_alt": "Satellitenansicht des Vereinshauses am Landeplatz Garden Relais"
 		},
 		"table": {
 			"where": "Wo",
@@ -1688,7 +1732,7 @@
 			"flyingArea": "Fluggebiet"
 		},
 		"howTo": {
-			"title": "Anfahrt",
+			"title": "Mit Zug, Flugzeug oder <hl>Auto</hl>",
 			"train": {
 				"title": "Mit dem Zug",
 				"text": "Der nächste Bahnhof ist Bassano del Grappa, erreichbar von Padua, Venedig (Santa Lucia) und Trient. Weitere Informationen auf der Website von <link>Trenitalia</link>."
@@ -1730,5 +1774,25 @@
 	},
 	"StripeCheckout": {
 		"submit_message": "Clubmitgliedschaft für das Jahr {year}."
+	},
+	"EventCalendar": {
+		"view_label": "Ansicht der Veranstaltungen",
+		"view_list": "Liste",
+		"view_calendar": "Kalender",
+		"optional_date": "Optionales Datum",
+		"members_only": "nur für Mitglieder",
+		"past": "vergangen",
+		"add_to_calendar": "Zum Kalender hinzufügen",
+		"google_calendar": "Google Kalender",
+		"outlook_calendar": "Outlook.com",
+		"ics_file": "Apple / andere (.ics)",
+		"subscribe": "Kalender abonnieren",
+		"subscribe_description": "Alle Vereinsveranstaltungen in deinem Kalender: Er aktualisiert sich von selbst.",
+		"subscribe_apple": "Apple Kalender / Outlook",
+		"subscribe_google": "Google Kalender",
+		"subscribe_outlook": "Outlook.com",
+		"copy_link": "Link kopieren",
+		"link_copied": "Link kopiert",
+		"copy_failed": "Der Link konnte nicht kopiert werden"
 	}
 }

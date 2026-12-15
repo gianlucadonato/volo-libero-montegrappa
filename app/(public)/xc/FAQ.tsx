@@ -8,24 +8,27 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 
+const FAQ_IDS = ["whoCan", "howMany", "whenFly", "whenCollect", "prizes"];
+
 export default function FAQ() {
 	const t = useTranslations("XcMontegrappaFAQ");
-	const faqIds = ["whoCan", "howMany", "whenFly", "whenCollect", "prizes"];
 
 	return (
-		<section className="w-full">
-			<div>
-				{faqIds.map((faqId, index) => (
-					<Accordion key={index} type="single" collapsible>
-						<AccordionItem value={`item-${index}`}>
-							<AccordionTrigger className="hover:text-foreground/60 hover:no-underline">
-								{t(`items.${faqId}.question`)}
-							</AccordionTrigger>
-							<AccordionContent>{t(`items.${faqId}.answer`)}</AccordionContent>
-						</AccordionItem>
-					</Accordion>
-				))}
-			</div>
-		</section>
+		<Accordion type="single" collapsible className="gap-3">
+			{FAQ_IDS.map((id) => (
+				<AccordionItem
+					key={id}
+					value={id}
+					className="rounded-2xl border bg-card px-6 shadow-sm not-last:border-b"
+				>
+					<AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
+						{t(`items.${id}.question`)}
+					</AccordionTrigger>
+					<AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
+						{t(`items.${id}.answer`)}
+					</AccordionContent>
+				</AccordionItem>
+			))}
+		</Accordion>
 	);
 }

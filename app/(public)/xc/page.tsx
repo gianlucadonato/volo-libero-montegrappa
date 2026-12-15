@@ -1,195 +1,178 @@
-"use client";
-
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, Check, FileText } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { IoIosMedal } from "react-icons/io";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { getTranslations } from "next-intl/server";
+import type { CSSProperties, ReactNode } from "react";
+import { highlight, highlightOnDark } from "@/components/Highlight";
+import PageBanner from "@/components/PageBanner";
 import EnrollXcEditionButton from "@/components/xc/EnrollXcEditionButton";
-import XcCategoryCards from "@/components/xc/XcCategoryCards";
 import { xcSeasonYear } from "@/lib/xc-season";
 import FAQ from "./FAQ";
 
-export default function XcMontegrappaPage() {
-	const t = useTranslations("XcMontegrappaPage");
+const REGULATIONS_URL = "/docs/REGOLAMENTO%20v.1.4.pdf";
+
+const LEVELS = [
+	{ key: "basic", medal: "/xc/bronze-medal.PNG", color: "#CD7F32" },
+	{ key: "intermediate", medal: "/xc/silver-medal.PNG", color: "#A8A9AD" },
+	{ key: "advanced", medal: "/xc/gold-medal.PNG", color: "#D4AF37" },
+] as const;
+
+const OBJECTIVES = [0, 1, 2] as const;
+
+const ENROLL_CLASS = "h-12 rounded-full px-7";
+
+export default async function XcMontegrappaPage() {
+	const t = await getTranslations("XcMontegrappaPage");
+
+	const rich = {
+		strong: (chunks: ReactNode) => (
+			<strong className="font-semibold text-foreground">{chunks}</strong>
+		),
+		// The messages separate paragraphs with <br>: give them some air.
+		br: () => <span className="block h-4" />,
+	};
 
 	return (
-		<div className="mb-12">
-			<div className="overflow-hidden">
-				<div className="flex h-[20vh] flex-col bg-slate-50 bg-[url('/background/panettone.jpg')] bg-cover bg-left">
-					<div
-						style={{ backgroundColor: "rgba(0,0,0,0.2)" }}
-						className="flex h-full flex-col items-center justify-center px-2"
-					>
-						<h1 className="font-heading text-3xl uppercase text-white">
-							{t("banner.title")}
-						</h1>
-						<h3 className="pt-2 text-center text-sm text-white">
-							{t("banner.subtitle")}
-						</h3>
-					</div>
+		<>
+			<PageBanner
+				title={t.rich("banner.title", { hl: highlightOnDark })}
+				subtitle={t("banner.subtitle")}
+				image="/background/panettone.jpg"
+			>
+				<EnrollXcEditionButton className={ENROLL_CLASS} />
+				<a
+					href={REGULATIONS_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-7 font-semibold text-white uppercase transition-colors hover:bg-white hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
+				>
+					<FileText className="size-4" aria-hidden />
+					{t("howItWorks.readRegulations")}
+				</a>
+			</PageBanner>
+
+			{/* What it is, and what it is for */}
+			<section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+				<p className="text-lg leading-relaxed text-muted-foreground">
+					{t.rich("intro", { ...rich, year: xcSeasonYear() })}
+				</p>
+
+				<div className="rounded-3xl bg-slate-50 p-8">
+					<h2 className="font-heading text-2xl uppercase">
+						{highlight(t("objectives.title"))}
+					</h2>
+					<p className="mt-5 font-medium">{t("objectives.lead")}</p>
+					<ul className="mt-4 space-y-4">
+						{OBJECTIVES.map((i) => (
+							<li key={i} className="flex gap-3 text-muted-foreground">
+								<span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-lime text-brand-ink">
+									<Check className="size-3.5" strokeWidth={3} aria-hidden />
+								</span>
+								<span className="leading-relaxed">
+									{t(`objectives.items.${i}`)}
+								</span>
+							</li>
+						))}
+					</ul>
 				</div>
-			</div>
+			</section>
 
-			<XcCategoryCards />
+			{/* The three levels */}
+			<section className="bg-slate-50 py-16 md:py-24">
+				<div className="mx-auto max-w-6xl px-4">
+					<div className="mx-auto max-w-2xl text-center">
+						<h2 className="font-heading text-2xl uppercase sm:text-3xl md:text-4xl">
+							{t.rich("categoryCards.title", { hl: highlight })}
+						</h2>
+						<p className="mt-4 text-lg text-muted-foreground">
+							{t("categoryCards.subtitle")}
+						</p>
+					</div>
 
-			<section className="px-4 pb-20">
-				<div className="container mx-auto flex min-h-77.5 flex-col items-center gap-16">
-					<div>
-						<h1 className="text-center font-heading text-2xl uppercase sm:text-3xl">
-							<span className="highlight block">{t("hero.title")}</span>
-						</h1>
-
-						<div className="py-10">
-							<p className="mx-auto max-w-3xl text-left">
-								{t.rich("intro", {
-									strong: (chunks) => <strong>{chunks}</strong>,
-									br: () => <br />,
-									year: xcSeasonYear(),
-								})}
-							</p>
-						</div>
-
-						<div className="py-10">
-							<h2 className="highlight font-heading text-2xl uppercase">
-								{t("objectives.title")}
-							</h2>
-							<div className="mx-auto mt-4 max-w-3xl text-left">
-								<span>{t("objectives.lead")}</span>
-								<ul className="list-disc pl-5 pt-2">
-									<li>{t("objectives.items.0")}</li>
-									<li>{t("objectives.items.1")}</li>
-									<li>{t("objectives.items.2")}</li>
-								</ul>
-							</div>
-						</div>
-
-						<div className="py-10">
-							<h2 className="highlight font-heading text-2xl uppercase">
-								{t("howItWorks.title")}
-							</h2>
-							<p className="mx-auto mt-4 max-w-3xl text-left">
-								{t.rich("howItWorks.description", {
-									strong: (chunks) => <strong>{chunks}</strong>,
-									br: () => <br />,
-								})}
-							</p>
-							<div className="mx-auto mt-6 max-w-3xl">
-								<a
-									href="/docs/REGOLAMENTO%20v.1.4.pdf"
-									target="_blank"
-									rel="noopener noreferrer"
-									className={buttonVariants({ variant: "outline" })}
+					<ul className="mt-12 grid gap-6 md:grid-cols-3">
+						{LEVELS.map(({ key, medal, color }) => (
+							<li key={key}>
+								<Link
+									href={`/xc/${key}`}
+									style={{ "--medal": color } as CSSProperties}
+									className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card p-8 text-center shadow-sm transition duration-200 hover:border-(--medal) hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 motion-safe:hover:-translate-y-1"
 								>
-									<FileText className="mr-2 size-4" />
-									{t("howItWorks.readRegulations")}
-								</a>
-							</div>
-						</div>
+									<span
+										aria-hidden
+										className="absolute inset-x-0 top-0 h-1.5 bg-(--medal)"
+									/>
+									<Image
+										src={medal}
+										alt=""
+										width={112}
+										height={112}
+										className="mx-auto size-28 rounded-full transition-transform duration-300 motion-safe:group-hover:scale-105"
+									/>
+									<h3 className="mt-6 font-heading text-xl uppercase">
+										{t(`levels.${key}.title`)}
+									</h3>
+									<p className="mt-3 font-medium">
+										{t(`levels.${key}.description`)}
+									</p>
+									<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+										{t(`levels.${key}.details`)}
+									</p>
+									<span className="mt-auto inline-flex items-center justify-center gap-1.5 pt-6 font-semibold text-brand-navy">
+										{t("levels.viewTasks")}
+										<ArrowRight
+											className="size-4 transition-transform motion-safe:group-hover:translate-x-1"
+											aria-hidden
+										/>
+									</span>
+								</Link>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
 
-						<div className="py-10">
-							<h2 className="highlight font-heading text-2xl uppercase">
-								{t("levels.title")}
-							</h2>
-							<div className="mx-auto mt-4 max-w-3xl text-left">
-								{t("levels.lead")}
-								<ul className="pt-4">
-									<li className="mb-2 rounded-md border-2 border-transparent p-4 hover:cursor-pointer hover:border-[#CD7F32]">
-										<Link href="/xc/basic">
-											<div className="flex items-center gap-2">
-												<div className="flex w-10 items-center justify-center">
-													<IoIosMedal className="size-10 text-[#CD7F32]" />
-												</div>
-												<div className="gap-1 pl-2">
-													<div className="text-lg">
-														<strong>{t("levels.basic.title")}</strong>
-													</div>
-													<div className="text-md">
-														{t("levels.basic.description")}
-													</div>
-													<div className="text-md text-gray-600">
-														{t("levels.basic.details")}
-													</div>
-													<Button variant="outline" className="mt-2">
-														{t("levels.viewTasks")}
-														<ArrowRight className="ml-1 size-4" />
-													</Button>
-												</div>
-											</div>
-										</Link>
-									</li>
-									<li className="mb-2 rounded-md border-2 border-transparent p-4 hover:cursor-pointer hover:border-[#C0C0C0]">
-										<Link href="/xc/intermediate">
-											<div className="flex items-center gap-2">
-												<div className="flex w-10 items-center justify-center">
-													<IoIosMedal className="size-10 text-[#C0C0C0]" />
-												</div>
-												<div className="gap-1 pl-2">
-													<div className="text-lg">
-														<strong>{t("levels.intermediate.title")}</strong>
-													</div>
-													<div className="text-md">
-														{t("levels.intermediate.description")}
-													</div>
-													<div className="text-md text-gray-600">
-														{t("levels.intermediate.details")}
-													</div>
-													<Button variant="outline" className="mt-2">
-														{t("levels.viewTasks")}
-														<ArrowRight className="ml-1 size-4" />
-													</Button>
-												</div>
-											</div>
-										</Link>
-									</li>
-									<li className="mb-2 rounded-md border-2 border-transparent p-4 hover:cursor-pointer hover:border-[#FFD700]">
-										<Link href="/xc/advanced">
-											<div className="flex items-center gap-2">
-												<div className="flex w-10 items-center justify-center">
-													<IoIosMedal className="size-10 text-[#FFD700]" />
-												</div>
-												<div className="gap-1 pl-2">
-													<div className="text-lg">
-														<strong>{t("levels.advanced.title")}</strong>
-													</div>
-													<div className="text-md">
-														{t("levels.advanced.description")}
-													</div>
-													<div className="text-md text-gray-600">
-														{t("levels.advanced.details")}
-													</div>
-													<Button variant="outline" className="mt-2">
-														{t("levels.viewTasks")}
-														<ArrowRight className="ml-1 size-4" />
-													</Button>
-												</div>
-											</div>
-										</Link>
-									</li>
-								</ul>
-							</div>
-						</div>
+			{/* How it works */}
+			<section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:py-24 lg:grid-cols-[1fr_2fr] lg:gap-16">
+				<div>
+					<h2 className="font-heading text-2xl uppercase sm:text-3xl md:text-4xl">
+						{highlight(t("howItWorks.title"))}
+					</h2>
+					<a
+						href={REGULATIONS_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border-2 border-brand-navy px-6 font-semibold text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+					>
+						<FileText className="size-4" aria-hidden />
+						{t("howItWorks.readRegulations")}
+					</a>
+				</div>
+				<p className="text-lg leading-relaxed text-muted-foreground">
+					{t.rich("howItWorks.description", rich)}
+				</p>
+			</section>
 
-						<div className="py-10">
-							<h2 className="highlight font-heading text-2xl uppercase">
-								{t("faqTitle")}
-							</h2>
-							<div className="mx-auto mt-4 max-w-3xl text-left">
-								<FAQ />
-							</div>
-						</div>
-
-						<div className="py-10">
-							<div className="flex flex-col items-center justify-center">
-								<div className="mb-4 text-center text-3xl font-caveat">
-									{t.rich("cta", { br: () => <br /> })}
-								</div>
-								<EnrollXcEditionButton />
-							</div>
-						</div>
+			{/* FAQ */}
+			<section className="bg-slate-50 py-16 md:py-24">
+				<div className="mx-auto max-w-3xl px-4">
+					<h2 className="text-center font-heading text-2xl uppercase sm:text-3xl md:text-4xl">
+						{highlight(t("faqTitle"))}
+					</h2>
+					<div className="mt-10">
+						<FAQ />
 					</div>
 				</div>
 			</section>
-		</div>
+
+			{/* Closing call to action */}
+			<section className="bg-brand-ink py-16 text-white md:py-20">
+				<div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center">
+					<p className="font-caveat text-4xl leading-tight md:text-5xl">
+						{t.rich("cta", { br: () => <br /> })}
+					</p>
+					<EnrollXcEditionButton className={ENROLL_CLASS} />
+				</div>
+			</section>
+		</>
 	);
 }

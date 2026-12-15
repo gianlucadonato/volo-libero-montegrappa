@@ -1010,15 +1010,12 @@
 	},
 	"XcMontegrappaPage": {
 		"banner": {
-			"title": "XC Montegrappa",
+			"title": "XC <hl>Montegrappa</hl>",
 			"subtitle": "XC Montegrappa Cross-Country Certificate"
 		},
 		"categoryCards": {
-			"title": "Choose your Challenge",
+			"title": "Choose your <hl>challenge</hl>",
 			"subtitle": "Conquer the skies and earn your certificates."
-		},
-		"hero": {
-			"title": "XC Montegrappa"
 		},
 		"intro": "This initiative is organized and promoted by the <strong>Club Volo Libero Montegrappa</strong>.<br></br>It is not a competition, but a personal challenge that recognizes each pilot's commitment and ability to reach cross-country flying goals.<br></br>The routes are based in the Monte Grappa flying area, with takeoff and landing within the designated zones.<br></br>Each pilot can freely choose when to fly throughout the season: each season starts on <strong>October 1</strong> and ends on <strong>September 30</strong> of the following year.",
 		"objectives": {
@@ -1036,8 +1033,6 @@
 			"readRegulations": "Read the regulations"
 		},
 		"levels": {
-			"title": "CERTIFICATE LEVELS",
-			"lead": "Certificates are divided into three increasing difficulty levels:",
 			"viewTasks": "View tasks",
 			"basic": {
 				"title": "BASIC CERTIFICATE",
@@ -1110,8 +1105,8 @@
 				"answer": "In October, during the Volo Libero Montegrappa social dinner, certificates are awarded to pilots who achieved the XC certificate from Grappa."
 			},
 			"prizes": {
-				"question": "Are there prizes?",
-				"answer": "The XC certificate from Grappa is not a competitive event and has no ranking for specific prizes. However, during the social dinner, prizes are drawn among all pilots who achieved the certificate at any level. Special recognitions are granted to pilots who complete multiple certificates in the same season. Drawn prizes are awarded only to pilots present."
+				"question": "Are there any prizes?",
+				"answer": "Yes! XC Montegrappa is not a race and has no rankings: every certificate you earn is already an achievement. At the club's social dinner, though, we hold a prize draw among all pilots who earned a certificate at any level: even the Basic certificate gets you into the draw. Pilots who complete more than one certificate in the same season also receive a special award. One last thing: prizes are only handed out to pilots who are there, so don't miss the dinner!"
 			}
 		}
 	},

@@ -1,3 +1,5 @@
+"use client";
+
 import { Trophy, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -10,7 +12,11 @@ import { cn } from "@/lib/utils";
 
 const BUTTON_CLASS = "btn-lime w-full uppercase sm:w-auto";
 
-export default function EnrollXcEditionButton() {
+export default function EnrollXcEditionButton({
+	className,
+}: {
+	className?: string;
+}) {
 	const t = useTranslations("XcMontegrappaPage");
 	const { data: session } = authClient.useSession();
 	const { data: enrollment } = useGetXcEnrollment(!!session?.user);
@@ -46,7 +52,7 @@ export default function EnrollXcEditionButton() {
 		<Button
 			variant="default"
 			size="lg"
-			className={BUTTON_CLASS}
+			className={cn(BUTTON_CLASS, className)}
 			onClick={handleEnrollClick}
 		>
 			<Trophy className="mr-2 size-4" />
