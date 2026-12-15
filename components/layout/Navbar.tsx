@@ -116,12 +116,12 @@ export default function Navbar() {
 							})}
 						</div>
 					</div>
-					<div className="hidden flex-1 items-center space-x-4 sm:justify-end lg:flex">
-						<div className="flex space-x-4">
+					{/* Language first, then the account (desktop only: on mobile it
+					    lives in the sidebar); the menu button follows in the layout. */}
+					<div className="flex flex-1 items-center justify-end gap-2">
+						<LocaleSwitcher />
+						<div className="hidden lg:flex">
 							<NavbarUser />
-						</div>
-						<div className="flex space-x-4">
-							<LocaleSwitcher />
 						</div>
 					</div>
 				</nav>
