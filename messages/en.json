@@ -439,21 +439,31 @@
 		"card": {
 			"title": "My card",
 			"hint": "Tap the card to open it full screen, verify it or print it.",
-			"none": "You have no active card.",
-			"buy_title": "{year} card",
-			"buy_text": "Registrations for {year} are open.",
-			"previous": "{count, plural, one {Previous card} other {Previous cards (#)}}"
+			"years": "Card year",
+			"none_year": "You have no card for {year}.",
+			"renew_cta": "Renew for {year}",
+			"join_cta": "Join for {year}",
+			"state": {
+				"active": "active",
+				"expired": "expired",
+				"none": "no card",
+				"on_sale": "registrations open"
+			},
+			"missing_on_sale": "You don't have your {year} card yet.\nRegistrations are open!"
 		},
 		"coupon": {
-			"title": "Flycard coupons",
-			"year": "Flycard {year}",
+			"year": "Flycard coupon {year}",
 			"valid": "Valid from {from} to {until}",
 			"expired": "Expired",
 			"copy": "Copy code",
 			"copied": "Copied"
 		},
 		"receipt": "Receipt",
-		"payment_fallback": "Payment"
+		"payment_fallback": "Payment",
+		"flycard": {
+			"included": "Flycard {year} included",
+			"included_text": "In {year} the Flycard came with the club card."
+		}
 	},
 	"ProfileDetails": {
 		"email": "Email",

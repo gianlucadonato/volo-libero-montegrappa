@@ -1,22 +1,35 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Ticket } from "lucide-react";
+import { ArrowRight, BadgeCheck, Ticket } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
+import { useId, useState } from "react";
 import CopyButton from "@/components/CopyButton";
 import MembershipCardDialog from "@/components/membership/MembershipCardDialog";
-import { isMembershipValid } from "@/lib/membership-year";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import { isMembershipValid, profileCardYears } from "@/lib/membership-year";
 import { cn } from "@/lib/utils";
 import type { Coupon, UserMembership } from "@/prisma/generated/client";
 
+type Membership = UserMembership & { coupon: Coupon | null };
+type CardState = "active" | "expired" | "on_sale" | "none";
+
 /**
- * The membership side of the profile: the card that matters now, the older
- * ones folded away, and the Flycard coupons with their codes ready to copy.
+ * The membership column of the profile: one card per season, picked from a
+ * dropdown that stays the same size however many seasons pile up, and under
+ * it what came with that card (its Flycard coupon, or the Flycard included in
+ * 2025).
  *
- * "The card that matters now" is the one for the year on sale when the user
- * has it, otherwise their newest valid one. Before, an unbought year on sale
- * took the spot as an empty slot and pushed the card still in force down
- * among the old ones.
+ * The seasons run from `latestYear` (the year on sale while sales are open,
+ * otherwise the current year) back to the year the user signed up, with no
+ * gaps: a year without a card says so. While the year on sale can be bought,
+ * its slot is the call to buy it.
  */
 export function ProfileCards({
 	userId,
@@ -25,134 +38,157 @@ export function ProfileCards({
 	memberId,
 	firstYear,
 	memberships,
-	coupons,
 	yearOnSale,
 	canBuy,
+	latestYear,
+	signupYear,
 }: {
 	userId: string;
 	firstName: string;
 	lastName: string;
 	memberId: number;
 	firstYear: number | null;
-	memberships: UserMembership[];
-	coupons: Coupon[];
+	memberships: Membership[];
 	yearOnSale: number;
 	canBuy: boolean;
+	latestYear: number;
+	signupYear: number;
 }) {
 	const t = useTranslations("ProfileView");
+	const titleId = useId();
 
-	// 2025 sold the Flycard as a membership: not a club card.
-	const cards = memberships
-		.filter((m) => m.type !== "FLYCARD")
-		.sort((a, b) => b.year - a.year);
-	const current =
-		cards.find((m) => m.year === yearOnSale) ??
-		cards.find((m) => isMembershipValid(m));
-	const past = cards.filter((m) => m !== current);
+	// 2025 also sold the Flycard as a membership row of its own (`FLYCARD`):
+	// it is not a card, but it says the Flycard was included that year.
+	const clubByYear = new Map(
+		memberships.filter((m) => m.type === "CLUB").map((m) => [m.year, m]),
+	);
+	const flycardYears = new Set(
+		memberships.filter((m) => m.type === "FLYCARD").map((m) => m.year),
+	);
 
-	// NEXT_PUBLIC_* is inlined into the browser bundle at build time (see CLAUDE.md).
-	const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/verify/${userId}`;
-	const cardProps = {
-		firstName,
-		lastName,
-		memberId,
-		sinceYear: firstYear ?? new Date().getFullYear(),
+	const years = profileCardYears({
+		latestYear,
+		signupYear,
+		heldYears: [...clubByYear.keys()],
+	});
+	const [selected, setSelected] = useState(years[0]);
+
+	const stateOf = (year: number): CardState => {
+		const membership = clubByYear.get(year);
+		if (!membership) {
+			return canBuy && year === yearOnSale ? "on_sale" : "none";
+		}
+		return isMembershipValid(membership) ? "active" : "expired";
 	};
 
+	const membership = clubByYear.get(selected);
+	const valid = membership ? isMembershipValid(membership) : false;
+	// NEXT_PUBLIC_* is inlined into the browser bundle at build time (see CLAUDE.md).
+	const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/verify/${userId}`;
+
 	return (
-		<>
-			<section
-				aria-labelledby="profile-card"
-				className="w-full max-w-md md:max-w-none"
-			>
+		<section aria-labelledby={titleId}>
+			{/* One row: the picker shows only the year, so it fits beside the title
+			    even in the narrow desktop column and on phones. */}
+			<div className="flex items-center justify-between gap-3">
 				<h2
-					id="profile-card"
-					className="font-heading text-2xl uppercase md:text-3xl"
+					id={titleId}
+					className="font-heading text-2xl uppercase md:text-3xl lg:text-2xl"
 				>
 					<span className="highlight">{t("card.title")}</span>
 				</h2>
+				{years.length > 1 && (
+					<Select
+						value={String(selected)}
+						onValueChange={(value) => setSelected(Number(value))}
+					>
+						<SelectTrigger
+							aria-label={t("card.years")}
+							className="h-10! shrink-0 rounded-full px-3.5 font-semibold"
+						>
+							<SelectValue>
+								<span className="tabular-nums">{selected}</span>
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent position="popper" align="end">
+							{years.map((year) => (
+								<SelectItem key={year} value={String(year)}>
+									<span className="tabular-nums">{year}</span>
+									<span className="text-muted-foreground">
+										· {t(`card.state.${stateOf(year)}`)}
+									</span>
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				)}
+			</div>
 
-				<div className="mt-6">
-					{current ? (
+			{/* Tablets have the whole width: card and coupon side by side. */}
+			<div className="mt-6 grid max-w-md gap-6 md:max-w-none md:grid-cols-2 md:items-start lg:grid-cols-1">
+				<div>
+					{membership ? (
 						<>
 							<MembershipCardDialog
-								{...cardProps}
-								year={current.year}
-								isActive={isMembershipValid(current)}
-								verifyUrl={verifyUrl}
-								variant="current"
+								firstName={firstName}
+								lastName={lastName}
+								memberId={memberId}
+								sinceYear={firstYear ?? membership.year}
+								year={membership.year}
+								isActive={valid}
+								verifyUrl={valid ? verifyUrl : undefined}
+								variant={valid ? "current" : "past"}
 							/>
 							<p className="mt-3 text-sm text-muted-foreground">
 								{t("card.hint")}
 							</p>
 						</>
 					) : (
+						// No card for the year: an empty, dashed slot rather than a dark
+						// card, so it reads as missing. While the year can be bought,
+						// the button is the one strong element in it.
 						<div className="flex aspect-[1.6/1] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-muted-foreground/25 bg-slate-50 p-6 text-center">
-							<p className="text-muted-foreground">{t("card.none")}</p>
+							<p className="font-heading text-4xl text-muted-foreground/40">
+								{selected}
+							</p>
+							<p className="max-w-xs text-sm whitespace-pre-line text-muted-foreground">
+								{canBuy && selected === yearOnSale
+									? t("card.missing_on_sale", { year: selected })
+									: t("card.none_year", { year: selected })}
+							</p>
+							{canBuy && selected === yearOnSale && (
+								<Link
+									href="/membership"
+									className="group mt-1 inline-flex h-11 items-center gap-2 rounded-full bg-brand-ink px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-navy focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:outline-none"
+								>
+									{firstYear
+										? t("card.renew_cta", { year: selected })
+										: t("card.join_cta", { year: selected })}
+									<ArrowRight
+										className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5"
+										aria-hidden
+									/>
+								</Link>
+							)}
 						</div>
 					)}
 				</div>
 
-				{canBuy && (
-					<Link
-						href="/membership"
-						className="group mt-5 flex items-center justify-between gap-4 rounded-2xl bg-brand-ink p-5 text-white transition-colors hover:bg-brand-navy focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:outline-none"
-					>
-						<span>
-							<span className="block font-heading text-lg uppercase">
-								{t("card.buy_title", { year: yearOnSale })}
-							</span>
-							<span className="mt-1 block text-sm text-white/75">
-								{t("card.buy_text", { year: yearOnSale })}
-							</span>
-						</span>
-						<span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-lime text-brand-ink transition-transform motion-safe:group-hover:translate-x-1">
-							<ArrowRight className="size-5" aria-hidden />
-						</span>
-					</Link>
-				)}
-
-				{past.length > 0 && (
-					<details className="group/past mt-6 rounded-2xl border bg-card">
-						<summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 font-medium [&::-webkit-details-marker]:hidden">
-							{t("card.previous", { count: past.length })}
-							<ChevronDown
-								className="size-4 text-muted-foreground transition-transform group-open/past:rotate-180"
-								aria-hidden
-							/>
-						</summary>
-						<div className="space-y-4 px-5 pb-5">
-							{past.map((m) => (
-								<MembershipCardDialog
-									key={m.id}
-									{...cardProps}
-									year={m.year}
-									isActive={isMembershipValid(m)}
-									variant="past"
-								/>
-							))}
-						</div>
-					</details>
-				)}
-			</section>
-
-			{coupons.length > 0 && (
-				<section
-					aria-labelledby="profile-coupons"
-					className="w-full max-w-md space-y-4 md:max-w-none"
-				>
-					<h2
-						id="profile-coupons"
-						className="font-heading text-xl uppercase md:text-2xl"
-					>
-						{t("coupon.title")}
-					</h2>
-					{coupons.map((coupon) => (
-						<CouponCard key={coupon.id} coupon={coupon} />
-					))}
-				</section>
-			)}
-		</>
+				{membership?.coupon ? (
+					<CouponCard coupon={membership.coupon} />
+				) : membership && flycardYears.has(selected) ? (
+					<div className="rounded-2xl border bg-card p-5">
+						<p className="flex items-center gap-2 font-semibold">
+							<BadgeCheck className="size-5 text-emerald-700" aria-hidden />
+							{t("flycard.included", { year: selected })}
+						</p>
+						<p className="mt-1 text-sm text-muted-foreground">
+							{t("flycard.included_text", { year: selected })}
+						</p>
+					</div>
+				) : null}
+			</div>
+		</section>
 	);
 }
 

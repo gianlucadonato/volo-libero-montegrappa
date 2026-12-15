@@ -472,21 +472,31 @@
 		"card": {
 			"title": "Mein Ausweis",
 			"hint": "Tippe auf den Ausweis, um ihn im Vollbild zu öffnen, zu prüfen oder zu drucken.",
-			"none": "Du hast keinen gültigen Ausweis.",
-			"buy_title": "Ausweis {year}",
-			"buy_text": "Die Anmeldungen für {year} sind offen.",
-			"previous": "{count, plural, one {Früherer Ausweis} other {Frühere Ausweise (#)}}"
+			"years": "Jahr des Ausweises",
+			"none_year": "Du hast keinen Ausweis für {year}.",
+			"renew_cta": "Für {year} verlängern",
+			"join_cta": "Für {year} anmelden",
+			"state": {
+				"active": "gültig",
+				"expired": "abgelaufen",
+				"none": "kein Ausweis",
+				"on_sale": "Anmeldung offen"
+			},
+			"missing_on_sale": "Du hast deinen Ausweis {year} noch nicht.\nDie Anmeldungen sind offen!"
 		},
 		"coupon": {
-			"title": "Flycard-Gutscheine",
-			"year": "Flycard {year}",
+			"year": "Flycard-Gutschein {year}",
 			"valid": "Gültig vom {from} bis {until}",
 			"expired": "Abgelaufen",
 			"copy": "Code kopieren",
 			"copied": "Kopiert"
 		},
 		"receipt": "Beleg",
-		"payment_fallback": "Zahlung"
+		"payment_fallback": "Zahlung",
+		"flycard": {
+			"included": "Flycard {year} inklusive",
+			"included_text": "{year} war die Flycard im Clubausweis enthalten."
+		}
 	},
 	"ProfileDetails": {
 		"email": "E-Mail",

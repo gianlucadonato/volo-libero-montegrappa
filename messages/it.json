@@ -470,21 +470,31 @@
 		"card": {
 			"title": "La mia tessera",
 			"hint": "Tocca la tessera per aprirla a schermo intero, verificarla o stamparla.",
-			"none": "Non hai una tessera attiva.",
-			"buy_title": "Tessera {year}",
-			"buy_text": "Le iscrizioni per il {year} sono aperte.",
-			"previous": "{count, plural, one {Tessera precedente} other {Tessere precedenti (#)}}"
+			"years": "Anno della tessera",
+			"none_year": "Non hai una tessera per il {year}.",
+			"renew_cta": "Rinnova per il {year}",
+			"join_cta": "Iscriviti per il {year}",
+			"state": {
+				"active": "attiva",
+				"expired": "scaduta",
+				"none": "nessuna tessera",
+				"on_sale": "iscrizioni aperte"
+			},
+			"missing_on_sale": "Non hai ancora la tessera {year}.\nLe iscrizioni sono aperte!"
 		},
 		"coupon": {
-			"title": "Coupon Flycard",
-			"year": "Flycard {year}",
+			"year": "Coupon Flycard {year}",
 			"valid": "Valido dal {from} al {until}",
 			"expired": "Scaduto",
 			"copy": "Copia codice",
 			"copied": "Copiato"
 		},
 		"receipt": "Ricevuta",
-		"payment_fallback": "Pagamento"
+		"payment_fallback": "Pagamento",
+		"flycard": {
+			"included": "Flycard {year} inclusa",
+			"included_text": "Nel {year} la Flycard era compresa nella tessera del club."
+		}
 	},
 	"ProfileDetails": {
 		"email": "Email",
