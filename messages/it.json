@@ -1790,5 +1790,10 @@
 	},
 	"StripeCheckout": {
 		"submit_message": "Iscrizione al club per l'anno {year}."
+	},
+	"LanguageBanner": {
+		"message": "Questo sito è disponibile anche in italiano.",
+		"switch": "Passa all'italiano",
+		"stay": "Continua in italiano"
 	}
 }

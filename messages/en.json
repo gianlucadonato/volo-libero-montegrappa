@@ -1747,5 +1747,10 @@
 	},
 	"StripeCheckout": {
 		"submit_message": "Club membership for {year}."
+	},
+	"LanguageBanner": {
+		"message": "This site is also available in English.",
+		"switch": "Switch to English",
+		"stay": "Continue in Italian"
 	}
 }

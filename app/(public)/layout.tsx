@@ -1,11 +1,13 @@
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import Footer from "@/components/layout/Footer";
+import { LanguageBanner } from "@/components/layout/LanguageBanner";
 import Navbar from "@/components/layout/Navbar";
 import {
 	SidebarInset,
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { languageBanner } from "@/lib/locale-banner";
 import { getSessionUser } from "@/lib/session";
 import type { UserRole } from "@/prisma/generated/enums";
 
@@ -15,6 +17,7 @@ export default async function PublicLayout({
 	children: React.ReactNode;
 }) {
 	const sessionUser = await getSessionUser();
+	const banner = await languageBanner();
 
 	return (
 		<SidebarProvider defaultOpen={false}>
@@ -23,7 +26,12 @@ export default async function PublicLayout({
 					<Navbar />
 					<SidebarTrigger className="mr-1 ml-auto rotate-180" />
 				</header>
-				<main className="w-full pt-18">{children}</main>
+				<main className="w-full pt-18">
+					{banner && (
+						<LanguageBanner locale={banner.locale} text={banner.text} />
+					)}
+					{children}
+				</main>
 				<Footer />
 			</SidebarInset>
 			<AppSidebar

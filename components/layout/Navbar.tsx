@@ -114,14 +114,11 @@ export default function Navbar() {
 									</Link>
 								);
 							})}
-							<div className="ml-2">
-								<LocaleSwitcher />
-							</div>
 						</div>
 					</div>
-					{/* On mobile the language sits by the menu button; the account
-					    lives in the sidebar. On desktop the language follows the
-					    links instead. */}
+					{/* On mobile the language sits by the menu button and the account
+					    lives in the sidebar. Desktop shows the account only: the
+					    language is in the sidebar and the language banner. */}
 					<div className="flex flex-1 items-center justify-end gap-2">
 						<div className="lg:hidden">
 							<LocaleSwitcher />
