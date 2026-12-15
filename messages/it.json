@@ -1724,14 +1724,18 @@
 	},
 	"DirectionsPage": {
 		"banner": {
-			"title": "Come Arrivare",
+			"title": "Come <hl>arrivare</hl>",
 			"subtitle": "Visualizza le indicazioni per arrivare alla nostra sede"
 		},
 		"headquarters": {
 			"kicker": "Posizione",
-			"title": "La nostra sede",
+			"title": "La nostra <hl>sede</hl>",
 			"description": "La nostra sede si trova presso la casetta dell'Atterraggio Garden Relais.",
-			"place": "“Casetta del club” presso Atterraggio Garden Relais"
+			"place": "“Casetta del club” presso Atterraggio Garden Relais",
+			"open_maps": "Apri in Google Maps",
+			"copy_gps": "Copia coordinate",
+			"copied": "Coordinate copiate",
+			"map_alt": "Vista satellitare della sede presso l'Atterraggio Garden Relais"
 		},
 		"table": {
 			"where": "Dove",
@@ -1745,7 +1749,7 @@
 			"flyingArea": "Area di volo"
 		},
 		"howTo": {
-			"title": "Come Arrivare",
+			"title": "In treno, aereo o <hl>auto</hl>",
 			"train": {
 				"title": "In Treno",
 				"text": "La stazione più vicina è quella di Bassano del Grappa, raggiungibile da Padova, Venezia (Santa Lucia) e Trento. Per maggiori informazioni visitare il sito <link>Trenitalia</link>"
