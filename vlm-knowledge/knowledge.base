@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.hasProperty("type")
+    - not:
+        - file.inFolder("_templates")
+views:
+  - type: table
+    name: By type
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - summary
+      - verified
+      - updated
+  - type: table
+    name: Needs attention
+    filters:
+      or:
+        - status == "stale"
+        - status == "draft"
+    order:
+      - file.name
+      - type
+      - status
+      - updated

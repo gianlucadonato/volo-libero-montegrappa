@@ -46,6 +46,14 @@ Husky enforces quality gates: **pre-commit** runs lint-staged (Biome), **pre-pus
 - Modules marked `import "server-only"` (`lib/logger.ts`, `lib/session.ts`) must never be imported into client components.
 - **English everywhere in the repo**, without exception: commit messages, code comments, identifiers, docs, PR descriptions, log and error messages. This holds even when the conversation with the author is in Italian, and even though older commits in the log are Italian — do not match them. The only Italian in the repo is user-facing content: UI strings in `messages/it.json`, the static pages under `content/pages/`, and the Italian public route segments.
 
+## Knowledge vault (`vlm-knowledge/`)
+
+An Obsidian vault holding what the code cannot say: **why** things are this way (`decisions/`, one ADR each), how subsystems fit (`systems/`), domain terms (`concepts/`), operations (`runbooks/`) and traps (`gotchas/`). Its rules are in `vlm-knowledge/CLAUDE.md`.
+
+- Before a non-trivial design change, read `vlm-knowledge/index.md` and the pages it points to. If an accepted decision covers the area, follow it, or say explicitly that the change supersedes it.
+- After merging work that changes behaviour, operations or a decision, update the vault with `/kb-ingest`; record decisions taken in conversation with `/kb-decision`; fix drift with `/kb-lint` (`pnpm kb:check` lists stale pages, broken links and orphans).
+- This file keeps the short rules; the vault keeps the reasoning and history behind them.
+
 ## Architecture
 
 ### Routing & middleware

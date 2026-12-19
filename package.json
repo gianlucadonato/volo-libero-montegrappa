@@ -29,6 +29,7 @@
 		"infra:down": "docker compose -f docker/docker-compose.postgres.yml down",
 		"tsx": "tsx --env-file=.env",
 		"openapi": "openapi-gen generate && biome format --write public/openapi.json",
+		"kb:check": "tsx scripts/kb-check.ts",
 		"gen:api-client": "pnpm openapi && pnpm dlx --package openapi-typescript@7.13.0 --package typescript@5.9.3 openapi-typescript ./public/openapi.json -o ./types/api-client.d.ts && biome format --write types/api-client.d.ts",
 		"prepare": "husky"
 	},
