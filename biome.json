@@ -10,6 +10,7 @@
 		"includes": [
 			"**",
 			"!tests/fixtures",
+			"!vlm-knowledge/.obsidian",
 			"!**/*.md",
 			"!**/*.yaml",
 			"!**/*.yml",

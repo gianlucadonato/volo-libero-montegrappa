@@ -1,0 +1,34 @@
+filters:
+  and:
+    - file.inFolder("decisions")
+properties:
+  note.summary:
+    displayName: Summary
+  note.date:
+    displayName: Date
+  note.status:
+    displayName: Status
+views:
+  - type: table
+    name: All decisions
+    order:
+      - file.name
+      - date
+      - status
+      - summary
+      - prs
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Accepted
+    filters:
+      and:
+        - status == "accepted"
+    order:
+      - file.name
+      - date
+      - summary
+    sort:
+      - property: date
+        direction: DESC

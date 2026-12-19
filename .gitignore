@@ -42,4 +42,14 @@ next-env.d.ts
 
 .idea
 .openapi-gen
-.claude
+# Claude Code: local settings stay private; the knowledge-vault skills are shared
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/kb-*/
+
+# Obsidian knowledge vault: per-user workspace state and raw inbox notes
+/vlm-knowledge/.obsidian/workspace*.json
+/vlm-knowledge/.obsidian/plugins/*/data.json
+/vlm-knowledge/inbox/*
+!/vlm-knowledge/inbox/README.md
