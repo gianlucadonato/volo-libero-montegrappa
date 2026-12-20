@@ -12,7 +12,7 @@
 # links (pino-<hash>, pg-<hash>) failed to resolve at runtime
 # (vercel/next.js#91654, fixed in Next 16.4.0).
 
-ARG NODE_VERSION=26.15.0
+ARG NODE_VERSION=26.15.1
 
 # ---- deps: install full dependencies against the lockfile ----
 FROM node:${NODE_VERSION}-slim AS deps
