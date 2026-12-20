@@ -316,7 +316,7 @@ importers:
         version: 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vercel/og':
         specifier: ^1.0.0
-        version: 1.1.0(@types/node@26.6.12)
+        version: 1.2.0(@types/node@26.6.12)
       '@vercel/otel':
         specifier: ^2.1.1
         version: 2.3.0(@opentelemetry/api-logs@0.223.0)(@opentelemetry/api@1.10.0)(@opentelemetry/instrumentation@0.223.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/resources@2.12.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@0.223.3(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@2.12.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.10.0))
@@ -4558,8 +4558,8 @@ packages:
       webpack:
         optional: true
 
-  '@vercel/og@1.1.0':
-    resolution: {integrity: sha512-nFvtk1RYPa1yKWkePoglstCIw1OK1XJ7q2/YTh3DNedFT74yNHq/1M+IwjfxuZc0+UMxV1Ff8Y9ngRH+XFOqkA==}
+  '@vercel/og@1.2.0':
+    resolution: {integrity: sha512-S6EOPDfZcOSmji6f8i734yq8snEarQk1+4whfqBJcZUoDY15+YxhsbD7O9CH2XM0EUvskUq1pcUSxQ7Jr6p3uQ==}
     engines: {node: '>=22'}
 
   '@vercel/oidc@3.2.0':
@@ -12282,7 +12282,7 @@ snapshots:
       - rollup
       - unloader
 
-  '@vercel/og@1.1.0(@types/node@26.6.12)':
+  '@vercel/og@1.2.0(@types/node@26.6.12)':
     dependencies:
       '@resvg/resvg-wasm': 2.4.1
       satori: 0.65.0
