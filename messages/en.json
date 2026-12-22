@@ -109,9 +109,7 @@
 			"eyebrow": "ASD · Borso del Grappa · since 1979",
 			"tagline": "A club of pilots who fly, learn and grow together, at one of Europe's best-loved free flight sites.",
 			"cta_primary": "Become a member",
-			"cta_secondary": "Where to fly",
-			"pause_video": "Pause the video",
-			"play_video": "Play the video"
+			"cta_secondary": "Where to fly"
 		},
 		"about": {
 			"eyebrow": "The club",
@@ -1910,7 +1908,8 @@
 		},
 		"more": {
 			"title": "More",
-			"highlight": "useful information"
+			"highlight": "useful information",
+			"image_alt": "A pilot ready to launch from the take-off, with the plain in the background"
 		},
 		"flycard": {
 			"title": "Flycard",
@@ -2021,5 +2020,9 @@
 		"too_late": "Flycard {year} discount coupons were available until {date}. You joined after that date, so we couldn't give you one. Your club card is still valid for the whole of {year}.",
 		"pending_title": "Flycard {year} coupon on its way",
 		"pending": "The club will send you your Flycard {year} coupon as soon as possible."
+	},
+	"BackgroundVideo": {
+		"play": "Play the video",
+		"pause": "Pause the video"
 	}
 }

@@ -141,9 +141,7 @@
 			"eyebrow": "ASD · Borso del Grappa · seit 1979",
 			"tagline": "Ein Verein von Piloten, die gemeinsam fliegen, lernen und wachsen, an einem der beliebtesten Freiflug-Gebiete Europas.",
 			"cta_primary": "Mitglied werden",
-			"cta_secondary": "Wo fliegen",
-			"pause_video": "Video pausieren",
-			"play_video": "Video abspielen"
+			"cta_secondary": "Wo fliegen"
 		},
 		"about": {
 			"eyebrow": "Der Verein",
@@ -1935,7 +1933,8 @@
 		},
 		"more": {
 			"title": "Weitere",
-			"highlight": "nützliche Infos"
+			"highlight": "nützliche Infos",
+			"image_alt": "Ein Pilot startbereit am Startplatz, im Hintergrund die Ebene"
 		},
 		"flycard": {
 			"title": "Flycard",
@@ -2066,5 +2065,9 @@
 		"too_late": "Die Rabattgutscheine für die Flycard {year} waren bis zum {date} erhältlich. Deine Anmeldung ist danach eingegangen, daher konnten wir dir keinen zuteilen. Deine Vereinskarte bleibt das ganze Jahr {year} gültig.",
 		"pending_title": "Flycard-Gutschein {year} folgt",
 		"pending": "Der Verein schickt dir deinen Flycard-Gutschein {year} so bald wie möglich."
+	},
+	"BackgroundVideo": {
+		"play": "Video abspielen",
+		"pause": "Video pausieren"
 	}
 }
