@@ -56,6 +56,7 @@ export default async function MeteoPage() {
 			<PageBanner
 				title={highlightOnDark(t("header_title"))}
 				subtitle={t("header_description")}
+				image="/banners/weather.webp"
 			/>
 
 			<section className="mx-auto max-w-6xl px-4 py-16 md:py-24">

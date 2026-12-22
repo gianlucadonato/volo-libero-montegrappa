@@ -74,6 +74,8 @@ export default async function MeteoPage() {
 				compact
 				title={highlightOnDark(t("maps_card_title"))}
 				subtitle={t("dashboard_description")}
+				image="/banners/windsock.webp"
+				imageClassName="object-top"
 			/>
 
 			<div className="container mb-16">

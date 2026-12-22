@@ -66,6 +66,7 @@ export default function DirectionsPage() {
 			<PageBanner
 				title={t.rich("banner.title", { hl: highlightOnDark })}
 				subtitle={t("banner.subtitle")}
+				image="/banners/directions.webp"
 			/>
 
 			<section className="py-16 md:py-24">

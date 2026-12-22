@@ -11,6 +11,10 @@ import { LANDINGS } from "@/config/landings";
 import { TAKEOFFS } from "@/config/takeoffs";
 
 const LOCATIONS = { takeoff: TAKEOFFS, landing: LANDINGS };
+const BANNERS: Record<LocationKind, string> = {
+	takeoff: "/banners/take-offs.webp",
+	landing: "/banners/landing-field.webp",
+};
 /** The page of the other kind, for the link at the bottom. */
 const OTHER_PAGE: Record<LocationKind, string> = {
 	takeoff: "/atterraggi",
@@ -31,6 +35,7 @@ export default function LocationsPage({ kind }: { kind: LocationKind }) {
 			<PageBanner
 				title={highlightOnDark(t(`${page}.title`))}
 				subtitle={t(`${page}.subtitle`)}
+				image={BANNERS[kind]}
 			/>
 
 			<section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">

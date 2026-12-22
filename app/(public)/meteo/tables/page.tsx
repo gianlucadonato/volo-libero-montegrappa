@@ -46,6 +46,8 @@ export default async function MeteoTablesPage() {
 				compact
 				title={highlightOnDark(t("header_title"))}
 				subtitle={t("header_description")}
+				image="/banners/windsock.webp"
+				imageClassName="object-top"
 			/>
 
 			{/* The forecasts are a pane rather than a block that grows with the

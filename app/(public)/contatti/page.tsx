@@ -2,19 +2,21 @@ import { Globe, Mail, MailIcon, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { FaFacebook, FaInstagram, FaTelegram } from "react-icons/fa";
+import { highlightOnDark } from "@/components/Highlight";
+import PageBanner from "@/components/PageBanner";
 
 export default function ContattiPage() {
+	const t = useTranslations("ContactsPage");
+
 	return (
 		<div className="mb-12">
-			<div className="overflow-hidden">
-				<div className="flex h-[20vh] flex-col bg-slate-50 bg-[url('/home/home3.jpg')] bg-cover bg-left">
-					<div
-						style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-						className="flex h-full flex-col items-center justify-center px-2"
-					></div>
-				</div>
-			</div>
-			<section className="min-h-[37vh] px-4 py-12">
+			<PageBanner
+				title={highlightOnDark(t("title"))}
+				subtitle={t("subtitle")}
+				image="/banners/contacts.webp"
+			/>
+
+			<section className="min-h-[37vh] py-12">
 				<Contact />
 			</section>
 		</div>
@@ -25,14 +27,8 @@ const Contact = () => {
 	const t = useTranslations("ContactsPage");
 
 	return (
-		<section className="px-4">
-			<div className="container mx-auto">
-				<div className="mb-8">
-					<h1 className="highlight mb-3 mt-1 text-balance font-heading text-3xl font-semibold uppercase md:text-4xl">
-						{t("title")}
-					</h1>
-					<p className="text-lg text-muted-foreground">{t("subtitle")}</p>
-				</div>
+		<section>
+			<div className="mx-auto max-w-6xl px-4">
 				<div className="grid gap-10 md:grid-cols-3">
 					<div>
 						<span className="mb-3 flex size-12 flex-col items-center justify-center rounded-full bg-accent">

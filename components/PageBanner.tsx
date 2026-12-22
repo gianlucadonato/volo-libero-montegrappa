@@ -6,18 +6,21 @@ import { cn } from "@/lib/utils";
  * The dark photo banner that opens the content pages: the title (pass words
  * through `highlightOnDark` for the lime underline) and a line under it.
  * `compact` is for tool pages, where the data below should start sooner.
+ * `imageClassName` can move the crop, e.g. `object-top`.
  * `children` go under the subtitle, for the page's main actions.
  */
 export default function PageBanner({
 	title,
 	subtitle,
 	image = "/bg-montegrappa.webp",
+	imageClassName,
 	compact = false,
 	children,
 }: {
 	title: ReactNode;
 	subtitle?: ReactNode;
 	image?: string;
+	imageClassName?: string;
 	compact?: boolean;
 	children?: ReactNode;
 }) {
@@ -29,7 +32,7 @@ export default function PageBanner({
 				fill
 				priority
 				sizes="100vw"
-				className="-z-20 object-cover"
+				className={cn("-z-20 object-cover", imageClassName)}
 			/>
 			<div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-ink/90 via-brand-ink/60 to-brand-ink/20" />
 			<div
