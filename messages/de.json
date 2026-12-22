@@ -200,7 +200,31 @@
 		"partners": {
 			"title": "In Zusammenarbeit mit"
 		},
-		"panorama_alt": "Panoramablick auf das Grappa-Massiv"
+		"panorama_alt": "Panoramablick auf das Grappa-Massiv",
+		"quotes": {
+			"label": "Zitate über das Fliegen",
+			"show": "Zitat {number} von {total} anzeigen",
+			"play": "Wechsel der Zitate fortsetzen",
+			"pause": "Wechsel der Zitate anhalten",
+			"items": {
+				"leonardo": {
+					"text": "Wer einmal geflogen ist, geht auf der Erde mit dem Blick zum Himmel, denn dort ist er gewesen, und dorthin will er zurück.",
+					"author": "Leonardo da Vinci zugeschrieben"
+				},
+				"bach": {
+					"text": "Warum fliegen? Ganz einfach. Ich bin nur glücklich, wenn etwas Platz zwischen mir und der Erde ist.",
+					"author": "Richard Bach"
+				},
+				"sepulveda": {
+					"text": "Kein Vogel fliegt gleich nach der Geburt, doch es kommt der Moment, in dem der Ruf der Luft stärker ist als die Angst zu fallen, und dann lehrt ihn das Leben, die Flügel auszubreiten.",
+					"author": "Luis Sepúlveda"
+				},
+				"anonymous": {
+					"text": "Für die meisten Menschen ist der Himmel eine Grenze. Für alle, die das Fliegen lieben, ist der Himmel ein Zuhause.",
+					"author": "Unbekannt"
+				}
+			}
+		}
 	},
 	"SidebarLinks": {
 		"menu": "Menü",

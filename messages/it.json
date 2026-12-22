@@ -200,7 +200,31 @@
 		"partners": {
 			"title": "In collaborazione con"
 		},
-		"panorama_alt": "Vista panoramica del massiccio del Grappa"
+		"panorama_alt": "Vista panoramica del massiccio del Grappa",
+		"quotes": {
+			"label": "Citazioni sul volo",
+			"show": "Mostra la citazione {number} di {total}",
+			"play": "Riprendi lo scorrimento delle citazioni",
+			"pause": "Ferma lo scorrimento delle citazioni",
+			"items": {
+				"leonardo": {
+					"text": "Quando camminerete sulla terra dopo aver volato, guarderete il cielo perché là siete stati e là vorrete tornare.",
+					"author": "Attribuita a Leonardo da Vinci"
+				},
+				"bach": {
+					"text": "Perché volare? Semplice. Non sono felice a meno che non ci sia un po’ di spazio tra me e la terra.",
+					"author": "Richard Bach"
+				},
+				"sepulveda": {
+					"text": "Nessun uccello vola appena nato, ma arriva il momento in cui il richiamo dell’aria è più forte della paura di cadere e allora la vita gli insegna a spiegare le ali.",
+					"author": "Luis Sepúlveda"
+				},
+				"anonymous": {
+					"text": "Per la maggior parte delle persone, il cielo è un limite. Per coloro che amano volare, il cielo è casa.",
+					"author": "Anonimo"
+				}
+			}
+		}
 	},
 	"SidebarLinks": {
 		"menu": "Menu",
