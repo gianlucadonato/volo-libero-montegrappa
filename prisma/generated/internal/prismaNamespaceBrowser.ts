@@ -59,6 +59,8 @@ export const ModelName = {
   Payment: 'Payment',
   Event: 'Event',
   News: 'News',
+  Album: 'Album',
+  Photo: 'Photo',
   EventRegistration: 'EventRegistration',
   Report: 'Report',
   Coupon: 'Coupon',
@@ -248,6 +250,38 @@ export const NewsScalarFieldEnum = {
 } as const
 
 export type NewsScalarFieldEnum = (typeof NewsScalarFieldEnum)[keyof typeof NewsScalarFieldEnum]
+
+
+export const AlbumScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  date: 'date',
+  coverPhotoId: 'coverPhotoId',
+  draft: 'draft',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type AlbumScalarFieldEnum = (typeof AlbumScalarFieldEnum)[keyof typeof AlbumScalarFieldEnum]
+
+
+export const PhotoScalarFieldEnum = {
+  id: 'id',
+  albumId: 'albumId',
+  url: 'url',
+  thumbUrl: 'thumbUrl',
+  width: 'width',
+  height: 'height',
+  caption: 'caption',
+  position: 'position',
+  createdAt: 'createdAt'
+} as const
+
+export type PhotoScalarFieldEnum = (typeof PhotoScalarFieldEnum)[keyof typeof PhotoScalarFieldEnum]
 
 
 export const EventRegistrationScalarFieldEnum = {

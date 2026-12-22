@@ -20,7 +20,7 @@ export const publicImageQuality = 82;
 export const publicImageContentType = "image/jpeg";
 
 // The key is unique per upload, so the bytes behind a URL never change.
-const CACHE_CONTROL = "public, max-age=31536000, immutable";
+export const publicImageCacheControl = "public, max-age=31536000, immutable";
 
 export async function processPublicImage(input: Uint8Array): Promise<Buffer> {
 	return (
@@ -51,7 +51,7 @@ export async function uploadPublicImage(
 		objectKey,
 		body,
 		contentType: publicImageContentType,
-		cacheControl: CACHE_CONTROL,
+		cacheControl: publicImageCacheControl,
 	});
 
 	return `${XC_PUBLIC_ASSETS_BASE_URL}/${objectKey}`;

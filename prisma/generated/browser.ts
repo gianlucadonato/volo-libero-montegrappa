@@ -60,6 +60,16 @@ export type Event = Prisma.EventModel
  */
 export type News = Prisma.NewsModel
 /**
+ * Model Album
+ * A photo gallery album (/foto/<slug>).
+ */
+export type Album = Prisma.AlbumModel
+/**
+ * Model Photo
+ * 
+ */
+export type Photo = Prisma.PhotoModel
+/**
  * Model EventRegistration
  * 
  */

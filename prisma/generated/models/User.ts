@@ -447,6 +447,7 @@ export type UserWhereInput = {
   paymentsAdded?: Prisma.PaymentListRelationFilter
   eventsCreated?: Prisma.EventListRelationFilter
   newsCreated?: Prisma.NewsListRelationFilter
+  albumsCreated?: Prisma.AlbumListRelationFilter
   registrations?: Prisma.EventRegistrationListRelationFilter
   coupons?: Prisma.CouponListRelationFilter
   xcEnrollments?: Prisma.XcEnrollmentListRelationFilter
@@ -496,6 +497,7 @@ export type UserOrderByWithRelationInput = {
   paymentsAdded?: Prisma.PaymentOrderByRelationAggregateInput
   eventsCreated?: Prisma.EventOrderByRelationAggregateInput
   newsCreated?: Prisma.NewsOrderByRelationAggregateInput
+  albumsCreated?: Prisma.AlbumOrderByRelationAggregateInput
   registrations?: Prisma.EventRegistrationOrderByRelationAggregateInput
   coupons?: Prisma.CouponOrderByRelationAggregateInput
   xcEnrollments?: Prisma.XcEnrollmentOrderByRelationAggregateInput
@@ -548,6 +550,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   paymentsAdded?: Prisma.PaymentListRelationFilter
   eventsCreated?: Prisma.EventListRelationFilter
   newsCreated?: Prisma.NewsListRelationFilter
+  albumsCreated?: Prisma.AlbumListRelationFilter
   registrations?: Prisma.EventRegistrationListRelationFilter
   coupons?: Prisma.CouponListRelationFilter
   xcEnrollments?: Prisma.XcEnrollmentListRelationFilter
@@ -677,6 +680,7 @@ export type UserCreateInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -726,6 +730,7 @@ export type UserUncheckedCreateInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -774,6 +779,7 @@ export type UserUpdateInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -823,6 +829,7 @@ export type UserUncheckedUpdateInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1200,6 +1207,22 @@ export type UserUpdateOneWithoutNewsCreatedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNewsCreatedInput, Prisma.UserUpdateWithoutNewsCreatedInput>, Prisma.UserUncheckedUpdateWithoutNewsCreatedInput>
 }
 
+export type UserCreateNestedOneWithoutAlbumsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAlbumsCreatedInput, Prisma.UserUncheckedCreateWithoutAlbumsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAlbumsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAlbumsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAlbumsCreatedInput, Prisma.UserUncheckedCreateWithoutAlbumsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAlbumsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutAlbumsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAlbumsCreatedInput, Prisma.UserUpdateWithoutAlbumsCreatedInput>, Prisma.UserUncheckedUpdateWithoutAlbumsCreatedInput>
+}
+
 export type UserCreateNestedOneWithoutRegistrationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRegistrationsInput, Prisma.UserUncheckedCreateWithoutRegistrationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRegistrationsInput
@@ -1328,6 +1351,7 @@ export type UserCreateWithoutSessionsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -1376,6 +1400,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -1439,6 +1464,7 @@ export type UserUpdateWithoutSessionsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -1487,6 +1513,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1535,6 +1562,7 @@ export type UserCreateWithoutAccountsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -1583,6 +1611,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -1646,6 +1675,7 @@ export type UserUpdateWithoutAccountsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -1694,6 +1724,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1742,6 +1773,7 @@ export type UserCreateWithoutMembershipsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -1790,6 +1822,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -1853,6 +1886,7 @@ export type UserUpdateWithoutMembershipsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -1901,6 +1935,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1949,6 +1984,7 @@ export type UserCreateWithoutPaymentsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -1997,6 +2033,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -2050,6 +2087,7 @@ export type UserCreateWithoutPaymentsAddedInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -2098,6 +2136,7 @@ export type UserUncheckedCreateWithoutPaymentsAddedInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -2161,6 +2200,7 @@ export type UserUpdateWithoutPaymentsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -2209,6 +2249,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -2267,6 +2308,7 @@ export type UserUpdateWithoutPaymentsAddedInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -2315,6 +2357,7 @@ export type UserUncheckedUpdateWithoutPaymentsAddedInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -2363,6 +2406,7 @@ export type UserCreateWithoutEventsCreatedInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -2411,6 +2455,7 @@ export type UserUncheckedCreateWithoutEventsCreatedInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -2474,6 +2519,7 @@ export type UserUpdateWithoutEventsCreatedInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -2522,6 +2568,7 @@ export type UserUncheckedUpdateWithoutEventsCreatedInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -2570,6 +2617,7 @@ export type UserCreateWithoutNewsCreatedInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -2618,6 +2666,7 @@ export type UserUncheckedCreateWithoutNewsCreatedInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -2681,6 +2730,7 @@ export type UserUpdateWithoutNewsCreatedInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -2729,6 +2779,218 @@ export type UserUncheckedUpdateWithoutNewsCreatedInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
+  registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  xcSubmissions?: Prisma.XcTrackSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  xcReviewedSubmissions?: Prisma.XcTrackSubmissionUncheckedUpdateManyWithoutReviewerNestedInput
+  xcProgresses?: Prisma.XcProgressUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAlbumsCreatedInput = {
+  id?: string
+  memberId?: number
+  email: string
+  emailVerified?: boolean
+  name?: string
+  firstName: string
+  lastName: string
+  password?: string | null
+  image?: string | null
+  fiscalCode?: string | null
+  birthDate?: Date | string | null
+  placeOfBirth?: string | null
+  streetAddress?: string | null
+  city?: string | null
+  zipCode?: string | null
+  province?: string | null
+  state?: string | null
+  phone?: string | null
+  gender?: string
+  size?: string | null
+  sport?: string | null
+  vdsNumber?: string | null
+  vdsReleasedOn?: Date | string | null
+  fivlNumber?: string | null
+  xcontestId?: string | null
+  ognCallsign?: string | null
+  ognHex?: string | null
+  medicalExamValidUntil?: Date | string | null
+  emailConsent?: boolean
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.UserMembershipCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
+  eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
+  newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
+  xcSubmissions?: Prisma.XcTrackSubmissionCreateNestedManyWithoutUserInput
+  xcReviewedSubmissions?: Prisma.XcTrackSubmissionCreateNestedManyWithoutReviewerInput
+  xcProgresses?: Prisma.XcProgressCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAlbumsCreatedInput = {
+  id?: string
+  memberId?: number
+  email: string
+  emailVerified?: boolean
+  name?: string
+  firstName: string
+  lastName: string
+  password?: string | null
+  image?: string | null
+  fiscalCode?: string | null
+  birthDate?: Date | string | null
+  placeOfBirth?: string | null
+  streetAddress?: string | null
+  city?: string | null
+  zipCode?: string | null
+  province?: string | null
+  state?: string | null
+  phone?: string | null
+  gender?: string
+  size?: string | null
+  sport?: string | null
+  vdsNumber?: string | null
+  vdsReleasedOn?: Date | string | null
+  fivlNumber?: string | null
+  xcontestId?: string | null
+  ognCallsign?: string | null
+  ognHex?: string | null
+  medicalExamValidUntil?: Date | string | null
+  emailConsent?: boolean
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.UserMembershipUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
+  eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
+  newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
+  xcSubmissions?: Prisma.XcTrackSubmissionUncheckedCreateNestedManyWithoutUserInput
+  xcReviewedSubmissions?: Prisma.XcTrackSubmissionUncheckedCreateNestedManyWithoutReviewerInput
+  xcProgresses?: Prisma.XcProgressUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAlbumsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAlbumsCreatedInput, Prisma.UserUncheckedCreateWithoutAlbumsCreatedInput>
+}
+
+export type UserUpsertWithoutAlbumsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAlbumsCreatedInput, Prisma.UserUncheckedUpdateWithoutAlbumsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAlbumsCreatedInput, Prisma.UserUncheckedCreateWithoutAlbumsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAlbumsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAlbumsCreatedInput, Prisma.UserUncheckedUpdateWithoutAlbumsCreatedInput>
+}
+
+export type UserUpdateWithoutAlbumsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.UserMembershipUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
+  eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
+  newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
+  xcSubmissions?: Prisma.XcTrackSubmissionUpdateManyWithoutUserNestedInput
+  xcReviewedSubmissions?: Prisma.XcTrackSubmissionUpdateManyWithoutReviewerNestedInput
+  xcProgresses?: Prisma.XcProgressUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAlbumsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  memberId?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streetAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sport?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vdsNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vdsReleasedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fivlNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xcontestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ognCallsign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ognHex?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicalExamValidUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailConsent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.UserMembershipUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
+  eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
+  newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -2778,6 +3040,7 @@ export type UserCreateWithoutRegistrationsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
   xcSubmissions?: Prisma.XcTrackSubmissionCreateNestedManyWithoutUserInput
@@ -2826,6 +3089,7 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
   xcSubmissions?: Prisma.XcTrackSubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -2889,6 +3153,7 @@ export type UserUpdateWithoutRegistrationsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
   xcSubmissions?: Prisma.XcTrackSubmissionUpdateManyWithoutUserNestedInput
@@ -2937,6 +3202,7 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   xcSubmissions?: Prisma.XcTrackSubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -2985,6 +3251,7 @@ export type UserCreateWithoutCouponsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
   xcSubmissions?: Prisma.XcTrackSubmissionCreateNestedManyWithoutUserInput
@@ -3033,6 +3300,7 @@ export type UserUncheckedCreateWithoutCouponsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
   xcSubmissions?: Prisma.XcTrackSubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -3096,6 +3364,7 @@ export type UserUpdateWithoutCouponsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
   xcSubmissions?: Prisma.XcTrackSubmissionUpdateManyWithoutUserNestedInput
@@ -3144,6 +3413,7 @@ export type UserUncheckedUpdateWithoutCouponsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   xcSubmissions?: Prisma.XcTrackSubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -3192,6 +3462,7 @@ export type UserCreateWithoutXcEnrollmentsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcSubmissions?: Prisma.XcTrackSubmissionCreateNestedManyWithoutUserInput
@@ -3240,6 +3511,7 @@ export type UserUncheckedCreateWithoutXcEnrollmentsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcSubmissions?: Prisma.XcTrackSubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -3303,6 +3575,7 @@ export type UserUpdateWithoutXcEnrollmentsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcSubmissions?: Prisma.XcTrackSubmissionUpdateManyWithoutUserNestedInput
@@ -3351,6 +3624,7 @@ export type UserUncheckedUpdateWithoutXcEnrollmentsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcSubmissions?: Prisma.XcTrackSubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -3399,6 +3673,7 @@ export type UserCreateWithoutXcSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -3447,6 +3722,7 @@ export type UserUncheckedCreateWithoutXcSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -3500,6 +3776,7 @@ export type UserCreateWithoutXcReviewedSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -3548,6 +3825,7 @@ export type UserUncheckedCreateWithoutXcReviewedSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -3611,6 +3889,7 @@ export type UserUpdateWithoutXcSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -3659,6 +3938,7 @@ export type UserUncheckedUpdateWithoutXcSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -3717,6 +3997,7 @@ export type UserUpdateWithoutXcReviewedSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -3765,6 +4046,7 @@ export type UserUncheckedUpdateWithoutXcReviewedSubmissionsInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -3813,6 +4095,7 @@ export type UserCreateWithoutXcProgressesInput = {
   paymentsAdded?: Prisma.PaymentCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentCreateNestedManyWithoutUserInput
@@ -3861,6 +4144,7 @@ export type UserUncheckedCreateWithoutXcProgressesInput = {
   paymentsAdded?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatorInput
   eventsCreated?: Prisma.EventUncheckedCreateNestedManyWithoutCreatorInput
   newsCreated?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatorInput
+  albumsCreated?: Prisma.AlbumUncheckedCreateNestedManyWithoutCreatorInput
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -3924,6 +4208,7 @@ export type UserUpdateWithoutXcProgressesInput = {
   paymentsAdded?: Prisma.PaymentUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUpdateManyWithoutUserNestedInput
@@ -3972,6 +4257,7 @@ export type UserUncheckedUpdateWithoutXcProgressesInput = {
   paymentsAdded?: Prisma.PaymentUncheckedUpdateManyWithoutCreatorNestedInput
   eventsCreated?: Prisma.EventUncheckedUpdateManyWithoutCreatorNestedInput
   newsCreated?: Prisma.NewsUncheckedUpdateManyWithoutCreatorNestedInput
+  albumsCreated?: Prisma.AlbumUncheckedUpdateManyWithoutCreatorNestedInput
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
   xcEnrollments?: Prisma.XcEnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -3992,6 +4278,7 @@ export type UserCountOutputType = {
   paymentsAdded: number
   eventsCreated: number
   newsCreated: number
+  albumsCreated: number
   registrations: number
   coupons: number
   xcEnrollments: number
@@ -4008,6 +4295,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   paymentsAdded?: boolean | UserCountOutputTypeCountPaymentsAddedArgs
   eventsCreated?: boolean | UserCountOutputTypeCountEventsCreatedArgs
   newsCreated?: boolean | UserCountOutputTypeCountNewsCreatedArgs
+  albumsCreated?: boolean | UserCountOutputTypeCountAlbumsCreatedArgs
   registrations?: boolean | UserCountOutputTypeCountRegistrationsArgs
   coupons?: boolean | UserCountOutputTypeCountCouponsArgs
   xcEnrollments?: boolean | UserCountOutputTypeCountXcEnrollmentsArgs
@@ -4073,6 +4361,13 @@ export type UserCountOutputTypeCountEventsCreatedArgs<ExtArgs extends runtime.Ty
  */
 export type UserCountOutputTypeCountNewsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NewsWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAlbumsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AlbumWhereInput
 }
 
 /**
@@ -4159,6 +4454,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   paymentsAdded?: boolean | Prisma.User$paymentsAddedArgs<ExtArgs>
   eventsCreated?: boolean | Prisma.User$eventsCreatedArgs<ExtArgs>
   newsCreated?: boolean | Prisma.User$newsCreatedArgs<ExtArgs>
+  albumsCreated?: boolean | Prisma.User$albumsCreatedArgs<ExtArgs>
   registrations?: boolean | Prisma.User$registrationsArgs<ExtArgs>
   coupons?: boolean | Prisma.User$couponsArgs<ExtArgs>
   xcEnrollments?: boolean | Prisma.User$xcEnrollmentsArgs<ExtArgs>
@@ -4285,6 +4581,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   paymentsAdded?: boolean | Prisma.User$paymentsAddedArgs<ExtArgs>
   eventsCreated?: boolean | Prisma.User$eventsCreatedArgs<ExtArgs>
   newsCreated?: boolean | Prisma.User$newsCreatedArgs<ExtArgs>
+  albumsCreated?: boolean | Prisma.User$albumsCreatedArgs<ExtArgs>
   registrations?: boolean | Prisma.User$registrationsArgs<ExtArgs>
   coupons?: boolean | Prisma.User$couponsArgs<ExtArgs>
   xcEnrollments?: boolean | Prisma.User$xcEnrollmentsArgs<ExtArgs>
@@ -4306,6 +4603,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     paymentsAdded: Prisma.$PaymentPayload<ExtArgs>[]
     eventsCreated: Prisma.$EventPayload<ExtArgs>[]
     newsCreated: Prisma.$NewsPayload<ExtArgs>[]
+    albumsCreated: Prisma.$AlbumPayload<ExtArgs>[]
     registrations: Prisma.$EventRegistrationPayload<ExtArgs>[]
     coupons: Prisma.$CouponPayload<ExtArgs>[]
     xcEnrollments: Prisma.$XcEnrollmentPayload<ExtArgs>[]
@@ -4751,6 +5049,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   paymentsAdded<T extends Prisma.User$paymentsAddedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentsAddedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eventsCreated<T extends Prisma.User$eventsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eventsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   newsCreated<T extends Prisma.User$newsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$newsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  albumsCreated<T extends Prisma.User$albumsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$albumsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlbumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registrations<T extends Prisma.User$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   coupons<T extends Prisma.User$couponsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$couponsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   xcEnrollments<T extends Prisma.User$xcEnrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$xcEnrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$XcEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5377,6 +5676,30 @@ export type User$newsCreatedArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.NewsScalarFieldEnum | Prisma.NewsScalarFieldEnum[]
+}
+
+/**
+ * User.albumsCreated
+ */
+export type User$albumsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Album
+   */
+  select?: Prisma.AlbumSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Album
+   */
+  omit?: Prisma.AlbumOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AlbumInclude<ExtArgs> | null
+  where?: Prisma.AlbumWhereInput
+  orderBy?: Prisma.AlbumOrderByWithRelationInput | Prisma.AlbumOrderByWithRelationInput[]
+  cursor?: Prisma.AlbumWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AlbumScalarFieldEnum | Prisma.AlbumScalarFieldEnum[]
 }
 
 /**
