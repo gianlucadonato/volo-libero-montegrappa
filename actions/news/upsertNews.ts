@@ -62,15 +62,13 @@ export default async function upsertNews({
 		input.id ? "news: news updated" : "news: news created",
 	);
 
-	// Posted once, on the first save that makes the news public. A future date
-	// is skipped rather than scheduled: the admin can post it on a later save.
-	if (
-		announceOnTelegram &&
-		!news.draft &&
-		!news.announcedAt &&
-		news.publishedAt <= new Date()
-	) {
-		after(() => announceOnce(news));
+	// Posted when the admin asks and the news is public now; asking again on an
+	// edit posts it again. A future date is skipped rather than scheduled: the
+	// admin can post it on a later save.
+	if (announceOnTelegram && !news.draft && news.publishedAt <= new Date()) {
+		// Never undefined: Prisma would drop the claim's filter and match any row.
+		const previous = news.announcedAt ?? null;
+		after(() => announce(news, previous));
 	}
 
 	revalidatePath("/news");
@@ -80,12 +78,13 @@ export default async function upsertNews({
 }
 
 /**
- * Claims the news before posting, so two saves in quick succession can't both
- * post it, and releases the claim if the post fails so a later save can retry.
+ * Claims the news before posting, by moving `announcedAt` on from the value
+ * this save read, so two saves in quick succession can't both post it. If the
+ * post fails the previous value is put back, so a later save can retry.
  */
-async function announceOnce(news: AnnounceableNews) {
+async function announce(news: AnnounceableNews, previous: Date | null) {
 	const { count } = await prisma.news.updateMany({
-		where: { id: news.id, announcedAt: null },
+		where: { id: news.id, announcedAt: previous },
 		data: { announcedAt: new Date() },
 	});
 	if (count === 0) return;
@@ -93,7 +92,7 @@ async function announceOnce(news: AnnounceableNews) {
 	if (!(await announceNews(news))) {
 		await prisma.news.update({
 			where: { id: news.id },
-			data: { announcedAt: null },
+			data: { announcedAt: previous },
 		});
 	}
 }

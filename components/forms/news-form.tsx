@@ -5,7 +5,7 @@ import { Loader2, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import posthog from "posthog-js";
 import * as React from "react";
 import { useForm } from "react-hook-form";
@@ -77,19 +77,26 @@ export function NewsForm({ news }: { news?: News }) {
 	});
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [isUploadingCover, setIsUploadingCover] = React.useState(false);
-	// On by default only for a new news: an edit is usually a fix, and old news
-	// were never posted.
+	// On by default only for a new news: an edit is usually a fix. Turning it
+	// on for a news already posted posts it again.
 	const [announceOnTelegram, setAnnounceOnTelegram] = React.useState(!news);
 	const coverUrl = form.watch("coverUrl");
 	const isDraft = form.watch("draft");
-	const canAnnounce = !news?.announcedAt;
 	const t = useTranslations("NewNewsPage");
+	const locale = useLocale();
+	const announcedOn =
+		news?.announcedAt &&
+		new Intl.DateTimeFormat(locale, {
+			dateStyle: "long",
+			timeStyle: "short",
+			timeZone: "Europe/Rome",
+		}).format(news.announcedAt);
 	const router = useRouter();
 
 	async function handleSubmit(data: FormData) {
 		setIsLoading(true);
 		try {
-			const announce = canAnnounce && !data.draft && announceOnTelegram;
+			const announce = !data.draft && announceOnTelegram;
 			const res = await upsertNews({
 				...data,
 				id: news?.id,
@@ -256,26 +263,32 @@ export function NewsForm({ news }: { news?: News }) {
 					/>
 				</div>
 
-				{canAnnounce && (
-					<FormItem>
-						<FormLabel htmlFor="announceOnTelegram">
-							{t("news.announceOnTelegram")}
-						</FormLabel>
-						<FormControl>
-							<div>
-								<Switch
-									id="announceOnTelegram"
-									checked={announceOnTelegram && !isDraft}
-									disabled={isDraft}
-									onCheckedChange={setAnnounceOnTelegram}
-								/>
-							</div>
-						</FormControl>
-						<FormDescription>
-							{t("news.announceOnTelegram_hint")}
-						</FormDescription>
-					</FormItem>
-				)}
+				<FormItem>
+					<FormLabel htmlFor="announceOnTelegram">
+						{t(
+							announcedOn
+								? "news.announceOnTelegram_again"
+								: "news.announceOnTelegram",
+						)}
+					</FormLabel>
+					<FormControl>
+						<div>
+							<Switch
+								id="announceOnTelegram"
+								checked={announceOnTelegram && !isDraft}
+								disabled={isDraft}
+								onCheckedChange={setAnnounceOnTelegram}
+							/>
+						</div>
+					</FormControl>
+					<FormDescription>
+						{announcedOn
+							? t("news.announceOnTelegram_again_hint", {
+									date: announcedOn,
+								})
+							: t("news.announceOnTelegram_hint")}
+					</FormDescription>
+				</FormItem>
 
 				<div className="grid gap-2 pt-2">
 					<Button type="submit" disabled={busy}>

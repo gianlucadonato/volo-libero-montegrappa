@@ -162,10 +162,11 @@ export function EventForm({
 	const [isLoading, setIsLoading] = React.useState<boolean>(false);
 	const [isUploadingCover, setIsUploadingCover] =
 		React.useState<boolean>(false);
-	// Not part of EventSchema: it is a one-off choice made when creating the
-	// event, not something stored on it.
-	const [announceOnTelegram, setAnnounceOnTelegram] =
-		React.useState<boolean>(true);
+	// Not part of EventSchema: a one-off choice made on each save, not stored
+	// on the event. On for a new event; off for an edit, where it posts again.
+	const [announceOnTelegram, setAnnounceOnTelegram] = React.useState<boolean>(
+		!event,
+	);
 	const t = useTranslations("NewEventPage");
 	const router = useRouter();
 	const imageUrl = form.watch("imageUrl");
@@ -178,13 +179,13 @@ export function EventForm({
 			const res = await upsertEvent({
 				...data,
 				id: event?.id,
-				announceOnTelegram: !event && announceOnTelegram,
+				announceOnTelegram,
 			});
 			posthog.capture(event ? "event_updated" : "event_created", {
 				event_id: res.id,
 				is_member_only: data.isMemberOnly,
 				has_cover_image: Boolean(data.imageUrl),
-				...(event ? {} : { announced_on_telegram: announceOnTelegram }),
+				announced_on_telegram: announceOnTelegram,
 			});
 			onSubmit?.();
 			toast.success("OK!", {
@@ -510,15 +511,21 @@ export function EventForm({
 							</FormItem>
 						)}
 					/>
-					{!event && (
-						<SwitchRow
-							id="announceOnTelegram"
-							label={t("event.announceOnTelegram")}
-							description={t("announceOnTelegram_hint")}
-							checked={announceOnTelegram}
-							onCheckedChange={setAnnounceOnTelegram}
-						/>
-					)}
+					<SwitchRow
+						id="announceOnTelegram"
+						label={t(
+							event
+								? "event.announceOnTelegram_again"
+								: "event.announceOnTelegram",
+						)}
+						description={t(
+							event
+								? "announceOnTelegram_again_hint"
+								: "announceOnTelegram_hint",
+						)}
+						checked={announceOnTelegram}
+						onCheckedChange={setAnnounceOnTelegram}
+					/>
 				</FormSection>
 
 				{/* Stays in view while scrolling a long form. */}

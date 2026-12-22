@@ -1045,7 +1045,8 @@
 			"maxAvailability": "Max available seats",
 			"isMemberOnly": "Members only",
 			"announceOnTelegram": "Post to the Telegram group",
-			"image": "Image"
+			"image": "Image",
+			"announceOnTelegram_again": "Post to the Telegram group again"
 		},
 		"create_event": "Create Event",
 		"edit_event": "Edit Event",
@@ -1078,7 +1079,8 @@
 		"announceOnTelegram_hint": "When saved, the event is announced in the club group.",
 		"location_placeholder": "Search for a place, landing field or address",
 		"location_hint": "Pick a suggestion for accurate directions; you can also type freely.",
-		"check_on_map": "Check on the map"
+		"check_on_map": "Check on the map",
+		"announceOnTelegram_again_hint": "Turn it on to announce the event again in the club group, for example after a date change."
 	},
 	"MeteoPage": {
 		"back": "Back",
@@ -1600,7 +1602,9 @@
 			"draft": "Draft",
 			"draft_hint": "Drafts are visible to admins only.",
 			"announceOnTelegram": "Post to the Telegram group",
-			"announceOnTelegram_hint": "Once, in the News topic. Not for drafts or future-dated news: turn it on when you save them as published."
+			"announceOnTelegram_hint": "In the News topic. Not for drafts or future-dated news: turn it on when you save them as published.",
+			"announceOnTelegram_again": "Post to the Telegram group again",
+			"announceOnTelegram_again_hint": "Already posted on {date}. Turn it on to post it again in the News topic."
 		}
 	},
 	"ClubPage": {
