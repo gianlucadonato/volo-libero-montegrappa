@@ -5,7 +5,12 @@ vi.mock("@/lib/prisma", () => ({
 }));
 
 import { prisma } from "@/lib/prisma";
-import { getAlbumBySlug, listAlbums, uniqueAlbumSlug } from "@/store/gallery";
+import {
+	getAlbumBySlug,
+	listAlbums,
+	listTeaserPhotos,
+	uniqueAlbumSlug,
+} from "@/store/gallery";
 
 const findMany = prisma.album.findMany as unknown as ReturnType<typeof vi.fn>;
 const findFirst = prisma.album.findFirst as unknown as ReturnType<typeof vi.fn>;
@@ -72,5 +77,38 @@ describe("uniqueAlbumSlug", () => {
 		findMany.mockResolvedValue([]);
 		expect(await uniqueAlbumSlug("festa")).toBe("festa");
 		expect(await uniqueAlbumSlug("new")).toBe("new-2");
+	});
+});
+
+describe("listTeaserPhotos", () => {
+	const photos = (prefix: string, count: number) =>
+		Array.from({ length: count }, (_, i) => ({ id: `${prefix}${i}` }));
+
+	it("reads published albums only", async () => {
+		expect(await listTeaserPhotos()).toEqual([]);
+		expect(findMany.mock.calls[0][0].where).toMatchObject({
+			deletedAt: null,
+			draft: false,
+		});
+	});
+
+	it("takes turns between albums, covers first, up to 8", async () => {
+		findMany.mockResolvedValue([
+			{ slug: "a", cover: { id: "a2" }, photos: photos("a", 8) },
+			{ slug: "b", cover: null, photos: photos("b", 1) },
+			{ slug: "c", cover: null, photos: photos("c", 8) },
+		]);
+		const teaser = await listTeaserPhotos();
+		expect(teaser.map(({ id }) => id)).toEqual([
+			"a2",
+			"b0",
+			"c0",
+			"a0",
+			"c1",
+			"a1",
+			"c2",
+			"a3",
+		]);
+		expect(teaser[0].album).toMatchObject({ slug: "a" });
 	});
 });
