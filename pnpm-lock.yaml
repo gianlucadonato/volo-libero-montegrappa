@@ -358,7 +358,7 @@ importers:
         version: 1.48.0(supports-color@8.1.1)
       js-yaml:
         specifier: ^5.4.1
-        version: 5.6.0
+        version: 5.6.1
       leaflet:
         specifier: ^1.9.4
         version: 1.9.4
@@ -6023,8 +6023,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsdom@29.1.1:
@@ -13785,7 +13785,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
       argparse: 3.0.4
 
@@ -14416,7 +14416,7 @@ snapshots:
       commander: 15.1.0
       cross-spawn: 7.0.6
       fs-extra: 11.4.1
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       ora: 9.4.1
     optionalDependencies:
       typescript: 7.1.2
