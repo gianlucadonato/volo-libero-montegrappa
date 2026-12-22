@@ -1,191 +1,206 @@
 "use client";
 
-import { format, getDate, isBefore } from "date-fns";
-import { CalendarDays, Clock, MapPin, Users } from "lucide-react";
+import { Clock, Lock, MapPin, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
-
+import { htmlToText } from "@/lib/event-calendar";
+import {
+	eventDateParts,
+	formatEventDay,
+	formatEventPrice,
+	isEventPast,
+} from "@/lib/event-format";
 import { cn } from "@/lib/utils";
 import type { EventWithRegistrations } from "@/types";
 import { SubscribeButton } from "./SubscribeButton";
 
+/**
+ * An event in the list. The title link is stretched over the whole card, so
+ * the card is one link while the subscribe button above it stays a separate
+ * control (a button can't sit inside a link).
+ *
+ * `featured` is the wide card for the next event at the top of the list.
+ */
 export default function EventCard({
 	event,
+	featured = false,
+	priority = false,
 }: {
 	event: EventWithRegistrations;
+	featured?: boolean;
+	priority?: boolean;
 }) {
 	const t = useTranslations("EventCard");
-	const router = useRouter();
+	const locale = useLocale();
 
-	const participants = useMemo(() => {
-		if (!event?.registrations) return [];
-		return event.registrations.filter((r) => r.status !== "CANCELLED");
-	}, [event]);
-
-	if (!event) {
-		return null;
-	}
-
-	const isPastEvent = isBefore(event.eventDate, new Date());
-	const isSoldOut = Boolean(
-		event.maxAvailability &&
-			Number(participants.length) >= Number(event.maxAvailability),
+	const participants = useMemo(
+		() =>
+			(event.registrations ?? []).filter((r) => r.status !== "CANCELLED")
+				.length,
+		[event.registrations],
 	);
-	const getEventDate = () => {
-		if (event.optionalDate) {
-			const evtDate = getDate(new Date(event.eventDate));
-			const optDate = getDate(new Date(event.optionalDate));
-			return `${evtDate}-${optDate}/${format(new Date(event.eventDate), "MM/yyyy")}`;
-		}
-		return format(new Date(event.eventDate), "dd/MM/yyyy");
-	};
 
-	const handleCardClick = (
-		e: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>,
-	) => {
-		e.stopPropagation();
-		router.push(`/events/${event.id}`);
-	};
+	const isPast = isEventPast(event);
+	const isSoldOut = Boolean(
+		event.maxAvailability && participants >= event.maxAvailability,
+	);
+	const date = eventDateParts(event.eventDate, locale);
+	const excerpt = htmlToText(event.description).replace(/\s+/g, " ");
+	const time = event.startTime
+		? event.endTime
+			? t("time_range", { start: event.startTime, end: event.endTime })
+			: t("time_from", { start: event.startTime })
+		: null;
 
 	return (
-		<div
-			onClick={handleCardClick}
-			onKeyDown={handleCardClick}
-			className={`relative cursor-pointer overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:shadow-lg ${
-				isPastEvent ? "opacity-75 hover:opacity-100" : ""
-			}`}
+		<article
+			className={cn(
+				"group relative isolate flex flex-col overflow-hidden rounded-3xl border bg-card shadow-sm transition-shadow focus-within:ring-4 focus-within:ring-brand-navy/30 hover:shadow-lg",
+				featured && "lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+			)}
 		>
-			<div className="relative h-48 w-full">
+			<div
+				className={cn(
+					"relative aspect-16/10 overflow-hidden bg-muted",
+					featured && "lg:aspect-auto lg:min-h-96",
+				)}
+			>
 				<Image
 					src={event.imageUrl || "/events/default.jpg"}
-					alt={event.title}
+					alt=""
 					fill
-					className="object-cover"
-					priority
+					priority={priority}
+					sizes={
+						featured
+							? "(max-width: 1024px) 100vw, 640px"
+							: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+					}
+					className={cn(
+						"object-cover transition-transform duration-500 group-hover:scale-105",
+						isPast && "saturate-50",
+					)}
 				/>
-				<div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
-			</div>
+				<div className="absolute inset-0 bg-linear-to-b from-black/35 via-transparent to-transparent" />
 
-			<div className="relative p-5">
-				<div className="mb-2 flex items-center justify-between gap-2">
-					{/* Event Date */}
-					<div className="flex items-center text-gray-600">
-						<CalendarDays className="mr-2 size-4" />
-						<span>{getEventDate()} </span>
-					</div>
-
-					<div className="flex flex-1 items-center justify-end">
-						{/* Event Ended */}
-						{isPastEvent && (
-							<span className="mr-1 inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500">
-								{t("ended")}
-							</span>
-						)}
-						{/* Event Price */}
-						<div
-							className={cn(
-								"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
-								isPastEvent
-									? "bg-gray-50 text-gray-500"
-									: "bg-green-50 text-green-700",
-							)}
-						>
-							{event.price ? `${(event.price / 100).toFixed(2)}€` : t("free")}
-						</div>
-					</div>
+				<div className="absolute top-4 left-4 flex min-w-14 flex-col items-center rounded-2xl bg-white px-3 py-2 text-brand-ink shadow-md">
+					<span className="font-heading text-2xl leading-none">{date.day}</span>
+					<span className="mt-1 text-xs font-semibold tracking-wider uppercase">
+						{date.month}
+					</span>
 				</div>
 
-				<div className="min-h-[224px]">
-					{/* Event Title */}
-					<div className="line-clamp-2 flex items-start justify-between">
-						<h2 className="text-xl font-bold text-gray-900">{event.title}</h2>
-					</div>
-
-					{/* Event Description */}
-					<div className="mt-4 space-y-3">
-						{/* Location */}
-						<div className="flex items-center text-gray-600">
-							<MapPin className="mr-2 size-4" />
-							{event.locationUrl ? (
-								<Link
-									href={event.locationUrl}
-									target="_blank"
-									className="text-xs underline"
-								>
-									<span className="text-xs">{event.location}</span>
-								</Link>
-							) : (
-								<span className="text-xs">{event.location}</span>
-							)}
-						</div>
-
-						{/* Start/End Time */}
-						{Boolean(event.startTime) && (
-							<div className="flex items-center text-xs text-gray-600">
-								<Clock className="mr-2 size-4" />
-								<span className="mr-1">
-									{t("from_time")} {event.startTime}
-								</span>{" "}
-								{Boolean(event.endTime) && (
-									<span>
-										{t("to_time")} {event.endTime}
-									</span>
-								)}
-							</div>
-						)}
-
-						{/* Participants */}
-						{Boolean(participants?.length) && (
-							<div className="flex items-center text-xs text-gray-600">
-								<Users className="mr-2 size-4" />
-								<span>
-									{event.maxAvailability ? (
-										<div className="flex items-center">
-											<div className="mr-2">
-												{Number(participants?.length)}/{event.maxAvailability}{" "}
-												{t("participants")}
-											</div>
-											{/* Event Sold Out */}
-											{isSoldOut && (
-												<div className="mr-2 inline-flex items-center rounded-full bg-red-50 px-2 py-1 text-xs font-semibold text-red-700">
-													SOLD OUT!
-												</div>
-											)}
-										</div>
-									) : (
-										<span>
-											{Number(participants?.length)} {t("participants")}
-										</span>
-									)}
-								</span>
-							</div>
-						)}
-					</div>
-
-					<div
+				<div className="absolute top-4 right-4 flex flex-col items-end gap-2">
+					<span
 						className={cn(
-							"mt-4 text-sm text-gray-600",
-							participants?.length ? "line-clamp-2" : "line-clamp-3",
+							"rounded-full px-3 py-1 text-xs font-bold shadow-sm",
+							event.price
+								? "bg-white text-brand-ink"
+								: "bg-brand-lime text-brand-ink",
 						)}
 					>
-						{/** biome-ignore lint/security/noDangerouslySetInnerHtml: This is safe because the content is sanitized */}
-						<div dangerouslySetInnerHTML={{ __html: event.description }} />
-					</div>
+						{event.price ? formatEventPrice(event.price, locale) : t("free")}
+					</span>
+					{event.isMemberOnly && (
+						<span className="inline-flex items-center gap-1 rounded-full bg-brand-navy px-3 py-1 text-xs font-bold text-white shadow-sm">
+							<Lock className="size-3" aria-hidden="true" />
+							{t("members_only")}
+						</span>
+					)}
 				</div>
 
-				<div className="mt-4 w-full">
-					<SubscribeButton
-						className="w-full"
-						disabled={isPastEvent || isSoldOut}
-						actionText1={isPastEvent ? t("event_ended") : t("join_event")}
-						actionText2={t("registered")}
-						event={event}
-					/>
-				</div>
+				{isPast && (
+					<span className="absolute bottom-4 left-4 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-white">
+						{t("ended")}
+					</span>
+				)}
 			</div>
-		</div>
+
+			<div className={cn("flex flex-1 flex-col p-5", featured && "lg:p-8")}>
+				<p className="text-xs font-semibold tracking-[0.14em] text-brand-navy uppercase">
+					{formatEventDay(event.eventDate, locale)}
+				</p>
+				<h3
+					className={cn(
+						"mt-2 font-bold leading-snug text-balance break-words",
+						featured
+							? "font-heading text-2xl uppercase md:text-3xl"
+							: "line-clamp-2 text-lg",
+					)}
+				>
+					<Link
+						href={`/events/${event.id}`}
+						className="after:absolute after:inset-0 focus-visible:outline-none"
+					>
+						{event.title}
+					</Link>
+				</h3>
+
+				<ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+					{time && (
+						<li className="flex items-center gap-2">
+							<Clock
+								className="size-4 shrink-0 text-brand-navy"
+								aria-hidden="true"
+							/>
+							{time}
+						</li>
+					)}
+					{event.location && (
+						<li className="flex items-center gap-2">
+							<MapPin
+								className="size-4 shrink-0 text-brand-navy"
+								aria-hidden="true"
+							/>
+							<span className="truncate">{event.location}</span>
+						</li>
+					)}
+					{participants > 0 && (
+						<li className="flex items-center gap-2">
+							<Users
+								className="size-4 shrink-0 text-brand-navy"
+								aria-hidden="true"
+							/>
+							{event.maxAvailability
+								? t("participants_of", {
+										count: participants,
+										max: event.maxAvailability,
+									})
+								: t("participants_count", { count: participants })}
+							{isSoldOut && !isPast && (
+								<span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700">
+									{t("sold_out")}
+								</span>
+							)}
+						</li>
+					)}
+				</ul>
+
+				{excerpt && (
+					<p
+						className={cn(
+							"mt-3 text-sm leading-relaxed text-muted-foreground",
+							featured ? "line-clamp-4" : "line-clamp-2",
+						)}
+					>
+						{excerpt}
+					</p>
+				)}
+
+				{!isPast && (
+					<div className="relative z-10 mt-auto pt-5">
+						<SubscribeButton
+							className={cn("w-full", featured && "sm:w-auto")}
+							soldOut={isSoldOut}
+							soldOutText={t("sold_out")}
+							actionText1={t("join_event")}
+							actionText2={t("registered")}
+							event={event}
+						/>
+					</div>
+				)}
+			</div>
+		</article>
 	);
 }

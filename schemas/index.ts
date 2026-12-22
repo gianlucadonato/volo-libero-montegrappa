@@ -3,6 +3,7 @@ import {
 	EVENT_COVERS_BASE_URL,
 	NEWS_IMAGES_BASE_URL,
 } from "@/config/constants";
+import { htmlToText } from "@/lib/event-calendar";
 import { parseItalianDate } from "@/lib/italian-date";
 
 export const LoginSchema = z.object({
@@ -167,8 +168,9 @@ export const RegisterMembershipSchema = z.object({
 });
 
 export const EventSchema = z.object({
-	title: z.string(),
-	description: z.string(),
+	title: z.string().trim().min(1),
+	// The editor leaves markup such as <p><br></p> behind once emptied.
+	description: z.string().refine((html) => htmlToText(html).trim().length > 0),
 	information: z.string().optional(),
 	// A cover uploaded through /api/events/cover.
 	imageUrl: z
@@ -178,7 +180,7 @@ export const EventSchema = z.object({
 			"Invalid cover image URL",
 		)
 		.optional(),
-	eventDate: z.string(),
+	eventDate: z.string().min(1),
 	optionalDate: z.string().optional(),
 	startTime: z.string().optional(),
 	endTime: z.string().optional(),

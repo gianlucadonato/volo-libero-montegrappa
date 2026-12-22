@@ -17,6 +17,13 @@ interface SubscribeButtonProps extends ButtonProps {
 	actionText1: string;
 	actionText2: string;
 	initialStatus?: "subscribe" | "subscribed";
+	/**
+	 * Full event: no new registrations, but a registered user can still cancel,
+	 * which is why this isn't simply `disabled`.
+	 */
+	soldOut?: boolean;
+	/** Shown instead of actionText1 when the event is full. */
+	soldOutText?: string;
 	onSubscribe?: () => void;
 	onUnsubscribe?: () => void;
 }
@@ -34,6 +41,9 @@ export const SubscribeButton = forwardRef<
 			actionText2,
 			onSubscribe,
 			onUnsubscribe,
+			soldOut = false,
+			soldOutText,
+			disabled,
 			...props
 		},
 		ref,
@@ -100,8 +110,7 @@ export const SubscribeButton = forwardRef<
 			setIsLoading(false);
 		};
 
-		const btnSubscribed =
-			"bg-blue-50 text-blue-700 hover:bg-blue-100 hover:text-blue-700";
+		const blocked = soldOut && status === "subscribe";
 
 		return (
 			<Button
@@ -109,12 +118,13 @@ export const SubscribeButton = forwardRef<
 				onClick={onClick}
 				onMouseEnter={() => setIsHovered(true)}
 				onMouseLeave={() => setIsHovered(false)}
-				disabled={isLoading}
+				disabled={isLoading || disabled || blocked}
 				{...props}
-				variant={status === "subscribe" ? "outline" : "default"}
 				className={cn(
-					"w-3 overflow-hidden",
-					status === "subscribed" && btnSubscribed,
+					"h-11 overflow-hidden rounded-full px-6 font-bold shadow-none focus-visible:ring-4 focus-visible:ring-brand-navy/40",
+					status === "subscribe"
+						? "bg-brand-navy text-white hover:bg-brand-ink"
+						: "bg-brand-lime/30 text-brand-ink hover:bg-brand-lime/45",
 					className,
 				)}
 			>
@@ -141,14 +151,18 @@ export const SubscribeButton = forwardRef<
 							exit={{ opacity: 0 }}
 							style={{ display: "flex", alignItems: "center" }}
 						>
-							<span className="mr-1">{actionText1}</span>
-							<motion.div
-								initial={{ x: 0 }}
-								animate={{ x: isHovered ? 4 : 0 }}
-								transition={{ duration: 0.3 }}
-							>
-								<StarIcon className="ml-1 size-4" />
-							</motion.div>
+							<span className="mr-1">
+								{blocked && soldOutText ? soldOutText : actionText1}
+							</span>
+							{!blocked && (
+								<motion.div
+									initial={{ x: 0 }}
+									animate={{ x: isHovered ? 4 : 0 }}
+									transition={{ duration: 0.3 }}
+								>
+									<StarIcon className="ml-1 size-4" />
+								</motion.div>
+							)}
 						</motion.span>
 					)}
 				</AnimatePresence>

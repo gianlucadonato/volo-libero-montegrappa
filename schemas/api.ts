@@ -254,6 +254,23 @@ export const AddressAutocompleteQuerySchema = z.object({
 	q: z.string().trim().min(3).max(200),
 });
 
+export const PlaceAutocompleteQuerySchema = AddressAutocompleteQuerySchema;
+
+export const PlaceAutocompleteResponseSchema = z.object({
+	suggestions: z.array(
+		z.object({
+			id: z.string(),
+			label: z.string().describe("The place's name, or its street"),
+			description: z.string().describe("Where it is: street, town, country"),
+			city: z
+				.string()
+				.describe("The town it is in, empty when it is the town itself"),
+			lat: z.number(),
+			lon: z.number(),
+		}),
+	),
+});
+
 export const AddressFieldsSchema = z.object({
 	streetAddress: z.string(),
 	city: z.string(),

@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import getEventById from "@/actions/getEventById";
-import { DashboardHeader } from "@/components/dashboard/header";
+import EventFormShell from "@/components/events/EventFormShell";
 import { EventForm } from "@/components/forms/event-form";
-import Spinner from "@/components/Spinner";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
 
@@ -23,25 +22,19 @@ export default async function EditEventPage({
 	if (user?.role !== "ADMIN") notFound();
 
 	const { id } = await params;
-	const t = await getTranslations("NewEventPage");
 	const event = await getEventById(id);
-	if (!event) {
-		return (
-			<div className="flex min-h-screen items-center justify-center">
-				<Spinner />
-			</div>
-		);
-	}
+	if (!event) notFound();
 
+	const t = await getTranslations("NewEventPage");
 	return (
-		<div className="container mt-10">
-			<DashboardHeader
-				heading={t("header_title_edit")}
-				text={t("header_description_edit")}
-			/>
-			<div className="mt-4 flex flex-col gap-5">
-				<EventForm event={event} />
-			</div>
-		</div>
+		<EventFormShell
+			backHref="/events"
+			backLabel={t("back")}
+			eyebrow={t("eyebrow")}
+			title={t("header_title_edit")}
+			description={event.title}
+		>
+			<EventForm event={event} />
+		</EventFormShell>
 	);
 }

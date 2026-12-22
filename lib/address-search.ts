@@ -6,7 +6,8 @@ import { countries } from "@/i18n/countries";
 import { italianProvinceCode } from "@/i18n/italian-provinces";
 
 /**
- * Address autocomplete for the profile form, through Photon: a free geocoder
+ * Address autocomplete for the profile form, and place search for the event
+ * form, through Photon: a free geocoder
  * over OpenStreetMap data (https://photon.komoot.io). Called from our API
  * route rather than the browser, so it can be swapped or self-hosted
  * (`PHOTON_URL`) without touching the client. komoot's public instance is
@@ -38,6 +39,19 @@ export type AddressSuggestion = {
 	address: AddressFields;
 };
 
+/** A place for the event form: a venue, a landing field, a town or an address. */
+export type PlaceSuggestion = {
+	id: string;
+	/** The place's own name, or its street, e.g. "Garden Relais". */
+	label: string;
+	/** Where it is, e.g. "Via Roma, 12, Romano d'Ezzelino (VI), Italia". */
+	description: string;
+	/** The town it is in, empty when it is the town itself. */
+	city: string;
+	lat: number;
+	lon: number;
+};
+
 /** The properties of a Photon (GeoJSON) feature that we use. */
 export type PhotonProperties = {
 	osm_type?: string;
@@ -64,18 +78,23 @@ const iso3ByIso2 = new Map<string, string>(
 	),
 );
 
-export async function searchAddresses(
+type PhotonFeature = {
+	properties?: PhotonProperties;
+	geometry?: { type?: string; coordinates?: number[] };
+};
+
+/** Photon's results for a query, near the club first. */
+async function photon(
 	query: string,
-): Promise<AddressSuggestion[]> {
+	layers: string[] = [],
+): Promise<PhotonFeature[]> {
 	const params = new URLSearchParams({
 		q: query,
 		limit: "8",
 		lat: BIAS.lat,
 		lon: BIAS.lon,
 	});
-	// Buildings with a house number, and streets for addresses without one.
-	params.append("layer", "house");
-	params.append("layer", "street");
+	for (const layer of layers) params.append("layer", layer);
 
 	const base = env.PHOTON_URL ?? DEFAULT_PHOTON_URL;
 	const res = await fetch(`${base}/api/?${params}`, {
@@ -87,21 +106,44 @@ export async function searchAddresses(
 	if (!res.ok) {
 		throw Boom.badGateway(`Photon responded ${res.status}`);
 	}
-	const body: { features?: { properties?: PhotonProperties }[] } =
-		await res.json();
+	const body: { features?: PhotonFeature[] } = await res.json();
+	return body.features ?? [];
+}
 
+/** The first five suggestions, without repeating a label and description. */
+function distinct<T extends { label: string; description: string }>(
+	items: (T | null)[],
+) {
 	const seen = new Set<string>();
-	return (body.features ?? [])
-		.flatMap(({ properties }) => {
-			const suggestion =
-				properties && toSuggestion(properties, typedHouseNumber(query));
-			// Several shops at one address come back as separate results.
-			const key = suggestion && `${suggestion.label}|${suggestion.description}`;
-			if (!suggestion || !key || seen.has(key)) return [];
+	return items
+		.filter((item): item is T => {
+			if (!item) return false;
+			const key = `${item.label}|${item.description}`;
+			if (seen.has(key)) return false;
 			seen.add(key);
-			return [suggestion];
+			return true;
 		})
 		.slice(0, 5);
+}
+
+export async function searchAddresses(
+	query: string,
+): Promise<AddressSuggestion[]> {
+	// Buildings with a house number, and streets for addresses without one.
+	const features = await photon(query, ["house", "street"]);
+	const number = typedHouseNumber(query);
+	// Several shops at one address come back as separate results.
+	return distinct(
+		features.map(({ properties }) =>
+			properties ? toSuggestion(properties, number) : null,
+		),
+	);
+}
+
+/** Any kind of place (venues, towns, addresses), with its coordinates. */
+export async function searchPlaces(query: string): Promise<PlaceSuggestion[]> {
+	const features = await photon(query);
+	return distinct(features.map(toPlace));
 }
 
 /**
@@ -184,5 +226,46 @@ export function toSuggestion(
 			province,
 			state: iso3ByIso2.get(countryCode) ?? "",
 		},
+	};
+}
+
+/** A Photon result as a place: its name first, then where it is. */
+export function toPlace({
+	properties: p,
+	geometry,
+}: PhotonFeature): PlaceSuggestion | null {
+	const [lon, lat] = geometry?.coordinates ?? [];
+	if (!p || typeof lat !== "number" || typeof lon !== "number") return null;
+
+	const countryCode = p.countrycode?.toUpperCase() ?? "";
+	const italian = countryCode === "IT";
+	const street = p.street
+		? formatStreet(p.street, p.housenumber, countryCode)
+		: "";
+	const city = p.city || p.district || "";
+	const province = italian
+		? italianProvinceCode(p.county, p.state)
+		: p.county || "";
+
+	const label = p.name || street || city;
+	if (!label) return null;
+	// A town is its own name: what is left to say is its county and country.
+	const where = [street, city]
+		.filter((part) => part && part !== label)
+		.join(", ");
+	const description = [
+		where && italian && province ? `${where} (${province})` : where || p.county,
+		p.country,
+	]
+		.filter(Boolean)
+		.join(", ");
+
+	return {
+		id: `${p.osm_type ?? ""}${p.osm_id ?? `${lat},${lon}`}`,
+		label,
+		description,
+		city: city === label ? "" : city,
+		lat,
+		lon,
 	};
 }

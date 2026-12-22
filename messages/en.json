@@ -20,6 +20,11 @@
 		},
 		"medicalExamValidDate": {
 			"custom": "Invalid date"
+		},
+		"requiredField": {
+			"too_small": "Required field",
+			"custom": "Required field",
+			"invalid_type": "Required field"
 		}
 	},
 	"NotFoundPage": {
@@ -936,7 +941,12 @@
 		"upcoming_events": "Upcoming Events",
 		"past_events": "Past Events",
 		"add_event": "Add new event",
-		"no_events": "No events found"
+		"no_events": "No events found",
+		"eyebrow_upcoming": "Coming up",
+		"eyebrow_past": "Archive",
+		"no_upcoming": "No events planned, for now.",
+		"no_upcoming_hint": "Subscribe to the club calendar: upcoming events will show up in your calendar on their own.",
+		"count": "{count, plural, one {# event} other {# events}}"
 	},
 	"EventCalendar": {
 		"view_label": "Events view",
@@ -977,9 +987,9 @@
 		"scheduled_notice": "This news goes live on its publish date: until then only admins can see it."
 	},
 	"EventCard": {
-		"back_to_events": "Back to events",
+		"back_to_events": "All events",
 		"edit_event": "Edit Event",
-		"free": "FREE",
+		"free": "Free",
 		"ended": "Ended",
 		"participants": "participants",
 		"join_event": "Join the event!",
@@ -994,7 +1004,23 @@
 		"event_price": "Price",
 		"event_participants": "Participants",
 		"event_information": "Additional information",
-		"export_csv": "Export CSV"
+		"export_csv": "Export CSV",
+		"members_only": "Members only",
+		"sold_out": "Sold out",
+		"directions": "Directions",
+		"event_time": "Time",
+		"all_day": "All day",
+		"time_range": "{start} – {end}",
+		"time_from": "From {start}",
+		"optional_date": "Optional date: {date}",
+		"seats_left": "{count, plural, one {# seat left} other {# seats left}}",
+		"participants_count": "{count, plural, =0 {No one registered yet} one {# participant} other {# participants}}",
+		"participants_of": "{count} of {max} seats",
+		"show_participants": "See participants",
+		"no_participants": "No one has registered yet.",
+		"about": "About the event",
+		"view_cover": "Open the poster full size",
+		"close_cover": "Close"
 	},
 	"MemberOnlyModal": {
 		"title": "Attention!",
@@ -1026,7 +1052,33 @@
 		"create_success": "Event created successfully!",
 		"edit_success": "Event updated successfully!",
 		"event_error": "An error occurred while creating the event!",
-		"cover_upload_error": "The image upload failed, please try again"
+		"cover_upload_error": "The image upload failed, please try again",
+		"header_title_edit": "Edit Event",
+		"header_description_edit": "Edit an existing event",
+		"back": "Back to events",
+		"eyebrow": "Events",
+		"cancel": "Cancel",
+		"save_changes": "Save changes",
+		"required_hint": "Fields marked with * are required.",
+		"sections": {
+			"cover": "Cover",
+			"cover_hint": "The event's poster or a photo: JPEG, PNG or WebP up to 5 MB.",
+			"details": "Event",
+			"details_hint": "Title and description, as they will appear on the site and on Telegram.",
+			"when": "When",
+			"when_hint": "The optional date is a second day or a backup date.",
+			"where": "Where",
+			"where_hint": "The directions link is built from the chosen place.",
+			"participation": "Participation",
+			"participation_hint": "Leave price and seats empty for a free event with no limit."
+		},
+		"remove_cover": "Remove image",
+		"information_hint": "Schedule, what to bring, contacts: shown in a separate box.",
+		"isMemberOnly_hint": "Only people with a valid membership can register.",
+		"announceOnTelegram_hint": "When saved, the event is announced in the club group.",
+		"location_placeholder": "Search for a place, landing field or address",
+		"location_hint": "Pick a suggestion for accurate directions; you can also type freely.",
+		"check_on_map": "Check on the map"
 	},
 	"MeteoPage": {
 		"back": "Back",
