@@ -37,6 +37,7 @@ function counts(overrides: Record<string, number> = {}) {
 			registrations: 0,
 			eventsCreated: 0,
 			newsCreated: 0,
+			albumsCreated: 0,
 			xcEnrollments: 0,
 			xcSubmissions: 0,
 			xcReviewedSubmissions: 0,
@@ -69,6 +70,7 @@ describe("deleteUser", () => {
 		"registrations",
 		"xcSubmissions",
 		"newsCreated",
+		"albumsCreated",
 	])("soft-deletes a user with %s, and ends their sessions", async (field) => {
 		tx.user.findUniqueOrThrow.mockResolvedValue(counts({ [field]: 1 }));
 		expect(await deleteUser("u1")).toEqual({ status: "deactivated" });

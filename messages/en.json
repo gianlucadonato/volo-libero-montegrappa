@@ -1012,6 +1012,25 @@
 		"draft_notice": "This news is a draft: only admins can see it.",
 		"scheduled_notice": "This news goes live on its publish date: until then only admins can see it."
 	},
+	"GalleryPage": {
+		"header_title": "Photos",
+		"header_description": "A passion for flying, breathtaking views and adrenaline, but also friendship, smiles and parties. Because we are pilots but, above all, friends.",
+		"meta_description": "Photos from Volo Libero Montegrappa: flights, competitions, meetups and club parties.",
+		"albums_title": "The <hl>albums</hl>",
+		"no_albums": "There are no albums yet",
+		"photo_count": "{count, plural, =0 {No photos} one {# photo} other {# photos}}",
+		"back_to_albums": "All albums",
+		"draft": "Draft",
+		"draft_notice": "This album is a draft: only admins can see it.",
+		"no_photos": "This album has no photos yet",
+		"open_photo": "Open photo {number} of {total}",
+		"photo_alt": "{title}, photo {number}",
+		"counter": "{number} of {total}",
+		"previous": "Previous photo",
+		"next": "Next photo",
+		"close": "Close",
+		"removal": "Are you in a photo and want us to remove it? Write to <mail>{email}</mail>."
+	},
 	"EventCard": {
 		"back_to_events": "All events",
 		"edit_event": "Edit Event",

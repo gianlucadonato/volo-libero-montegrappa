@@ -22,6 +22,7 @@ const RECORD_RELATIONS = {
 	registrations: true,
 	eventsCreated: true,
 	newsCreated: true,
+	albumsCreated: true,
 	xcEnrollments: true,
 	xcSubmissions: true,
 	xcReviewedSubmissions: true,

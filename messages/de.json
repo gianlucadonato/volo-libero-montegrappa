@@ -1034,6 +1034,25 @@
 		"draft_notice": "Diese Nachricht ist ein Entwurf: nur Admins können sie sehen.",
 		"scheduled_notice": "Diese Nachricht wird am Veröffentlichungsdatum live geschaltet: bis dahin können nur Admins sie sehen."
 	},
+	"GalleryPage": {
+		"header_title": "Fotos",
+		"header_description": "Leidenschaft fürs Fliegen, atemberaubende Ausblicke und Adrenalin, aber auch Freundschaft, Lachen und Feste. Denn wir sind Piloten, aber vor allem Freunde.",
+		"meta_description": "Fotos vom Volo Libero Montegrappa: Flüge, Wettkämpfe, Treffen und Vereinsfeste.",
+		"albums_title": "Die <hl>Alben</hl>",
+		"no_albums": "Es gibt noch keine Alben",
+		"photo_count": "{count, plural, =0 {Keine Fotos} one {# Foto} other {# Fotos}}",
+		"back_to_albums": "Alle Alben",
+		"draft": "Entwurf",
+		"draft_notice": "Dieses Album ist ein Entwurf: Nur Admins können es sehen.",
+		"no_photos": "Dieses Album hat noch keine Fotos",
+		"open_photo": "Foto {number} von {total} öffnen",
+		"photo_alt": "{title}, Foto {number}",
+		"counter": "{number} von {total}",
+		"previous": "Vorheriges Foto",
+		"next": "Nächstes Foto",
+		"close": "Schließen",
+		"removal": "Du bist auf einem Foto zu sehen und möchtest, dass wir es entfernen? Schreib an <mail>{email}</mail>."
+	},
 	"EventCard": {
 		"back_to_events": "Alle Veranstaltungen",
 		"edit_event": "Veranstaltung bearbeiten",

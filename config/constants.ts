@@ -35,3 +35,6 @@ export const EVENT_COVERS_BASE_URL = `${XC_PUBLIC_ASSETS_BASE_URL}/${EVENT_COVER
 // with the same limits and re-encoding as event covers.
 export const NEWS_IMAGES_PREFIX = "news/images/";
 export const NEWS_IMAGES_BASE_URL = `${XC_PUBLIC_ASSETS_BASE_URL}/${NEWS_IMAGES_PREFIX}`;
+
+// Photo gallery: every photo is stored twice, large and as a thumbnail.
+export const GALLERY_PREFIX = "gallery/";

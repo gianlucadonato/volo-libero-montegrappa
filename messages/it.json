@@ -1050,6 +1050,25 @@
 		"draft_notice": "Questa news è una bozza: la vedono solo gli admin.",
 		"scheduled_notice": "Questa news sarà pubblicata alla data indicata: fino ad allora la vedono solo gli admin."
 	},
+	"GalleryPage": {
+		"header_title": "Foto",
+		"header_description": "Passione per il volo, panorami mozzafiato e adrenalina, ma anche amicizia, sorrisi e feste. Perché siamo piloti ma, soprattutto, amici.",
+		"meta_description": "Le foto del Volo Libero Montegrappa: voli, gare, raduni e feste del club.",
+		"albums_title": "Gli <hl>album</hl>",
+		"no_albums": "Non ci sono ancora album",
+		"photo_count": "{count, plural, =0 {Nessuna foto} one {# foto} other {# foto}}",
+		"back_to_albums": "Tutti gli album",
+		"draft": "Bozza",
+		"draft_notice": "Questo album è una bozza: lo vedono solo gli admin.",
+		"no_photos": "Questo album non ha ancora foto",
+		"open_photo": "Apri la foto {number} di {total}",
+		"photo_alt": "{title}, foto {number}",
+		"counter": "{number} di {total}",
+		"previous": "Foto precedente",
+		"next": "Foto successiva",
+		"close": "Chiudi",
+		"removal": "Ti riconosci in una foto e vuoi che la togliamo? Scrivi a <mail>{email}</mail>."
+	},
 	"EventCard": {
 		"back_to_events": "Tutti gli eventi",
 		"edit_event": "Modifica Evento",
