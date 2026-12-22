@@ -104,12 +104,14 @@ export default function EventDetails({
 						{t("back_to_events")}
 					</Button>
 				</Link>
-				<Link href={`/events/${event.id}/edit`} className="mb-2">
-					<Button variant="ghost" size="sm">
-						<Edit className="mr-2 size-4" />
-						{t("edit_event")}
-					</Button>
-				</Link>
+				{session?.user?.role === "ADMIN" && (
+					<Link href={`/events/${event.id}/edit`} className="mb-2">
+						<Button variant="ghost" size="sm">
+							<Edit className="mr-2 size-4" />
+							{t("edit_event")}
+						</Button>
+					</Link>
+				)}
 			</div>
 			<div className="container max-w-7xl overflow-hidden rounded-xl bg-white shadow-lg">
 				{isSm || isMobile ? (

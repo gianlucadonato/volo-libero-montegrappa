@@ -1,9 +1,11 @@
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import getEventById from "@/actions/getEventById";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { EventForm } from "@/components/forms/event-form";
 import Spinner from "@/components/Spinner";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { getSessionUser } from "@/lib/session";
 
 export const metadata = constructMetadata({
 	title: `Modifica Evento - ${siteConfig.name}`,
@@ -15,6 +17,11 @@ export default async function EditEventPage({
 }: {
 	params: Promise<{ id: string }>;
 }) {
+	// upsertEvent refuses non-admins anyway; without this check the form was
+	// shown to anyone and saving failed with an unhandled error.
+	const user = await getSessionUser();
+	if (user?.role !== "ADMIN") notFound();
+
 	const { id } = await params;
 	const t = await getTranslations("NewEventPage");
 	const event = await getEventById(id);
