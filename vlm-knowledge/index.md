@@ -1,7 +1,7 @@
 ---
 type: index
 summary: Catalog of every page, one line each. Read this first.
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # Index
@@ -50,6 +50,7 @@ Start with [[overview]]. Tables: [[decisions.base]], [[knowledge.base]]. History
 - [[dokploy-silent-deploy]]: A Dokploy deploy that stops at 'Pulling image completed' is a failing service update; look at docker service ps, not the UI.
 - [[elmeteo-blackhole-bot-trap]]: elmeteo.it bans any IP that follows its hidden blackhole link; never crawl links from its HTML.
 - [[elmeteo-cache-volume-permissions]]: The ElMeteo cache volume must be owned by uid 1001 or caching fails silently.
+- [[lexical-editor-hydration-mismatch]]: The Lexical event editor throws a hydration mismatch when server-rendered with content; it is loaded client-only with next/dynamic.
 - [[membership-data-traps]]: Historical membership/payment data quirks that break naive counts: per-product rows, the old MEMBER role, unreliable payment.product.
 - [[neon-pooler-breaks-migrations]]: The preview database must use Neon's direct URL; Prisma migrations fail through the -pooler host.
 - [[prisma-type-change-drops-column]]: Prisma generates DROP + ADD for a column type change, losing the data; hand-edit the migration to ALTER ... USING.
@@ -57,6 +58,7 @@ Start with [[overview]]. Tables: [[decisions.base]], [[knowledge.base]]. History
 
 ## Decisions (newest first)
 
+- [[2026-12-22-event-location-from-place-search]]: The event form has one location field with Photon place suggestions (admin-only route); the directions link is derived from the picked place's coordinates, or a Maps search for typed text, instead of being pasted by hand.
 - [[2026-12-15-remove-dark-mode]]: The site is light-only; the theme setting, next-themes and the .dark palette were removed, while the dark custom variant stays so vendored dark: classes are inert.
 - [[2026-12-15-language-banner-from-accept-language]]: Visitors who never chose a language and whose browser prefers a non-Italian one get a banner offering to switch, based on Accept-Language; the choice is stored in NEXT_LOCALE for a year.
 - [[2026-12-15-flycard-coupons-linked-to-memberships]]: Each Flycard coupon links to the membership it came with (coupon.membership_id) and is handed out only while still valid; otherwise the grant records why (too_late or pending).

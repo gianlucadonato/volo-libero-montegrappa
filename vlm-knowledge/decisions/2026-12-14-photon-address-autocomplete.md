@@ -8,8 +8,8 @@ sources:
   - lib/address-search.ts
   - app/api/addresses/autocomplete
   - i18n/italian-provinces.ts
-verified: 5b1dd75
-updated: 2026-12-19
+verified: 06ffe29
+updated: 2026-12-22
 tags: [profile, integrations]
 ---
 
@@ -38,3 +38,4 @@ Not recorded.
 ## Related
 
 - System: [[auth-and-onboarding]], [[api-and-client]]
+- Extended to event locations by [[2026-12-22-event-location-from-place-search]]
