@@ -120,6 +120,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/gallery/albums/{id}/photos": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * /gallery/albums/[id]/photos
+		 * @description Upload a photo to a gallery album. Admins only
+		 */
+		post: operations["post-gallery-albums-{id}-photos"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/live-map/members": {
 		parameters: {
 			query?: never;
@@ -512,6 +532,12 @@ export interface components {
 			/** @description ISO 3166-1 alpha-3 country code */
 			state: string;
 		};
+		AlbumSchema: {
+			title: string;
+			description?: string;
+			date?: string | "";
+			draft: boolean;
+		};
 		CategoryQuerySchema: {
 			category?: string;
 		};
@@ -544,6 +570,17 @@ export interface components {
 			map: string;
 			step: number;
 		};
+		GalleryPhotoSchema: {
+			id: string;
+			url: string;
+			thumbUrl: string;
+			width: number;
+			height: number;
+			caption: string | null;
+			position: number;
+		};
+		/** @description `file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0 */
+		GalleryPhotoUploadBodySchema: unknown;
 		IdParamsSchema: {
 			id: string;
 		};
@@ -645,6 +682,12 @@ export interface components {
 			email: string;
 			password: string;
 		};
+		MinutesRequestSchema: {
+			/** Format: date */
+			meetingDate: string;
+			notes?: string;
+			privacyPolicy: boolean;
+		};
 		NewPasswordSchema: {
 			password: string;
 			confirmPassword: string;
@@ -668,6 +711,7 @@ export interface components {
 		ParamsSchema: {
 			category: string;
 		};
+		PhotoCaptionSchema: string;
 		PlaceAutocompleteQuerySchema: components["schemas"]["AddressAutocompleteQuerySchema"];
 		PlaceAutocompleteResponseSchema: {
 			suggestions: {
@@ -1190,6 +1234,35 @@ export interface operations {
 		};
 		requestBody?: never;
 		responses: {
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
+	"post-gallery-albums-{id}-photos": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @example 123 */
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: {
+			content: {
+				"multipart/form-data": components["schemas"]["GalleryPhotoUploadBodySchema"];
+			};
+		};
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["GalleryPhotoSchema"];
+				};
+			};
 			400: components["responses"]["400"];
 			500: components["responses"]["500"];
 		};

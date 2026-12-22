@@ -5,7 +5,7 @@ vi.mock("@/lib/prisma", () => ({
 }));
 
 import { prisma } from "@/lib/prisma";
-import { getAlbumBySlug, listAlbums } from "@/store/gallery";
+import { getAlbumBySlug, listAlbums, uniqueAlbumSlug } from "@/store/gallery";
 
 const findMany = prisma.album.findMany as unknown as ReturnType<typeof vi.fn>;
 const findFirst = prisma.album.findFirst as unknown as ReturnType<typeof vi.fn>;
@@ -47,8 +47,12 @@ describe("album cover", () => {
 
 	it("is the chosen photo, then the first one, then nothing", async () => {
 		findMany.mockResolvedValue([
-			{ ...album, cover: { url: "chosen" }, photos: [{ url: "first" }] },
-			{ ...album, cover: null, photos: [{ url: "first" }] },
+			{
+				...album,
+				cover: { thumbUrl: "chosen" },
+				photos: [{ thumbUrl: "first" }],
+			},
+			{ ...album, cover: null, photos: [{ thumbUrl: "first" }] },
 			{ ...album, cover: null, photos: [] },
 		]);
 		const albums = await listAlbums();
@@ -57,5 +61,16 @@ describe("album cover", () => {
 			"first",
 			null,
 		]);
+	});
+});
+
+describe("uniqueAlbumSlug", () => {
+	it("skips taken and reserved slugs, deleted albums included", async () => {
+		findMany.mockResolvedValue([{ slug: "gara" }, { slug: "gara-2" }]);
+		expect(await uniqueAlbumSlug("gara")).toBe("gara-3");
+		expect(findMany.mock.calls[0][0].where).not.toHaveProperty("deletedAt");
+		findMany.mockResolvedValue([]);
+		expect(await uniqueAlbumSlug("festa")).toBe("festa");
+		expect(await uniqueAlbumSlug("new")).toBe("new-2");
 	});
 });

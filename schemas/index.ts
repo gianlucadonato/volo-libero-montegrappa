@@ -209,6 +209,15 @@ export const NewsSchema = z.object({
 	draft: z.boolean(),
 });
 
+export const AlbumSchema = z.object({
+	title: z.string().trim().min(3).max(160),
+	description: z.string().trim().max(1000).optional(),
+	date: z.union([z.iso.date(), z.literal("")]).optional(),
+	draft: z.boolean(),
+});
+
+export const PhotoCaptionSchema = z.string().trim().max(280);
+
 // A member's request for the minutes of a meeting. Who asks is not part of it:
 // the server takes the name and email from the session.
 export const MinutesRequestSchema = z.object({

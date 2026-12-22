@@ -13,6 +13,16 @@ const photoOrder = [
 	{ id: "asc" },
 ] satisfies Prisma.PhotoOrderByWithRelationInput[];
 
+export const photoSelect = {
+	id: true,
+	url: true,
+	thumbUrl: true,
+	width: true,
+	height: true,
+	caption: true,
+	position: true,
+} satisfies Prisma.PhotoSelect;
+
 /** Newest first; albums without a date go last. */
 export async function listAlbums({ includeDrafts = false } = {}) {
 	const albums = await prisma.album.findMany({
@@ -23,8 +33,8 @@ export async function listAlbums({ includeDrafts = false } = {}) {
 			title: true,
 			date: true,
 			draft: true,
-			cover: { select: { url: true } },
-			photos: { select: { url: true }, orderBy: photoOrder, take: 1 },
+			cover: { select: { thumbUrl: true } },
+			photos: { select: { thumbUrl: true }, orderBy: photoOrder, take: 1 },
 			_count: { select: { photos: true } },
 		},
 		orderBy: [
@@ -35,7 +45,7 @@ export async function listAlbums({ includeDrafts = false } = {}) {
 	});
 	return albums.map(({ cover, photos, _count, ...album }) => ({
 		...album,
-		coverUrl: (cover ?? photos[0])?.url ?? null,
+		coverUrl: (cover ?? photos[0])?.thumbUrl ?? null,
 		photoCount: _count.photos,
 	}));
 }
@@ -55,16 +65,10 @@ export async function getAlbumBySlug(
 			description: true,
 			date: true,
 			draft: true,
+			coverPhotoId: true,
 			cover: { select: { url: true } },
 			photos: {
-				select: {
-					id: true,
-					url: true,
-					thumbUrl: true,
-					width: true,
-					height: true,
-					caption: true,
-				},
+				select: photoSelect,
 				orderBy: photoOrder,
 			},
 		},
@@ -74,6 +78,29 @@ export async function getAlbumBySlug(
 	return { ...rest, coverUrl: (cover ?? album.photos[0])?.url ?? null };
 }
 
-export type AlbumPhoto = NonNullable<
+export type AlbumPhoto = Prisma.PhotoGetPayload<{
+	select: typeof photoSelect;
+}>;
+
+export type AlbumDetails = NonNullable<
 	Awaited<ReturnType<typeof getAlbumBySlug>>
->["photos"][number];
+>;
+
+/** Slugs that would collide with the admin routes under /foto. */
+const RESERVED_SLUGS = ["new"];
+
+/**
+ * The first free slug for `base`: the base itself, then base-2, base-3, ….
+ * Deleted albums keep their slug, so an old link never opens another album.
+ */
+export async function uniqueAlbumSlug(base: string): Promise<string> {
+	const taken = await prisma.album.findMany({
+		where: { slug: { startsWith: base } },
+		select: { slug: true },
+	});
+	const slugs = new Set([...RESERVED_SLUGS, ...taken.map(({ slug }) => slug)]);
+	if (!slugs.has(base)) return base;
+	let suffix = 2;
+	while (slugs.has(`${base}-${suffix}`)) suffix += 1;
+	return `${base}-${suffix}`;
+}

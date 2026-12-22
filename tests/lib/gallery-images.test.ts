@@ -4,11 +4,15 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/env", () => ({
 	env: { AWS_S3_XC_PUBLIC_BUCKET: "vlm-xc-public" },
 }));
-vi.mock("@/lib/s3", () => ({ putObject: vi.fn() }));
+vi.mock("@/lib/s3", () => ({ putObject: vi.fn(), deleteObjects: vi.fn() }));
 
 import { XC_PUBLIC_ASSETS_BASE_URL } from "@/config/constants";
-import { processGalleryPhoto, uploadGalleryPhoto } from "@/lib/gallery-images";
-import { putObject } from "@/lib/s3";
+import {
+	deleteGalleryFiles,
+	processGalleryPhoto,
+	uploadGalleryPhoto,
+} from "@/lib/gallery-images";
+import { deleteObjects, putObject } from "@/lib/s3";
 
 const mockPutObject = vi.mocked(putObject);
 
@@ -62,6 +66,30 @@ describe("processGalleryPhoto", () => {
 	});
 });
 
+it("refuses files that are not readable images", async () => {
+	await expect(
+		processGalleryPhoto(new TextEncoder().encode("not a photo")),
+	).rejects.toMatchObject({ output: { statusCode: 415 } });
+	const whole = await photo(400, 400).jpeg().toBuffer();
+	await expect(
+		processGalleryPhoto(whole.subarray(0, whole.length / 2)),
+	).rejects.toMatchObject({ output: { statusCode: 415 } });
+});
+
+it("deletes both sizes, and nothing outside the gallery", async () => {
+	await deleteGalleryFiles([
+		{
+			url: `${XC_PUBLIC_ASSETS_BASE_URL}/gallery/a.jpg`,
+			thumbUrl: `${XC_PUBLIC_ASSETS_BASE_URL}/gallery/a-thumb.jpg`,
+		},
+		{ url: `${XC_PUBLIC_ASSETS_BASE_URL}/media/video.mp4`, thumbUrl: "x" },
+	]);
+	expect(vi.mocked(deleteObjects).mock.calls[0][0].objectKeys).toEqual([
+		"gallery/a.jpg",
+		"gallery/a-thumb.jpg",
+	]);
+});
+
 describe("uploadGalleryPhoto", () => {
 	it("uploads both sizes under the gallery prefix", async () => {
 		const result = await uploadGalleryPhoto(
@@ -77,5 +105,15 @@ describe("uploadGalleryPhoto", () => {
 			width: 100,
 			height: 50,
 		});
+	});
+
+	it("leaves nothing behind when one size cannot be uploaded", async () => {
+		mockPutObject.mockRejectedValueOnce(new Error("S3 down"));
+		await expect(
+			uploadGalleryPhoto(await photo(100, 50).jpeg().toBuffer()),
+		).rejects.toThrow("S3 down");
+		expect(vi.mocked(deleteObjects).mock.calls[0][0].objectKeys).toHaveLength(
+			2,
+		);
 	});
 });

@@ -56,6 +56,22 @@ export const uploadNewsImageApi = async (file: File) => {
 	});
 };
 
+export const uploadGalleryPhotoApi = async (
+	albumId: string,
+	file: File,
+	position: number,
+) => {
+	const formData = new FormData();
+	formData.append("file", file);
+	formData.append("position", String(position));
+
+	return api.POST("/gallery/albums/{id}/photos", {
+		params: { path: { id: albumId } },
+		body: formData,
+		bodySerializer: (body) => body,
+	});
+};
+
 export const autocompleteAddressApi = async (q: string, signal?: AbortSignal) =>
 	api.GET("/addresses/autocomplete", { params: { query: { q } }, signal });
 

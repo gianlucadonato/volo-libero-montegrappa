@@ -85,6 +85,36 @@
 				},
 				"required": ["streetAddress", "city", "zipCode", "province", "state"]
 			},
+			"AlbumSchema": {
+				"type": "object",
+				"properties": {
+					"title": {
+						"type": "string",
+						"minLength": 3,
+						"maxLength": 160
+					},
+					"description": {
+						"type": "string",
+						"maxLength": 1000
+					},
+					"date": {
+						"anyOf": [
+							{
+								"type": "string",
+								"format": "date"
+							},
+							{
+								"type": "string",
+								"enum": [""]
+							}
+						]
+					},
+					"draft": {
+						"type": "boolean"
+					}
+				},
+				"required": ["title", "draft"]
+			},
 			"CategoryQuerySchema": {
 				"type": "object",
 				"properties": {
@@ -183,6 +213,45 @@
 					}
 				},
 				"required": ["folder", "map", "step"]
+			},
+			"GalleryPhotoSchema": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"thumbUrl": {
+						"type": "string"
+					},
+					"width": {
+						"type": "number"
+					},
+					"height": {
+						"type": "number"
+					},
+					"caption": {
+						"type": "string",
+						"nullable": true
+					},
+					"position": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"id",
+					"url",
+					"thumbUrl",
+					"width",
+					"height",
+					"caption",
+					"position"
+				]
+			},
+			"GalleryPhotoUploadBodySchema": {
+				"description": "`file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0"
 			},
 			"IdParamsSchema": {
 				"type": "object",
@@ -542,6 +611,23 @@
 				},
 				"required": ["email", "password"]
 			},
+			"MinutesRequestSchema": {
+				"type": "object",
+				"properties": {
+					"meetingDate": {
+						"type": "string",
+						"format": "date"
+					},
+					"notes": {
+						"type": "string",
+						"maxLength": 2000
+					},
+					"privacyPolicy": {
+						"type": "boolean"
+					}
+				},
+				"required": ["meetingDate", "privacyPolicy"]
+			},
 			"NewPasswordSchema": {
 				"type": "object",
 				"properties": {
@@ -614,6 +700,10 @@
 					}
 				},
 				"required": ["category"]
+			},
+			"PhotoCaptionSchema": {
+				"type": "string",
+				"maxLength": 280
 			},
 			"PlaceAutocompleteQuerySchema": {
 				"$ref": "#/components/schemas/AddressAutocompleteQuerySchema"
@@ -2032,6 +2122,57 @@
 				}
 			}
 		},
+		"/gallery/albums/{id}/photos": {
+			"post": {
+				"operationId": "post-gallery-albums-{id}-photos",
+				"summary": "/gallery/albums/[id]/photos",
+				"description": "Upload a photo to a gallery album. Admins only",
+				"tags": ["Gallery"],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"example": "123"
+					}
+				],
+				"security": [
+					{
+						"BearerAuth": []
+					}
+				],
+				"requestBody": {
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"$ref": "#/components/schemas/GalleryPhotoUploadBodySchema"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Successful response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GalleryPhotoSchema"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
 		"/live-map/members": {
 			"get": {
 				"operationId": "get-live-map-members",
@@ -2810,6 +2951,9 @@
 		},
 		{
 			"name": "Events"
+		},
+		{
+			"name": "Gallery"
 		},
 		{
 			"name": "Live-map"

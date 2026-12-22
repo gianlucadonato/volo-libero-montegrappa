@@ -250,6 +250,22 @@ export const NewsImageUploadResponseSchema = z.object({
 	url: z.string(),
 });
 
+export const GalleryPhotoUploadBodySchema = z
+	.any()
+	.describe(
+		"`file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0",
+	);
+
+export const GalleryPhotoSchema = z.object({
+	id: z.string(),
+	url: z.string(),
+	thumbUrl: z.string(),
+	width: z.number(),
+	height: z.number(),
+	caption: z.string().nullable(),
+	position: z.number(),
+});
+
 export const AddressAutocompleteQuerySchema = z.object({
 	q: z.string().trim().min(3).max(200),
 });
