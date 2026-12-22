@@ -7,8 +7,8 @@ prs: [228]
 sources:
   - actions/getUsers.ts
   - public/openapi.json
-verified: 5b1dd75
-updated: 2026-12-19
+verified: 06ffe29
+updated: 2026-12-22
 tags: [api, security, users]
 ---
 
