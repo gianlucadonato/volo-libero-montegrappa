@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import getUserMembership from "@/actions/getUserMembership";
+import { highlightOnDark } from "@/components/Highlight";
+import PageBanner from "@/components/PageBanner";
 import PurchaseMembershipCard from "@/components/PurchaseMembershipCard";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { logger } from "@/lib/logger";
@@ -31,22 +33,12 @@ export default async function MembershipPage() {
 
 	return (
 		<div>
+			<PageBanner
+				title={highlightOnDark(t("join_the_club"))}
+				subtitle={t("join_the_club_subtext")}
+				image="/banners/membership.webp"
+			/>
 			<div className="mb-12 font-mono">
-				<div className="overflow-hidden">
-					<div className="flex h-[20vh] flex-col bg-slate-50 bg-[url('/bg-montegrappa.webp')] bg-cover bg-left">
-						<div
-							style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-							className="flex h-full flex-col items-center justify-center px-2"
-						>
-							<h1 className="text-2xl font-bold text-white">
-								{t("join_the_club")}
-							</h1>
-							<h3 className="pt-2 text-center text-sm text-white">
-								{t("join_the_club_subtext")}
-							</h3>
-						</div>
-					</div>
-				</div>
 				<div className="container mx-auto mt-10">
 					<PurchaseMembershipCard
 						user={user}

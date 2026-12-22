@@ -47,6 +47,7 @@ export default async function ProfilePage() {
 		<>
 			<PageBanner
 				compact
+				image="/banners/profile.webp"
 				title={
 					<>
 						{user.firstName} {highlightOnDark(user.lastName)}

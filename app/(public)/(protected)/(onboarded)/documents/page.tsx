@@ -1,6 +1,8 @@
 import { BookOpenText, Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import ClubNotesList from "@/components/ClubNotesList";
+import { highlightOnDark } from "@/components/Highlight";
+import PageBanner from "@/components/PageBanner";
 import PrimaryButton from "@/components/PrimaryButton";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { STATUTE_URL } from "@/config/constants";
@@ -24,17 +26,12 @@ export default async function DocumentsPage() {
 	const t = await getTranslations("DocumentsPage");
 	return (
 		<div className="font-mono">
-			<div className="flex h-[20vh] flex-col bg-slate-50 bg-[url('/tappeti_takeoff.jpg')] bg-cover bg-top">
-				<div
-					style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
-					className="flex h-full flex-col items-center justify-center"
-				>
-					<h1 className="text-2xl font-bold text-white">{t("title")}</h1>
-					<h3 className="text-md mt-2 text-center text-white">
-						{t("description")}
-					</h3>
-				</div>
-			</div>
+			<PageBanner
+				title={highlightOnDark(t("title"))}
+				subtitle={t("description")}
+				image="/banners/documents.webp"
+			/>
+
 			<div className="container mx-auto mt-8">
 				<Card className="mt-4 xl:col-span-2">
 					<CardHeader className="flex flex-row items-center justify-center">

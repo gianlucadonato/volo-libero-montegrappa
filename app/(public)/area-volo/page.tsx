@@ -166,6 +166,7 @@ export default function AreadiVolo() {
 			<PageBanner
 				title={t.rich("banner.title", { hl: highlightOnDark })}
 				subtitle={t("banner.subtitle")}
+				image="/banners/flying-area.webp"
 			/>
 
 			<section className="mx-auto max-w-6xl px-4 py-16 md:py-24">

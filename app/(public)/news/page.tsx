@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { highlightOnDark } from "@/components/Highlight";
 import CreateNewsCard from "@/components/news/CreateNewsCard";
 import NewsCard from "@/components/news/NewsCard";
+import PageBanner from "@/components/PageBanner";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
 import {
@@ -32,21 +34,11 @@ export default async function NewsPage() {
 
 	return (
 		<div>
-			<div className="overflow-hidden">
-				<div className="flex h-[25vh] flex-col bg-slate-50 bg-[url('/home/home1.jpg')] bg-cover bg-center">
-					<div
-						style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
-						className="flex h-full flex-col items-center justify-center px-2"
-					>
-						<h1 className="font-heading text-3xl uppercase text-white">
-							{t("header_title")}
-						</h1>
-						<h3 className="pt-2 text-center text-white">
-							{t("header_description")}
-						</h3>
-					</div>
-				</div>
-			</div>
+			<PageBanner
+				title={highlightOnDark(t("header_title"))}
+				subtitle={t("header_description")}
+				image="/banners/news.webp"
+			/>
 
 			<div className="container mx-auto px-4 pt-10 pb-16">
 				{news.length === 0 && !isAdmin ? (

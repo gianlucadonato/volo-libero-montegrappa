@@ -36,7 +36,7 @@ export default async function EventsPage({
 			<PageBanner
 				title={highlightOnDark(t("header_title"))}
 				subtitle={t("header_description")}
-				image="/home/home1.jpg"
+				image="/banners/events.webp"
 			>
 				<div>
 					<SubscribeCalendarMenu variant="hero" />
