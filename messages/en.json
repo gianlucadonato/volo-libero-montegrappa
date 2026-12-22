@@ -168,7 +168,31 @@
 		"partners": {
 			"title": "In partnership with"
 		},
-		"panorama_alt": "Panoramic view of the Grappa massif"
+		"panorama_alt": "Panoramic view of the Grappa massif",
+		"quotes": {
+			"label": "Quotes about flying",
+			"show": "Show quote {number} of {total}",
+			"play": "Resume the rotation of quotes",
+			"pause": "Pause the rotation of quotes",
+			"items": {
+				"leonardo": {
+					"text": "Once you have flown, you will walk the earth with your eyes turned to the sky, for there you have been, and there you will long to return.",
+					"author": "Attributed to Leonardo da Vinci"
+				},
+				"bach": {
+					"text": "Why fly? Simple. I’m not happy unless there’s some room between me and the ground.",
+					"author": "Richard Bach"
+				},
+				"sepulveda": {
+					"text": "No bird flies as soon as it is born, but the moment comes when the call of the air is stronger than the fear of falling, and then life teaches it to spread its wings.",
+					"author": "Luis Sepúlveda"
+				},
+				"anonymous": {
+					"text": "For most people, the sky is a limit. For those who love to fly, the sky is home.",
+					"author": "Anonymous"
+				}
+			}
+		}
 	},
 	"SidebarLinks": {
 		"menu": "Menu",
