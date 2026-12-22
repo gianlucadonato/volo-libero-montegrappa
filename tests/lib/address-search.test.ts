@@ -12,6 +12,8 @@ import { italianProvinceCode } from "@/i18n/italian-provinces";
 import {
 	formatStreet,
 	searchAddresses,
+	searchPlaces,
+	toPlace,
 	toSuggestion,
 	typedHouseNumber,
 } from "@/lib/address-search";
@@ -205,5 +207,85 @@ describe("searchAddresses", () => {
 		await expect(searchAddresses("via roma")).rejects.toMatchObject({
 			output: { statusCode: 502 },
 		});
+	});
+});
+
+describe("toPlace", () => {
+	const at = { type: "Point", coordinates: [11.77, 45.78] };
+
+	it("names a venue, then says where it is", () => {
+		expect(
+			toPlace({
+				properties: {
+					...house,
+					type: "house",
+					name: "Garden Relais",
+				},
+				geometry: at,
+			}),
+		).toEqual({
+			id: "N4782454186",
+			label: "Garden Relais",
+			description: "Via Guido Reni, 24, Pieve di Cento (BO), Italia",
+			city: "Pieve di Cento",
+			lat: 45.78,
+			lon: 11.77,
+		});
+	});
+
+	it("takes the street as the name of an address without one", () => {
+		expect(toPlace({ properties: house, geometry: at })?.label).toBe(
+			"Via Guido Reni, 24",
+		);
+	});
+
+	it("does not repeat a town's name in its description", () => {
+		expect(
+			toPlace({
+				properties: {
+					type: "city",
+					name: "Bassano del Grappa",
+					city: "Bassano del Grappa",
+					county: "Vicenza",
+					country: "Italia",
+					countrycode: "IT",
+				},
+				geometry: at,
+			})?.description,
+		).toBe("Vicenza, Italia");
+	});
+
+	it("skips results without coordinates", () => {
+		expect(toPlace({ properties: house })).toBeNull();
+	});
+});
+
+describe("searchPlaces", () => {
+	const fetchMock = vi.fn();
+	beforeEach(() => {
+		env.PHOTON_URL = undefined;
+		fetchMock.mockReset();
+		vi.stubGlobal("fetch", fetchMock);
+	});
+	afterEach(() => vi.unstubAllGlobals());
+
+	it("asks for any kind of place near the club", async () => {
+		fetchMock.mockResolvedValue(
+			Response.json({
+				features: [
+					{
+						properties: { type: "city", name: "Borso del Grappa" },
+						geometry: { coordinates: [11.8, 45.82] },
+					},
+				],
+			}),
+		);
+		const places = await searchPlaces("borso");
+		expect(places).toHaveLength(1);
+		expect(places[0]).toMatchObject({ label: "Borso del Grappa", lat: 45.82 });
+
+		const url = new URL(fetchMock.mock.calls[0][0]);
+		expect(url.searchParams.getAll("layer")).toEqual([]);
+		expect(url.searchParams.get("lat")).toBeTruthy();
 	});
 });

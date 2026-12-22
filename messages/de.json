@@ -51,6 +51,11 @@
 		},
 		"medicalExamValidDate": {
 			"custom": "Ungültiges Datum"
+		},
+		"requiredField": {
+			"too_small": "Pflichtfeld",
+			"custom": "Pflichtfeld",
+			"invalid_type": "Pflichtfeld"
 		}
 	},
 	"NotFoundPage": {
@@ -978,7 +983,12 @@
 		"upcoming_events": "Kommende Veranstaltungen",
 		"past_events": "Vergangene Veranstaltungen",
 		"add_event": "Neue Veranstaltung hinzufügen",
-		"no_events": "Keine Veranstaltungen gefunden"
+		"no_events": "Keine Veranstaltungen gefunden",
+		"eyebrow_upcoming": "Demnächst",
+		"eyebrow_past": "Archiv",
+		"no_upcoming": "Derzeit sind keine Veranstaltungen geplant.",
+		"no_upcoming_hint": "Abonniere den Kalender des Clubs: Neue Veranstaltungen erscheinen dann von selbst in deinem Kalender.",
+		"count": "{count, plural, one {# Veranstaltung} other {# Veranstaltungen}}"
 	},
 	"NewsPage": {
 		"header_title": "Nachrichten",
@@ -999,9 +1009,9 @@
 		"scheduled_notice": "Diese Nachricht wird am Veröffentlichungsdatum live geschaltet: bis dahin können nur Admins sie sehen."
 	},
 	"EventCard": {
-		"back_to_events": "Zurück zu den Veranstaltungen",
+		"back_to_events": "Alle Veranstaltungen",
 		"edit_event": "Veranstaltung bearbeiten",
-		"free": "KOSTENLOS",
+		"free": "Kostenlos",
 		"ended": "Beendet",
 		"participants": "Teilnehmer",
 		"join_event": "An der Veranstaltung teilnehmen!",
@@ -1016,7 +1026,23 @@
 		"event_price": "Preis",
 		"event_participants": "Teilnehmer",
 		"event_information": "Zusätzliche Informationen",
-		"export_csv": "CSV exportieren"
+		"export_csv": "CSV exportieren",
+		"members_only": "Nur Mitglieder",
+		"sold_out": "Ausgebucht",
+		"directions": "Route",
+		"event_time": "Uhrzeit",
+		"all_day": "Ganztägig",
+		"time_range": "{start} – {end}",
+		"time_from": "Ab {start}",
+		"optional_date": "Optionales Datum: {date}",
+		"seats_left": "{count, plural, one {Noch # Platz frei} other {Noch # Plätze frei}}",
+		"participants_count": "{count, plural, =0 {Noch keine Anmeldungen} one {# Teilnehmer} other {# Teilnehmer}}",
+		"participants_of": "{count} von {max} Plätzen",
+		"show_participants": "Teilnehmer ansehen",
+		"no_participants": "Noch hat sich niemand angemeldet.",
+		"about": "Die Veranstaltung",
+		"view_cover": "Plakat in voller Größe öffnen",
+		"close_cover": "Schließen"
 	},
 	"MemberOnlyModal": {
 		"title": "Achtung!",
@@ -1050,7 +1076,31 @@
 		"create_success": "Veranstaltung erfolgreich erstellt!",
 		"edit_success": "Veranstaltung erfolgreich aktualisiert!",
 		"event_error": "Beim Erstellen der Veranstaltung ist ein Fehler aufgetreten!",
-		"cover_upload_error": "Der Bild-Upload ist fehlgeschlagen, bitte versuche es erneut"
+		"cover_upload_error": "Der Bild-Upload ist fehlgeschlagen, bitte versuche es erneut",
+		"back": "Zurück zu den Veranstaltungen",
+		"eyebrow": "Veranstaltungen",
+		"cancel": "Abbrechen",
+		"save_changes": "Änderungen speichern",
+		"required_hint": "Mit * markierte Felder sind Pflichtfelder.",
+		"sections": {
+			"cover": "Titelbild",
+			"cover_hint": "Das Plakat oder ein Foto der Veranstaltung: JPEG, PNG oder WebP bis 5 MB.",
+			"details": "Veranstaltung",
+			"details_hint": "Titel und Beschreibung, wie sie auf der Website und in Telegram erscheinen.",
+			"when": "Wann",
+			"when_hint": "Das optionale Datum ist ein zweiter Tag oder ein Ausweichtermin.",
+			"where": "Wo",
+			"where_hint": "Der Link zur Wegbeschreibung wird aus dem gewählten Ort erstellt.",
+			"participation": "Teilnahme",
+			"participation_hint": "Preis und Plätze leer lassen für eine kostenlose Veranstaltung ohne Begrenzung."
+		},
+		"remove_cover": "Bild entfernen",
+		"information_hint": "Ablauf, was mitzubringen ist, Kontakte: erscheint in einem eigenen Kasten.",
+		"isMemberOnly_hint": "Nur Personen mit gültiger Mitgliedschaft können sich anmelden.",
+		"announceOnTelegram_hint": "Beim Speichern wird die Veranstaltung in der Club-Gruppe angekündigt.",
+		"location_placeholder": "Ort, Landeplatz oder Adresse suchen",
+		"location_hint": "Wähle einen Vorschlag für eine genaue Wegbeschreibung; du kannst auch frei schreiben.",
+		"check_on_map": "Auf der Karte prüfen"
 	},
 	"MeteoPage": {
 		"back": "Zurück",

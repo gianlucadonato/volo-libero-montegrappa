@@ -220,6 +220,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/places/autocomplete": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * /places/autocomplete
+		 * @description Suggest places for an event's location as an admin types (venues, landing fields, towns, addresses), each with its coordinates
+		 */
+		get: operations["get-places-autocomplete"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/xc/edition": {
 		parameters: {
 			query?: never;
@@ -493,8 +513,7 @@ export interface components {
 			state: string;
 		};
 		CategoryQuerySchema: {
-			/** @enum {string} */
-			category?: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+			category?: string;
 		};
 		ChangePasswordSchema: {
 			newPassword: string;
@@ -647,8 +666,21 @@ export interface components {
 		};
 		optionalItalianDate: string;
 		ParamsSchema: {
-			/** @enum {string} */
-			category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+			category: string;
+		};
+		PlaceAutocompleteQuerySchema: components["schemas"]["AddressAutocompleteQuerySchema"];
+		PlaceAutocompleteResponseSchema: {
+			suggestions: {
+				id: string;
+				/** @description The place's name, or its street */
+				label: string;
+				/** @description Where it is: street, town, country */
+				description: string;
+				/** @description The town it is in, empty when it is the town itself */
+				city: string;
+				lat: number;
+				lon: number;
+			}[];
 		};
 		QuerySchema: {
 			edition?: number;
@@ -1282,11 +1314,36 @@ export interface operations {
 			500: components["responses"]["500"];
 		};
 	};
+	"get-places-autocomplete": {
+		parameters: {
+			query: {
+				/** @example example */
+				q: string;
+			};
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlaceAutocompleteResponseSchema"];
+				};
+			};
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
 	"get-xc-edition": {
 		parameters: {
 			query?: {
-				/** @example BASIC */
-				category?: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+				/** @example example */
+				category?: string;
 			};
 			header?: never;
 			path?: never;
@@ -1381,8 +1438,8 @@ export interface operations {
 			};
 			header?: never;
 			path: {
-				/** @example BASIC */
-				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+				/** @example example */
+				category: string;
 			};
 			cookie?: never;
 		};
@@ -1406,8 +1463,8 @@ export interface operations {
 			query?: never;
 			header?: never;
 			path: {
-				/** @example BASIC */
-				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+				/** @example example */
+				category: string;
 			};
 			cookie?: never;
 		};
@@ -1431,8 +1488,8 @@ export interface operations {
 			query?: never;
 			header?: never;
 			path: {
-				/** @example BASIC */
-				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+				/** @example example */
+				category: string;
 			};
 			cookie?: never;
 		};
@@ -1456,8 +1513,8 @@ export interface operations {
 			query?: never;
 			header?: never;
 			path: {
-				/** @example BASIC */
-				category: "BASIC" | "INTERMEDIATE" | "ADVANCED";
+				/** @example example */
+				category: string;
 			};
 			cookie?: never;
 		};

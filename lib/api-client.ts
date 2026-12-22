@@ -58,3 +58,6 @@ export const uploadNewsImageApi = async (file: File) => {
 
 export const autocompleteAddressApi = async (q: string, signal?: AbortSignal) =>
 	api.GET("/addresses/autocomplete", { params: { query: { q } }, signal });
+
+export const autocompletePlaceApi = async (q: string, signal?: AbortSignal) =>
+	api.GET("/places/autocomplete", { params: { query: { q } }, signal });

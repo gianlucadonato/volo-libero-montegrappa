@@ -51,6 +51,11 @@
 		},
 		"medicalExamValidDate": {
 			"custom": "Data non valida"
+		},
+		"requiredField": {
+			"too_small": "Campo obbligatorio",
+			"custom": "Campo obbligatorio",
+			"invalid_type": "Campo obbligatorio"
 		}
 	},
 	"NotFoundPage": {
@@ -974,7 +979,12 @@
 		"upcoming_events": "Prossimi Eventi",
 		"past_events": "Eventi Passati",
 		"add_event": "Aggiungi nuovo evento",
-		"no_events": "Nessun evento trovato"
+		"no_events": "Nessun evento trovato",
+		"eyebrow_upcoming": "In programma",
+		"eyebrow_past": "Archivio",
+		"no_upcoming": "Nessun evento in programma, per ora.",
+		"no_upcoming_hint": "Iscriviti al calendario del club: i prossimi eventi compariranno da soli nel tuo calendario.",
+		"count": "{count, plural, one {# evento} other {# eventi}}"
 	},
 	"EventCalendar": {
 		"view_label": "Visualizzazione eventi",
@@ -1015,9 +1025,9 @@
 		"scheduled_notice": "Questa news sarà pubblicata alla data indicata: fino ad allora la vedono solo gli admin."
 	},
 	"EventCard": {
-		"back_to_events": "Indietro",
+		"back_to_events": "Tutti gli eventi",
 		"edit_event": "Modifica Evento",
-		"free": "GRATIS",
+		"free": "Gratis",
 		"ended": "Terminato",
 		"participants": "partecipanti",
 		"join_event": "Iscriviti",
@@ -1032,7 +1042,23 @@
 		"event_price": "Prezzo",
 		"event_participants": "Iscritti",
 		"event_information": "Informazioni aggiuntive",
-		"export_csv": "Esporta CSV"
+		"export_csv": "Esporta CSV",
+		"members_only": "Solo soci",
+		"sold_out": "Posti esauriti",
+		"directions": "Indicazioni",
+		"event_time": "Orario",
+		"all_day": "Tutto il giorno",
+		"time_range": "{start} – {end}",
+		"time_from": "Dalle {start}",
+		"optional_date": "Data opzionale: {date}",
+		"seats_left": "{count, plural, one {Resta # posto} other {Restano # posti}}",
+		"participants_count": "{count, plural, =0 {Nessun iscritto} one {# iscritto} other {# iscritti}}",
+		"participants_of": "{count} su {max} posti",
+		"show_participants": "Vedi iscritti",
+		"no_participants": "Ancora nessun iscritto.",
+		"about": "L'evento",
+		"view_cover": "Apri la locandina a tutto schermo",
+		"close_cover": "Chiudi"
 	},
 	"MemberOnlyModal": {
 		"title": "Attenzione!",
@@ -1051,7 +1077,7 @@
 			"information": "Informazioni aggiuntive",
 			"eventDate": "Data Evento",
 			"optionalDate": "Data Opzionale",
-			"startTime": "Ora di inzio",
+			"startTime": "Ora di inizio",
 			"endTime": "Ora di fine",
 			"price": "Prezzo",
 			"location": "Luogo",
@@ -1066,7 +1092,31 @@
 		"create_success": "Evento creato con successo!",
 		"edit_success": "Evento modificato con successo!",
 		"event_error": "Si è verificato un errore durante la creazione dell'evento",
-		"cover_upload_error": "Caricamento dell'immagine non riuscito, riprova"
+		"cover_upload_error": "Caricamento dell'immagine non riuscito, riprova",
+		"back": "Torna agli eventi",
+		"eyebrow": "Eventi",
+		"cancel": "Annulla",
+		"save_changes": "Salva modifiche",
+		"required_hint": "I campi con * sono obbligatori.",
+		"sections": {
+			"cover": "Copertina",
+			"cover_hint": "La locandina o una foto dell'evento: JPEG, PNG o WebP fino a 5 MB.",
+			"details": "Evento",
+			"details_hint": "Titolo e descrizione, come appariranno sul sito e su Telegram.",
+			"when": "Quando",
+			"when_hint": "La data opzionale è un secondo giorno o una data di riserva.",
+			"where": "Dove",
+			"where_hint": "Il link alle indicazioni si crea da solo dal luogo scelto.",
+			"participation": "Partecipazione",
+			"participation_hint": "Lascia vuoti prezzo e posti per un evento gratuito e senza limiti."
+		},
+		"remove_cover": "Rimuovi immagine",
+		"information_hint": "Orari, cosa portare, contatti: compare in un riquadro a parte.",
+		"isMemberOnly_hint": "Solo chi ha una tessera valida può iscriversi.",
+		"announceOnTelegram_hint": "Al salvataggio l'evento viene annunciato nel gruppo del club.",
+		"location_placeholder": "Cerca un luogo, un atterraggio o un indirizzo",
+		"location_hint": "Scegli un suggerimento per un link preciso alle indicazioni; puoi anche scrivere liberamente.",
+		"check_on_map": "Verifica sulla mappa"
 	},
 	"MeteoPage": {
 		"back": "Indietro",

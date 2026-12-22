@@ -89,8 +89,7 @@
 				"type": "object",
 				"properties": {
 					"category": {
-						"type": "string",
-						"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+						"type": "string"
 					}
 				}
 			},
@@ -124,7 +123,8 @@
 				"type": "object",
 				"properties": {
 					"title": {
-						"type": "string"
+						"type": "string",
+						"minLength": 1
 					},
 					"description": {
 						"type": "string"
@@ -136,7 +136,8 @@
 						"type": "string"
 					},
 					"eventDate": {
-						"type": "string"
+						"type": "string",
+						"minLength": 1
 					},
 					"optionalDate": {
 						"type": "string"
@@ -178,7 +179,7 @@
 					"step": {
 						"type": "integer",
 						"minimum": 0,
-						"maximum": 48
+						"maximum": 9007199254740991
 					}
 				},
 				"required": ["folder", "map", "step"]
@@ -609,11 +610,49 @@
 				"type": "object",
 				"properties": {
 					"category": {
-						"type": "string",
-						"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+						"type": "string"
 					}
 				},
 				"required": ["category"]
+			},
+			"PlaceAutocompleteQuerySchema": {
+				"$ref": "#/components/schemas/AddressAutocompleteQuerySchema"
+			},
+			"PlaceAutocompleteResponseSchema": {
+				"type": "object",
+				"properties": {
+					"suggestions": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string"
+								},
+								"label": {
+									"type": "string",
+									"description": "The place's name, or its street"
+								},
+								"description": {
+									"type": "string",
+									"description": "Where it is: street, town, country"
+								},
+								"city": {
+									"type": "string",
+									"description": "The town it is in, empty when it is the town itself"
+								},
+								"lat": {
+									"type": "number"
+								},
+								"lon": {
+									"type": "number"
+								}
+							},
+							"required": ["id", "label", "description", "city", "lat", "lon"]
+						}
+					}
+				},
+				"required": ["suggestions"]
 			},
 			"QuerySchema": {
 				"type": "object",
@@ -1839,7 +1878,7 @@
 						"schema": {
 							"type": "integer",
 							"minimum": 0,
-							"maximum": 48
+							"maximum": 9007199254740991
 						},
 						"example": 1
 					}
@@ -2155,6 +2194,50 @@
 				}
 			}
 		},
+		"/places/autocomplete": {
+			"get": {
+				"operationId": "get-places-autocomplete",
+				"summary": "/places/autocomplete",
+				"description": "Suggest places for an event's location as an admin types (venues, landing fields, towns, addresses), each with its coordinates",
+				"tags": ["Places"],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "q",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 3,
+							"maxLength": 200
+						},
+						"example": "example"
+					}
+				],
+				"security": [
+					{
+						"BearerAuth": []
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlaceAutocompleteResponseSchema"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
 		"/xc/edition": {
 			"get": {
 				"operationId": "get-xc-edition",
@@ -2167,10 +2250,9 @@
 						"name": "category",
 						"required": false,
 						"schema": {
-							"type": "string",
-							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+							"type": "string"
 						},
-						"example": "BASIC"
+						"example": "example"
 					}
 				],
 				"responses": {
@@ -2308,10 +2390,9 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string",
-							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+							"type": "string"
 						},
-						"example": "BASIC"
+						"example": "example"
 					}
 				],
 				"responses": {
@@ -2349,10 +2430,9 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string",
-							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+							"type": "string"
 						},
-						"example": "BASIC"
+						"example": "example"
 					}
 				],
 				"security": [
@@ -2392,10 +2472,9 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string",
-							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+							"type": "string"
 						},
-						"example": "BASIC"
+						"example": "example"
 					}
 				],
 				"security": [
@@ -2438,10 +2517,9 @@
 						"name": "category",
 						"required": true,
 						"schema": {
-							"type": "string",
-							"enum": ["BASIC", "INTERMEDIATE", "ADVANCED"]
+							"type": "string"
 						},
-						"example": "BASIC"
+						"example": "example"
 					}
 				],
 				"responses": {
@@ -2738,6 +2816,9 @@
 		},
 		{
 			"name": "News"
+		},
+		{
+			"name": "Places"
 		},
 		{
 			"name": "Xc"

@@ -1,39 +1,48 @@
 "use client";
 
-import { format, getDate, isBefore } from "date-fns";
+import { format } from "date-fns";
 import {
 	ArrowLeft,
 	BadgeEuro,
 	CalendarDays,
 	Clock,
 	Download,
-	Edit,
+	Info,
+	Lock,
 	MapPin,
+	Maximize2,
+	Navigation,
+	Pencil,
 	Users,
+	X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
-import EventCard from "@/components/EventCard";
+import { useLocale, useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import { useMemo } from "react";
 import AddToCalendarMenu from "@/components/events/AddToCalendarMenu";
-import { Button } from "@/components/extendui/button";
-import Spinner from "@/components/Spinner";
-import { useMediaQuery } from "@/hooks/use-media-query";
 import { authClient } from "@/lib/auth-client";
+import { htmlToText } from "@/lib/event-calendar";
+import {
+	formatEventDay,
+	formatEventDayShort,
+	formatEventPrice,
+	isEventPast,
+} from "@/lib/event-format";
 import { exportJsonAsXlsx } from "@/lib/export-xlsx";
+import { cn } from "@/lib/utils";
 import type { EventWithRegistrations } from "@/types";
 import { SubscribeButton } from "./SubscribeButton";
 import {
 	Dialog,
+	DialogClose,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
 } from "./ui/dialog";
-import { ScrollArea } from "./ui/scroll-area";
-import { Separator } from "./ui/separator";
 
 export default function EventDetails({
 	event,
@@ -41,327 +50,385 @@ export default function EventDetails({
 	event: EventWithRegistrations;
 }) {
 	const t = useTranslations("EventCard");
+	const locale = useLocale();
 	const { data: session } = authClient.useSession();
-	const { isSm, isMobile } = useMediaQuery();
-	const [_, setIsDownloading] = useState(false);
+	const isAdmin = session?.user?.role === "ADMIN";
 
-	const participants = useMemo(() => {
-		if (!event?.registrations) return [];
-		return event.registrations
-			.filter((r) => r.status !== "CANCELLED" && Boolean(r.user))
-			.map((r) => ({ ...r.user, subscribedAt: r.createdAt }));
-	}, [event]);
-
-	if (!event) {
-		return (
-			<div className="flex min-h-screen items-center justify-center">
-				<Spinner />
-			</div>
-		);
-	}
-	const isPastEvent = isBefore(event.eventDate, new Date());
-	const isSoldOut = Boolean(
-		event.maxAvailability &&
-			Number(event.registrations?.length) >= Number(event.maxAvailability),
+	const participants = useMemo(
+		() =>
+			(event.registrations ?? [])
+				.filter((r) => r.status !== "CANCELLED" && Boolean(r.user))
+				.map((r) => ({ ...r.user, subscribedAt: r.createdAt })),
+		[event.registrations],
 	);
-	const getEventDate = () => {
-		if (event.optionalDate) {
-			const evtDate = getDate(new Date(event.eventDate));
-			const optDate = getDate(new Date(event.optionalDate));
-			return `${evtDate}-${optDate}/${format(new Date(event.eventDate), "MM/yyyy")}`;
-		}
-		return format(new Date(event.eventDate), "dd/MM/yyyy");
-	};
 
-	const exportExcel = async () => {
-		setIsDownloading(true);
-		try {
-			const date = format(new Date(), "ddMMyyyy");
+	const isPast = isEventPast(event);
+	const isSoldOut = Boolean(
+		event.maxAvailability && participants.length >= event.maxAvailability,
+	);
+	const seatsLeft = event.maxAvailability
+		? Math.max(event.maxAvailability - participants.length, 0)
+		: null;
+	const cover = event.imageUrl || "/events/default.jpg";
+	// An emptied rich-text editor still leaves markup like <p><br></p> behind.
+	const information =
+		event.information && htmlToText(event.information).trim()
+			? event.information
+			: null;
+	const time = event.startTime
+		? event.endTime
+			? t("time_range", { start: event.startTime, end: event.endTime })
+			: t("time_from", { start: event.startTime })
+		: t("all_day");
 
-			await exportJsonAsXlsx(
-				participants.map((participant) => ({
-					Nome: participant.firstName,
-					Cognome: participant.lastName,
-					Email: participant.email,
-					"Data Iscrizione": format(
-						participant.subscribedAt,
-						"dd/MM/yyyy HH:mm",
-					),
-				})),
-				`partecipanti_${date}.xlsx`,
-			);
-		} finally {
-			setIsDownloading(false);
-		}
-	};
+	const exportExcel = () =>
+		exportJsonAsXlsx(
+			participants.map((participant) => ({
+				Nome: participant.firstName,
+				Cognome: participant.lastName,
+				Email: participant.email,
+				"Data Iscrizione": format(participant.subscribedAt, "dd/MM/yyyy HH:mm"),
+			})),
+			`partecipanti_${format(new Date(), "ddMMyyyy")}.xlsx`,
+		);
+
+	const subscribe = (
+		<SubscribeButton
+			className="h-12 w-full text-base"
+			soldOut={isSoldOut}
+			soldOutText={t("sold_out")}
+			actionText1={t("join_event")}
+			actionText2={t("registered")}
+			event={event}
+		/>
+	);
 
 	return (
-		<>
-			<div className="flex items-center justify-between p-2">
-				<Link href="/events" className="mb-2">
-					<Button variant="ghost" size="sm">
-						<ArrowLeft className="mr-2 size-4" />
-						{t("back_to_events")}
-					</Button>
-				</Link>
-				{session?.user?.role === "ADMIN" && (
-					<Link href={`/events/${event.id}/edit`} className="mb-2">
-						<Button variant="ghost" size="sm">
-							<Edit className="mr-2 size-4" />
-							{t("edit_event")}
-						</Button>
-					</Link>
-				)}
-			</div>
-			<div className="container max-w-7xl overflow-hidden rounded-xl bg-white shadow-lg">
-				{isSm || isMobile ? (
-					<div className="relative h-48 w-full">
-						<Image
-							src={event.imageUrl || "/events/default.jpg"}
-							alt={event.title}
-							fill
-							className="object-cover"
-							priority
-						/>
-						<div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-					</div>
-				) : (
-					<div className="relative flex aspect-[21/9] size-full max-h-[300px] justify-center overflow-hidden bg-gradient-to-b from-blue-200">
-						<div
-							className="absolute inset-0 left-1/2 top-1/2 h-full max-w-[50%]"
-							style={{ transform: "translate(-50%, -50%)" }}
+		<article>
+			{/* Hero: the cover whole (posters carry text), over a heavily blurred copy of itself. */}
+			<section className="relative isolate overflow-hidden bg-brand-ink text-white">
+				<Image
+					src={cover}
+					alt=""
+					fill
+					sizes="100vw"
+					className="-z-20 scale-125 object-cover blur-3xl saturate-150"
+				/>
+				<div className="absolute inset-0 -z-10 bg-brand-ink/70" />
+
+				<div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<Link
+							href="/events"
+							className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 transition-colors hover:text-white"
 						>
-							<Image
-								src={event.imageUrl || "/events/default.jpg"}
-								alt={event.title}
-								fill
-								priority
-								className="object-cover"
-								// width={0}
-								// height={0}
-								// sizes="100vh"
-								// style={{ width: 'auto', height: '100%' }} // optional
-							/>
-						</div>
-					</div>
-				)}
-
-				<div className="p-4 sm:p-8">
-					{isSm ||
-						(isMobile && (
-							<div
-								className="mb-6 mt-2 w-full"
-								onClick={(e) => e.stopPropagation()}
-								onKeyDown={(e) => e.stopPropagation()}
+							<ArrowLeft className="size-4" aria-hidden="true" />
+							{t("back_to_events")}
+						</Link>
+						{isAdmin && (
+							<Link
+								href={`/events/${event.id}/edit`}
+								className="inline-flex h-9 items-center gap-2 rounded-full border border-white/30 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
 							>
-								<SubscribeButton
-									className="w-full"
-									disabled={isPastEvent || isSoldOut}
-									actionText1={isPastEvent ? t("event_ended") : t("join_event")}
-									actionText2={t("registered")}
-									event={event}
-								/>
+								<Pencil className="size-4" aria-hidden="true" />
+								{t("edit_event")}
+							</Link>
+						)}
+					</div>
+
+					<div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12">
+						<div className="min-w-0">
+							<div className="flex flex-wrap gap-2">
+								{isPast && (
+									<span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+										{t("ended")}
+									</span>
+								)}
+								{event.isMemberOnly && (
+									<span className="inline-flex items-center gap-1 rounded-full bg-brand-lime px-3 py-1 text-xs font-bold text-brand-ink">
+										<Lock className="size-3" aria-hidden="true" />
+										{t("members_only")}
+									</span>
+								)}
 							</div>
-						))}
-					<div className="grid grid-cols-1 sm:gap-12 lg:grid-cols-2">
-						{/* Left Column - Event Details */}
-						<div className="space-y-8">
-							<div>
-								<h1 className="mb-4 text-3xl font-bold text-gray-900">
-									{event.title}
-								</h1>
-								<div
-									className="text-md text-gray-600"
-									// biome-ignore lint/security/noDangerouslySetInnerHtml: This is safe because the content is sanitized
-									dangerouslySetInnerHTML={{ __html: event.description }}
-								/>
-							</div>
-
-							<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-								<div className="col-span-1 rounded-lg border border-gray-100 bg-gray-50 p-4">
-									<div className="mb-1 flex items-center text-gray-600">
-										<CalendarDays className="mr-2 size-5 text-blue-600" />
-										<span className="text-sm font-medium">
-											{t("event_date")}
-										</span>
-									</div>
-									<div className="pl-7 pt-1 text-gray-900">
-										{getEventDate()}
-									</div>
-									{/* Start/End Time */}
-									{Boolean(event.startTime) && (
-										<div className="mt-3 flex items-center text-xs text-gray-600">
-											<Clock className="mr-2 size-5 text-blue-600" />
-											<span className="mr-1">
-												{t("from_time")} {event.startTime}
-											</span>{" "}
-											{Boolean(event.endTime) && (
-												<span>
-													{t("to_time")} {event.endTime}
-												</span>
-											)}
-										</div>
-									)}
-									{!isPastEvent && (
-										<div className="mt-4">
-											<AddToCalendarMenu event={event} />
-										</div>
-									)}
-								</div>
-
-								<div className="col-span-1 rounded-lg border border-gray-100 bg-gray-50 p-4">
-									<div className="mb-1 flex items-center text-gray-600">
-										<MapPin className="mr-2 size-5 text-blue-600" />
-										<span className="text-sm font-medium">
-											{t("event_location")}
-										</span>
-									</div>
-									<div className="mt-3 text-sm text-gray-900">
-										{event.locationUrl ? (
-											<Link
-												href={event.locationUrl}
-												target="_blank"
-												className="underline"
-											>
-												<span>{event.location}</span>
-											</Link>
-										) : (
-											<span>{event.location}</span>
-										)}
-									</div>
-								</div>
-
-								<div className="col-span-1 rounded-lg border border-gray-100 bg-gray-50 p-4">
-									<div className="mb-1 flex items-center text-gray-600">
-										<BadgeEuro className="mr-2 size-5 text-blue-600" />
-										<span className="text-sm font-medium">
-											{t("event_price")}
-										</span>
-									</div>
-									<div className="mt-2 pl-7 text-gray-900">
-										{event.price
-											? `${(event.price / 100).toFixed(2)}€`
-											: t("free")}
-									</div>
-								</div>
-
-								{/* Participants */}
-								<Dialog>
-									<DialogTrigger>
-										<div className="col-span-1 rounded-lg border border-gray-100 bg-gray-50 p-4">
-											<div className="mb-1 flex items-center justify-between text-gray-600">
-												<div className="flex items-center">
-													<Users className="mr-2 size-5 text-blue-600" />
-													<span className="text-sm font-medium">
-														{t("event_participants")}
-													</span>
-												</div>
-											</div>
-											<div className="mt-2 text-gray-900">
-												{event.maxAvailability ? (
-													<div>
-														<div className="flex items-center justify-start">
-															{Number(event.registrations?.length) || 0}/
-															{event.maxAvailability} {t("participants")}
-														</div>
-														{isSoldOut && (
-															<div className="mx-2 inline-flex items-center rounded-full bg-red-50 px-2 py-1 text-xs font-semibold text-red-700">
-																SOLD OUT!
-															</div>
-														)}
-													</div>
-												) : (
-													<span>
-														{Number(participants.length) || 0}{" "}
-														{t("participants")}
-													</span>
-												)}
-											</div>
-										</div>
-									</DialogTrigger>
-									<DialogContent className="max-h-[400px]">
-										<DialogHeader>
-											<DialogTitle>
-												<div className="flex items-center justify-between">
-													<span className="capitalize">
-														{t("participants")}
-													</span>
-													{session?.user?.role === "ADMIN" && (
-														<Button
-															variant="link"
-															size="sm"
-															onClick={() => exportExcel()}
-														>
-															<Download className="mr-2 size-5 text-blue-600" />
-															{t("export_csv")}
-														</Button>
-													)}
-												</div>
-											</DialogTitle>
-											<DialogDescription>
-												<ScrollArea className="mt-2 h-72 w-full rounded-md border">
-													<div className="p-4">
-														{participants.map((user) => (
-															<div key={user.id}>
-																<div className="text-sm">
-																	{user.firstName} {user.lastName}
-																</div>
-																<Separator className="my-2" />
-															</div>
-														))}
-													</div>
-												</ScrollArea>
-											</DialogDescription>
-										</DialogHeader>
-									</DialogContent>
-								</Dialog>
-							</div>
-
-							{/* Additional Event Information */}
-							{event.information && (
-								<div className="rounded-lg border border-blue-100 bg-blue-50 p-6">
-									<h3 className="mb-2 text-lg font-semibold text-blue-900">
-										{t("event_information")}
-									</h3>
-									<div className="space-y-2 text-blue-700">
-										<div
-											// biome-ignore lint/security/noDangerouslySetInnerHtml: This is safe because the content is sanitized
-											dangerouslySetInnerHTML={{ __html: event.information }}
+							<p className="mt-4 text-sm font-semibold tracking-[0.18em] text-brand-lime uppercase">
+								{formatEventDay(event.eventDate, locale)}
+							</p>
+							<h1 className="mt-3 font-heading text-3xl leading-tight text-balance break-words uppercase md:text-5xl">
+								{event.title}
+							</h1>
+							<ul className="mt-6 flex flex-col gap-2 text-white/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
+								<li className="flex items-center gap-2">
+									<Clock
+										className="size-5 shrink-0 text-brand-lime"
+										aria-hidden="true"
+									/>
+									{time}
+								</li>
+								{event.location && (
+									<li className="flex min-w-0 items-center gap-2">
+										<MapPin
+											className="size-5 shrink-0 text-brand-lime"
+											aria-hidden="true"
 										/>
-									</div>
-								</div>
-							)}
+										<span className="break-words">{event.location}</span>
+									</li>
+								)}
+							</ul>
 						</div>
 
-						{/* Right Column - Ticket Purchase Card */}
-						<div className="mb-8">
-							<div className="sticky top-8 sm:space-y-4">
-								<div className="hidden sm:block">
-									<EventCard event={event} />
-								</div>
-								{isSm ||
-									(isMobile && (
-										<div
-											className="mb-4 mt-8 w-full"
-											onClick={(e) => e.stopPropagation()}
-											onKeyDown={(e) => e.stopPropagation()}
-										>
-											<SubscribeButton
-												className="w-full"
-												disabled={isPastEvent || isSoldOut}
-												actionText1={
-													isPastEvent ? t("event_ended") : t("join_event")
-												}
-												actionText2={t("registered")}
-												event={event}
-											/>
-										</div>
-									))}
-							</div>
-						</div>
+						<CoverLightbox
+							src={cover}
+							title={event.title}
+							label={t("view_cover")}
+							closeLabel={t("close_cover")}
+						/>
 					</div>
 				</div>
+			</section>
+
+			<div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
+				{/* First in the DOM so it comes right after the hero on phones. */}
+				<aside className="lg:order-last">
+					<div className="rounded-3xl border bg-card p-6 shadow-sm lg:sticky lg:top-24">
+						<dl className="space-y-5">
+							<Detail icon={CalendarDays} label={t("event_date")}>
+								{formatEventDayShort(event.eventDate, locale)}
+								{event.optionalDate && (
+									<span className="block text-sm font-normal text-muted-foreground">
+										{t("optional_date", {
+											date: formatEventDayShort(event.optionalDate, locale),
+										})}
+									</span>
+								)}
+							</Detail>
+							<Detail icon={Clock} label={t("event_time")}>
+								{time}
+							</Detail>
+							{event.location && (
+								<Detail icon={MapPin} label={t("event_location")}>
+									{event.location}
+									{event.locationUrl && (
+										<a
+											href={event.locationUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="mt-1 flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-navy underline-offset-4 hover:underline"
+										>
+											<Navigation className="size-4" aria-hidden="true" />
+											{t("directions")}
+										</a>
+									)}
+								</Detail>
+							)}
+							<Detail icon={BadgeEuro} label={t("event_price")}>
+								{event.price
+									? formatEventPrice(event.price, locale)
+									: t("free")}
+							</Detail>
+							<Detail icon={Users} label={t("event_participants")}>
+								{event.maxAvailability
+									? t("participants_of", {
+											count: participants.length,
+											max: event.maxAvailability,
+										})
+									: t("participants_count", { count: participants.length })}
+								{event.maxAvailability && (
+									<span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted">
+										<span
+											className={cn(
+												"block h-full rounded-full",
+												isSoldOut ? "bg-red-500" : "bg-brand-green",
+											)}
+											style={{
+												width: `${Math.min((participants.length / event.maxAvailability) * 100, 100)}%`,
+											}}
+										/>
+									</span>
+								)}
+								{!isPast && seatsLeft !== null && seatsLeft > 0 && (
+									<span className="mt-1 block text-sm font-normal text-muted-foreground">
+										{t("seats_left", { count: seatsLeft })}
+									</span>
+								)}
+								{participants.length > 0 && (
+									<ParticipantsDialog
+										participants={participants}
+										isAdmin={isAdmin}
+										onExport={exportExcel}
+									/>
+								)}
+							</Detail>
+						</dl>
+
+						{!isPast && (
+							<div className="mt-6 space-y-3 border-t pt-6">
+								{subscribe}
+								<div className="flex justify-center">
+									<AddToCalendarMenu event={event} />
+								</div>
+							</div>
+						)}
+					</div>
+				</aside>
+
+				<div className="min-w-0 lg:order-first">
+					<p className="text-sm font-semibold tracking-[0.18em] text-brand-navy uppercase">
+						{t("about")}
+					</p>
+					<div
+						className="prose prose-slate mt-4 max-w-none break-words prose-headings:font-bold prose-a:text-brand-navy prose-img:rounded-2xl"
+						// biome-ignore lint/security/noDangerouslySetInnerHtml: written by admins through the event form.
+						dangerouslySetInnerHTML={{ __html: event.description }}
+					/>
+
+					{information && (
+						<div className="mt-10 rounded-3xl border border-brand-lime/60 bg-brand-lime/10 p-6 md:p-8">
+							<h2 className="flex items-center gap-2 font-bold text-brand-ink">
+								<Info className="size-5 text-brand-navy" aria-hidden="true" />
+								{t("event_information")}
+							</h2>
+							<div
+								className="prose prose-slate prose-sm mt-3 max-w-none break-words prose-a:text-brand-navy"
+								// biome-ignore lint/security/noDangerouslySetInnerHtml: written by admins through the event form.
+								dangerouslySetInnerHTML={{ __html: information }}
+							/>
+						</div>
+					)}
+				</div>
 			</div>
-		</>
+		</article>
+	);
+}
+
+function CoverLightbox({
+	src,
+	title,
+	label,
+	closeLabel,
+}: {
+	src: string;
+	title: string;
+	label: string;
+	closeLabel: string;
+}) {
+	return (
+		<Dialog>
+			<DialogTrigger asChild>
+				<button
+					type="button"
+					aria-label={label}
+					className="group relative order-first aspect-4/3 cursor-zoom-in overflow-hidden rounded-3xl bg-black/25 ring-1 ring-white/15 transition hover:ring-white/40 focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none lg:order-last"
+				>
+					<Image
+						src={src}
+						alt={title}
+						fill
+						priority
+						sizes="(max-width: 1024px) 100vw, 416px"
+						className="object-contain"
+					/>
+					<span className="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-black/50 text-white opacity-80 transition group-hover:opacity-100">
+						<Maximize2 className="size-4" aria-hidden="true" />
+					</span>
+				</button>
+			</DialogTrigger>
+			{/* Short enough to clear the sticky site header, which sits above dialogs. */}
+			<DialogContent
+				showCloseButton={false}
+				className="h-[calc(100dvh-10rem)] w-[95vw] max-w-none border-none bg-transparent p-0 shadow-none ring-0 sm:max-w-none"
+			>
+				<DialogTitle className="sr-only">{title}</DialogTitle>
+				<DialogDescription className="sr-only">{label}</DialogDescription>
+				<Image
+					src={src}
+					alt={title}
+					fill
+					sizes="95vw"
+					className="object-contain"
+				/>
+				<DialogClose
+					aria-label={closeLabel}
+					className="absolute top-0 right-0 flex size-10 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none"
+				>
+					<X className="size-5" aria-hidden="true" />
+				</DialogClose>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+function Detail({
+	icon: Icon,
+	label,
+	children,
+}: {
+	icon: typeof CalendarDays;
+	label: string;
+	children: ReactNode;
+}) {
+	return (
+		<div className="flex gap-3">
+			<Icon
+				className="mt-0.5 size-5 shrink-0 text-brand-navy"
+				aria-hidden="true"
+			/>
+			<div className="min-w-0 flex-1">
+				<dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+					{label}
+				</dt>
+				<dd className="mt-0.5 font-semibold break-words">{children}</dd>
+			</div>
+		</div>
+	);
+}
+
+function ParticipantsDialog({
+	participants,
+	isAdmin,
+	onExport,
+}: {
+	participants: {
+		id?: string;
+		firstName?: string | null;
+		lastName?: string | null;
+	}[];
+	isAdmin: boolean;
+	onExport: () => void;
+}) {
+	const t = useTranslations("EventCard");
+	return (
+		<Dialog>
+			<DialogTrigger className="mt-1 block text-sm font-semibold text-brand-navy underline-offset-4 hover:underline">
+				{t("show_participants")}
+			</DialogTrigger>
+			<DialogContent className="max-h-[80vh]">
+				<DialogHeader>
+					<DialogTitle className="flex items-center justify-between gap-4 pr-8">
+						{t("participants_count", { count: participants.length })}
+						{isAdmin && (
+							<button
+								type="button"
+								onClick={onExport}
+								className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:underline"
+							>
+								<Download className="size-4" aria-hidden="true" />
+								{t("export_csv")}
+							</button>
+						)}
+					</DialogTitle>
+					<DialogDescription className="sr-only">
+						{t("event_participants")}
+					</DialogDescription>
+				</DialogHeader>
+				<ul className="-mx-1 max-h-[60vh] divide-y overflow-y-auto px-1">
+					{participants.map((user, index) => (
+						<li key={user.id ?? index} className="py-2.5 text-sm">
+							{user.firstName} {user.lastName}
+						</li>
+					))}
+				</ul>
+			</DialogContent>
+		</Dialog>
 	);
 }
