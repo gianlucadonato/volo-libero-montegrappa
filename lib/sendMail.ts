@@ -9,12 +9,14 @@ const resend = new Resend(env.RESEND_API_KEY);
 export async function sendMail({
 	from,
 	sendTo,
+	replyTo,
 	subject,
 	text,
 	html = "",
 }: {
 	from?: string;
 	sendTo: string;
+	replyTo?: string;
 	subject: string;
 	text: string;
 	html?: string;
@@ -25,6 +27,7 @@ export async function sendMail({
 	const info = await resend.emails.send({
 		from: sender,
 		to: emailTo,
+		replyTo,
 		subject,
 		text,
 		html,

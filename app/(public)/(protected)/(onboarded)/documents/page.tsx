@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import ClubNotesList from "@/components/ClubNotesList";
 import PrimaryButton from "@/components/PrimaryButton";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { STATUTE_URL } from "@/config/constants";
 import { constructMetadata, siteConfig } from "@/config/site";
 
 export const metadata = constructMetadata({
@@ -43,11 +44,7 @@ export default async function DocumentsPage() {
 						</div>
 					</CardHeader>
 					<CardContent className="mb-2 flex items-center justify-center">
-						<a
-							href="https://drive.google.com/file/d/1vR6tAY7D8wylXil-hjEOrwzhY3VmYX7w/view?usp=drive_link"
-							target="_blank"
-							rel="noopener"
-						>
+						<a href={STATUTE_URL} target="_blank" rel="noopener">
 							<PrimaryButton>
 								<Download className="mr-2 size-4" />
 								{t("download")}
