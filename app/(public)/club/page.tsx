@@ -1,22 +1,36 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import {
+	ArrowRight,
+	Download,
+	FileText,
+	MapPin,
+	ScrollText,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import MinutesRequest from "@/components/club/MinutesRequest";
 import SectionTitle from "@/components/SectionTitle";
 import Timeline from "@/components/Timeline";
+import { STATUTE_URL } from "@/config/constants";
 import { cn } from "@/lib/utils";
 
 // Names stay as they are in every language; only the roles are translated
-// (ClubPage.board in messages/*.json).
+// (ClubPage.board in messages/*.json). Without a `photo`, initials are shown.
 const board = [
-	{ name: "Lorenzo Zamprogno", role: "president" },
-	{ name: "Deivi Gavril", role: "vice_president" },
-	{ name: "Nadia Moretto", role: "secretary" },
-	{ name: "Nicola Antico", role: "youth_local_xc" },
-	{ name: "Alessandro Cerato", role: "triveneto_xc" },
-	{ name: "Daniele Matteazzi", role: "hang_gliding" },
-	{ name: "Gianluca Donato", role: "it_events" },
+	{ name: "Lorenzo Zamprogno", role: "president", photo: "lorenzo-zamprogno" },
+	{ name: "Deivi Gavril", role: "vice_president", photo: "deivi-gavril" },
+	{ name: "Nadia Moretto", role: "secretary", photo: null },
+	{ name: "Nicola Antico", role: "youth_local_xc", photo: "nicola-antico" },
+	{
+		name: "Alessandro Cerato",
+		role: "triveneto_xc",
+		photo: "alessandro-cerato",
+	},
+	{ name: "Gianluca Donato", role: "it_events", photo: "gianluca-donato" },
 ] as const;
+
+const documentButton =
+	"group mt-auto inline-flex h-12 items-center gap-2 rounded-full bg-brand-navy px-7 font-bold text-white transition-colors hover:bg-brand-ink focus-visible:ring-4 focus-visible:ring-brand-navy/40 focus-visible:outline-none disabled:opacity-60";
 
 function initials(name: string) {
 	return name
@@ -94,22 +108,35 @@ export default function ClubPage() {
 						inline
 					/>
 					<ul className="mt-12 flex flex-wrap justify-center gap-4">
-						{board.map(({ name, role }, index) => (
+						{board.map(({ name, role, photo }, index) => (
 							<li
 								key={name}
 								className="flex w-full items-center gap-4 rounded-2xl border bg-card p-5 shadow-sm sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
 							>
-								<span
-									className={cn(
-										"flex size-14 shrink-0 items-center justify-center rounded-full font-heading text-lg",
-										index === 0
-											? "bg-brand-lime text-brand-ink"
-											: "bg-brand-navy text-white",
-									)}
-									aria-hidden="true"
-								>
-									{initials(name)}
-								</span>
+								{photo ? (
+									<Image
+										src={`/club/board/${photo}.webp`}
+										alt=""
+										width={80}
+										height={80}
+										className={cn(
+											"size-20 shrink-0 rounded-full object-cover",
+											index === 0 && "ring-4 ring-brand-lime",
+										)}
+									/>
+								) : (
+									<span
+										className={cn(
+											"flex size-20 shrink-0 items-center justify-center rounded-full font-heading text-2xl",
+											index === 0
+												? "bg-brand-lime text-brand-ink"
+												: "bg-brand-navy text-white",
+										)}
+										aria-hidden="true"
+									>
+										{initials(name)}
+									</span>
+								)}
 								<div>
 									<p className="font-semibold">{name}</p>
 									<p className="text-sm text-muted-foreground">
@@ -122,7 +149,46 @@ export default function ClubPage() {
 				</div>
 			</section>
 
-			<section className="pt-20 md:pt-28">
+			<section className="py-20 md:py-28">
+				<div className="mx-auto max-w-6xl px-4">
+					<SectionTitle title={t("documents.title")} inline />
+					<ul className="mt-12 grid gap-4 md:grid-cols-2">
+						<li className="flex h-full flex-col items-start rounded-3xl border bg-card p-6 shadow-sm md:p-8">
+							<ScrollText
+								className="size-9 text-brand-navy"
+								aria-hidden="true"
+							/>
+							<h3 className="mt-5 text-xl font-bold">
+								{t("documents.statute.title")}
+							</h3>
+							<p className="mt-2 mb-8 text-muted-foreground">
+								{t("documents.statute.description")}
+							</p>
+							<a
+								href={STATUTE_URL}
+								target="_blank"
+								rel="noopener"
+								className={documentButton}
+							>
+								{t("documents.statute.cta")}
+								<Download className="size-5" aria-hidden="true" />
+							</a>
+						</li>
+						<li className="flex h-full flex-col items-start rounded-3xl border bg-card p-6 shadow-sm md:p-8">
+							<FileText className="size-9 text-brand-navy" aria-hidden="true" />
+							<h3 className="mt-5 text-xl font-bold">
+								{t("documents.minutes.title")}
+							</h3>
+							<p className="mt-2 mb-8 text-muted-foreground">
+								{t("documents.minutes.description")}
+							</p>
+							<MinutesRequest className={documentButton} />
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section className="border-t pt-20 md:pt-28">
 				<div className="mx-auto max-w-6xl px-4">
 					<SectionTitle
 						title={t("history_title_line1")}

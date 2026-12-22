@@ -56,6 +56,10 @@
 			"too_small": "Pflichtfeld",
 			"custom": "Pflichtfeld",
 			"invalid_type": "Pflichtfeld"
+		},
+		"meetingDate": {
+			"invalid_format": "Gib ein gültiges Datum ein, das nicht in der Zukunft liegt",
+			"custom": "Gib ein gültiges Datum ein, das nicht in der Zukunft liegt"
 		}
 	},
 	"NotFoundPage": {
@@ -1644,7 +1648,6 @@
 			"secretary": "Sekretariat",
 			"youth_local_xc": "Vorstandsmitglied — Koordinator Jugend und lokale XC",
 			"triveneto_xc": "Vorstandsmitglied — Koordinator Triveneto/XC",
-			"hang_gliding": "Vorstandsmitglied — Koordinator Drachen",
 			"it_events": "Vorstandsmitglied — IT-Verwaltung & Koordinator Veranstaltungen"
 		},
 		"history_title_line1": "UNSERE",
@@ -1677,7 +1680,46 @@
 		"read_more": "Weiterlesen",
 		"read_less": "Weniger anzeigen",
 		"closing_text": "Die nächste Seite schreiben wir gemeinsam.",
-		"closing_cta": "Mitglied werden"
+		"closing_cta": "Mitglied werden",
+		"documents": {
+			"title": "Dokumentation",
+			"statute": {
+				"title": "Vereinssatzung",
+				"description": "Die Regeln, die wir uns gegeben haben: Zweck, Mitglieder, Versammlungen und Organe. Auf Italienisch.",
+				"cta": "Satzung herunterladen"
+			},
+			"minutes": {
+				"title": "Versammlungsprotokolle",
+				"description": "Mitglieder können eine Kopie der Protokolle der ordentlichen und außerordentlichen Versammlungen anfordern.",
+				"cta": "Protokoll anfordern",
+				"form_title": "Protokoll anfordern",
+				"form_description": "Anfrage im Namen von <strong>{name}</strong>. Der Vorstand schickt eine Kopie des Protokolls an <strong>{email}</strong>.",
+				"date": "Datum der Versammlung",
+				"notes": "Anmerkungen",
+				"privacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung dieser Anfrage zu",
+				"submit": "Anfrage senden",
+				"cancel": "Abbrechen",
+				"close": "Schließen",
+				"success": "Anfrage an das Sekretariat gesendet.",
+				"error": "Die Anfrage konnte nicht gesendet werden. Bitte versuche es später erneut.",
+				"members_only_title": "Nur für Mitglieder",
+				"members_only": "Nur Mitglieder mit gültiger Mitgliedschaft können die Versammlungsprotokolle anfordern.",
+				"join": "Mitglied werden"
+			}
+		},
+		"history_photos": {
+			"nineties_glider": "Ein Gleitschirm der neunziger Jahre im Flug",
+			"nineties_landing": "Ein Gleitschirm bei der Landung in den neunziger Jahren",
+			"expo": "Das Fluggelände mit Festzelt und Ständen",
+			"pilots_evening": "Gruppenfoto am Landeplatz am Abend",
+			"landing_stands": "Pavillons und Schirme am Landeplatz",
+			"hang_glider": "Ein Drachen im Flug am Fuß des Monte Grappa",
+			"landing_gliders": "Ausgelegte Schirme am Landeplatz",
+			"anniversary_cake": "Die Torte zum 35-jährigen Vereinsjubiläum",
+			"world_champions": "Die italienische Drachenflug-Nationalmannschaft feiert den Weltmeistertitel",
+			"group": "Gruppenfoto der Piloten am Startplatz",
+			"flavio": "Flavio mit seinem Schirm"
+		}
 	},
 	"ContactsPage": {
 		"title": "Kontakt",

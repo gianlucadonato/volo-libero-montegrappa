@@ -37,6 +37,21 @@ export function formatItalianDate(date: Date | null | undefined) {
 	return `${dd}/${mm}/${date.getUTCFullYear()}`;
 }
 
+/** `dd/mm/yyyy` for a `yyyy-mm-dd` string, without going through a `Date`. */
+export function isoToItalianDate(value: string) {
+	return value.split("-").reverse().join("/");
+}
+
+/** Today in Italy as `yyyy-mm-dd`, wherever the code runs. */
+export function todayInRome(now: Date = new Date()) {
+	return new Intl.DateTimeFormat("en-CA", {
+		timeZone: "Europe/Rome",
+		year: "numeric",
+		month: "2-digit",
+		day: "2-digit",
+	}).format(now);
+}
+
 /** Today at UTC midnight, plus `years`. */
 function todayPlusYears(years: number) {
 	const now = new Date();

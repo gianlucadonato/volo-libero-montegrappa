@@ -4,7 +4,7 @@ import {
 	NEWS_IMAGES_BASE_URL,
 } from "@/config/constants";
 import { htmlToText } from "@/lib/event-calendar";
-import { parseItalianDate } from "@/lib/italian-date";
+import { parseItalianDate, todayInRome } from "@/lib/italian-date";
 
 export const LoginSchema = z.object({
 	email: z
@@ -207,6 +207,16 @@ export const NewsSchema = z.object({
 	content: z.array(z.record(z.string(), z.unknown())),
 	publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 	draft: z.boolean(),
+});
+
+// A member's request for the minutes of a meeting. Who asks is not part of it:
+// the server takes the name and email from the session.
+export const MinutesRequestSchema = z.object({
+	meetingDate: z.iso
+		.date()
+		.refine((date) => date <= todayInRome(), "The date is in the future"),
+	notes: z.string().trim().max(2000).optional(),
+	privacyPolicy: z.boolean().refine((accepted) => accepted),
 });
 
 export * from "./api";

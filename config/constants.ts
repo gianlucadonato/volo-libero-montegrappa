@@ -12,6 +12,14 @@ export const XC_PUBLIC_ASSETS_BASE_URL =
 // "media/" prefix that keeps them clear of the XC task assets.
 export const PUBLIC_MEDIA_BASE_URL = `${XC_PUBLIC_ASSETS_BASE_URL}/media`;
 
+// The club secretary's mailbox, where members' requests go.
+export const SECRETARY_EMAIL = "segreteria@vololiberomontegrappa.it";
+
+// The statute in force, approved on 16 June 2024 (the PDF on the old website is
+// the 2020 one it replaced).
+export const STATUTE_URL =
+	"https://drive.google.com/file/d/1vR6tAY7D8wylXil-hjEOrwzhY3VmYX7w/view?usp=drive_link";
+
 // Event covers are uploaded through /api/events/cover and re-encoded to JPEG
 // server-side; the form enforces the same limits before sending.
 export const EVENT_COVER_ACCEPTED_TYPES = [
