@@ -13,7 +13,7 @@ import { TAKEOFFS } from "@/config/takeoffs";
 const LOCATIONS = { takeoff: TAKEOFFS, landing: LANDINGS };
 const BANNERS: Record<LocationKind, string> = {
 	takeoff: "/banners/take-offs.webp",
-	landing: "/banners/landings.webp",
+	landing: "/banners/landing-field.webp",
 };
 /** The page of the other kind, for the link at the bottom. */
 const OTHER_PAGE: Record<LocationKind, string> = {
