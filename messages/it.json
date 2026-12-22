@@ -141,9 +141,7 @@
 			"eyebrow": "ASD · Borso del Grappa · dal 1979",
 			"tagline": "Un club di piloti che vola, impara e cresce insieme, in uno dei siti di volo libero più amati d'Europa.",
 			"cta_primary": "Diventa socio",
-			"cta_secondary": "Scopri dove volare",
-			"pause_video": "Metti in pausa il video",
-			"play_video": "Riproduci il video"
+			"cta_secondary": "Scopri dove volare"
 		},
 		"about": {
 			"eyebrow": "Il club",
@@ -1951,7 +1949,8 @@
 		},
 		"more": {
 			"title": "Altre",
-			"highlight": "informazioni utili"
+			"highlight": "informazioni utili",
+			"image_alt": "Un pilota pronto al decollo dai tappeti, con la pianura sullo sfondo"
 		},
 		"flycard": {
 			"title": "Flycard",
@@ -2062,5 +2061,9 @@
 		"too_late": "I coupon sconto per la Flycard {year} erano disponibili fino al {date}: la tua iscrizione è arrivata dopo questa data, quindi non è stato possibile assegnartene uno. La tua tessera del club resta valida per tutto il {year}.",
 		"pending_title": "Coupon Flycard {year} in arrivo",
 		"pending": "Il club ti invierà il tuo coupon Flycard {year} appena possibile."
+	},
+	"BackgroundVideo": {
+		"play": "Riproduci il video",
+		"pause": "Metti in pausa il video"
 	}
 }
