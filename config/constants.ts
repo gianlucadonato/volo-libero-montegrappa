@@ -38,3 +38,6 @@ export const NEWS_IMAGES_BASE_URL = `${XC_PUBLIC_ASSETS_BASE_URL}/${NEWS_IMAGES_
 
 // Photo gallery: every photo is stored twice, large and as a thumbnail.
 export const GALLERY_PREFIX = "gallery/";
+export const GALLERY_PHOTO_ACCEPTED_TYPES = EVENT_COVER_ACCEPTED_TYPES;
+// Straight from a camera. next.config.ts lets request bodies this big through.
+export const GALLERY_PHOTO_MAX_UPLOAD_MB = 20;

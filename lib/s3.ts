@@ -105,6 +105,31 @@ export async function listTopLevelPrefixes(bucket: string) {
 }
 
 /**
+ * Deletes objects by key. Missing keys are fine, so a failed run can be
+ * repeated. S3 answers 200 even when it refuses some keys: that throws here.
+ */
+export async function deleteObjects(params: {
+	bucket: string;
+	objectKeys: string[];
+}) {
+	for (let i = 0; i < params.objectKeys.length; i += maxKeysPerDeleteBatch) {
+		const batch = params.objectKeys.slice(i, i + maxKeysPerDeleteBatch);
+		const result = await getS3Client().send(
+			new DeleteObjectsCommand({
+				Bucket: params.bucket,
+				Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true },
+			}),
+		);
+		const [failed] = result.Errors ?? [];
+		if (failed) {
+			throw new Error(
+				`S3 refused to delete ${result.Errors?.length} objects: ${failed.Code} on ${failed.Key}`,
+			);
+		}
+	}
+}
+
+/**
  * Deletes every object under a prefix, paginating the listing and batching the
  * deletes. Returns the number of deleted objects.
  */

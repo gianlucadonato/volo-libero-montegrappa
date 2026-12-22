@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import Boom from "@hapi/boom";
 import sharp, { type Sharp } from "sharp";
 import { GALLERY_PREFIX, XC_PUBLIC_ASSETS_BASE_URL } from "@/config/constants";
 import {
@@ -6,7 +7,7 @@ import {
 	publicImageContentType,
 	publicImageQuality,
 } from "@/lib/public-images";
-import { putObject } from "@/lib/s3";
+import { deleteObjects, putObject } from "@/lib/s3";
 import { getXcPublicBucket } from "@/lib/xc-assets";
 
 /**
@@ -29,6 +30,12 @@ const toJpeg = (image: Sharp) =>
 		.toBuffer({ resolveWithObject: true });
 
 export async function processGalleryPhoto(input: Uint8Array) {
+	// A corrupt file, or one that only claims to be an image.
+	await sharp(input)
+		.stats()
+		.catch(() => {
+			throw Boom.unsupportedMediaType("The file is not a readable image");
+		});
 	const large = await toJpeg(
 		sharp(input).rotate().resize({
 			width: galleryPhotoMaxSide,
@@ -57,20 +64,39 @@ export async function processGalleryPhoto(input: Uint8Array) {
 export async function uploadGalleryPhoto(input: Uint8Array) {
 	const { large, thumb, width, height } = await processGalleryPhoto(input);
 	const id = randomUUID();
-	const upload = async (name: string, body: Buffer) => {
-		const objectKey = `${GALLERY_PREFIX}${name}`;
-		await putObject({
-			bucket: getXcPublicBucket(),
-			objectKey,
-			body,
-			contentType: publicImageContentType,
-			cacheControl: publicImageCacheControl,
-		});
-		return `${XC_PUBLIC_ASSETS_BASE_URL}/${objectKey}`;
-	};
-	const [url, thumbUrl] = await Promise.all([
-		upload(`${id}.jpg`, large),
-		upload(`${id}-thumb.jpg`, thumb),
-	]);
+	const names = [`${id}.jpg`, `${id}-thumb.jpg`];
+	const [url, thumbUrl] = names.map(
+		(name) => `${XC_PUBLIC_ASSETS_BASE_URL}/${GALLERY_PREFIX}${name}`,
+	);
+	const results = await Promise.allSettled(
+		[large, thumb].map((body, i) =>
+			putObject({
+				bucket: getXcPublicBucket(),
+				objectKey: `${GALLERY_PREFIX}${names[i]}`,
+				body,
+				contentType: publicImageContentType,
+				cacheControl: publicImageCacheControl,
+			}),
+		),
+	);
+	const failed = results.find((result) => result.status === "rejected");
+	if (failed) {
+		// One size may be up already: don't leave it public and forgotten.
+		await deleteGalleryFiles([{ url, thumbUrl }]).catch(() => {});
+		throw failed.reason;
+	}
 	return { url, thumbUrl, width, height };
+}
+
+/** Deletes both sizes of each photo, so their public URLs stop working. */
+export async function deleteGalleryFiles(
+	photos: { url: string; thumbUrl: string }[],
+) {
+	const base = `${XC_PUBLIC_ASSETS_BASE_URL}/`;
+	const objectKeys = photos
+		.flatMap(({ url, thumbUrl }) => [url, thumbUrl])
+		// The bucket holds other media too: never touch anything else.
+		.filter((url) => url.startsWith(`${base}${GALLERY_PREFIX}`))
+		.map((url) => url.slice(base.length));
+	await deleteObjects({ bucket: getXcPublicBucket(), objectKeys });
 }

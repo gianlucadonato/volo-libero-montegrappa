@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import AlbumCard from "@/components/gallery/AlbumCard";
+import CreateAlbumCard from "@/components/gallery/CreateAlbumCard";
 import PhotoRemovalNote from "@/components/gallery/PhotoRemovalNote";
 import { highlight, highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
@@ -21,7 +22,8 @@ export async function generateMetadata() {
 export default async function GalleryPage() {
 	const t = await getTranslations("GalleryPage");
 	const user = await getSessionUser();
-	const albums = await listAlbums({ includeDrafts: user?.role === "ADMIN" });
+	const isAdmin = user?.role === "ADMIN";
+	const albums = await listAlbums({ includeDrafts: isAdmin });
 
 	return (
 		<div>
@@ -35,12 +37,13 @@ export default async function GalleryPage() {
 				<h2 className="font-heading text-3xl uppercase md:text-4xl">
 					{t.rich("albums_title", { hl: highlight })}
 				</h2>
-				{albums.length === 0 ? (
+				{albums.length === 0 && !isAdmin ? (
 					<p className="py-20 text-center text-lg text-muted-foreground">
 						{t("no_albums")}
 					</p>
 				) : (
 					<div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{isAdmin && <CreateAlbumCard />}
 						{albums.map((album) => (
 							<AlbumCard key={album.id} album={album} />
 						))}

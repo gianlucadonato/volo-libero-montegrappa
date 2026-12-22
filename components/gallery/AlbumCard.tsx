@@ -18,7 +18,9 @@ export default async function AlbumCard({ album }: { album: AlbumListItem }) {
 					src={album.coverUrl}
 					alt=""
 					fill
-					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+					// Never through the optimizer: it would keep serving its own copy
+					// for months after the photo is deleted.
+					unoptimized
 					className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
 				/>
 			)}

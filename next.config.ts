@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
 		ignoreBuildErrors: process.env.SKIP_NEXT_TYPECHECK === "1",
 	},
 	experimental: {
+		// Next buffers request bodies for proxy.ts and cuts them at 10 MB by
+		// default. Gallery photos can be 20 MB (GALLERY_PHOTO_MAX_UPLOAD_MB).
+		proxyClientMaxBodySize: "22mb",
 		// Keep class and function names in the server bundle, so logged errors
 		// and stack traces stay readable (Turbopack's minifier turned a Stripe
 		// error's type into "n"). The browser bundle is still minified, and on
