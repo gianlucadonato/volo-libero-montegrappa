@@ -131,7 +131,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",
 		"@inquirer/prompts": "^10.0.0",
-		"@posthog/nextjs-config": "^1.12.1",
+		"@posthog/nextjs-config": "^2.0.0",
 		"@tailwindcss/postcss": "^4",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tanstack/table-core": "^9.3.1",
