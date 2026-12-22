@@ -4,6 +4,10 @@ import QuoteCarousel from "@/components/home/QuoteCarousel";
 
 const quotes = ["leonardo", "bach", "sepulveda", "anonymous"] as const;
 
+/**
+ * Ready but not shown yet, on purpose: to publish it, render it in the home
+ * page (`app/(public)/page.tsx`) between `ExploreGrid` and `LatestNews`.
+ */
 export default async function QuotesSection() {
 	const t = await getTranslations("Homepage.quotes");
 

@@ -5,7 +5,6 @@ import ExploreGrid from "@/components/home/ExploreGrid";
 import HeroVideo from "@/components/home/HeroVideo";
 import JoinSection from "@/components/home/JoinSection";
 import Powered from "@/components/home/Powered";
-import QuotesSection from "@/components/home/QuotesSection";
 import LatestNews from "@/components/news/LatestNews";
 
 export default async function Home() {
@@ -16,7 +15,6 @@ export default async function Home() {
 			<HeroVideo />
 			<AboutSection />
 			<ExploreGrid />
-			<QuotesSection />
 			<LatestNews />
 			<JoinSection />
 			<Powered />
