@@ -51,8 +51,14 @@ describe("upsertEvent", () => {
 		expect(mockAnnounce).not.toHaveBeenCalled();
 	});
 
-	it("never announces an edit", async () => {
+	it("announces an edit again when asked to", async () => {
 		await upsertEvent({ ...input, id: "evt1", announceOnTelegram: true });
+		expect(mockPrisma.event.update).toHaveBeenCalled();
+		expect(mockAnnounce).toHaveBeenCalledWith(saved);
+	});
+
+	it("does not announce an edit by default", async () => {
+		await upsertEvent({ ...input, id: "evt1" });
 		expect(mockPrisma.event.update).toHaveBeenCalled();
 		expect(mockAnnounce).not.toHaveBeenCalled();
 	});

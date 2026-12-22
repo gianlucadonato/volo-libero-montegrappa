@@ -1085,7 +1085,8 @@
 			"maxAvailability": "Max posti disponibili",
 			"isMemberOnly": "Evento riservato ai soci",
 			"announceOnTelegram": "Pubblica sul gruppo Telegram",
-			"image": "Immagine"
+			"image": "Immagine",
+			"announceOnTelegram_again": "Pubblica di nuovo sul gruppo Telegram"
 		},
 		"create_event": "Crea Evento",
 		"edit_event": "Modifica Evento",
@@ -1116,7 +1117,8 @@
 		"announceOnTelegram_hint": "Al salvataggio l'evento viene annunciato nel gruppo del club.",
 		"location_placeholder": "Cerca un luogo, un atterraggio o un indirizzo",
 		"location_hint": "Scegli un suggerimento per un link preciso alle indicazioni; puoi anche scrivere liberamente.",
-		"check_on_map": "Verifica sulla mappa"
+		"check_on_map": "Verifica sulla mappa",
+		"announceOnTelegram_again_hint": "Attivalo per annunciare di nuovo l'evento nel gruppo del club, per esempio dopo un cambio di data."
 	},
 	"MeteoPage": {
 		"back": "Indietro",
@@ -1641,7 +1643,9 @@
 			"draft": "Bozza",
 			"draft_hint": "Le bozze sono visibili solo agli admin.",
 			"announceOnTelegram": "Pubblica sul gruppo Telegram",
-			"announceOnTelegram_hint": "Una sola volta, nel topic News. Non per le bozze né per le news con data futura: attiva l'opzione quando le salvi pubblicate."
+			"announceOnTelegram_hint": "Nel topic News. Non per le bozze né per le news con data futura: attiva l'opzione quando le salvi pubblicate.",
+			"announceOnTelegram_again": "Pubblica di nuovo sul gruppo Telegram",
+			"announceOnTelegram_again_hint": "Già pubblicata il {date}. Attivalo per pubblicarla di nuovo nel topic News."
 		}
 	},
 	"ClubPage": {

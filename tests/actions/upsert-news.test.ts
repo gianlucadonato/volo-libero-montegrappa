@@ -156,12 +156,38 @@ describe("upsertNews", () => {
 			expect(mockAnnounce).toHaveBeenCalledWith(published);
 		});
 
-		it("never announces a news twice", async () => {
+		it("announces an already posted news again when asked to", async () => {
+			const postedAt = new Date("2026-09-02T08:00:00Z");
 			mockPrisma.news.update.mockResolvedValue({
 				...published,
-				announcedAt: new Date(),
+				announcedAt: postedAt,
 			});
 			await save({ ...input, id: "n1", announceOnTelegram: true });
+			// Claimed against the value this save read, not against null.
+			expect(mockPrisma.news.updateMany).toHaveBeenCalledWith({
+				where: { id: "n1", announcedAt: postedAt },
+				data: { announcedAt: expect.any(Date) },
+			});
+			expect(mockAnnounce).toHaveBeenCalled();
+		});
+
+		it("puts the previous post date back when a repost fails", async () => {
+			const postedAt = new Date("2026-09-02T08:00:00Z");
+			mockPrisma.news.update.mockResolvedValue({
+				...published,
+				announcedAt: postedAt,
+			});
+			mockAnnounce.mockResolvedValue(false);
+			await save({ ...input, id: "n1", announceOnTelegram: true });
+			expect(mockPrisma.news.update).toHaveBeenLastCalledWith({
+				where: { id: "n1" },
+				data: { announcedAt: postedAt },
+			});
+		});
+
+		it("does not announce an edit unless asked to", async () => {
+			mockPrisma.news.update.mockResolvedValue(published);
+			await save({ ...input, id: "n1" });
 			expect(mockAnnounce).not.toHaveBeenCalled();
 		});
 

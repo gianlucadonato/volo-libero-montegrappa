@@ -47,9 +47,11 @@ export default async function upsertEvent({
 		data.id ? "events: event updated" : "events: event created",
 	);
 
-	// Only brand-new events are announced. It runs after the response so the
-	// admin isn't kept waiting on Telegram, and announceEvent never throws.
-	if (!data.id && announceOnTelegram) {
+	// Posted whenever the admin asks: on by default for a new event, off for an
+	// edit, where turning it on posts the event again. It runs after the
+	// response so the admin isn't kept waiting on Telegram, and announceEvent
+	// never throws.
+	if (announceOnTelegram) {
 		after(() => announceEvent(event));
 	}
 

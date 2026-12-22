@@ -1069,7 +1069,8 @@
 			"maxAvailability": "Maximal verfügbare Plätze",
 			"isMemberOnly": "Nur für Mitglieder",
 			"announceOnTelegram": "In der Telegram-Gruppe veröffentlichen",
-			"image": "Bild"
+			"image": "Bild",
+			"announceOnTelegram_again": "Erneut in der Telegram-Gruppe veröffentlichen"
 		},
 		"create_event": "Veranstaltung erstellen",
 		"edit_event": "Veranstaltung bearbeiten",
@@ -1100,7 +1101,8 @@
 		"announceOnTelegram_hint": "Beim Speichern wird die Veranstaltung in der Club-Gruppe angekündigt.",
 		"location_placeholder": "Ort, Landeplatz oder Adresse suchen",
 		"location_hint": "Wähle einen Vorschlag für eine genaue Wegbeschreibung; du kannst auch frei schreiben.",
-		"check_on_map": "Auf der Karte prüfen"
+		"check_on_map": "Auf der Karte prüfen",
+		"announceOnTelegram_again_hint": "Aktiviere dies, um die Veranstaltung erneut in der Club-Gruppe anzukündigen, zum Beispiel nach einer Datumsänderung."
 	},
 	"MeteoPage": {
 		"back": "Zurück",
@@ -1625,7 +1627,9 @@
 			"draft": "Entwurf",
 			"draft_hint": "Entwürfe sind nur für Admins sichtbar.",
 			"announceOnTelegram": "In der Telegram-Gruppe posten",
-			"announceOnTelegram_hint": "Einmalig, im Nachrichten-Thema. Nicht für Entwürfe oder zukünftig datierte Nachrichten: aktiviere dies, wenn du sie als veröffentlicht speicherst."
+			"announceOnTelegram_hint": "Im Nachrichten-Thema. Nicht für Entwürfe oder zukünftig datierte Nachrichten: aktiviere dies, wenn du sie als veröffentlicht speicherst.",
+			"announceOnTelegram_again": "Erneut in der Telegram-Gruppe posten",
+			"announceOnTelegram_again_hint": "Bereits am {date} gepostet. Aktiviere dies, um sie erneut im Nachrichten-Thema zu posten."
 		}
 	},
 	"ClubPage": {
