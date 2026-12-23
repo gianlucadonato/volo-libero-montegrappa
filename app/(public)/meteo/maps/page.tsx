@@ -10,17 +10,15 @@ import {
 } from "@/components/meteo/RefreshStatus";
 import PageBanner from "@/components/PageBanner";
 import { buttonVariants } from "@/components/ui/button";
-import { constructMetadata, siteConfig } from "@/config/site";
 import { withCallbackUrl } from "@/helpers/authRedirect";
 import { elmeteoHistoryDays } from "@/lib/elmeteo-run";
 import { formatRomeDateTime } from "@/lib/meteo-time";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata = constructMetadata({
-	title: `Meteo - ${siteConfig.name}`,
-	description:
-		"Previsioni meteo per l'area del Montegrappa: termiche, vento, base delle nuvole e precipitazioni, aggiornate 4 volte al giorno.",
-});
+export async function generateMetadata() {
+	return pageMetadata("meteo_maps", { path: "/meteo/maps", image: "windsock" });
+}
 
 // The page reads the latest report, so it must not be cached at build time.
 export const dynamic = "force-dynamic";

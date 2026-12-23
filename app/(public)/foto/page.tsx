@@ -4,6 +4,7 @@ import CreateAlbumCard from "@/components/gallery/CreateAlbumCard";
 import PhotoRemovalNote from "@/components/gallery/PhotoRemovalNote";
 import { highlight, highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
+import { ogImage } from "@/config/og-images";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
 import { listAlbums } from "@/store/gallery";
@@ -15,6 +16,7 @@ export async function generateMetadata() {
 	return constructMetadata({
 		title: `${t("header_title")} - ${siteConfig.name}`,
 		description: t("meta_description"),
+		image: ogImage("gallery"),
 		path: "/foto",
 	});
 }

@@ -19,6 +19,14 @@ import CopyButton from "@/components/CopyButton";
 import { highlight, highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
 import { PUBLIC_MEDIA_BASE_URL } from "@/config/constants";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata() {
+	return pageMetadata("directions", {
+		path: "/directions",
+		image: "directions",
+	});
+}
 
 // Language-neutral data; the texts are in messages/*.json under DirectionsPage.
 const HEADQUARTERS = {

@@ -7,6 +7,11 @@ import HeroVideo from "@/components/home/HeroVideo";
 import JoinSection from "@/components/home/JoinSection";
 import Powered from "@/components/home/Powered";
 import LatestNews from "@/components/news/LatestNews";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata() {
+	return pageMetadata("home", { path: "/" });
+}
 
 export default async function Home() {
 	const t = await getTranslations("Homepage");

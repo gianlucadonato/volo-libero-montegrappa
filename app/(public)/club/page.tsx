@@ -12,7 +12,12 @@ import MinutesRequest from "@/components/club/MinutesRequest";
 import SectionTitle from "@/components/SectionTitle";
 import Timeline from "@/components/Timeline";
 import { STATUTE_URL } from "@/config/constants";
+import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
+
+export async function generateMetadata() {
+	return pageMetadata("club", { path: "/club", image: "club" });
+}
 
 // Names stay as they are in every language; only the roles are translated
 // (ClubPage.board in messages/*.json). Without a `photo`, initials are shown.

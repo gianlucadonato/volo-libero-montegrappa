@@ -6,8 +6,13 @@ import type { CSSProperties, ReactNode } from "react";
 import { highlight, highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
 import EnrollXcEditionButton from "@/components/xc/EnrollXcEditionButton";
+import { pageMetadata } from "@/lib/page-metadata";
 import { xcSeasonYear } from "@/lib/xc-season";
 import FAQ from "./FAQ";
+
+export async function generateMetadata() {
+	return pageMetadata("xc", { path: "/xc", image: "xc" });
+}
 
 const REGULATIONS_URL = "/docs/REGOLAMENTO%20v.1.4.pdf";
 

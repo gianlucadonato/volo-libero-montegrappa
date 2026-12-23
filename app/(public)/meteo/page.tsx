@@ -4,14 +4,12 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
-import { constructMetadata, siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata = constructMetadata({
-	title: `Meteo - ${siteConfig.name}`,
-	description:
-		"Previsioni meteo per l'area del Montegrappa: mappe orarie navigabili e tabelle di previsione per i sei decolli.",
-});
+export async function generateMetadata() {
+	return pageMetadata("meteo", { path: "/meteo", image: "weather" });
+}
 
 // Only the session is read, and just to label the cards: the hub itself holds
 // no forecast data, so it can be rendered statically per request.

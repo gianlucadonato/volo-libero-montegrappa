@@ -28,14 +28,16 @@ export const siteConfig: SiteConfig = {
 export function constructMetadata({
 	title = siteConfig.name,
 	description = siteConfig.description,
-	image = siteConfig.ogImage,
+	image = { url: siteConfig.ogImage, width: 1200, height: 675 },
 	noIndex = false,
 	path,
 	type = "website",
 }: {
 	title?: string;
 	description?: string;
-	image?: string;
+	// A bare URL for pictures of unknown size (news and event covers). With the
+	// size, WhatsApp can lay the preview out on the very first share.
+	image?: string | { url: string; width: number; height: number };
 	noIndex?: boolean;
 	// The page's own path. Shared-link previews treat og:url as the page's
 	// canonical address, so it must never default to the homepage.

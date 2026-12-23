@@ -15,7 +15,15 @@ import { highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
 import SectionTitle from "@/components/SectionTitle";
 import { PUBLIC_MEDIA_BASE_URL } from "@/config/constants";
+import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
+
+export async function generateMetadata() {
+	return pageMetadata("flying_area", {
+		path: "/area-volo",
+		image: "flying-area",
+	});
+}
 
 /** One card of the page; texts in FlyingAreaPage.<key> (title, text, link). */
 type InfoBlock = {

@@ -2215,5 +2215,79 @@
 			"join": "Join the group",
 			"qr_alt": "QR code to join the Telegram group"
 		}
+	},
+	"Metadata": {
+		"home": {
+			"title": "Club Volo Libero Montegrappa",
+			"description": "The paragliding and hang gliding club of Monte Grappa: take-offs, landings, weather, events and club membership."
+		},
+		"flying_area": {
+			"title": "Flying area",
+			"description": "Practical information for flying on Monte Grappa: take-offs, landings, airspace, weather, Flycard, shuttles and radio."
+		},
+		"takeoffs": {
+			"title": "Take-offs",
+			"description": "The take-offs of Monte Grappa on the map, with the useful information for each one."
+		},
+		"landings": {
+			"title": "Landings",
+			"description": "The landings of Monte Grappa on the map, with the useful information for each one."
+		},
+		"club": {
+			"title": "The club",
+			"description": "ASD Volo Libero Montegrappa, founded in 1979: our history, the board and the association's documents."
+		},
+		"contacts": {
+			"title": "Contacts",
+			"description": "Get in touch with Club Volo Libero Montegrappa for any question."
+		},
+		"directions": {
+			"title": "How to get here",
+			"description": "How to reach the club's headquarters at the Garden Relais landing field, by train, plane or car."
+		},
+		"news": {
+			"title": "News",
+			"description": "Updates and news from Volo Libero Montegrappa."
+		},
+		"events": {
+			"title": "Events",
+			"description": "All the events organised by Club Volo Libero Montegrappa."
+		},
+		"meteo": {
+			"title": "Weather",
+			"description": "Weather forecasts for the Montegrappa area: hourly maps and forecast tables for the six take-offs."
+		},
+		"meteo_maps": {
+			"title": "Weather maps",
+			"description": "Weather forecasts for the Montegrappa area: thermals, wind, cloud base and rain, updated 4 times a day."
+		},
+		"meteo_tables": {
+			"title": "Take-off tables",
+			"description": "Hourly forecasts for the Montegrappa take-offs: cloud base, thermals, wind at each altitude and risks, for today and the next two days."
+		},
+		"membership": {
+			"title": "Club membership",
+			"description": "Join Club Volo Libero Montegrappa or renew your membership."
+		},
+		"live": {
+			"title": "Live",
+			"description": "Live map of the pilots flying on Monte Grappa from the OGN network, with a filter to see only club members."
+		},
+		"xc": {
+			"title": "XC Montegrappa",
+			"description": "The Montegrappa Cross Country Certificate: basic, intermediate and advanced routes to grow as a cross-country pilot on the Grappa."
+		},
+		"xc_category": {
+			"title": "{category} - XC Montegrappa",
+			"description": "Complete the routes of the XC Montegrappa {category} and collect points to earn it."
+		},
+		"xc_leaderboard": {
+			"title": "{category} leaderboard - XC Montegrappa",
+			"description": "The pilot leaderboard of the XC Montegrappa {category}."
+		},
+		"xc_task": {
+			"title": "{task} - XC Montegrappa",
+			"description": "The {task} route of the XC Montegrappa Certificate: map, turnpoints and the QR code to import into your flight instrument."
+		}
 	}
 }
