@@ -87,7 +87,8 @@ export function ProfileCards({
 	const membership = clubByYear.get(selected);
 	const valid = membership ? isMembershipValid(membership) : false;
 	// NEXT_PUBLIC_* is inlined into the browser bundle at build time (see CLAUDE.md).
-	const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/verify/${userId}`;
+	// Each card's QR carries its year, so scanning an old card says it expired.
+	const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/verify/${userId}?year=${selected}`;
 
 	return (
 		<section aria-labelledby={titleId}>
@@ -139,7 +140,7 @@ export function ProfileCards({
 								sinceYear={firstYear ?? membership.year}
 								year={membership.year}
 								isActive={valid}
-								verifyUrl={valid ? verifyUrl : undefined}
+								verifyUrl={verifyUrl}
 								variant={valid ? "current" : "past"}
 							/>
 							<p className="mt-3 text-sm text-muted-foreground">
