@@ -53,6 +53,7 @@ scripts safe access to the remote databases.
 - [[elmeteo-cache-volume-permissions]]
 - [[dokploy-schedule-defaults-to-utc]]
 - [[neon-pooler-breaks-migrations]]
+- [[server-action-ids-change-per-build]]
 
 ## Decisions
 

@@ -42,3 +42,4 @@ All production errors in PostHog error tracking over 90 days were browser errors
 ## Related
 
 - System: [[observability]], [[deploy-and-environments]], [[i18n]]
+- Gotcha: [[server-action-ids-change-per-build]] (server actions, not covered by `deploymentId`)

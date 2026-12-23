@@ -34,6 +34,10 @@ Logs, analytics and error tracking, all in PostHog.
 - Mostly API routes log, so "no logs in PostHog" usually means no traffic,
   not a broken exporter.
 
+## Gotchas
+
+- [[server-action-ids-change-per-build]]: these errors reach only the container's stdout
+
 ## Decisions
 
 Newest first; add each new decision here.
