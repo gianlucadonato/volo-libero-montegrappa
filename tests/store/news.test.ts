@@ -5,7 +5,7 @@ vi.mock("@/lib/prisma", () => ({
 }));
 
 import { prisma } from "@/lib/prisma";
-import { uniqueNewsSlug } from "@/store/news";
+import { listPublishedNews, uniqueNewsSlug } from "@/store/news";
 
 const mockFindMany = prisma.news.findMany as unknown as ReturnType<
 	typeof vi.fn
@@ -35,5 +35,24 @@ describe("uniqueNewsSlug", () => {
 		taken();
 		await uniqueNewsSlug("gara");
 		expect(mockFindMany.mock.calls[0][0].where).not.toHaveProperty("deletedAt");
+	});
+});
+
+describe("listPublishedNews", () => {
+	const row = { id: "n1", contentHtml: "<h2>Gara</h2><p>Si &amp; vola</p>" };
+
+	it("previews the summary, or how the text begins", async () => {
+		mockFindMany.mockResolvedValue([
+			{ ...row, excerpt: "Riassunto" },
+			{ ...row, excerpt: null },
+			{ ...row, excerpt: "" },
+		]);
+		const news = await listPublishedNews();
+		expect(news.map(({ preview }) => preview)).toEqual([
+			"Riassunto",
+			"Gara Si & vola",
+			"Gara Si & vola",
+		]);
+		expect(news[0]).not.toHaveProperty("contentHtml");
 	});
 });

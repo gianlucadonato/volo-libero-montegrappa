@@ -2,8 +2,8 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** The frame of the create and edit event pages: back link and heading. */
-export default function EventFormShell({
+/** The frame of the admin create and edit pages: back link and heading. */
+export default function FormShell({
 	backHref,
 	backLabel,
 	eyebrow,

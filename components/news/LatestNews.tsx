@@ -40,7 +40,6 @@ export default async function LatestNews() {
 					<NewsCard
 						key={item.id}
 						news={item}
-						headingLevel="h3"
 						sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
 						// Show the first 3 on every screen; reveal the 4th only on lg+.
 						className={cn(index >= MOBILE_VISIBLE && "hidden lg:flex")}

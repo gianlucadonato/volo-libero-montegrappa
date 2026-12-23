@@ -48,7 +48,9 @@ export default function NewsEditor({
 		<BlockNoteView
 			editor={editor}
 			theme="light"
-			className="min-h-80 py-4"
+			// The editor keeps 54px free on each side for its drag handles, too much
+			// on a phone.
+			className="min-h-80 py-4 max-sm:[&_.bn-editor]:px-4!"
 			onChange={() => onChange(editor.document)}
 		/>
 	);

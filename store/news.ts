@@ -1,3 +1,4 @@
+import { htmlToText } from "@/lib/event-calendar";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/prisma/generated/client";
 
@@ -19,11 +20,21 @@ const listSelect = {
 	coverUrl: true,
 	publishedAt: true,
 	draft: true,
+	contentHtml: true,
 } satisfies Prisma.NewsSelect;
 
-export type NewsListItem = Prisma.NewsGetPayload<{
-	select: typeof listSelect;
-}>;
+type NewsRow = Prisma.NewsGetPayload<{ select: typeof listSelect }>;
+
+/** More than the cards show: they cut it to a few lines. */
+const PREVIEW_LENGTH = 300;
+
+/** Most news have no summary: their cards show how the text begins. */
+function toListItem({ contentHtml, excerpt, ...news }: NewsRow) {
+	const text = excerpt || htmlToText(contentHtml).replace(/\s+/g, " ");
+	return { ...news, preview: text.slice(0, PREVIEW_LENGTH) };
+}
+
+export type NewsListItem = ReturnType<typeof toListItem>;
 
 /**
  * Newest first, with the id as a tiebreaker so news sharing a publish date
@@ -35,22 +46,26 @@ const newestFirst = [
 	{ id: "desc" },
 ] satisfies Prisma.NewsOrderByWithRelationInput[];
 
-export function listPublishedNews(take?: number): Promise<NewsListItem[]> {
-	return prisma.news.findMany({
+export async function listPublishedNews(
+	take?: number,
+): Promise<NewsListItem[]> {
+	const news = await prisma.news.findMany({
 		where: publishedNewsWhere(),
 		select: listSelect,
 		orderBy: newestFirst,
 		take,
 	});
+	return news.map(toListItem);
 }
 
 /** Every non-deleted news, drafts and scheduled ones included, for admins. */
-export function listAllNews(): Promise<NewsListItem[]> {
-	return prisma.news.findMany({
+export async function listAllNews(): Promise<NewsListItem[]> {
+	const news = await prisma.news.findMany({
 		where: { deletedAt: null },
 		select: listSelect,
 		orderBy: newestFirst,
 	});
+	return news.map(toListItem);
 }
 
 export function getPublishedNewsBySlug(slug: string) {

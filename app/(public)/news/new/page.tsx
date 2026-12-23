@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { DashboardHeader } from "@/components/dashboard/header";
+import FormShell from "@/components/forms/form-shell";
 import { NewsForm } from "@/components/forms/news-form";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
@@ -16,14 +16,14 @@ export default async function NewNewsPage() {
 
 	const t = await getTranslations("NewNewsPage");
 	return (
-		<div className="container mx-auto mt-10 max-w-4xl px-4">
-			<DashboardHeader
-				heading={t("header_title")}
-				text={t("header_description")}
-			/>
-			<div className="mt-6">
-				<NewsForm />
-			</div>
-		</div>
+		<FormShell
+			backHref="/news"
+			backLabel={t("back")}
+			eyebrow={t("eyebrow")}
+			title={t("header_title")}
+			description={t("header_description")}
+		>
+			<NewsForm />
+		</FormShell>
 	);
 }

@@ -24,7 +24,8 @@
 		"requiredField": {
 			"too_small": "Required field",
 			"custom": "Required field",
-			"invalid_type": "Required field"
+			"invalid_type": "Required field",
+			"invalid_format": "Required field"
 		},
 		"meetingDate": {
 			"invalid_format": "Enter a valid date, not in the future",
@@ -1016,7 +1017,18 @@
 		"draft": "Draft",
 		"scheduled": "Scheduled",
 		"draft_notice": "This news is a draft: only admins can see it.",
-		"scheduled_notice": "This news goes live on its publish date: until then only admins can see it."
+		"scheduled_notice": "This news goes live on its publish date: until then only admins can see it.",
+		"eyebrow_latest": "In focus",
+		"latest": "Latest news",
+		"unpublished": "Not published yet",
+		"eyebrow_archive": "Archive",
+		"archive": "All news",
+		"jump_to_year": "Go to year",
+		"count": "{count} news",
+		"more_news": "More news",
+		"view_all": "View all",
+		"view_cover": "Open the image full screen",
+		"close_cover": "Close"
 	},
 	"GalleryPage": {
 		"header_title": "Photos",
@@ -1691,7 +1703,6 @@
 		"header_title": "New news",
 		"header_description": "Write a new news",
 		"header_title_edit": "Edit news",
-		"header_description_edit": "Edit an existing news",
 		"create_news": "Publish news",
 		"edit_news": "Save changes",
 		"create_success": "News created",
@@ -1699,7 +1710,6 @@
 		"news_error": "Could not save the news",
 		"image_upload_error": "Image upload failed",
 		"news": {
-			"cover": "Cover image",
 			"remove_cover": "Remove image",
 			"title": "Title",
 			"excerpt": "Summary",
@@ -1714,6 +1724,20 @@
 			"announceOnTelegram_hint": "In the News topic. Not for drafts or future-dated news: turn it on when you save them as published.",
 			"announceOnTelegram_again": "Post to the Telegram group again",
 			"announceOnTelegram_again_hint": "Already posted on {date}. Turn it on to post it again in the News topic."
+		},
+		"back": "Back to news",
+		"back_to_article": "Back to the article",
+		"eyebrow": "News",
+		"cancel": "Cancel",
+		"save_draft": "Save draft",
+		"required_hint": "Fields marked with * are required.",
+		"sections": {
+			"cover": "Cover",
+			"cover_hint": "The photo at the top of the article and in the list: JPEG, PNG or WebP up to 5 MB.",
+			"details": "News",
+			"details_hint": "Title and summary, as they will appear in the news list.",
+			"publishing": "Publishing",
+			"publishing_hint": "When to show the news, and to whom."
 		}
 	},
 	"ClubPage": {
@@ -2137,5 +2161,14 @@
 		"outdated_title": "The site has been updated",
 		"outdated_description": "Copy any text you have not saved yet, then reload the page and try again.",
 		"reload": "Reload"
+	},
+	"FileUpload": {
+		"select": "Choose a file",
+		"drop": "or drop it here",
+		"cancel": "Cancel upload",
+		"remove": "Remove file",
+		"invalid_type": "Invalid file type. Accepted formats: {types}",
+		"too_large": "The file must be smaller than {size} MB",
+		"duplicate": "You have already uploaded \"{name}\". Choose another file."
 	}
 }

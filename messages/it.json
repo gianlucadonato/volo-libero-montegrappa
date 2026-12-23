@@ -55,7 +55,8 @@
 		"requiredField": {
 			"too_small": "Campo obbligatorio",
 			"custom": "Campo obbligatorio",
-			"invalid_type": "Campo obbligatorio"
+			"invalid_type": "Campo obbligatorio",
+			"invalid_format": "Campo obbligatorio"
 		},
 		"meetingDate": {
 			"invalid_format": "Inserisci una data valida, non futura",
@@ -1054,7 +1055,18 @@
 		"draft": "Bozza",
 		"scheduled": "Programmata",
 		"draft_notice": "Questa news è una bozza: la vedono solo gli admin.",
-		"scheduled_notice": "Questa news sarà pubblicata alla data indicata: fino ad allora la vedono solo gli admin."
+		"scheduled_notice": "Questa news sarà pubblicata alla data indicata: fino ad allora la vedono solo gli admin.",
+		"eyebrow_latest": "In primo piano",
+		"latest": "Ultima news",
+		"unpublished": "Da pubblicare",
+		"eyebrow_archive": "Archivio",
+		"archive": "Tutte le news",
+		"jump_to_year": "Vai all’anno",
+		"count": "{count} news",
+		"more_news": "Altre news",
+		"view_all": "Vedi tutte",
+		"view_cover": "Apri l’immagine a tutto schermo",
+		"close_cover": "Chiudi"
 	},
 	"GalleryPage": {
 		"header_title": "Foto",
@@ -1732,7 +1744,6 @@
 		"header_title": "Nuova News",
 		"header_description": "Scrivi una nuova news",
 		"header_title_edit": "Modifica News",
-		"header_description_edit": "Modifica una news esistente",
 		"create_news": "Pubblica news",
 		"edit_news": "Salva modifiche",
 		"create_success": "News creata",
@@ -1740,7 +1751,6 @@
 		"news_error": "Impossibile salvare la news",
 		"image_upload_error": "Caricamento dell'immagine non riuscito",
 		"news": {
-			"cover": "Immagine di copertina",
 			"remove_cover": "Rimuovi immagine",
 			"title": "Titolo",
 			"excerpt": "Sommario",
@@ -1755,6 +1765,20 @@
 			"announceOnTelegram_hint": "Nel topic News. Non per le bozze né per le news con data futura: attiva l'opzione quando le salvi pubblicate.",
 			"announceOnTelegram_again": "Pubblica di nuovo sul gruppo Telegram",
 			"announceOnTelegram_again_hint": "Già pubblicata il {date}. Attivalo per pubblicarla di nuovo nel topic News."
+		},
+		"back": "Torna alle news",
+		"back_to_article": "Torna alla news",
+		"eyebrow": "News",
+		"cancel": "Annulla",
+		"save_draft": "Salva bozza",
+		"required_hint": "I campi con * sono obbligatori.",
+		"sections": {
+			"cover": "Copertina",
+			"cover_hint": "La foto in cima alla news e nell'elenco: JPEG, PNG o WebP fino a 5 MB.",
+			"details": "News",
+			"details_hint": "Titolo e sommario, come appariranno nell'elenco delle news.",
+			"publishing": "Pubblicazione",
+			"publishing_hint": "Quando e a chi mostrare la news."
 		}
 	},
 	"ClubPage": {
@@ -2178,5 +2202,14 @@
 		"outdated_title": "Il sito è stato aggiornato",
 		"outdated_description": "Copia i testi che non hai ancora salvato, poi ricarica la pagina e riprova.",
 		"reload": "Ricarica"
+	},
+	"FileUpload": {
+		"select": "Scegli un file",
+		"drop": "oppure trascinalo qui",
+		"cancel": "Annulla caricamento",
+		"remove": "Rimuovi file",
+		"invalid_type": "Formato non valido. Formati accettati: {types}",
+		"too_large": "Il file deve essere più piccolo di {size} MB",
+		"duplicate": "Hai già caricato il file \"{name}\". Scegline un altro."
 	}
 }
