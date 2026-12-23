@@ -89,7 +89,13 @@ ENV GIT_COMMIT_SHA=${GIT_COMMIT_SHA}
 # Dokploy host — building there drove the load average to 77 and took the site
 # offline. SKIP_NEXT_TYPECHECK drops Next's type-check pass, which OOM-killed
 # the build on that runner; CI type-checks every PR before it reaches main.
+#
+# NEXT_SERVER_ACTIONS_ENCRYPTION_KEY goes into the server action ids. Without a
+# fixed one, every build makes a new key and so new ids, and a tab opened before
+# a deploy can no longer save anything ("Failed to find Server Action"). Also a
+# secret mount; when missing, Next generates a key as before.
 RUN --mount=type=secret,id=posthog_personal_api_key,env=POSTHOG_PERSONAL_API_KEY \
+	--mount=type=secret,id=server_actions_encryption_key,env=NEXT_SERVER_ACTIONS_ENCRYPTION_KEY \
 	NODE_OPTIONS="--max-old-space-size=4096" \
 	VLM_ENV=production \
 	BETTER_AUTH_SECRET=build-placeholder \

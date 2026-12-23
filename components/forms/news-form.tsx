@@ -32,6 +32,7 @@ import {
 	EVENT_COVER_ACCEPTED_TYPES,
 	EVENT_COVER_MAX_UPLOAD_MB,
 } from "@/config/constants";
+import { useActionError } from "@/hooks/use-action-error";
 import { uploadNewsImageApi } from "@/lib/api-client";
 import type { NewsPartialBlock } from "@/lib/news-schema";
 import type { News } from "@/prisma/generated/client";
@@ -83,6 +84,7 @@ export function NewsForm({ news }: { news?: News }) {
 	const coverUrl = form.watch("coverUrl");
 	const isDraft = form.watch("draft");
 	const t = useTranslations("NewNewsPage");
+	const showActionError = useActionError();
 	const locale = useLocale();
 	const announcedOn =
 		news?.announcedAt &&
@@ -112,8 +114,8 @@ export function NewsForm({ news }: { news?: News }) {
 				description: t(news ? "edit_success" : "create_success"),
 			});
 			router.push(`/news/${res.slug}`);
-		} catch {
-			toast.error("Errore", { description: t("news_error") });
+		} catch (error) {
+			showActionError(error, "Errore", t("news_error"));
 		} finally {
 			setIsLoading(false);
 		}

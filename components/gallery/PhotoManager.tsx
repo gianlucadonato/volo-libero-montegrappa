@@ -16,6 +16,7 @@ import PhotoUploader from "@/components/gallery/PhotoUploader";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { useActionError } from "@/hooks/use-action-error";
 import { cn } from "@/lib/utils";
 import type { AlbumPhoto } from "@/store/gallery";
 
@@ -30,6 +31,7 @@ export default function PhotoManager({
 	initialCoverId: string | null;
 }) {
 	const t = useTranslations("GalleryAdmin");
+	const showActionError = useActionError();
 	const [photos, setPhotos] = useState(initialPhotos);
 	const [coverId, setCoverId] = useState(initialCoverId);
 	const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -56,7 +58,7 @@ export default function PhotoManager({
 					ordered.map((photo) => photo.id),
 				),
 			)
-			.catch(() => toast.error(t("save_error")));
+			.catch((error) => showActionError(error, t("save_error")));
 	}
 
 	async function chooseCover(id: string) {
@@ -64,9 +66,9 @@ export default function PhotoManager({
 		setCoverId(id);
 		try {
 			await setAlbumCover(albumId, id);
-		} catch {
+		} catch (error) {
 			setCoverId(previous);
-			toast.error(t("save_error"));
+			showActionError(error, t("save_error"));
 		}
 	}
 
@@ -78,8 +80,8 @@ export default function PhotoManager({
 			setPhotos((all) =>
 				all.map((item) => (item.id === photo.id ? { ...item, caption } : item)),
 			);
-		} catch {
-			toast.error(t("save_error"));
+		} catch (error) {
+			showActionError(error, t("save_error"));
 		}
 	}
 

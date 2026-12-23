@@ -30,6 +30,7 @@ import {
 	EVENT_COVER_ACCEPTED_TYPES,
 	EVENT_COVER_MAX_UPLOAD_MB,
 } from "@/config/constants";
+import { useActionError } from "@/hooks/use-action-error";
 import { uploadEventCoverApi } from "@/lib/api-client";
 import { toDayString } from "@/lib/event-calendar";
 import { mapsUrl, placeName } from "@/lib/event-format";
@@ -168,6 +169,7 @@ export function EventForm({
 		!event,
 	);
 	const t = useTranslations("NewEventPage");
+	const showActionError = useActionError();
 	const router = useRouter();
 	const imageUrl = form.watch("imageUrl");
 	const locationUrl = form.watch("locationUrl");
@@ -197,8 +199,8 @@ export function EventForm({
 					? calendarHref("month", month)
 					: `/events/${res.id}`,
 			);
-		} catch {
-			return toast.error("Errore", { description: t("event_error") });
+		} catch (error) {
+			showActionError(error, "Errore", t("event_error"));
 		} finally {
 			setIsLoading(false);
 		}

@@ -82,9 +82,11 @@ jobs:
           # Uploads the browser source maps to PostHog during the build, so error
           # stack traces are readable. A BuildKit secret, not a build-arg, so the
           # key stays out of the image. When unset the upload is skipped, as it
-          # is for preview builds.
+          # is for preview builds. The server actions key keeps action ids the
+          # same across builds, so tabs opened before a deploy can still save.
           secrets: |
             posthog_personal_api_key=${{ env.IS_PRODUCTION == 'true' && secrets.POSTHOG_PERSONAL_API_KEY || '' }}
+            server_actions_encryption_key=${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}
           # No layer cache (cache-from/cache-to) on purpose. Exporting it took
           # 3-8 minutes per build, about a third of the run, and saved under a
           # minute: every commit changes the sources, so `next build` always

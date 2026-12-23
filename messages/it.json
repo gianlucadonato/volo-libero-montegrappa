@@ -2168,5 +2168,10 @@
 	"BackgroundVideo": {
 		"play": "Riproduci il video",
 		"pause": "Metti in pausa il video"
+	},
+	"ActionError": {
+		"outdated_title": "Il sito è stato aggiornato",
+		"outdated_description": "Copia i testi che non hai ancora salvato, poi ricarica la pagina e riprova.",
+		"reload": "Ricarica"
 	}
 }

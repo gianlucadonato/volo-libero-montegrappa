@@ -2172,5 +2172,10 @@
 	"BackgroundVideo": {
 		"play": "Video abspielen",
 		"pause": "Video pausieren"
+	},
+	"ActionError": {
+		"outdated_title": "Die Website wurde aktualisiert",
+		"outdated_description": "Kopiere noch nicht gespeicherte Texte, lade dann die Seite neu und versuche es erneut.",
+		"reload": "Neu laden"
 	}
 }

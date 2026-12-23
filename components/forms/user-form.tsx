@@ -64,6 +64,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
+import { useActionError } from "@/hooks/use-action-error";
 import { countries } from "@/i18n/countries";
 import { profileDateFields } from "@/lib/italian-date";
 import { cn } from "@/lib/utils";
@@ -116,6 +117,7 @@ export function UserForm({
 	onCancel?: () => void;
 }) {
 	const t = useTranslations("UserForm");
+	const showActionError = useActionError();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const router = useRouter();
 
@@ -168,8 +170,8 @@ export function UserForm({
 				// Server-rendered parts (the profile header, admin pages) too.
 				router.refresh();
 			}
-		} catch {
-			toast.error(t("error.title"), { description: t("error.description") });
+		} catch (error) {
+			showActionError(error, t("error.title"), t("error.description"));
 		} finally {
 			setIsLoading(false);
 		}
