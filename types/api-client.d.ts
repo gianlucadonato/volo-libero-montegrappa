@@ -131,9 +131,29 @@ export interface paths {
 		put?: never;
 		/**
 		 * /gallery/albums/[id]/photos
-		 * @description Upload a photo to a gallery album. Admins only
+		 * @description Add a photo to a gallery album, or a video uploaded through /gallery/albums/[id]/videos. Admins only
 		 */
 		post: operations["post-gallery-albums-{id}-photos"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/gallery/albums/{id}/videos": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * /gallery/albums/[id]/videos
+		 * @description Get a link to upload a video straight to S3. Once it is there, POST its still image and its id to /gallery/albums/[id]/photos. Admins only
+		 */
+		post: operations["post-gallery-albums-{id}-videos"];
 		delete?: never;
 		options?: never;
 		head?: never;
@@ -576,11 +596,28 @@ export interface components {
 			thumbUrl: string;
 			width: number;
 			height: number;
+			/** @description Set only on videos */
+			videoUrl: string | null;
+			/** @description In seconds */
+			videoDuration: number | null;
 			caption: string | null;
 			position: number;
 		};
-		/** @description `file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0 */
+		/** @description `file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0. For a video, already uploaded: `file` is its still image, `videoId` its id and `videoDuration` its length in seconds */
 		GalleryPhotoUploadBodySchema: unknown;
+		GalleryVideoUploadBodySchema: {
+			/** @description The exact size of the MP4 file, in bytes */
+			size: number;
+		};
+		GalleryVideoUploadSchema: {
+			videoId: string;
+			/** @description Where to PUT the file, within 5 minutes */
+			uploadUrl: string;
+			/** @description Headers to send with the file */
+			headers: {
+				[key: string]: string;
+			};
+		};
 		IdParamsSchema: {
 			id: string;
 		};
@@ -1261,6 +1298,35 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["GalleryPhotoSchema"];
+				};
+			};
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
+	"post-gallery-albums-{id}-videos": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @example 123 */
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: {
+			content: {
+				"application/json": components["schemas"]["GalleryVideoUploadBodySchema"];
+			};
+		};
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["GalleryVideoUploadSchema"];
 				};
 			};
 			400: components["responses"]["400"];

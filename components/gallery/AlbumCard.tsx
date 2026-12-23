@@ -46,7 +46,10 @@ export default async function AlbumCard({ album }: { album: AlbumListItem }) {
 				)}
 				<span className="inline-flex items-center gap-1.5">
 					<Images className="size-4" aria-hidden="true" />
-					{t("photo_count", { count: album.photoCount })}
+					{t("item_count", {
+						photos: album.photoCount,
+						videos: album.videoCount,
+					})}
 				</span>
 			</p>
 		</Link>

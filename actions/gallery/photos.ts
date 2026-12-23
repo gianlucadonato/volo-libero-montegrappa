@@ -25,7 +25,7 @@ export async function deletePhotos(albumId: string, photoIds: string[]) {
 			albumId: IdSchema.parse(albumId),
 			id: { in: IdsSchema.parse(photoIds) },
 		},
-		select: { id: true, url: true, thumbUrl: true },
+		select: { id: true, url: true, thumbUrl: true, videoUrl: true },
 	});
 	// Files first: if that fails the rows are still there to try again.
 	await deleteGalleryFiles(photos);

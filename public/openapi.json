@@ -232,6 +232,16 @@
 					"height": {
 						"type": "number"
 					},
+					"videoUrl": {
+						"type": "string",
+						"nullable": true,
+						"description": "Set only on videos"
+					},
+					"videoDuration": {
+						"type": "number",
+						"nullable": true,
+						"description": "In seconds"
+					},
 					"caption": {
 						"type": "string",
 						"nullable": true
@@ -246,12 +256,49 @@
 					"thumbUrl",
 					"width",
 					"height",
+					"videoUrl",
+					"videoDuration",
 					"caption",
 					"position"
 				]
 			},
 			"GalleryPhotoUploadBodySchema": {
-				"description": "`file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0"
+				"description": "`file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0. For a video, already uploaded: `file` is its still image, `videoId` its id and `videoDuration` its length in seconds"
+			},
+			"GalleryVideoUploadBodySchema": {
+				"type": "object",
+				"properties": {
+					"size": {
+						"type": "integer",
+						"exclusiveMinimum": true,
+						"description": "The exact size of the MP4 file, in bytes",
+						"minimum": 0
+					}
+				},
+				"required": ["size"]
+			},
+			"GalleryVideoUploadSchema": {
+				"type": "object",
+				"properties": {
+					"videoId": {
+						"type": "string"
+					},
+					"uploadUrl": {
+						"type": "string",
+						"description": "Where to PUT the file, within 5 minutes"
+					},
+					"headers": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "Headers to send with the file",
+						"x-jsonschema-propertyNames": {
+							"type": "string"
+						}
+					}
+				},
+				"required": ["videoId", "uploadUrl", "headers"]
 			},
 			"IdParamsSchema": {
 				"type": "object",
@@ -2126,7 +2173,7 @@
 			"post": {
 				"operationId": "post-gallery-albums-{id}-photos",
 				"summary": "/gallery/albums/[id]/photos",
-				"description": "Upload a photo to a gallery album. Admins only",
+				"description": "Add a photo to a gallery album, or a video uploaded through /gallery/albums/[id]/videos. Admins only",
 				"tags": ["Gallery"],
 				"parameters": [
 					{
@@ -2160,6 +2207,57 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/GalleryPhotoSchema"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
+		"/gallery/albums/{id}/videos": {
+			"post": {
+				"operationId": "post-gallery-albums-{id}-videos",
+				"summary": "/gallery/albums/[id]/videos",
+				"description": "Get a link to upload a video straight to S3. Once it is there, POST its still image and its id to /gallery/albums/[id]/photos. Admins only",
+				"tags": ["Gallery"],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"example": "123"
+					}
+				],
+				"security": [
+					{
+						"BearerAuth": []
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/GalleryVideoUploadBodySchema"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Successful response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GalleryVideoUploadSchema"
 								}
 							}
 						}

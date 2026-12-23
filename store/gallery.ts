@@ -19,6 +19,8 @@ export const photoSelect = {
 	thumbUrl: true,
 	width: true,
 	height: true,
+	videoUrl: true,
+	videoDuration: true,
 	caption: true,
 	position: true,
 } satisfies Prisma.PhotoSelect;
@@ -31,8 +33,9 @@ const albumOrder = [
 ] satisfies Prisma.AlbumOrderByWithRelationInput[];
 
 export async function listAlbums({ includeDrafts = false } = {}) {
+	const where = visibleAlbumWhere(includeDrafts);
 	const albums = await prisma.album.findMany({
-		where: visibleAlbumWhere(includeDrafts),
+		where,
 		select: {
 			id: true,
 			slug: true,
@@ -45,11 +48,23 @@ export async function listAlbums({ includeDrafts = false } = {}) {
 		},
 		orderBy: albumOrder,
 	});
-	return albums.map(({ cover, photos, _count, ...album }) => ({
-		...album,
-		coverUrl: (cover ?? photos[0])?.thumbUrl ?? null,
-		photoCount: _count.photos,
-	}));
+	const videos = await prisma.photo.groupBy({
+		by: ["albumId"],
+		where: { videoUrl: { not: null }, album: where },
+		_count: true,
+	});
+	const videoCounts = new Map(
+		videos.map(({ albumId, _count }) => [albumId, _count]),
+	);
+	return albums.map(({ cover, photos, _count, ...album }) => {
+		const videoCount = videoCounts.get(album.id) ?? 0;
+		return {
+			...album,
+			coverUrl: (cover ?? photos[0])?.thumbUrl ?? null,
+			photoCount: _count.photos - videoCount,
+			videoCount,
+		};
+	});
 }
 
 export type AlbumListItem = Awaited<ReturnType<typeof listAlbums>>[number];

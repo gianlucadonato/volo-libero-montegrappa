@@ -76,17 +76,23 @@ it("refuses files that are not readable images", async () => {
 	).rejects.toMatchObject({ output: { statusCode: 415 } });
 });
 
-it("deletes both sizes, and nothing outside the gallery", async () => {
+it("deletes both sizes and the video, and nothing outside the gallery", async () => {
 	await deleteGalleryFiles([
 		{
 			url: `${XC_PUBLIC_ASSETS_BASE_URL}/gallery/a.jpg`,
 			thumbUrl: `${XC_PUBLIC_ASSETS_BASE_URL}/gallery/a-thumb.jpg`,
+			videoUrl: `${XC_PUBLIC_ASSETS_BASE_URL}/gallery/a.mp4`,
 		},
-		{ url: `${XC_PUBLIC_ASSETS_BASE_URL}/media/video.mp4`, thumbUrl: "x" },
+		{
+			url: `${XC_PUBLIC_ASSETS_BASE_URL}/media/photo.jpg`,
+			thumbUrl: "x",
+			videoUrl: `${XC_PUBLIC_ASSETS_BASE_URL}/media/video.mp4`,
+		},
 	]);
 	expect(vi.mocked(deleteObjects).mock.calls[0][0].objectKeys).toEqual([
 		"gallery/a.jpg",
 		"gallery/a-thumb.jpg",
+		"gallery/a.mp4",
 	]);
 });
 

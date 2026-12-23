@@ -52,7 +52,7 @@ const input = {
 	date: "",
 	draft: true,
 };
-const photo = { id: "p1", url: "u", thumbUrl: "t" };
+const photo = { id: "p1", url: "u", thumbUrl: "t", videoUrl: "v" };
 
 beforeEach(() => {
 	vi.resetAllMocks();
@@ -86,7 +86,10 @@ it.each([
 describe("deleting", () => {
 	it("removes the files before the rows", async () => {
 		await deletePhotos("a1", ["p1"]);
-		expect(db.photo.findMany.mock.calls[0][0].where.albumId).toBe("a1");
+		const query = db.photo.findMany.mock.calls[0][0];
+		expect(query.where.albumId).toBe("a1");
+		// A video left out here would stay public.
+		expect(query.select.videoUrl).toBe(true);
 		expect(removeFiles).toHaveBeenCalledWith([photo]);
 		expect(removeFiles.mock.invocationCallOrder[0]).toBeLessThan(
 			db.photo.deleteMany.mock.invocationCallOrder[0],
@@ -103,6 +106,9 @@ describe("deleting", () => {
 
 	it("removes an album's photos and keeps only its row", async () => {
 		await deleteAlbum("a1");
+		expect(
+			db.album.findFirstOrThrow.mock.calls[0][0].select.photos.select,
+		).toMatchObject({ url: true, thumbUrl: true, videoUrl: true });
 		expect(removeFiles).toHaveBeenCalledWith([photo]);
 		expect(db.photo.deleteMany).toHaveBeenCalled();
 		expect(db.album.update).toHaveBeenCalledWith({

@@ -253,8 +253,24 @@ export const NewsImageUploadResponseSchema = z.object({
 export const GalleryPhotoUploadBodySchema = z
 	.any()
 	.describe(
-		"`file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0",
+		"`file`: the photo (JPEG, PNG or WebP, up to 20 MB). `position`: its place in the album, from 0. For a video, already uploaded: `file` is its still image, `videoId` its id and `videoDuration` its length in seconds",
 	);
+
+export const GalleryVideoUploadBodySchema = z.object({
+	size: z
+		.number()
+		.int()
+		.positive()
+		.describe("The exact size of the MP4 file, in bytes"),
+});
+
+export const GalleryVideoUploadSchema = z.object({
+	videoId: z.string(),
+	uploadUrl: z.string().describe("Where to PUT the file, within 5 minutes"),
+	headers: z
+		.record(z.string(), z.string())
+		.describe("Headers to send with the file"),
+});
 
 export const GalleryPhotoSchema = z.object({
 	id: z.string(),
@@ -262,6 +278,8 @@ export const GalleryPhotoSchema = z.object({
 	thumbUrl: z.string(),
 	width: z.number(),
 	height: z.number(),
+	videoUrl: z.string().nullable().describe("Set only on videos"),
+	videoDuration: z.number().nullable().describe("In seconds"),
 	caption: z.string().nullable(),
 	position: z.number(),
 });

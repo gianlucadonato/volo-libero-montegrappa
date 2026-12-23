@@ -60,10 +60,15 @@ export const uploadGalleryPhotoApi = async (
 	albumId: string,
 	file: File,
 	position: number,
+	video?: { videoId: string; videoDuration: number },
 ) => {
 	const formData = new FormData();
 	formData.append("file", file);
 	formData.append("position", String(position));
+	if (video) {
+		formData.append("videoId", video.videoId);
+		formData.append("videoDuration", String(video.videoDuration));
+	}
 
 	return api.POST("/gallery/albums/{id}/photos", {
 		params: { path: { id: albumId } },
@@ -71,6 +76,15 @@ export const uploadGalleryPhotoApi = async (
 		bodySerializer: (body) => body,
 	});
 };
+
+export const createGalleryVideoUploadApi = async (
+	albumId: string,
+	size: number,
+) =>
+	api.POST("/gallery/albums/{id}/videos", {
+		params: { path: { id: albumId } },
+		body: { size },
+	});
 
 export const autocompleteAddressApi = async (q: string, signal?: AbortSignal) =>
 	api.GET("/addresses/autocomplete", { params: { query: { q } }, signal });
