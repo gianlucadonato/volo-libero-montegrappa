@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import EventFormShell from "@/components/events/EventFormShell";
 import { EventForm } from "@/components/forms/event-form";
+import FormShell from "@/components/forms/form-shell";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { FROM_CALENDAR, parseDay } from "@/lib/events-view";
 import { getSessionUser } from "@/lib/session";
@@ -22,7 +22,7 @@ export default async function NewEventPage({
 	const params = await searchParams;
 	const t = await getTranslations("NewEventPage");
 	return (
-		<EventFormShell
+		<FormShell
 			backHref="/events"
 			backLabel={t("back")}
 			eyebrow={t("eyebrow")}
@@ -33,6 +33,6 @@ export default async function NewEventPage({
 				defaultDate={parseDay(params.date) ?? undefined}
 				returnToCalendar={params.from === FROM_CALENDAR}
 			/>
-		</EventFormShell>
+		</FormShell>
 	);
 }

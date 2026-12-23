@@ -1,9 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, X } from "lucide-react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import posthog from "posthog-js";
@@ -13,11 +11,16 @@ import { toast } from "sonner";
 import type * as z from "zod";
 import upsertNews from "@/actions/news/upsertNews";
 import EventFileUpload from "@/components/EventFileUpload";
-import { Button as CloseBtn } from "@/components/extendui/button";
 import { Input } from "@/components/extendui/input";
+import {
+	CoverPreview,
+	FormSaveBar,
+	FormSection,
+	Required,
+	SwitchRow,
+} from "@/components/forms/form-layout";
 import { FormMessageI18N } from "@/components/forms/form-message-i18n";
 import Spinner from "@/components/Spinner";
-import { Button } from "@/components/ui/button";
 import {
 	Form,
 	FormControl,
@@ -26,7 +29,6 @@ import {
 	FormItem,
 	FormLabel,
 } from "@/components/ui/form";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import {
 	EVENT_COVER_ACCEPTED_TYPES,
@@ -137,110 +139,130 @@ export function NewsForm({ news }: { news?: News }) {
 
 	const busy = isLoading || isUploadingCover;
 
+	const removeCover = () => form.setValue("coverUrl", undefined);
+
+	const submitLabel = () => {
+		if (news) return t("edit_news");
+		return isDraft ? t("save_draft") : t("create_news");
+	};
+
 	return (
 		<Form {...form}>
 			<form
 				onSubmit={form.handleSubmit(handleSubmit)}
-				className="mb-8 space-y-6"
+				className="space-y-6"
+				noValidate
 			>
-				<FormItem>
-					<FormLabel>{t("news.cover")}</FormLabel>
+				<FormSection
+					title={t("sections.cover")}
+					description={t("sections.cover_hint")}
+				>
 					{coverUrl ? (
-						<div className="flex flex-col items-start gap-2">
-							<div className="relative aspect-video w-full max-w-md overflow-hidden rounded-md bg-slate-100">
-								<Image
-									src={coverUrl}
-									alt=""
-									fill
-									sizes="448px"
-									className="object-cover"
-								/>
-							</div>
-							<CloseBtn
-								type="button"
-								variant="outline"
-								size="sm"
-								onClick={() => form.setValue("coverUrl", undefined)}
-							>
-								<X className="mr-2 size-4" />
-								<span>{t("news.remove_cover")}</span>
-							</CloseBtn>
-						</div>
+						<CoverPreview
+							src={coverUrl}
+							removeLabel={t("news.remove_cover")}
+							onRemove={removeCover}
+						/>
 					) : (
 						<EventFileUpload
 							multiple={false}
 							acceptedFileTypes={EVENT_COVER_ACCEPTED_TYPES}
 							maxSizeInMB={EVENT_COVER_MAX_UPLOAD_MB}
 							onUploadComplete={onCoverUpload}
-							onDelete={() => form.setValue("coverUrl", undefined)}
+							onDelete={removeCover}
 						/>
 					)}
-				</FormItem>
+				</FormSection>
 
-				<FormField
-					control={form.control}
-					name="title"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>{t("news.title")} (*)</FormLabel>
-							<FormControl>
-								<Input placeholder={t("news.title")} {...field} />
-							</FormControl>
-							<FormMessageI18N />
-						</FormItem>
-					)}
-				/>
-				<FormField
-					control={form.control}
-					name="excerpt"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>{t("news.excerpt")}</FormLabel>
-							<FormControl>
-								<Textarea
-									rows={2}
-									placeholder={t("news.excerpt_placeholder")}
-									{...field}
-								/>
-							</FormControl>
-							<FormMessageI18N />
-						</FormItem>
-					)}
-				/>
-				<FormField
-					control={form.control}
-					name="content"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>{t("news.content")}</FormLabel>
-							<FormDescription>{t("news.content_hint")}</FormDescription>
-							<div className="rounded-md border">
-								<NewsEditor
-									initialContent={field.value as NewsPartialBlock[]}
-									onChange={field.onChange}
-									onUploadError={() =>
-										toast.error("Errore", {
-											description: t("image_upload_error"),
-										})
-									}
-								/>
-							</div>
-							<FormMessageI18N />
-						</FormItem>
-					)}
-				/>
-				<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+				<FormSection
+					title={t("sections.details")}
+					description={t("sections.details_hint")}
+				>
+					<FormField
+						control={form.control}
+						name="title"
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>
+									{t("news.title")}
+									<Required />
+								</FormLabel>
+								<FormControl>
+									<Input
+										placeholder={t("news.title")}
+										maxLength={160}
+										{...field}
+									/>
+								</FormControl>
+								<FormMessageI18N name="requiredField" />
+							</FormItem>
+						)}
+					/>
+					<FormField
+						control={form.control}
+						name="excerpt"
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>{t("news.excerpt")}</FormLabel>
+								<FormControl>
+									<Textarea
+										rows={3}
+										maxLength={280}
+										placeholder={t("news.excerpt_placeholder")}
+										{...field}
+									/>
+								</FormControl>
+								<FormMessageI18N />
+							</FormItem>
+						)}
+					/>
+				</FormSection>
+
+				<FormSection
+					title={t("news.content")}
+					description={t("news.content_hint")}
+				>
+					<FormField
+						control={form.control}
+						name="content"
+						render={({ field }) => (
+							<FormItem>
+								{/* No overflow-hidden: it would cut off the editor's menus. */}
+								<div className="rounded-xl border">
+									<NewsEditor
+										initialContent={field.value as NewsPartialBlock[]}
+										onChange={field.onChange}
+										onUploadError={() =>
+											toast.error("Errore", {
+												description: t("image_upload_error"),
+											})
+										}
+									/>
+								</div>
+								<FormMessageI18N />
+							</FormItem>
+						)}
+					/>
+				</FormSection>
+
+				<FormSection
+					title={t("sections.publishing")}
+					description={t("sections.publishing_hint")}
+				>
 					<FormField
 						control={form.control}
 						name="publishedAt"
 						render={({ field }) => (
-							<FormItem>
-								<FormLabel>{t("news.publishedAt")} (*)</FormLabel>
+							<FormItem className="sm:max-w-xs">
+								<FormLabel>
+									{t("news.publishedAt")}
+									<Required />
+								</FormLabel>
 								<FormControl>
 									<Input type="date" {...field} />
 								</FormControl>
 								<FormDescription>{t("news.publishedAt_hint")}</FormDescription>
-								<FormMessageI18N />
+								<FormMessageI18N name="requiredField" />
 							</FormItem>
 						)}
 					/>
@@ -248,56 +270,42 @@ export function NewsForm({ news }: { news?: News }) {
 						control={form.control}
 						name="draft"
 						render={({ field }) => (
-							<FormItem>
-								<FormLabel htmlFor="draft">{t("news.draft")}</FormLabel>
-								<FormControl>
-									<div>
-										<Switch
-											id="draft"
-											checked={field.value}
-											onCheckedChange={field.onChange}
-										/>
-									</div>
-								</FormControl>
-								<FormDescription>{t("news.draft_hint")}</FormDescription>
-							</FormItem>
+							<SwitchRow
+								id="draft"
+								label={t("news.draft")}
+								description={t("news.draft_hint")}
+								checked={field.value}
+								onCheckedChange={field.onChange}
+							/>
 						)}
 					/>
-				</div>
-
-				<FormItem>
-					<FormLabel htmlFor="announceOnTelegram">
-						{t(
+					<SwitchRow
+						id="announceOnTelegram"
+						label={t(
 							announcedOn
 								? "news.announceOnTelegram_again"
 								: "news.announceOnTelegram",
 						)}
-					</FormLabel>
-					<FormControl>
-						<div>
-							<Switch
-								id="announceOnTelegram"
-								checked={announceOnTelegram && !isDraft}
-								disabled={isDraft}
-								onCheckedChange={setAnnounceOnTelegram}
-							/>
-						</div>
-					</FormControl>
-					<FormDescription>
-						{announcedOn
-							? t("news.announceOnTelegram_again_hint", {
-									date: announcedOn,
-								})
-							: t("news.announceOnTelegram_hint")}
-					</FormDescription>
-				</FormItem>
+						description={
+							announcedOn
+								? t("news.announceOnTelegram_again_hint", {
+										date: announcedOn,
+									})
+								: t("news.announceOnTelegram_hint")
+						}
+						checked={announceOnTelegram && !isDraft}
+						disabled={isDraft}
+						onCheckedChange={setAnnounceOnTelegram}
+					/>
+				</FormSection>
 
-				<div className="grid gap-2 pt-2">
-					<Button type="submit" disabled={busy}>
-						{busy && <Loader2 className="mr-2 size-4 animate-spin" />}
-						{news ? t("edit_news") : t("create_news")}
-					</Button>
-				</div>
+				<FormSaveBar
+					hint={t("required_hint")}
+					cancelHref={news ? `/news/${news.slug}` : "/news"}
+					cancelLabel={t("cancel")}
+					submitLabel={submitLabel()}
+					busy={busy}
+				/>
 			</form>
 		</Form>
 	);

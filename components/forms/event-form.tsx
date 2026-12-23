@@ -1,10 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EuroIcon, ExternalLink, Loader2, X } from "lucide-react";
+import { EuroIcon, ExternalLink } from "lucide-react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import posthog from "posthog-js";
@@ -15,6 +13,13 @@ import type * as z from "zod";
 import upsertEvent from "@/actions/upsertEvent";
 import EventFileUpload from "@/components/EventFileUpload";
 import { Input } from "@/components/extendui/input";
+import {
+	CoverPreview,
+	FormSaveBar,
+	FormSection,
+	Required,
+	SwitchRow,
+} from "@/components/forms/form-layout";
 import { FormMessageI18N } from "@/components/forms/form-message-i18n";
 import { PlaceAutocomplete } from "@/components/forms/place-autocomplete";
 import {
@@ -25,7 +30,6 @@ import {
 	FormItem,
 	FormLabel,
 } from "@/components/ui/form";
-import { Switch } from "@/components/ui/switch";
 import {
 	EVENT_COVER_ACCEPTED_TYPES,
 	EVENT_COVER_MAX_UPLOAD_MB,
@@ -72,61 +76,6 @@ function formatEvent(event: Event): FormData {
 		maxAvailability: event.maxAvailability || undefined,
 	};
 }
-
-/** A titled card grouping related fields. */
-function FormSection({
-	title,
-	description,
-	children,
-}: {
-	title: string;
-	description?: string;
-	children: React.ReactNode;
-}) {
-	return (
-		<section className="rounded-3xl border bg-card p-6 shadow-sm md:p-8">
-			<h2 className="font-heading text-xl uppercase">{title}</h2>
-			{description && (
-				<p className="mt-1 text-sm text-muted-foreground">{description}</p>
-			)}
-			<div className="mt-6 space-y-6">{children}</div>
-		</section>
-	);
-}
-
-/** A switch with its label and hint on the left, as a full-width row. */
-function SwitchRow({
-	id,
-	label,
-	description,
-	checked,
-	onCheckedChange,
-}: {
-	id: string;
-	label: string;
-	description: string;
-	checked: boolean;
-	onCheckedChange: (checked: boolean) => void;
-}) {
-	return (
-		<div className="flex items-start justify-between gap-4 rounded-2xl border p-4">
-			<div>
-				<label htmlFor={id} className="text-sm font-semibold">
-					{label}
-				</label>
-				<p className="mt-0.5 text-sm text-muted-foreground">{description}</p>
-			</div>
-			<Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
-		</div>
-	);
-}
-
-const Required = () => (
-	<span className="text-red-600" aria-hidden="true">
-		{" "}
-		*
-	</span>
-);
 
 export function EventForm({
 	event,
@@ -235,26 +184,11 @@ export function EventForm({
 					description={t("sections.cover_hint")}
 				>
 					{imageUrl ? (
-						<div className="flex flex-col items-start gap-3">
-							<div className="relative aspect-4/3 w-full max-w-md overflow-hidden rounded-2xl bg-muted">
-								<Image
-									src={imageUrl}
-									alt=""
-									fill
-									sizes="448px"
-									className="object-contain"
-									priority
-								/>
-							</div>
-							<button
-								type="button"
-								onClick={removeCover}
-								className="inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors hover:bg-muted"
-							>
-								<X className="size-4" aria-hidden="true" />
-								{t("remove_cover")}
-							</button>
-						</div>
+						<CoverPreview
+							src={imageUrl}
+							removeLabel={t("remove_cover")}
+							onRemove={removeCover}
+						/>
 					) : (
 						<EventFileUpload
 							multiple={false}
@@ -530,30 +464,13 @@ export function EventForm({
 					/>
 				</FormSection>
 
-				{/* Stays in view while scrolling a long form. */}
-				<div className="sticky bottom-0 z-10 -mx-4 border-t bg-background/90 px-4 py-4 backdrop-blur md:mx-0 md:rounded-2xl md:border md:px-6">
-					<div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-						<p className="text-center text-xs text-muted-foreground sm:text-left">
-							{t("required_hint")}
-						</p>
-						<div className="flex flex-col-reverse gap-3 sm:flex-row">
-							<Link
-								href={event ? `/events/${event.id}` : "/events"}
-								className="inline-flex h-11 items-center justify-center rounded-full border px-6 font-semibold transition-colors hover:bg-muted"
-							>
-								{t("cancel")}
-							</Link>
-							<button
-								type="submit"
-								disabled={busy}
-								className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 font-bold text-white transition-colors hover:bg-brand-ink focus-visible:ring-4 focus-visible:ring-brand-navy/40 focus-visible:outline-none disabled:opacity-60"
-							>
-								{busy && <Loader2 className="size-4 animate-spin" />}
-								{event ? t("save_changes") : t("create_event")}
-							</button>
-						</div>
-					</div>
-				</div>
+				<FormSaveBar
+					hint={t("required_hint")}
+					cancelHref={event ? `/events/${event.id}` : "/events"}
+					cancelLabel={t("cancel")}
+					submitLabel={event ? t("save_changes") : t("create_event")}
+					busy={busy}
+				/>
 			</form>
 		</Form>
 	);

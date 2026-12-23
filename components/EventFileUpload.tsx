@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { File, ImageIcon, Trash2, Upload, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import React, { type JSX, useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/extendui/button";
 import { Input } from "@/components/extendui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type FileUploadProps = {
 	maxSizeInMB?: number;
@@ -63,17 +63,14 @@ export default function EventFileUpload({
 		"image/jpeg",
 		"image/png",
 	],
-	onUploadComplete = () => {
-		toast.success("File uploaded successfully!");
-	},
+	onUploadComplete = () => {},
 	onUploadError = (text: string) => {
 		toast.error(text);
 	},
-	onDelete = () => {
-		toast.success("File deleted successfully!");
-	},
+	onDelete = () => {},
 	multiple = false,
 }: FileUploadProps) {
+	const t = useTranslations("FileUpload");
 	const [currentUpload, setCurrentUpload] = useState<{
 		id: number;
 		file: File;
@@ -167,20 +164,22 @@ export default function EventFileUpload({
 			filesToUpload.forEach((file) => {
 				if (!acceptedFileTypes.includes(file.type)) {
 					onUploadError(
-						`Invalid file type. Please upload: ${acceptedFileTypes.join(", ")}`,
+						t("invalid_type", {
+							types: acceptedFileTypes
+								.map((type) => type.split("/")[1].toUpperCase())
+								.join(", "),
+						}),
 					);
 					return;
 				}
 
 				if (file.size > maxSizeInMB * 1024 * 1024) {
-					onUploadError(`File size must be less than ${maxSizeInMB}MB`);
+					onUploadError(t("too_large", { size: maxSizeInMB }));
 					return;
 				}
 
 				if (isFileDuplicate(file)) {
-					onUploadError(
-						`File "${file.name}" has already been uploaded. Please choose a different file.`,
-					);
+					onUploadError(t("duplicate", { name: file.name }));
 					return;
 				}
 
@@ -194,6 +193,7 @@ export default function EventFileUpload({
 			simulateUpload,
 			onUploadError,
 			multiple,
+			t,
 		],
 	);
 
@@ -229,7 +229,7 @@ export default function EventFileUpload({
 					onClick={() => fileInputRef.current?.click()}
 					className="mx-auto text-xs sm:text-sm"
 				>
-					Select File
+					{t("select")}
 				</Button>
 				<Input
 					ref={fileInputRef}
@@ -240,10 +240,7 @@ export default function EventFileUpload({
 					multiple={multiple}
 				/>
 				<p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-					or drop file{multiple ? "s" : ""} here
-				</p>
-				<p className="mt-1 text-xs text-muted-foreground">
-					{acceptedFileTypes.join(", ")} up to {maxSizeInMB}MB
+					{t("drop")}
 				</p>
 			</div>
 		</div>
@@ -288,6 +285,7 @@ export default function EventFileUpload({
 							variant="ghost"
 							size="icon"
 							onClick={handleCancel}
+							aria-label={t("cancel")}
 							className="text-muted-foreground hover:text-foreground"
 						>
 							<X className="size-4" />
@@ -314,54 +312,42 @@ export default function EventFileUpload({
 					animate={{ opacity: 1, y: 0 }}
 					exit={{ opacity: 0, y: -20 }}
 				>
-					<Card>
-						<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-							<CardTitle className="text-base font-semibold sm:text-lg">
-								Locandina Evento
-							</CardTitle>
-							<span className="text-xs text-muted-foreground sm:text-sm">
-								{uploadedFiles.length}{" "}
-								{uploadedFiles.length === 1 ? "file" : "files"}
-							</span>
-						</CardHeader>
-						<CardContent className="w-full">
-							<div className="mx-auto flex flex-col space-y-2 overflow-hidden">
-								{uploadedFiles.map((file) => (
-									<div className="w-full" key={file.id}>
-										<motion.div
-											initial={{ opacity: 0, y: 20 }}
-											animate={{ opacity: 1, y: 0 }}
-											exit={{ opacity: 0, y: -20 }}
-											className="flex items-center space-x-2 rounded-lg bg-muted p-2"
-										>
-											<div
-												className={`flex size-6 shrink-0 items-center justify-center rounded bg-background p-1 sm:size-8 sm:p-2`}
-											>
-												{getFileTypeDetails(file.type).icon}
-											</div>
-											<div className="min-w-0 max-w-[calc(100%-3rem)] flex-1">
-												<h3 className="truncate text-xs font-medium sm:text-sm">
-													{file.name}
-												</h3>
-												<p className="truncate text-xs text-muted-foreground">
-													{formatFileSize(file.size)}
-												</p>
-											</div>
-											<Button
-												type="button"
-												variant="ghost"
-												size="icon"
-												onClick={() => handleDeleteFile(file.id)}
-												className="text-destructive hover:bg-destructive hover:text-destructive-foreground"
-											>
-												<Trash2 className="size-4" />
-											</Button>
-										</motion.div>
+					<div className="mx-auto flex flex-col space-y-2 overflow-hidden">
+						{uploadedFiles.map((file) => (
+							<div className="w-full" key={file.id}>
+								<motion.div
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: -20 }}
+									className="flex items-center space-x-2 rounded-lg bg-muted p-2"
+								>
+									<div
+										className={`flex size-6 shrink-0 items-center justify-center rounded bg-background p-1 sm:size-8 sm:p-2`}
+									>
+										{getFileTypeDetails(file.type).icon}
 									</div>
-								))}
+									<div className="min-w-0 max-w-[calc(100%-3rem)] flex-1">
+										<h3 className="truncate text-xs font-medium sm:text-sm">
+											{file.name}
+										</h3>
+										<p className="truncate text-xs text-muted-foreground">
+											{formatFileSize(file.size)}
+										</p>
+									</div>
+									<Button
+										type="button"
+										variant="ghost"
+										size="icon"
+										onClick={() => handleDeleteFile(file.id)}
+										aria-label={t("remove")}
+										className="text-destructive hover:bg-destructive hover:text-destructive-foreground"
+									>
+										<Trash2 className="size-4" />
+									</Button>
+								</motion.div>
 							</div>
-						</CardContent>
-					</Card>
+						))}
+					</div>
 				</motion.div>
 			)}
 		</AnimatePresence>
@@ -370,32 +356,22 @@ export default function EventFileUpload({
 	return (
 		<div className="w-full space-y-4">
 			{uploadedFiles.length === 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle className="text-base font-semibold sm:text-lg">
-							Locandina Evento
-						</CardTitle>
-					</CardHeader>
-
-					<CardContent className="mx-auto w-full">
-						<div
-							className={`relative border-2 ${
-								isDragging
-									? "border-primary bg-primary/10"
-									: "border-dashed border-muted-foreground/50"
-							} rounded-lg p-4 transition-colors duration-200 ease-in-out hover:border-muted-foreground sm:p-6`}
-							onDragEnter={handleDragEvents}
-							onDragLeave={handleDragEvents}
-							onDragOver={handleDragEvents}
-							onDrop={(e) => {
-								handleDragEvents(e);
-								handleFiles(e.dataTransfer.files);
-							}}
-						>
-							{!currentUpload ? renderUploadArea() : renderUploadProgress()}
-						</div>
-					</CardContent>
-				</Card>
+				<div
+					className={`relative border-2 ${
+						isDragging
+							? "border-primary bg-primary/10"
+							: "border-dashed border-muted-foreground/50"
+					} rounded-2xl p-6 transition-colors duration-200 ease-in-out hover:border-muted-foreground sm:p-8`}
+					onDragEnter={handleDragEvents}
+					onDragLeave={handleDragEvents}
+					onDragOver={handleDragEvents}
+					onDrop={(e) => {
+						handleDragEvents(e);
+						handleFiles(e.dataTransfer.files);
+					}}
+				>
+					{!currentUpload ? renderUploadArea() : renderUploadProgress()}
+				</div>
 			)}
 			{renderUploadedFiles()}
 		</div>

@@ -55,7 +55,8 @@
 		"requiredField": {
 			"too_small": "Pflichtfeld",
 			"custom": "Pflichtfeld",
-			"invalid_type": "Pflichtfeld"
+			"invalid_type": "Pflichtfeld",
+			"invalid_format": "Pflichtfeld"
 		},
 		"meetingDate": {
 			"invalid_format": "Gib ein gültiges Datum ein, das nicht in der Zukunft liegt",
@@ -1038,7 +1039,18 @@
 		"draft": "Entwurf",
 		"scheduled": "Geplant",
 		"draft_notice": "Diese Nachricht ist ein Entwurf: nur Admins können sie sehen.",
-		"scheduled_notice": "Diese Nachricht wird am Veröffentlichungsdatum live geschaltet: bis dahin können nur Admins sie sehen."
+		"scheduled_notice": "Diese Nachricht wird am Veröffentlichungsdatum live geschaltet: bis dahin können nur Admins sie sehen.",
+		"eyebrow_latest": "Im Fokus",
+		"latest": "Neueste Nachricht",
+		"unpublished": "Noch nicht veröffentlicht",
+		"eyebrow_archive": "Archiv",
+		"archive": "Alle Nachrichten",
+		"jump_to_year": "Zum Jahr",
+		"count": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+		"more_news": "Weitere Nachrichten",
+		"view_all": "Alle ansehen",
+		"view_cover": "Bild im Vollbild öffnen",
+		"close_cover": "Schließen"
 	},
 	"GalleryPage": {
 		"header_title": "Fotos",
@@ -1716,7 +1728,6 @@
 		"header_title": "Neue Nachricht",
 		"header_description": "Eine neue Nachricht schreiben",
 		"header_title_edit": "Nachricht bearbeiten",
-		"header_description_edit": "Eine bestehende Nachricht bearbeiten",
 		"create_news": "Nachricht veröffentlichen",
 		"edit_news": "Änderungen speichern",
 		"create_success": "Nachricht erstellt",
@@ -1724,7 +1735,6 @@
 		"news_error": "Nachricht konnte nicht gespeichert werden",
 		"image_upload_error": "Bild-Upload fehlgeschlagen",
 		"news": {
-			"cover": "Titelbild",
 			"remove_cover": "Bild entfernen",
 			"title": "Titel",
 			"excerpt": "Zusammenfassung",
@@ -1739,6 +1749,20 @@
 			"announceOnTelegram_hint": "Im Nachrichten-Thema. Nicht für Entwürfe oder zukünftig datierte Nachrichten: aktiviere dies, wenn du sie als veröffentlicht speicherst.",
 			"announceOnTelegram_again": "Erneut in der Telegram-Gruppe posten",
 			"announceOnTelegram_again_hint": "Bereits am {date} gepostet. Aktiviere dies, um sie erneut im Nachrichten-Thema zu posten."
+		},
+		"back": "Zurück zu den Nachrichten",
+		"back_to_article": "Zurück zur Nachricht",
+		"eyebrow": "Nachrichten",
+		"cancel": "Abbrechen",
+		"save_draft": "Entwurf speichern",
+		"required_hint": "Mit * markierte Felder sind Pflichtfelder.",
+		"sections": {
+			"cover": "Titelbild",
+			"cover_hint": "Das Foto oben in der Nachricht und in der Liste: JPEG, PNG oder WebP bis 5 MB.",
+			"details": "Nachricht",
+			"details_hint": "Titel und Zusammenfassung, wie sie in der Nachrichtenliste erscheinen.",
+			"publishing": "Veröffentlichung",
+			"publishing_hint": "Wann und für wen die Nachricht sichtbar ist."
 		}
 	},
 	"ClubPage": {
@@ -2182,5 +2206,14 @@
 		"outdated_title": "Die Website wurde aktualisiert",
 		"outdated_description": "Kopiere noch nicht gespeicherte Texte, lade dann die Seite neu und versuche es erneut.",
 		"reload": "Neu laden"
+	},
+	"FileUpload": {
+		"select": "Datei auswählen",
+		"drop": "oder hierher ziehen",
+		"cancel": "Upload abbrechen",
+		"remove": "Datei entfernen",
+		"invalid_type": "Ungültiges Format. Erlaubte Formate: {types}",
+		"too_large": "Die Datei muss kleiner als {size} MB sein",
+		"duplicate": "Die Datei \"{name}\" wurde bereits hochgeladen. Wähle eine andere."
 	}
 }

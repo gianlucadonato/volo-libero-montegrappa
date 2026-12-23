@@ -20,7 +20,13 @@ import {
 } from "@/components/ui/dialog";
 import { useActionError } from "@/hooks/use-action-error";
 
-export default function DeleteNewsButton({ id }: { id: string }) {
+export default function DeleteNewsButton({
+	id,
+	className,
+}: {
+	id: string;
+	className?: string;
+}) {
 	const t = useTranslations("NewsPage");
 	const showActionError = useActionError();
 	const router = useRouter();
@@ -42,8 +48,8 @@ export default function DeleteNewsButton({ id }: { id: string }) {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="outline" size="sm">
-					<Trash2 className="mr-2 size-4" />
+				<Button variant="outline" className={className}>
+					<Trash2 className="size-4" aria-hidden="true" />
 					{t("delete_news")}
 				</Button>
 			</DialogTrigger>

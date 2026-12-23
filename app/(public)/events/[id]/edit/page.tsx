@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import getEventById from "@/actions/getEventById";
-import EventFormShell from "@/components/events/EventFormShell";
 import { EventForm } from "@/components/forms/event-form";
+import FormShell from "@/components/forms/form-shell";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
 
@@ -27,7 +27,7 @@ export default async function EditEventPage({
 
 	const t = await getTranslations("NewEventPage");
 	return (
-		<EventFormShell
+		<FormShell
 			backHref="/events"
 			backLabel={t("back")}
 			eyebrow={t("eyebrow")}
@@ -35,6 +35,6 @@ export default async function EditEventPage({
 			description={event.title}
 		>
 			<EventForm event={event} />
-		</EventFormShell>
+		</FormShell>
 	);
 }
