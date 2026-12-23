@@ -14,9 +14,12 @@ export function AuthLink({
 	href,
 	className,
 	onClick,
+	callbackUrl,
 	children,
 }: {
 	href: string;
+	/** Overrides the `callbackUrl` read from the query string. */
+	callbackUrl?: string;
 	className?: string;
 	onClick?: () => void;
 	children: React.ReactNode;
@@ -25,7 +28,10 @@ export function AuthLink({
 
 	return (
 		<Link
-			href={withCallbackUrl(href, searchParams.get("callbackUrl"))}
+			href={withCallbackUrl(
+				href,
+				callbackUrl ?? searchParams.get("callbackUrl"),
+			)}
 			onClick={onClick}
 			className={className}
 		>

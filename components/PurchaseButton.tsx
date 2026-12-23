@@ -111,6 +111,8 @@ export default function PurchaseButton({
 	useEffect(() => {
 		if (!autoStart || started.current) return;
 		started.current = true;
+		// Logged in from the dialog: the page came back with the query.
+		setOpen(false);
 		window.history.replaceState(null, "", window.location.pathname);
 		handlePurchase();
 	}, [autoStart]);
@@ -132,7 +134,9 @@ export default function PurchaseButton({
 			</button>
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent aria-label="Login dialog">
-					<Login />
+					{/* Every path out of the login (unverified email, signup, Google)
+					    comes back here and carries on to payment. */}
+					<Login callbackUrl={RESUME_CHECKOUT_URL} />
 				</DialogContent>
 			</Dialog>
 		</>

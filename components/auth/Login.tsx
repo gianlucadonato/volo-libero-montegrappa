@@ -8,7 +8,17 @@ import { AuthLink } from "@/components/auth/AuthLink";
 import { SocialLogin } from "@/components/auth/SocialLogin";
 import { LoginForm } from "@/components/forms/login-form";
 
-export default function Login({ onClick }: { onClick?: () => void }) {
+export default function Login({
+	onClick,
+	callbackUrl,
+}: {
+	onClick?: () => void;
+	/**
+	 * Where the login, Google and the signup link lead, whatever step comes in
+	 * between (verifying the email, completing the profile).
+	 */
+	callbackUrl?: string;
+}) {
 	const t = useTranslations("LoginPage");
 	const pathname = usePathname();
 	return (
@@ -27,16 +37,19 @@ export default function Login({ onClick }: { onClick?: () => void }) {
 				<p className="text-sm text-muted-foreground">{t("access_account")}</p>
 			</div>
 			<Suspense>
-				<LoginForm onClick={onClick} />
+				<LoginForm onClick={onClick} callbackUrl={callbackUrl} />
 			</Suspense>
 			<Suspense>
 				{/* In the sign-in modal the user stays on the page they are reading. */}
-				<SocialLogin defaultTarget={onClick ? pathname : "/profile"} />
+				<SocialLogin
+					defaultTarget={callbackUrl ?? (onClick ? pathname : "/profile")}
+				/>
 			</Suspense>
 			<p className="px-8 text-center text-sm text-muted-foreground">
 				<Suspense>
 					<AuthLink
 						href="/signup"
+						callbackUrl={callbackUrl}
 						onClick={onClick}
 						className="hover:text-brand underline underline-offset-4"
 					>

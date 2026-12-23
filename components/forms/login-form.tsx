@@ -28,8 +28,13 @@ type FormData = z.infer<typeof LoginSchema>;
 export function LoginForm({
 	className,
 	onClick,
+	callbackUrl,
 	...props
-}: React.HTMLAttributes<HTMLDivElement> & { onClick?: () => void }) {
+}: React.HTMLAttributes<HTMLDivElement> & {
+	onClick?: () => void;
+	/** Where to go after logging in, ahead of the query and the fallback. */
+	callbackUrl?: string;
+}) {
 	const form = useForm<FormData>({
 		resolver: zodResolver(LoginSchema),
 	});
@@ -50,7 +55,8 @@ export function LoginForm({
 		const fallback =
 			onClick && isSafeCallbackUrl(pathname) ? pathname : "/profile";
 		const target =
-			fromQuery && isSafeCallbackUrl(fromQuery) ? fromQuery : fallback;
+			callbackUrl ??
+			(fromQuery && isSafeCallbackUrl(fromQuery) ? fromQuery : fallback);
 
 		setIsLoading(true);
 		await authClient.signIn.email(
