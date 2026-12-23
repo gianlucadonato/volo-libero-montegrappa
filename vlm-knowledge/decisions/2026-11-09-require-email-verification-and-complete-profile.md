@@ -12,8 +12,8 @@ sources:
   - app/(public)/verify-email/page.tsx
   - app/api/stripe/checkout/route.ts
   - app/api/xc/enroll/route.ts
-verified: 5b1dd75
-updated: 2026-12-19
+verified: 821934c
+updated: 2026-12-23
 tags: [auth, onboarding]
 ---
 
@@ -56,3 +56,4 @@ address (#23).
 ## Related
 
 - System: [[auth-and-onboarding]], [[memberships-and-payments]], [[xc-montegrappa]], [[events]]
+- Refined by [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]] and [[2026-12-23-membership-page-open-gate-at-purchase]]

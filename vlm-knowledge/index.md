@@ -59,6 +59,8 @@ Start with [[overview]]. Tables: [[decisions.base]], [[knowledge.base]]. History
 
 ## Decisions (newest first)
 
+- [[2026-12-23-membership-page-open-gate-at-purchase]]: /membership is readable by everyone; only the purchase button asks for a verified email and a complete profile, and the missing steps come back to /membership?checkout=1, which starts Stripe Checkout by itself.
+- [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]]: A new account always goes verify email → profile form → where the user was headed (default /profile); an existing account that logs in is asked for a missing profile only by the pages and actions that need it.
 - [[2026-12-22-event-location-from-place-search]]: The event form has one location field with Photon place suggestions (admin-only route); the directions link is derived from the picked place's coordinates, or a Maps search for typed text, instead of being pasted by hand.
 - [[2026-12-15-remove-dark-mode]]: The site is light-only; the theme setting, next-themes and the .dark palette were removed, while the dark custom variant stays so vendored dark: classes are inert.
 - [[2026-12-15-language-banner-from-accept-language]]: Visitors who never chose a language and whose browser prefers a non-Italian one get a banner offering to switch, based on Accept-Language; the choice is stored in NEXT_LOCALE for a year.

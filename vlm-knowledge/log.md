@@ -24,3 +24,10 @@ Newest last. `grep "^## \[" vlm-knowledge/log.md | tail -5`
 ## [2026-12-23] ingest | stable server action ids (#341 only)
 - [[server-action-ids-change-per-build]]: new gotcha, from saves failing after a deploy
 - [[deploy-and-environments]], [[observability]], [[2026-12-11-client-resilience-translation-and-version-skew]]: links to it only, not re-verified
+
+## [2026-12-23] ingest | onboarding at purchase and signup flow (#351…#352, 821934c)
+- [[2026-12-23-membership-page-open-gate-at-purchase]]: new decision, membership page open to everyone, button gates and resumes checkout, login dialog destination
+- [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]]: new decision, signup chains through the profile form (default end /profile), logins not forced; records the layout callback gap
+- [[auth-and-onboarding]]: new "Where each path ends" section, sources, decision links
+- [[memberships-and-payments]]: buying flow bullet; re-verified (#331, #348, #350 changed only UI and metadata)
+- [[onboarding-status]], [[2026-11-09-require-email-verification-and-complete-profile]]: links to the new decisions, re-verified

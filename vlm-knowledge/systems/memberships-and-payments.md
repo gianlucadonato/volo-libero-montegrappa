@@ -12,8 +12,9 @@ sources:
   - helpers/isSocio.ts
   - app/api/stripe
   - app/(public)/membership
-verified: 5b1dd75
-updated: 2026-12-19
+  - components/PurchaseButton.tsx
+verified: 821934c
+updated: 2026-12-23
 tags: [payments, membership]
 ---
 # Memberships and payments
@@ -34,6 +35,10 @@ coupon. See [[membership-year]], [[current-member]], [[flycard-coupon]].
 - **What is on sale**: `MEMBERSHIP_YEAR_ON_SALE` (year) and
   `MEMBERSHIP_SALES_OPEN` (on/off) env vars, set by hand in Dokploy. Server-only:
   client components receive the year as a prop.
+- **Buying**: `/membership` is open to everyone. The purchase button sends a
+  user with a missing onboarding step to that step, which comes back to
+  `/membership?checkout=1`. There the button starts the Stripe Checkout by
+  itself ([[2026-12-23-membership-page-open-gate-at-purchase]]).
 - **Fulfilment**: the Stripe webhook and the success page both call
   `fulfillCheckout` (`lib/stripe-fulfilment.ts`), which is idempotent and
   transactional, so whichever arrives first wins and the other is a no-op.
@@ -66,6 +71,7 @@ coupon. See [[membership-year]], [[current-member]], [[flycard-coupon]].
 
 Newest first; add each new decision here.
 
+- [[2026-12-23-membership-page-open-gate-at-purchase]]
 - [[2026-12-15-flycard-coupons-linked-to-memberships]]
 - [[2026-12-14-retire-member-role-and-lowercase-emails]]
 - [[2026-12-14-restrict-user-deletes-on-financial-records]]

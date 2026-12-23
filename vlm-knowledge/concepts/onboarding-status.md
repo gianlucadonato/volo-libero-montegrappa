@@ -5,8 +5,8 @@ summary: unverified | incomplete | complete: derived from email verification and
 sources:
   - helpers/onboarding.ts
   - lib/onboarding.ts
-verified: 5b1dd75
-updated: 2026-12-19
+verified: 821934c
+updated: 2026-12-23
 tags: [auth]
 ---
 # Onboarding status
@@ -28,3 +28,5 @@ reset also counts as verification.
 ## Related
 
 - [[auth-and-onboarding]]
+- [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]]: when each status is asked for
+- [[2026-12-23-membership-page-open-gate-at-purchase]]

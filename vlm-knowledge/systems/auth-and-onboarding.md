@@ -10,8 +10,11 @@ sources:
   - helpers/onboarding.ts
   - lib/social-providers.ts
   - app/(public)/verify-email
-verified: 5b1dd75
-updated: 2026-12-19
+  - components/forms/signup-form.tsx
+  - components/forms/login-form.tsx
+  - components/auth
+verified: 821934c
+updated: 2026-12-23
 tags: [auth]
 ---
 # Auth and onboarding
@@ -33,6 +36,22 @@ profile**. See [[onboarding-status]].
   `assertOnboarded()` where the profile must be complete.
 - Soft-deleted users (`deletedAt`) are blocked in a `before` hook.
 - Server code reads the user via `getSessionUser()` (React `cache`d).
+
+## Where each path ends
+
+Callbacks travel as `?callbackUrl=` (`withCallbackUrl`, only same-origin paths
+outside the auth flow are accepted).
+
+- **Email signup**: "check your inbox", then the link, then the profile form,
+  then the target (default `/profile`).
+- **Google signup**: the profile form, then the target.
+- **Login** (password or Google): the target. An unverified email goes through
+  `/verify-email` first. An incomplete profile is not asked for here.
+- **Login or signup from the purchase dialog**: every path ends on
+  `/membership?checkout=1`, which goes on to Stripe (see
+  [[memberships-and-payments]]).
+
+Why: [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]].
 
 ## Invariants
 
@@ -57,6 +76,8 @@ profile**. See [[onboarding-status]].
 
 Newest first; add each new decision here.
 
+- [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]]
+- [[2026-12-23-membership-page-open-gate-at-purchase]]
 - [[2026-12-14-soft-delete-and-restore-users]]
 - [[2026-12-14-retire-member-role-and-lowercase-emails]]
 - [[2026-12-14-remove-public-user-listing-api]]
