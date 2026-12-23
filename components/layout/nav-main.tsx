@@ -24,7 +24,7 @@ import { useCloseMenu } from "@/hooks/use-close-menu";
 import { cn } from "@/lib/utils";
 import type { NavMainItem } from "@/types";
 
-const activeClass = "data-active:font-bold data-active:text-brand-lime";
+const activeClass = "data-active:bg-brand-lime/40 data-active:font-bold";
 
 export function NavMain({
 	items,
@@ -46,7 +46,7 @@ export function NavMain({
 		items.flatMap((item) => (item.items ?? [item]).map(({ url }) => url)),
 	);
 	const itemClass = cn(
-		"gap-3 px-3 data-active:bg-white/10",
+		"gap-3 px-3",
 		activeClass,
 		compact
 			? "h-11 text-base lg:h-9 lg:text-sm"

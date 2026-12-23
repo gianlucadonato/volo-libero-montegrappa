@@ -110,14 +110,14 @@
 	--chart-11: 271.5 81.3% 55.9%;
 
 	--radius: 0.625rem;
-	--sidebar: var(--color-brand-ink);
-	--sidebar-foreground: #fff;
+	--sidebar: #f3f4f6;
+	--sidebar-foreground: var(--color-brand-ink);
 	--sidebar-primary: var(--color-brand-lime);
 	--sidebar-primary-foreground: var(--color-brand-ink);
-	--sidebar-accent: rgb(255 255 255 / 0.1);
-	--sidebar-accent-foreground: #fff;
-	--sidebar-border: rgb(255 255 255 / 0.2);
-	--sidebar-ring: var(--color-brand-lime);
+	--sidebar-accent: rgb(11 23 51 / 0.07);
+	--sidebar-accent-foreground: var(--color-brand-ink);
+	--sidebar-border: rgb(11 23 51 / 0.15);
+	--sidebar-ring: var(--color-brand-navy);
 }
 
 @layer base {

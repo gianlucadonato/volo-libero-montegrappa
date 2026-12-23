@@ -8,7 +8,7 @@ import { useCloseMenu } from "@/hooks/use-close-menu";
 import { cn } from "@/lib/utils";
 
 const buttonClass =
-	"flex h-12 flex-auto items-center justify-center rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:ring-4 focus-visible:ring-white/50 focus-visible:outline-none lg:h-10";
+	"flex h-12 flex-auto items-center justify-center rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:ring-4 focus-visible:ring-brand-navy/40 focus-visible:outline-none lg:h-10";
 
 /** Joining the club, the menu's main action, then logging in and signing up. */
 export function NavMembership({ isLoggedIn }: { isLoggedIn: boolean }) {
@@ -25,7 +25,7 @@ export function NavMembership({ isLoggedIn }: { isLoggedIn: boolean }) {
 				onClick={closeMenu}
 				className={cn(
 					buttonClass,
-					"w-full flex-none bg-brand-lime font-heading text-base text-brand-ink uppercase hover:bg-white lg:text-sm",
+					"w-full flex-none bg-brand-lime font-heading text-base text-brand-ink uppercase hover:bg-brand-ink hover:text-white lg:text-sm",
 				)}
 			>
 				{t("membership")}
@@ -43,7 +43,7 @@ export function NavMembership({ isLoggedIn }: { isLoggedIn: boolean }) {
 							onClick={closeMenu}
 							className={cn(
 								buttonClass,
-								"border border-white/30 text-white hover:border-white hover:bg-white/10",
+								"border border-brand-ink/20 bg-white hover:border-brand-ink",
 							)}
 						>
 							{label}

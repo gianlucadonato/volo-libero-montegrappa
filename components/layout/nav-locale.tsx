@@ -34,7 +34,7 @@ export function NavLocale() {
 						aria-pressed={locale === currentLocale}
 						disabled={isPending}
 						onClick={() => onSelect(locale)}
-						className="flex h-11 items-center gap-2 rounded-full border border-white/20 px-3 text-sm font-semibold uppercase transition-colors hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-white/50 focus-visible:outline-none disabled:opacity-50 aria-pressed:border-brand-lime aria-pressed:bg-white/10 lg:h-9"
+						className="flex h-11 items-center gap-2 rounded-full border border-brand-ink/20 bg-white px-3 text-sm font-semibold uppercase transition-colors hover:border-brand-ink focus-visible:ring-4 focus-visible:ring-brand-navy/40 focus-visible:outline-none disabled:opacity-50 aria-pressed:border-brand-ink aria-pressed:bg-brand-lime/40 lg:h-9"
 					>
 						<Flag code={localeFlags[locale]} size="s" hasBorder={false} />
 						<span aria-hidden="true">{locale}</span>
