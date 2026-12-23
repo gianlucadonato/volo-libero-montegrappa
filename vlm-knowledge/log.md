@@ -20,3 +20,7 @@ Newest last. `grep "^## \[" vlm-knowledge/log.md | tail -5`
 - [[events]]: pages, `lib/event-format.ts`, empty-HTML and "past" invariants, links to the above
 - [[2026-12-14-photon-address-autocomplete]]: related link to the new decision only
 - re-verified, unchanged: [[api-and-client]], [[data-layer]], [[i18n]], [[2026-12-14-remove-public-user-listing-api]]
+
+## [2026-12-23] ingest | stable server action ids (#341 only)
+- [[server-action-ids-change-per-build]]: new gotcha, from saves failing after a deploy
+- [[deploy-and-environments]], [[observability]], [[2026-12-11-client-resilience-translation-and-version-skew]]: links to it only, not re-verified

@@ -54,6 +54,7 @@ Start with [[overview]]. Tables: [[decisions.base]], [[knowledge.base]]. History
 - [[membership-data-traps]]: Historical membership/payment data quirks that break naive counts: per-product rows, the old MEMBER role, unreliable payment.product.
 - [[neon-pooler-breaks-migrations]]: The preview database must use Neon's direct URL; Prisma migrations fail through the -pooler host.
 - [[prisma-type-change-drops-column]]: Prisma generates DROP + ADD for a column type change, losing the data; hand-edit the migration to ALTER ... USING.
+- [[server-action-ids-change-per-build]]: Server action ids depend on a build-time key; without a fixed NEXT_SERVER_ACTIONS_ENCRYPTION_KEY every deploy breaks saving in tabs already open.
 - [[xc-task-points-are-shared]]: xc_task rows are shared by every edition: editing points rewrites past leaderboards.
 
 ## Decisions (newest first)
