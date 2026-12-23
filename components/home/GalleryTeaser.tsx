@@ -14,7 +14,7 @@ export default async function GalleryTeaser() {
 	return (
 		<section className="bg-slate-50 py-20 md:py-28">
 			<div className="mx-auto max-w-6xl px-4">
-				<div className="mb-12 flex items-end justify-between gap-4">
+				<div className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
 					<div>
 						<p className="text-sm font-semibold tracking-[0.18em] text-brand-navy uppercase">
 							{t("eyebrow")}
