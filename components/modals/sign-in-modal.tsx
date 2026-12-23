@@ -9,22 +9,33 @@ import Login from "@/components/auth/Login";
 import { DialogTitle } from "@/components/ui/dialog";
 import { Modal } from "@/components/ui/modal";
 
-function SignInModal({
+/**
+ * The login form in a modal: a bottom sheet on phones, a dialog elsewhere.
+ * With `callbackUrl`, logging in (or signing up from it) goes there instead
+ * of staying on the page.
+ */
+export function SignInModal({
 	showSignInModal,
 	setShowSignInModal,
+	callbackUrl,
 }: {
 	showSignInModal: boolean;
 	setShowSignInModal: Dispatch<SetStateAction<boolean>>;
+	callbackUrl?: string;
 }) {
 	return (
 		<Modal
-			className="h-[500px] max-w-lg"
+			className="max-w-lg"
 			setShowModal={setShowSignInModal}
 			showModal={showSignInModal}
 		>
 			<DialogTitle className="sr-only">Sign In</DialogTitle>
-			<div className="w-full px-4 pt-5">
-				<Login onClick={() => setShowSignInModal(false)} />
+			<div className="w-full px-4 py-5">
+				{callbackUrl ? (
+					<Login callbackUrl={callbackUrl} />
+				) : (
+					<Login onClick={() => setShowSignInModal(false)} />
+				)}
 			</div>
 		</Modal>
 	);

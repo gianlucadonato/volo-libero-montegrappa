@@ -7,8 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import posthog from "posthog-js";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import Login from "@/components/auth/Login";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { SignInModal } from "@/components/modals/sign-in-modal";
 import {
 	type OnboardingStatus,
 	onboardingErrorRedirect,
@@ -132,13 +131,13 @@ export default function PurchaseButton({
 				)}
 				{t(isLoading ? "redirecting_to_checkout" : "submit")}
 			</button>
-			<Dialog open={open} onOpenChange={setOpen}>
-				<DialogContent aria-label="Login dialog">
-					{/* Every path out of the login (unverified email, signup, Google)
-					    comes back here and carries on to payment. */}
-					<Login callbackUrl={RESUME_CHECKOUT_URL} />
-				</DialogContent>
-			</Dialog>
+			{/* Every path out of the login (unverified email, signup, Google)
+			    comes back here and carries on to payment. */}
+			<SignInModal
+				showSignInModal={open}
+				setShowSignInModal={setOpen}
+				callbackUrl={RESUME_CHECKOUT_URL}
+			/>
 		</>
 	);
 }

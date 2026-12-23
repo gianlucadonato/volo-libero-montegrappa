@@ -54,14 +54,18 @@ export function Modal({
 				<Drawer.Portal>
 					<Drawer.Content
 						className={cn(
-							"fixed inset-x-0 bottom-0 z-50 mt-24 overflow-hidden rounded-t-[10px] border bg-background",
+							// Never taller than the screen; what doesn't fit scrolls (vaul
+							// only drags the sheet closed once the content is scrolled to the top).
+							"fixed inset-x-0 bottom-0 z-50 mt-24 flex max-h-[calc(100dvh-6rem)] flex-col overflow-hidden rounded-t-[10px] border bg-background",
 							className,
 						)}
 					>
-						<div className="sticky top-0 z-20 flex w-full items-center justify-center bg-inherit">
+						<div className="flex w-full shrink-0 items-center justify-center bg-inherit">
 							<div className="my-3 h-1.5 w-16 rounded-full bg-muted-foreground/20" />
 						</div>
-						{children}
+						<div className="min-h-0 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
+							{children}
+						</div>
 					</Drawer.Content>
 					<Drawer.Overlay />
 				</Drawer.Portal>
@@ -81,7 +85,9 @@ export function Modal({
 				onOpenAutoFocus={(e) => e.preventDefault()}
 				onCloseAutoFocus={(e) => e.preventDefault()}
 				className={cn(
-					"overflow-hidden p-0 md:max-w-md md:rounded-2xl md:border",
+					// Taller content scrolls instead of being cut off. Centred, so a
+					// 10rem margin keeps its top clear of the fixed header (h-18, z-100).
+					"max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain p-0 md:max-w-md md:rounded-2xl md:border",
 					className,
 				)}
 			>
