@@ -138,7 +138,7 @@ export default async function NewsDetailPage({ params }: { params: Params }) {
 				</header>
 
 				<div
-					className="news-content mx-auto prose prose-slate max-w-3xl px-4 py-10 break-words md:prose-lg md:py-14 prose-headings:font-heading prose-headings:text-brand-ink prose-a:text-brand-navy prose-a:underline-offset-4 prose-blockquote:border-brand-lime prose-img:rounded-2xl"
+					className="rich-text mx-auto prose prose-slate max-w-3xl px-4 py-10 break-words md:prose-lg md:py-14 prose-headings:font-heading prose-headings:text-brand-ink prose-a:text-brand-navy prose-a:underline-offset-4 prose-blockquote:border-brand-lime prose-img:rounded-2xl"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: contentHtml is sanitised with an allowlist in renderNewsHtml when the news is saved.
 					dangerouslySetInnerHTML={{ __html: entry.contentHtml }}
 				/>

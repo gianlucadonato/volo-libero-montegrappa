@@ -63,6 +63,18 @@ describe("upsertEvent", () => {
 		expect(mockAnnounce).not.toHaveBeenCalled();
 	});
 
+	it("sanitises the editor's HTML before storing it", async () => {
+		await upsertEvent({
+			...input,
+			description: '<p onclick="x()">Ciao</p><script>alert(1)</script>',
+			information: '<a href="javascript:alert(1)">qui</a><p></p>',
+		});
+		const { data } = mockPrisma.event.create.mock.calls[0][0];
+		expect(data.description).toBe("<p>Ciao</p>");
+		expect(data.information).not.toContain("javascript:");
+		expect(data.information).toContain("qui");
+	});
+
 	it("does not pass the flag to Prisma", async () => {
 		await upsertEvent({ ...input, announceOnTelegram: true });
 		expect(mockPrisma.event.create.mock.calls[0][0].data).not.toHaveProperty(

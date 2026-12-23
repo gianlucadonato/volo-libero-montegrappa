@@ -166,6 +166,12 @@ describe("htmlToText", () => {
 			htmlToText("<p>Ciao &amp; benvenuti</p><p>Riga<br/>due &#233;</p>"),
 		).toBe("Ciao & benvenuti\nRiga\ndue é");
 	});
+
+	it("puts list items on consecutive lines", () => {
+		expect(
+			htmlToText("<ul><li><p>uno</p></li><li><p>due</p></li></ul><p>tre</p>"),
+		).toBe("uno\ndue\ntre");
+	});
 });
 
 describe("escapeIcsText", () => {

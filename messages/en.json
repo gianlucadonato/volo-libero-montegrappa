@@ -1201,7 +1201,8 @@
 		"location_placeholder": "Search for a place, landing field or address",
 		"location_hint": "Pick a suggestion for accurate directions; you can also type freely.",
 		"check_on_map": "Check on the map",
-		"announceOnTelegram_again_hint": "Turn it on to announce the event again in the club group, for example after a date change."
+		"announceOnTelegram_again_hint": "Turn it on to announce the event again in the club group, for example after a date change.",
+		"description_hint": "Type / to insert headings, lists, images and tables. Select some text to add a link."
 	},
 	"MeteoPage": {
 		"back": "Back",

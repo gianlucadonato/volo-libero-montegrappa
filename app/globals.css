@@ -242,25 +242,25 @@
  * editor puts them in the same <ul> as bullet items, so they are styled per
  * item: no bullet, the box or the toggle arrow sits on the text's line.
  */
-.news-content details > summary {
+.rich-text details > summary {
 	cursor: pointer;
 }
 
-.news-content details > summary > p {
+.rich-text details > summary > p {
 	display: inline;
 	margin: 0;
 }
 
-.news-content details > :not(summary) {
+.rich-text details > :not(summary) {
 	margin-inline-start: 1.25em;
 }
 
-.news-content li:has(> details) {
+.rich-text li:has(> details) {
 	list-style: none;
 	margin-inline-start: -1.25em;
 }
 
-.news-content li > input[type="checkbox"] {
+.rich-text li > input[type="checkbox"] {
 	flex-shrink: 0;
 	width: 1em;
 	height: 1em;
@@ -268,7 +268,7 @@
 	accent-color: var(--primary);
 }
 
-.news-content li:has(> input[type="checkbox"]) {
+.rich-text li:has(> input[type="checkbox"]) {
 	list-style: none;
 	display: flex;
 	align-items: flex-start;
@@ -276,6 +276,6 @@
 	margin-inline-start: -1.25em;
 }
 
-.news-content li:has(> input[type="checkbox"]) > p {
+.rich-text li:has(> input[type="checkbox"]) > p {
 	margin: 0;
 }

@@ -42,15 +42,11 @@ import { calendarHref } from "@/lib/events-view";
 import type { Event } from "@/prisma/generated/client";
 import { EventSchema } from "@/schemas";
 
-// Client-only: Lexical loads the saved HTML in an effect, which can run before
-// the placeholder hydrates and makes the server and client markup disagree.
-const Editor = dynamic(
-	() => import("@/components/blocks/editor-00/editor").then((m) => m.Editor),
-	{
-		ssr: false,
-		loading: () => <div className="h-40 animate-pulse bg-muted/40" />,
-	},
-);
+// BlockNote touches the DOM as soon as it is imported.
+const RichTextEditor = dynamic(() => import("@/components/RichTextEditor"), {
+	ssr: false,
+	loading: () => <div className="h-40 animate-pulse bg-muted/40" />,
+});
 
 // The schema coerces price and maxAvailability, so its input type (what the
 // fields hold) differs from its output type (what handleSubmit receives).
@@ -169,6 +165,9 @@ export function EventForm({
 		}
 	};
 
+	const onImageUploadError = () =>
+		toast.error("Errore", { description: t("cover_upload_error") });
+
 	const removeCover = () =>
 		form.setValue("imageUrl", undefined, { shouldDirty: true });
 
@@ -229,16 +228,16 @@ export function EventForm({
 									{t("event.description")}
 									<Required />
 								</FormLabel>
-								<FormControl>
-									<div className="overflow-hidden rounded-xl border">
-										<Editor
-											htmlValue={field.value}
-											onHtmlChange={field.onChange}
-											className="w-full"
-											placeholder={t("event.description")}
-										/>
-									</div>
-								</FormControl>
+								<FormDescription>{t("description_hint")}</FormDescription>
+								{/* No overflow-hidden: it would cut off the editor's menus. */}
+								<div className="rounded-xl border">
+									<RichTextEditor
+										initialHtml={field.value}
+										onHtmlChange={field.onChange}
+										onUploadError={onImageUploadError}
+										className="[&_.bn-editor]:min-h-48"
+									/>
+								</div>
 								<FormMessageI18N name="requiredField" />
 							</FormItem>
 						)}
@@ -250,16 +249,15 @@ export function EventForm({
 							<FormItem>
 								<FormLabel>{t("event.information")}</FormLabel>
 								<FormDescription>{t("information_hint")}</FormDescription>
-								<FormControl>
-									<div className="overflow-hidden rounded-xl border">
-										<Editor
-											htmlValue={field.value}
-											onHtmlChange={field.onChange}
-											className="w-full"
-											placeholder={t("event.information")}
-										/>
-									</div>
-								</FormControl>
+								{/* No overflow-hidden: it would cut off the editor's menus. */}
+								<div className="rounded-xl border">
+									<RichTextEditor
+										initialHtml={field.value}
+										onHtmlChange={field.onChange}
+										onUploadError={onImageUploadError}
+										className="[&_.bn-editor]:min-h-32"
+									/>
+								</div>
 								<FormMessageI18N />
 							</FormItem>
 						)}
