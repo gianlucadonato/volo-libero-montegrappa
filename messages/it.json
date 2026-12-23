@@ -1239,7 +1239,8 @@
 		"location_placeholder": "Cerca un luogo, un atterraggio o un indirizzo",
 		"location_hint": "Scegli un suggerimento per un link preciso alle indicazioni; puoi anche scrivere liberamente.",
 		"check_on_map": "Verifica sulla mappa",
-		"announceOnTelegram_again_hint": "Attivalo per annunciare di nuovo l'evento nel gruppo del club, per esempio dopo un cambio di data."
+		"announceOnTelegram_again_hint": "Attivalo per annunciare di nuovo l'evento nel gruppo del club, per esempio dopo un cambio di data.",
+		"description_hint": "Digita / per inserire titoli, elenchi, immagini e tabelle. Seleziona del testo per aggiungere un link."
 	},
 	"MeteoPage": {
 		"back": "Indietro",

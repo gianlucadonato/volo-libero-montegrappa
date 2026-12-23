@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Website and member platform for **Volo Libero Montegrappa**, a paragliding club. The public site (in Italian) covers flying sites, weather, news, and events; the member area handles registration, Stripe-based memberships, and the **XC Montegrappa** cross-country competition. Next.js 16 (App Router) + React 19 + TypeScript, Prisma 7 / PostgreSQL, better-auth, Tailwind v4 + shadcn, BlockNote for the news editor.
+Website and member platform for **Volo Libero Montegrappa**, a paragliding club. The public site (in Italian) covers flying sites, weather, news, and events; the member area handles registration, Stripe-based memberships, and the **XC Montegrappa** cross-country competition. Next.js 16 (App Router) + React 19 + TypeScript, Prisma 7 / PostgreSQL, better-auth, Tailwind v4 + shadcn, BlockNote for the news and event editor.
 
 ## Commands
 
@@ -78,7 +78,7 @@ An Obsidian vault holding what the code cannot say: **why** things are this way 
 Cross-country competition domain spanning `app/api/xc/*`, `actions/xc/*`, `components/xc/*`, `store/xc.ts`, and `schemas/xc.ts`. Concepts: **editions** (yearly, `XcEdition`), **tasks** (`.tsk`/`.xctsk` route files, categories BASIC/INTERMEDIATE/ADVANCED), **enrollments**, **track submissions** (IGC files, validated → leaderboards/progress). Supporting libs: `lib/igc-parser.ts`, `lib/tsk-parser.ts`, `lib/track-validator.ts`, `lib/xc-task.ts` (task↔QR-code URL mapping — note the per-category vs. global task numbering re-basing).
 
 ### News
-- Italian only, stored in the `News` table and written by admins in-app at `/news/new` and `/news/<slug>/edit` (no separate CMS login). The body is edited with **BlockNote** (`components/news/NewsEditor.tsx`, client-only via `next/dynamic`); its block JSON in `content` is the source of truth, and `contentHtml` is rendered and **sanitised** on save by `lib/news-render.ts`, then served as-is. Keep the editor and the server renderer on the same schema (`lib/news-schema.ts`).
+- Italian only, stored in the `News` table and written by admins in-app at `/news/new` and `/news/<slug>/edit` (no separate CMS login). The body is edited with **BlockNote** (`components/RichTextEditor.tsx`, client-only via `next/dynamic`, shared with events, which store only the HTML: `upsertEvent` sanitises it with `lib/editor-html.ts`); its block JSON in `content` is the source of truth, and `contentHtml` is rendered and **sanitised** on save by `lib/news-render.ts`, then served as-is. Keep the editor and the server renderer on the same schema (`lib/news-schema.ts`).
 - `@blocknote/server-util` must stay in `serverExternalPackages` (`next.config.ts`): Next can't bundle it for the server.
 - The slug is fixed at creation (`store/news.ts#uniqueNewsSlug`), so edits never break shared links. A news is public when not a draft, not deleted, and `publishedAt` has come; admins see the rest flagged.
 - Images (cover and inline) go through `POST /api/news/images` to the public assets bucket under `news/images/`, via `lib/public-images.ts` (shared with event covers).
@@ -104,4 +104,4 @@ Cross-country competition domain spanning `app/api/xc/*`, `actions/xc/*`, `compo
 - Observability: pino logger (`lib/logger.ts`, JSON to stdout plus an OpenTelemetry bridge to PostHog Logs when `OTEL_EXPORTER_ENABLED=true`), OpenTelemetry (`instrumentation.ts`). There are no Prometheus metrics: `/api/metrics` was removed with the Grafana/Loki/Prometheus stack, and the logs carry the same information.
 
 ### UI
-shadcn components in `components/ui` (style `radix-nova`, base color neutral, lucide icons); `components/extendui` holds customized variants. Tailwind v4 via PostCSS (`app/globals.css`). Forms use react-hook-form + Zod resolvers; tables/queries use TanStack Table/Query; charts use Recharts; maps use Leaflet/react-leaflet; rich text uses Lexical.
+shadcn components in `components/ui` (style `radix-nova`, base color neutral, lucide icons); `components/extendui` holds customized variants. Tailwind v4 via PostCSS (`app/globals.css`). Forms use react-hook-form + Zod resolvers; tables/queries use TanStack Table/Query; charts use Recharts; maps use Leaflet/react-leaflet; rich text (news and events) uses BlockNote.

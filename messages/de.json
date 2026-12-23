@@ -1223,7 +1223,8 @@
 		"location_placeholder": "Ort, Landeplatz oder Adresse suchen",
 		"location_hint": "Wähle einen Vorschlag für eine genaue Wegbeschreibung; du kannst auch frei schreiben.",
 		"check_on_map": "Auf der Karte prüfen",
-		"announceOnTelegram_again_hint": "Aktiviere dies, um die Veranstaltung erneut in der Club-Gruppe anzukündigen, zum Beispiel nach einer Datumsänderung."
+		"announceOnTelegram_again_hint": "Aktiviere dies, um die Veranstaltung erneut in der Club-Gruppe anzukündigen, zum Beispiel nach einer Datumsänderung.",
+		"description_hint": "Tippe / um Überschriften, Listen, Bilder und Tabellen einzufügen. Markiere Text, um einen Link hinzuzufügen."
 	},
 	"MeteoPage": {
 		"back": "Zurück",

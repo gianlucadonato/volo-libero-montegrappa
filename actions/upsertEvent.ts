@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import type { z } from "zod";
+import { sanitizeEditorHtml } from "@/lib/editor-html";
 import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
@@ -13,6 +14,8 @@ type FormData = z.infer<typeof EventSchema>;
 
 const formatData = (data: FormData) => ({
 	...data,
+	description: sanitizeEditorHtml(data.description),
+	information: data.information && sanitizeEditorHtml(data.information),
 	eventDate: new Date(data.eventDate),
 	optionalDate: data.optionalDate ? new Date(data.optionalDate) : null,
 	// Prisma skips undefined fields on update, so a removed cover must be an

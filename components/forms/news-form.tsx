@@ -41,7 +41,7 @@ import type { News } from "@/prisma/generated/client";
 import { NewsSchema } from "@/schemas";
 
 // BlockNote touches the DOM as soon as it is imported.
-const NewsEditor = dynamic(() => import("@/components/news/NewsEditor"), {
+const RichTextEditor = dynamic(() => import("@/components/RichTextEditor"), {
 	ssr: false,
 	loading: () => (
 		<div className="flex min-h-80 items-center justify-center">
@@ -229,7 +229,7 @@ export function NewsForm({ news }: { news?: News }) {
 							<FormItem>
 								{/* No overflow-hidden: it would cut off the editor's menus. */}
 								<div className="rounded-xl border">
-									<NewsEditor
+									<RichTextEditor
 										initialContent={field.value as NewsPartialBlock[]}
 										onChange={field.onChange}
 										onUploadError={() =>

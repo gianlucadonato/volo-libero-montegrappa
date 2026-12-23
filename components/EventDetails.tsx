@@ -275,8 +275,8 @@ export default function EventDetails({
 						{t("about")}
 					</p>
 					<div
-						className="prose prose-slate mt-4 max-w-none break-words prose-headings:font-bold prose-a:text-brand-navy prose-img:rounded-2xl"
-						// biome-ignore lint/security/noDangerouslySetInnerHtml: written by admins through the event form.
+						className="rich-text prose prose-slate mt-4 max-w-none break-words prose-headings:font-bold prose-a:text-brand-navy prose-img:rounded-2xl"
+						// biome-ignore lint/security/noDangerouslySetInnerHtml: written by admins, and sanitised with an allowlist in upsertEvent when saved.
 						dangerouslySetInnerHTML={{ __html: event.description }}
 					/>
 
@@ -287,8 +287,8 @@ export default function EventDetails({
 								{t("event_information")}
 							</h2>
 							<div
-								className="prose prose-slate prose-sm mt-3 max-w-none break-words prose-a:text-brand-navy"
-								// biome-ignore lint/security/noDangerouslySetInnerHtml: written by admins through the event form.
+								className="rich-text prose prose-slate prose-sm mt-3 max-w-none break-words prose-a:text-brand-navy"
+								// biome-ignore lint/security/noDangerouslySetInnerHtml: written by admins, and sanitised with an allowlist in upsertEvent when saved.
 								dangerouslySetInnerHTML={{ __html: information }}
 							/>
 						</div>

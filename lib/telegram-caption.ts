@@ -6,8 +6,8 @@ import * as cheerio from "cheerio";
  */
 export const TELEGRAM_CAPTION_LIMIT = 1024;
 
-// Tags Telegram's HTML parse mode understands, mapped from what the Lexical
-// (events) and BlockNote (news) editors emit. Everything else is unwrapped to its text.
+// Tags Telegram's HTML parse mode understands, mapped from what the BlockNote
+// editor emits, and Lexical before it (older events). Everything else is unwrapped to its text.
 const INLINE_TAGS: Record<string, string> = {
 	b: "b",
 	strong: "b",

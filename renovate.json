@@ -97,10 +97,6 @@
 			"allowedVersions": "<0.57.0"
 		},
 		{
-			"groupName": "Lexical",
-			"matchPackageNames": ["lexical", "@lexical/**"]
-		},
-		{
 			"groupName": "OpenTelemetry",
 			"matchPackageNames": ["@opentelemetry/**", "@vercel/otel"]
 		},

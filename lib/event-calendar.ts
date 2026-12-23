@@ -220,23 +220,27 @@ const ENTITIES: Record<string, string> = {
 /** The event description (HTML from the editor) as plain text. */
 export function htmlToText(html: string | null | undefined) {
 	if (!html) return "";
-	return html
-		.replace(/<\s*br\s*\/?>/gi, "\n")
-		.replace(/<\/\s*(p|div|li|h[1-6])\s*>/gi, "\n")
-		.replace(/<[^>]*>/g, "")
-		.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (entity, code: string) => {
-			if (code[0] === "#") {
-				const value =
-					code[1] === "x" || code[1] === "X"
-						? Number.parseInt(code.slice(2), 16)
-						: Number.parseInt(code.slice(1), 10);
-				return Number.isFinite(value) ? String.fromCodePoint(value) : entity;
-			}
-			return ENTITIES[code.toLowerCase()] ?? entity;
-		})
-		.replace(/[ \t]+\n/g, "\n")
-		.replace(/\n{3,}/g, "\n\n")
-		.trim();
+	return (
+		html
+			// The editor wraps each list item's text in a <p>: one break, not two.
+			.replace(/<\/\s*p\s*>(?=\s*<\/\s*li\s*>)/gi, "")
+			.replace(/<\s*br\s*\/?>/gi, "\n")
+			.replace(/<\/\s*(p|div|li|h[1-6])\s*>/gi, "\n")
+			.replace(/<[^>]*>/g, "")
+			.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (entity, code: string) => {
+				if (code[0] === "#") {
+					const value =
+						code[1] === "x" || code[1] === "X"
+							? Number.parseInt(code.slice(2), 16)
+							: Number.parseInt(code.slice(1), 10);
+					return Number.isFinite(value) ? String.fromCodePoint(value) : entity;
+				}
+				return ENTITIES[code.toLowerCase()] ?? entity;
+			})
+			.replace(/[ \t]+\n/g, "\n")
+			.replace(/\n{3,}/g, "\n\n")
+			.trim()
+	);
 }
 
 /** The title an exported entry gets: member-only events say so. */
