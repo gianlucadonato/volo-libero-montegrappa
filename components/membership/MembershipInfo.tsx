@@ -1,9 +1,18 @@
-import { ExternalLink, Globe, TicketPercent, TicketX } from "lucide-react";
+import {
+	CalendarCheck,
+	Check,
+	ExternalLink,
+	Globe,
+	TicketPercent,
+	TicketX,
+} from "lucide-react";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { highlight } from "@/components/Highlight";
 import { withCallbackUrl } from "@/helpers/authRedirect";
+import { italianDay } from "@/lib/flycard-coupon";
+import { cn } from "@/lib/utils";
 
 const FLYCARD_URL = "https://flycard.vivereilgrappa.it";
 const CLUB_EMAIL = "info@vololiberomontegrappa.it";
@@ -15,11 +24,14 @@ const inlineLink =
 /** How to join, and everything there is to know about the Flycard. */
 export default async function MembershipInfo({
 	isUser,
+	isMember,
 	year,
 	couponDeadline,
 	couponsOver,
 }: {
 	isUser: boolean;
+	/** Already holds a membership for `year`. */
+	isMember: boolean;
 	year: number;
 	/** The last valid day of this year's Flycard coupons (`store/coupons.ts`). */
 	couponDeadline: Date | null;
@@ -27,10 +39,14 @@ export default async function MembershipInfo({
 }) {
 	const t = await getTranslations("MembershipPage");
 	const format = await getFormatter();
+	// Members' yearly Flycard runs a month longer, to 31 January: worth saying
+	// only until then.
+	const previousFlycardValid = italianDay(new Date()) <= `${year}-01-31`;
 
 	const steps = [
 		{
 			title: t("steps.account.title"),
+			done: isUser,
 			text: isUser
 				? t("steps.account.done")
 				: t.rich("steps.account.description", {
@@ -52,9 +68,14 @@ export default async function MembershipInfo({
 						),
 					}),
 		},
-		{ title: t("steps.pay.title"), text: t("steps.pay.description") },
+		{
+			title: t("steps.pay.title"),
+			done: isMember,
+			text: t("steps.pay.description"),
+		},
 		{
 			title: t("steps.card.title"),
+			done: isMember,
 			text: t(
 				couponsOver
 					? "steps.card.description_no_coupon"
@@ -70,16 +91,30 @@ export default async function MembershipInfo({
 					{t.rich("steps.title", { hl: highlight })}
 				</h2>
 				<ol className="mt-8 space-y-6">
-					{steps.map(({ title, text }, index) => (
+					{steps.map(({ title, text, done }, index) => (
 						<li key={title} className="flex gap-4">
 							<span
-								className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-navy font-heading text-lg text-white"
+								className={cn(
+									"flex size-10 shrink-0 items-center justify-center rounded-full font-heading text-lg",
+									done
+										? "bg-brand-lime text-brand-ink"
+										: "bg-brand-navy text-white",
+								)}
 								aria-hidden="true"
 							>
-								{index + 1}
+								{done ? (
+									<Check className="size-5" strokeWidth={3} />
+								) : (
+									index + 1
+								)}
 							</span>
 							<div className="pt-1.5">
-								<h3 className="text-lg font-bold">{title}</h3>
+								<h3 className="text-lg font-bold">
+									{title}
+									{done && (
+										<span className="sr-only"> ({t("steps.done")})</span>
+									)}
+								</h3>
 								<p className="mt-1 text-muted-foreground">{text}</p>
 							</div>
 						</li>
@@ -106,6 +141,23 @@ export default async function MembershipInfo({
 					{t("flycard.site")}
 					<ExternalLink className="size-4" aria-hidden="true" />
 				</a>
+
+				{previousFlycardValid && (
+					<div className="mt-6 flex gap-4 rounded-3xl border bg-card p-6">
+						<CalendarCheck
+							className="size-6 shrink-0 text-brand-navy"
+							aria-hidden="true"
+						/>
+						<div>
+							<h3 className="font-bold">
+								{t("previous_flycard.title", { previousYear: year - 1 })}
+							</h3>
+							<p className="mt-1 text-muted-foreground">
+								{t.rich("previous_flycard.description", { year, strong })}
+							</p>
+						</div>
+					</div>
+				)}
 
 				{couponsOver && couponDeadline ? (
 					<div className="mt-6 flex gap-4 rounded-3xl border bg-card p-6">

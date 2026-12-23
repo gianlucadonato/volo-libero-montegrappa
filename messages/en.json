@@ -391,7 +391,7 @@
 			"account": {
 				"title": "Create your account",
 				"description": "<signup>Sign up</signup>: it's free, with no obligations. Already have an account? <login>Log in</login> and renew.",
-				"done": "Done: you already have an account."
+				"done": "You already have an account: all set."
 			},
 			"pay": {
 				"title": "Pay the membership fee",
@@ -401,7 +401,8 @@
 				"title": "Get your card",
 				"description": "If you pay online, your card is in your account area straight away, and the Flycard discount code also reaches you by email. If you pay by bank transfer, we activate it as soon as we get the receipt.",
 				"description_no_coupon": "If you pay online, your card is in your account area straight away. If you pay by bank transfer, we activate it as soon as we get the receipt."
-			}
+			},
+			"done": "done"
 		},
 		"flycard": {
 			"title": "What about the <hl>Flycard</hl>?",
@@ -437,6 +438,10 @@
 			"questions": "For any question, write to <email></email>.",
 			"copy": "Copy",
 			"copied": "Copied"
+		},
+		"previous_flycard": {
+			"title": "Do you have the annual Flycard {previousYear}?",
+			"description": "For club members it is valid <strong>until 31 January {year}</strong>: you have the whole of January to renew, and can keep flying in the meantime."
 		}
 	},
 	"PurchaseButton": {

@@ -60,6 +60,7 @@ export default async function MembershipPage() {
 				</aside>
 				<MembershipInfo
 					isUser={Boolean(user)}
+					isMember={Boolean(membership)}
 					year={year}
 					couponDeadline={deadline}
 					couponsOver={couponsOver}

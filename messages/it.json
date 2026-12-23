@@ -422,7 +422,7 @@
 			"account": {
 				"title": "Crea il tuo account",
 				"description": "<signup>Registrati</signup>: è gratuito e senza vincoli. Hai già un account? <login>Accedi</login> e rinnova.",
-				"done": "Fatto: hai già un account."
+				"done": "Hai già un account: sei a posto."
 			},
 			"pay": {
 				"title": "Paga la quota associativa",
@@ -432,7 +432,8 @@
 				"title": "Ricevi la tessera",
 				"description": "Con il pagamento online trovi subito la tessera nella tua area riservata, e il codice sconto Flycard ti arriva anche via email. Con il bonifico la attiviamo noi, appena riceviamo la ricevuta.",
 				"description_no_coupon": "Con il pagamento online trovi subito la tessera nella tua area riservata. Con il bonifico la attiviamo noi, appena riceviamo la ricevuta."
-			}
+			},
+			"done": "fatto"
 		},
 		"flycard": {
 			"title": "E la <hl>Flycard</hl>?",
@@ -468,6 +469,10 @@
 			"questions": "Per qualsiasi domanda scrivi a <email></email>.",
 			"copy": "Copia",
 			"copied": "Copiato"
+		},
+		"previous_flycard": {
+			"title": "Hai la Flycard annuale {previousYear}?",
+			"description": "Per i soci del club vale <strong>fino al 31 gennaio {year}</strong>: hai tutto il mese di gennaio per rinnovare con calma e intanto puoi continuare a volare."
 		}
 	},
 	"PurchaseButton": {

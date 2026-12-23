@@ -424,7 +424,7 @@
 			"account": {
 				"title": "Erstelle dein Konto",
 				"description": "<signup>Registriere dich</signup>: kostenlos und unverbindlich. Du hast schon ein Konto? <login>Melde dich an</login> und verlängere.",
-				"done": "Erledigt: Du hast bereits ein Konto."
+				"done": "Du hast bereits ein Konto: alles bereit."
 			},
 			"pay": {
 				"title": "Bezahle den Mitgliedsbeitrag",
@@ -434,7 +434,8 @@
 				"title": "Erhalte deinen Ausweis",
 				"description": "Bei Online-Zahlung findest du den Ausweis sofort in deinem persönlichen Bereich, und der Flycard-Rabattcode kommt auch per E-Mail. Bei einer Überweisung aktivieren wir ihn, sobald wir den Beleg erhalten.",
 				"description_no_coupon": "Bei Online-Zahlung findest du den Ausweis sofort in deinem persönlichen Bereich. Bei einer Überweisung aktivieren wir ihn, sobald wir den Beleg erhalten."
-			}
+			},
+			"done": "erledigt"
 		},
 		"flycard": {
 			"title": "Und die <hl>Flycard</hl>?",
@@ -470,6 +471,10 @@
 			"questions": "Bei Fragen schreibe an <email></email>.",
 			"copy": "Kopieren",
 			"copied": "Kopiert"
+		},
+		"previous_flycard": {
+			"title": "Hast du die Jahres-Flycard {previousYear}?",
+			"description": "Für Vereinsmitglieder gilt sie <strong>bis zum 31. Januar {year}</strong>: Du hast den ganzen Januar Zeit zum Verlängern und kannst in der Zwischenzeit weiterfliegen."
 		}
 	},
 	"PurchaseButton": {
