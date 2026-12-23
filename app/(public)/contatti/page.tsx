@@ -4,6 +4,11 @@ import { useTranslations } from "next-intl";
 import { FaFacebook, FaInstagram, FaTelegram } from "react-icons/fa";
 import { highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata() {
+	return pageMetadata("contacts", { path: "/contatti", image: "contacts" });
+}
 
 export default function ContattiPage() {
 	const t = useTranslations("ContactsPage");

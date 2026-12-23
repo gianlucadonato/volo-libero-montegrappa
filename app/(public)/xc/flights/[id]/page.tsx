@@ -7,6 +7,7 @@ import { DiceBearAvatar } from "@/components/DiceBearAvatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import XcPilotFlightPanel from "@/components/xc/XcPilotFlightPanel";
+import { ogImage } from "@/config/og-images";
 import { constructMetadata, siteConfig } from "@/config/site";
 
 export async function generateMetadata({
@@ -29,6 +30,7 @@ export async function generateMetadata({
 
 	return constructMetadata({
 		title: `${data.flight.task.name} - ${pilotName} - ${siteConfig.name}`,
+		image: ogImage("xc"),
 		description: `Volo di ${pilotName} sulla task ${data.flight.task.name} - XC Montegrappa ${data.edition.title}`,
 		// Same treatment as the pilot profile: reachable by link, but a page
 		// carrying a pilot's name and GPS track stays out of search engines.

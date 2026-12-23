@@ -2256,5 +2256,79 @@
 			"join": "Unisciti al gruppo",
 			"qr_alt": "QR code per entrare nel gruppo Telegram"
 		}
+	},
+	"Metadata": {
+		"home": {
+			"title": "Club Volo Libero Montegrappa",
+			"description": "Il club di parapendio e deltaplano del Monte Grappa: decolli, atterraggi, meteo, eventi e iscrizione al club."
+		},
+		"flying_area": {
+			"title": "Area di volo",
+			"description": "Informazioni pratiche per volare sul Monte Grappa: decolli, atterraggi, spazi aerei, meteo, Flycard, navette e radio."
+		},
+		"takeoffs": {
+			"title": "Decolli",
+			"description": "I decolli del Monte Grappa sulla mappa, con le informazioni utili per ognuno."
+		},
+		"landings": {
+			"title": "Atterraggi",
+			"description": "Gli atterraggi del Monte Grappa sulla mappa, con le informazioni utili per ognuno."
+		},
+		"club": {
+			"title": "Il club",
+			"description": "L'ASD Volo Libero Montegrappa, nata nel 1979: la nostra storia, il consiglio direttivo e i documenti dell'associazione."
+		},
+		"contacts": {
+			"title": "Contatti",
+			"description": "Contatta il Club Volo Libero Montegrappa per qualsiasi domanda."
+		},
+		"directions": {
+			"title": "Come arrivare",
+			"description": "Come raggiungere la sede del club, presso l'atterraggio Garden Relais, in treno, in aereo o in auto."
+		},
+		"news": {
+			"title": "News",
+			"description": "Aggiornamenti e novità dal Volo Libero Montegrappa."
+		},
+		"events": {
+			"title": "Eventi",
+			"description": "Scopri tutti gli eventi organizzati dal Club Volo Libero Montegrappa."
+		},
+		"meteo": {
+			"title": "Meteo",
+			"description": "Previsioni meteo per l'area del Montegrappa: mappe orarie navigabili e tabelle di previsione per i sei decolli."
+		},
+		"meteo_maps": {
+			"title": "Mappe meteo",
+			"description": "Previsioni meteo per l'area del Montegrappa: termiche, vento, base delle nuvole e precipitazioni, aggiornate 4 volte al giorno."
+		},
+		"meteo_tables": {
+			"title": "Tabelle decolli",
+			"description": "Previsioni orarie per i decolli del Montegrappa: base delle nuvole, termiche, vento alle varie quote e rischi, per oggi e i due giorni successivi."
+		},
+		"membership": {
+			"title": "Iscrizione al club",
+			"description": "Diventa socio o rinnova la tua iscrizione al Club Volo Libero Montegrappa."
+		},
+		"live": {
+			"title": "Live",
+			"description": "Mappa live dei piloti in volo sul Monte Grappa dalla rete OGN, con il filtro per vedere solo i soci del club."
+		},
+		"xc": {
+			"title": "XC Montegrappa",
+			"description": "Il Brevetto Cross Country Montegrappa: percorsi di livello basico, intermedio e avanzato per crescere nel volo di distanza sul Grappa."
+		},
+		"xc_category": {
+			"title": "{category} - XC Montegrappa",
+			"description": "Completa i percorsi del {category} XC Montegrappa e accumula punti per ottenere il brevetto."
+		},
+		"xc_leaderboard": {
+			"title": "Classifica {category} - XC Montegrappa",
+			"description": "La classifica dei piloti del {category} XC Montegrappa."
+		},
+		"xc_task": {
+			"title": "{task} - XC Montegrappa",
+			"description": "Il percorso {task} del Brevetto XC Montegrappa: mappa, punti di virata e QR code da importare nello strumento di volo."
+		}
 	}
 }

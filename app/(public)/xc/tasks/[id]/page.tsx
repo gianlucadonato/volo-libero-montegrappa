@@ -1,10 +1,21 @@
+import { getXcTaskById } from "@/actions/xc/getXcTasks";
 import XcTaskDetailsPage from "@/components/xc/XcTaskDetailsPage";
-import { constructMetadata, siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = constructMetadata({
-	title: `Task - ${siteConfig.name}`,
-	description: "Task details page",
-});
+export async function generateMetadata({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	const { id } = await params;
+	const task = await getXcTaskById(id);
+	if (!task) return pageMetadata("xc", { path: "/xc", image: "xc" });
+	return pageMetadata("xc_task", {
+		path: `/xc/tasks/${task.id}`,
+		image: "xc",
+		values: { task: task.name },
+	});
+}
 
 export default async function TaskPage({
 	params,

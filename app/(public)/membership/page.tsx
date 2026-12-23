@@ -4,7 +4,6 @@ import { highlightOnDark } from "@/components/Highlight";
 import MembershipInfo from "@/components/membership/MembershipInfo";
 import MembershipOffer from "@/components/membership/MembershipOffer";
 import PageBanner from "@/components/PageBanner";
-import { constructMetadata, siteConfig } from "@/config/site";
 import { isCouponOver } from "@/lib/flycard-coupon";
 import { logger } from "@/lib/logger";
 import {
@@ -12,14 +11,17 @@ import {
 	membershipYearOnSale,
 } from "@/lib/membership-sale";
 import { requireOnboardedUser } from "@/lib/onboarding";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 import { type MembershipPrice, membershipPriceForDisplay } from "@/lib/stripe";
 import { couponDeadline } from "@/store/coupons";
 
-export const metadata = constructMetadata({
-	title: `Membership - ${siteConfig.name}`,
-	description: "Diventa socio o rinnova la tua iscrizione al club.",
-});
+export async function generateMetadata() {
+	return pageMetadata("membership", {
+		path: "/membership",
+		image: "membership",
+	});
+}
 
 export default async function MembershipPage() {
 	const t = await getTranslations("MembershipPage");

@@ -8,16 +8,15 @@ import EventsViewToggle from "@/components/events/EventsViewToggle";
 import SubscribeCalendarMenu from "@/components/events/SubscribeCalendarMenu";
 import { highlightOnDark } from "@/components/Highlight";
 import PageBanner from "@/components/PageBanner";
-import { constructMetadata, siteConfig } from "@/config/site";
 import { toCalendarEntries } from "@/lib/event-calendar";
 import { isEventPast } from "@/lib/event-format";
 import { parseEventsView } from "@/lib/events-view";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata = constructMetadata({
-	title: `Events - ${siteConfig.name}`,
-	description: "Pagina eventi",
-});
+export async function generateMetadata() {
+	return pageMetadata("events", { path: "/events", image: "events" });
+}
 
 type Events = Awaited<ReturnType<typeof getEvents>>;
 

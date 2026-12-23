@@ -5,6 +5,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import PhotoGrid from "@/components/gallery/PhotoGrid";
 import PhotoRemovalNote from "@/components/gallery/PhotoRemovalNote";
 import { buttonVariants } from "@/components/ui/button";
+import { ogImage } from "@/config/og-images";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { getSessionUser } from "@/lib/session";
 import { getAlbumBySlug } from "@/store/gallery";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 	return constructMetadata({
 		title: `${album.title} - ${siteConfig.name}`,
 		description: album.description || t("meta_description"),
-		image: album.coverUrl || undefined,
+		image: album.coverUrl || ogImage("gallery"),
 		path: `/foto/${album.slug}`,
 	});
 }

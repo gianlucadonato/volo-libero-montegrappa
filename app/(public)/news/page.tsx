@@ -4,8 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { highlightOnDark } from "@/components/Highlight";
 import NewsCard from "@/components/news/NewsCard";
 import PageBanner from "@/components/PageBanner";
-import { constructMetadata, siteConfig } from "@/config/site";
 import { newsYear } from "@/lib/news-date";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 import {
 	listAllNews,
@@ -13,10 +13,9 @@ import {
 	type NewsListItem,
 } from "@/store/news";
 
-export const metadata = constructMetadata({
-	title: `News - ${siteConfig.name}`,
-	description: "News e aggiornamenti dal Volo Libero Montegrappa",
-});
+export async function generateMetadata() {
+	return pageMetadata("news", { path: "/news", image: "news" });
+}
 
 export const dynamic = "force-dynamic";
 

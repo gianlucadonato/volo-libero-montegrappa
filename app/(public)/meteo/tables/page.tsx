@@ -7,16 +7,17 @@ import { highlightOnDark } from "@/components/Highlight";
 import { ForecastTables } from "@/components/meteo/ForecastTables";
 import PageBanner from "@/components/PageBanner";
 import { buttonVariants } from "@/components/ui/button";
-import { constructMetadata, siteConfig } from "@/config/site";
 import { withCallbackUrl } from "@/helpers/authRedirect";
 import { formatRomeDateTime } from "@/lib/meteo-time";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata = constructMetadata({
-	title: `Tabelle decolli - ${siteConfig.name}`,
-	description:
-		"Previsioni orarie per i decolli del Montegrappa: base delle nuvole, termiche, vento alle varie quote e rischi, per oggi e i due giorni successivi.",
-});
+export async function generateMetadata() {
+	return pageMetadata("meteo_tables", {
+		path: "/meteo/tables",
+		image: "windsock",
+	});
+}
 
 // Reads the scraped forecasts, which are rewritten on every uploader report.
 export const dynamic = "force-dynamic";

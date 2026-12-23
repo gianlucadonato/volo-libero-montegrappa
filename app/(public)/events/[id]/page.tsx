@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import getEventById from "@/actions/getEventById";
 import EventDetails from "@/components/EventDetails";
+import { ogImage } from "@/config/og-images";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { htmlToText } from "@/lib/event-calendar";
 
@@ -23,9 +24,9 @@ export async function generateMetadata({ params }: { params: Params }) {
 	if (!event)
 		return constructMetadata({ title: `Eventi - ${siteConfig.name}` });
 	return constructMetadata({
-		title: `${event.title} - ${siteConfig.name}`,
+		title: `${event.title.trim()} - ${siteConfig.name}`,
 		description: shareDescription(event.description),
-		image: event.imageUrl || undefined,
+		image: event.imageUrl || ogImage("events"),
 		path: `/events/${event.id}`,
 		type: "article",
 	});

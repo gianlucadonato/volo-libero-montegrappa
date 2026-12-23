@@ -103,5 +103,8 @@ Cross-country competition domain spanning `app/api/xc/*`, `actions/xc/*`, `compo
 - **Preview environment**: `preview.vololiberomontegrappa.it`, deployed by pushing to the `preview` branch (`build-image.yml` builds it on GitHub Actions; any branch but `main` targets preview). Own database (Neon, empty: never copy production data there), Stripe test mode, `VLM_ENV=preview`. Never enable Dokploy's native Preview Deployments: they build on the server. See the README.
 - Observability: pino logger (`lib/logger.ts`, JSON to stdout plus an OpenTelemetry bridge to PostHog Logs when `OTEL_EXPORTER_ENABLED=true`), OpenTelemetry (`instrumentation.ts`). There are no Prometheus metrics: `/api/metrics` was removed with the Grafana/Loki/Prometheus stack, and the logs carry the same information.
 
+### Link previews
+Every public page sets its own title, description and og:image through `pageMetadata()` (`lib/page-metadata.ts`), with the texts under `Metadata` in `messages/*.json`. The image is a 1200×630 JPEG copy of the page's banner (`config/og-images.ts`; WhatsApp does not reliably show the WebP banners): a new page with a banner gets an entry there, then `pnpm og:images` and commit the JPEG. News, events and albums share their own cover and fall back to their section's banner.
+
 ### UI
 shadcn components in `components/ui` (style `radix-nova`, base color neutral, lucide icons); `components/extendui` holds customized variants. Tailwind v4 via PostCSS (`app/globals.css`). Forms use react-hook-form + Zod resolvers; tables/queries use TanStack Table/Query; charts use Recharts; maps use Leaflet/react-leaflet; rich text (news and events) uses BlockNote.

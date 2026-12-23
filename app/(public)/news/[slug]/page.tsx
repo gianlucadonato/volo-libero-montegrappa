@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import CoverLightbox from "@/components/CoverLightbox";
 import DeleteNewsButton from "@/components/news/DeleteNewsButton";
 import NewsCard from "@/components/news/NewsCard";
+import { ogImage } from "@/config/og-images";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { formatNewsDay } from "@/lib/news-date";
 import { getSessionUser } from "@/lib/session";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 	return constructMetadata({
 		title: `${entry.title} - ${siteConfig.name}`,
 		description: entry.excerpt || undefined,
-		image: entry.coverUrl || undefined,
+		image: entry.coverUrl || ogImage("news"),
 		path: `/news/${entry.slug}`,
 		type: "article",
 	});
