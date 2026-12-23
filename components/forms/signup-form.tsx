@@ -60,6 +60,12 @@ export function SignupForm({ callbackUrl }: { callbackUrl?: string }) {
 		const fromQuery = searchParams.get("callbackUrl");
 		const target =
 			fromQuery && isSafeCallbackUrl(fromQuery) ? fromQuery : callbackUrl;
+		// A new account always fills in the profile before anything else, then
+		// goes on to `target`: the verify page only forwards, and many targets
+		// (the membership page, any public page) don't ask for a profile.
+		const next = target?.startsWith("/profile/edit")
+			? target
+			: withCallbackUrl("/profile/edit", target);
 
 		setIsLoading(true);
 		await authClient.signUp.email(
@@ -70,8 +76,8 @@ export function SignupForm({ callbackUrl }: { callbackUrl?: string }) {
 				firstName: capitalize(data.firstName.trim().toLowerCase()),
 				lastName: capitalize(data.lastName.trim().toLowerCase()),
 				// The link in the verification email lands on the verify page, which
-				// forwards the (by then logged-in) user to `target`.
-				callbackURL: withCallbackUrl("/verify-email", target),
+				// forwards the (by then logged-in) user to the profile form.
+				callbackURL: withCallbackUrl("/verify-email", next),
 			},
 			{
 				onSuccess: () => {
@@ -81,7 +87,8 @@ export function SignupForm({ callbackUrl }: { callbackUrl?: string }) {
 						email: data.email.trim(),
 						sent: "signup",
 					});
-					if (target) query.set("callbackUrl", target);
+					// Also used if the user asks for a new link from that page.
+					query.set("callbackUrl", next);
 					router.push(`/verify-email?${query}`);
 				},
 				onError: (ctx) => {

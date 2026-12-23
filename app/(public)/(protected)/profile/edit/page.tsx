@@ -21,13 +21,13 @@ export default async function ProfileEditPage({
 	const user = await getUserDetails();
 	if (!user) return null;
 
-	// Sent here by an onboarding gate, the user goes back where they were headed
-	// once the profile is saved; otherwise on to the membership page as before.
+	// Sent here by an onboarding gate or by signup, the user goes back where
+	// they were headed once the profile is saved; otherwise to the profile.
 	const { callbackUrl: requested } = await searchParams;
 	const callbackUrl =
 		typeof requested === "string" && isSafeCallbackUrl(requested)
 			? requested
-			: "/membership";
+			: "/profile";
 	const isComplete = isProfileComplete(user);
 
 	return (

@@ -36,8 +36,9 @@ export default async function VerifyEmailPage({
 
 	const user = await getSessionUser();
 	if (user?.emailVerified) {
-		// The onboarding gates take it from here: an incomplete profile is sent
-		// on to the profile form, then back to `callbackUrl`.
+		// Just forwards. A signup's callback is already the profile form; a
+		// login's is where the user was headed, and an incomplete profile is
+		// only asked for by the pages and actions that need it.
 		redirect(callbackUrl ?? "/profile");
 	}
 

@@ -29,12 +29,12 @@ export default function SignupPage() {
 			</div>
 			<Suspense>
 				<div className="container mx-auto px-2">
-					<SignupForm callbackUrl="/profile/edit" />
+					<SignupForm callbackUrl="/profile" />
 				</div>
 			</Suspense>
 			<Suspense>
 				<div className="container mx-auto px-2">
-					<SocialLogin defaultTarget="/profile/edit" />
+					<SocialLogin defaultTarget="/profile" />
 				</div>
 			</Suspense>
 			<p className="px-8 text-center text-sm text-muted-foreground">
