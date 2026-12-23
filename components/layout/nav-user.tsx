@@ -26,11 +26,13 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import { navUserLinks } from "@/config/sidebar-links";
+import { useCloseMenu } from "@/hooks/use-close-menu";
 import { authClient } from "@/lib/auth-client";
 import { UserRole } from "@/prisma/generated/enums";
 
 export function NavUser() {
-	const { isMobile, setOpenMobile } = useSidebar();
+	const { isMobile } = useSidebar();
+	const closeMenu = useCloseMenu();
 	const t = useTranslations("NavMain");
 
 	const { data: session } = authClient.useSession();
@@ -144,11 +146,7 @@ export function NavUser() {
 									);
 								}
 								return (
-									<Link
-										href={link.url}
-										onClick={() => isMobile && setOpenMobile(false)}
-										key={link.title}
-									>
+									<Link href={link.url} onClick={closeMenu} key={link.title}>
 										<DropdownMenuItem>
 											{link.icon && <link.icon className="mr-2 size-4" />}
 											{t(link.title)}
@@ -162,6 +160,7 @@ export function NavUser() {
 						<DropdownMenuItem
 							onClick={(event) => {
 								event.preventDefault();
+								closeMenu();
 								signOut();
 							}}
 						>

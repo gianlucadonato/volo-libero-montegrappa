@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { NavAuth } from "@/components/layout/nav-auth";
 import { NavLocale } from "@/components/layout/nav-locale";
 import { NavMain } from "@/components/layout/nav-main";
+import { NavMembership } from "@/components/layout/nav-membership";
 import { NavUser } from "@/components/layout/nav-user";
 import {
 	Sidebar,
@@ -55,12 +55,12 @@ export function AppSidebar({
 
 	return (
 		<Sidebar {...props}>
-			<SidebarContent>
-				<NavMain items={filteredLinks.menu} groupLabel={"Menu"} />
+			<SidebarContent className="pt-2 pb-4">
+				<NavMain items={filteredLinks.menu} />
+				<NavMembership isLoggedIn={isLoggedIn} />
 				{Boolean(filteredLinks.options?.length) && (
-					<NavMain items={filteredLinks.options} groupLabel={"Admin"} />
+					<NavMain items={filteredLinks.options} groupLabel="Admin" compact />
 				)}
-				{!isLoggedIn && <NavAuth />}
 				<NavLocale />
 			</SidebarContent>
 			{/* NavUser reads the session client-side, so only mount it after

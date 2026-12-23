@@ -100,9 +100,8 @@
 		"photos": "Photos"
 	},
 	"NavAuth": {
-		"access": "Access",
 		"login": "Login",
-		"signup": "Join the club!"
+		"signup": "Sign up"
 	},
 	"Homepage": {
 		"join_the_club": "Join the club",

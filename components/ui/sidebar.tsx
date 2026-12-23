@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { Menu, PanelLeftIcon } from "lucide-react";
+import { Menu, PanelLeftIcon, X } from "lucide-react";
 import { Slot } from "radix-ui";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,6 @@ import { cn } from "@/lib/utils";
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "16rem";
-const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
@@ -186,13 +185,8 @@ function Sidebar({
 					data-sidebar="sidebar"
 					data-slot="sidebar"
 					data-mobile="true"
-					className="w-(--sidebar-width) bg-sidebar p-0 pb-18 text-sidebar-foreground [&>button]:hidden"
-					style={
-						{
-							"--sidebar-width": SIDEBAR_WIDTH_MOBILE,
-							top: "72px",
-						} as React.CSSProperties
-					}
+					className="bg-sidebar p-0 pb-18 data-[side=left]:w-full data-[side=right]:w-full text-sidebar-foreground [&>button]:hidden"
+					style={{ top: "72px" }}
 					side={side}
 				>
 					<SheetHeader className="sr-only">
@@ -256,13 +250,15 @@ function SidebarTrigger({
 	onClick,
 	...props
 }: React.ComponentProps<typeof Button>) {
-	const { toggleSidebar } = useSidebar();
+	const { toggleSidebar, isMobile, open, openMobile } = useSidebar();
+	const isOpen = isMobile ? openMobile : open;
 
 	return (
 		<Button
 			data-sidebar="trigger"
 			data-slot="sidebar-trigger"
 			variant="ghost"
+			aria-expanded={isOpen}
 			size="icon"
 			className={cn("size-7", className)}
 			onClick={(event) => {
@@ -271,7 +267,7 @@ function SidebarTrigger({
 			}}
 			{...props}
 		>
-			<Menu className="size-6" />
+			{isOpen ? <X className="size-6" /> : <Menu className="size-6" />}
 			<span className="sr-only">Toggle Sidebar</span>
 		</Button>
 	);
