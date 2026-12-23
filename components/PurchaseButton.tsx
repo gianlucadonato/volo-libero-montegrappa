@@ -2,27 +2,52 @@
 
 import axios from "axios";
 import { CreditCardIcon, Loader2 } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import posthog from "posthog-js";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import Login from "@/components/auth/Login";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { onboardingErrorRedirect } from "@/helpers/onboarding";
+import {
+	type OnboardingStatus,
+	onboardingErrorRedirect,
+	onboardingRedirect,
+} from "@/helpers/onboarding";
 import type { Locale } from "@/i18n/config";
 
-export default function PurchaseButton({ isUser }: { isUser: boolean }) {
+/**
+ * Where an onboarding step started by this button comes back to: the
+ * membership page, which then starts the checkout by itself (`autoStart`).
+ */
+const RESUME_CHECKOUT_URL = "/membership?checkout=1";
+
+export default function PurchaseButton({
+	isUser,
+	onboarding,
+	autoStart = false,
+}: {
+	isUser: boolean;
+	/** The user's signup step: buying needs `complete`. */
+	onboarding: OnboardingStatus;
+	/** Start the checkout on mount, as if the button had been clicked. */
+	autoStart?: boolean;
+}) {
 	const t = useTranslations("PurchaseButton");
 	const locale = useLocale();
 	const router = useRouter();
-	const pathname = usePathname();
 	const [isLoading, setIsLoading] = useState(false);
 	const [open, setOpen] = useState(false);
 
 	const handlePurchase = async () => {
 		if (!isUser) {
 			setOpen(true);
+			return;
+		}
+		// The checkout would refuse anyway: go straight to the missing step,
+		// which comes back here and carries on to payment.
+		if (onboarding !== "complete") {
+			router.push(onboardingRedirect(onboarding, RESUME_CHECKOUT_URL));
 			return;
 		}
 		setIsLoading(true);
@@ -58,7 +83,10 @@ export default function PurchaseButton({ isUser }: { isUser: boolean }) {
 			const onboardingHref =
 				axios.isAxiosError(error) &&
 				error.response?.status === 403 &&
-				onboardingErrorRedirect(error.response.data?.error, pathname);
+				onboardingErrorRedirect(
+					error.response.data?.error,
+					RESUME_CHECKOUT_URL,
+				);
 			if (onboardingHref) {
 				router.push(onboardingHref);
 				return;
@@ -73,6 +101,19 @@ export default function PurchaseButton({ isUser }: { isUser: boolean }) {
 			toast.error(t("checkout_error"));
 		}
 	};
+
+	// Back from the profile form (or the verification link): carry on where the
+	// click left off. The ref keeps Strict Mode's double effect from creating
+	// two Checkout Sessions, and dropping the query keeps the browser's back
+	// button from Stripe from starting a new one.
+	const started = useRef(false);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once, on the first render that asks for it
+	useEffect(() => {
+		if (!autoStart || started.current) return;
+		started.current = true;
+		window.history.replaceState(null, "", window.location.pathname);
+		handlePurchase();
+	}, [autoStart]);
 
 	return (
 		<>

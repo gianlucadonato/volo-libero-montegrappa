@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import BankTransferDialog from "@/components/membership/BankTransferDialog";
 import PurchaseButton from "@/components/PurchaseButton";
 import { withCallbackUrl } from "@/helpers/authRedirect";
+import type { OnboardingStatus } from "@/helpers/onboarding";
 
 const linkButton =
 	"inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-lime px-6 font-bold text-brand-ink transition-colors hover:bg-white focus-visible:ring-4 focus-visible:ring-brand-lime/50 focus-visible:outline-none";
@@ -27,6 +28,8 @@ export default async function MembershipOffer({
 	salesOpen,
 	price,
 	couponsOver,
+	onboarding,
+	resumeCheckout,
 }: {
 	isUser: boolean;
 	/** Already holds a membership for `year`. */
@@ -39,6 +42,10 @@ export default async function MembershipOffer({
 	price: string | null;
 	/** Past their last valid day, Flycard coupons are no longer handed out. */
 	couponsOver: boolean;
+	/** The logged-in user's signup step; ignored for visitors. */
+	onboarding: OnboardingStatus;
+	/** Back from an onboarding step started by the purchase button. */
+	resumeCheckout: boolean;
 }) {
 	const t = await getTranslations("MembershipPage.offer");
 	const included = [
@@ -76,7 +83,11 @@ export default async function MembershipOffer({
 						</>
 					) : salesOpen ? (
 						<div className="space-y-3">
-							<PurchaseButton isUser={isUser} />
+							<PurchaseButton
+								isUser={isUser}
+								onboarding={onboarding}
+								autoStart={resumeCheckout}
+							/>
 							<BankTransferDialog year={year} price={price} />
 						</div>
 					) : (
