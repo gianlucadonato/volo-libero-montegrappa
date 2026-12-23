@@ -18,9 +18,11 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { useActionError } from "@/hooks/use-action-error";
 
 export default function DeleteNewsButton({ id }: { id: string }) {
 	const t = useTranslations("NewsPage");
+	const showActionError = useActionError();
 	const router = useRouter();
 	const [isDeleting, setIsDeleting] = useState(false);
 
@@ -31,8 +33,8 @@ export default function DeleteNewsButton({ id }: { id: string }) {
 			posthog.capture("news_deleted", { news_id: id });
 			toast.success("OK!", { description: t("delete_success") });
 			router.push("/news");
-		} catch {
-			toast.error("Errore", { description: t("delete_error") });
+		} catch (error) {
+			showActionError(error, "Errore", t("delete_error"));
 			setIsDeleting(false);
 		}
 	}

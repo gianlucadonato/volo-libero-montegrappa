@@ -3,7 +3,6 @@
 import { Loader2, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -15,6 +14,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { useActionError } from "@/hooks/use-action-error";
 
 /** A delete button that asks first, and stays open if deleting fails. */
 export default function DeleteDialog({
@@ -29,6 +29,7 @@ export default function DeleteDialog({
 	onDelete: () => Promise<void>;
 }) {
 	const t = useTranslations("GalleryAdmin");
+	const showActionError = useActionError();
 	const [open, setOpen] = useState(false);
 	const [isDeleting, setIsDeleting] = useState(false);
 
@@ -37,8 +38,8 @@ export default function DeleteDialog({
 		try {
 			await onDelete();
 			setOpen(false);
-		} catch {
-			toast.error(t("delete_error"));
+		} catch (error) {
+			showActionError(error, t("delete_error"));
 		} finally {
 			setIsDeleting(false);
 		}

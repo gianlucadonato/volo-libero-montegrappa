@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/form";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { useActionError } from "@/hooks/use-action-error";
 import { AlbumSchema } from "@/schemas";
 import type { AlbumDetails } from "@/store/gallery";
 
@@ -32,6 +33,7 @@ export function AlbumForm({
 	album?: Pick<AlbumDetails, "id" | "title" | "description" | "date" | "draft">;
 }) {
 	const t = useTranslations("GalleryAdmin");
+	const showActionError = useActionError();
 	const router = useRouter();
 	const form = useForm<FormData>({
 		resolver: zodResolver(AlbumSchema),
@@ -50,8 +52,8 @@ export function AlbumForm({
 			toast.success(t(album ? "saved" : "created"));
 			if (album) router.refresh();
 			else router.push(`/foto/${slug}/edit`);
-		} catch {
-			toast.error(t("save_error"));
+		} catch (error) {
+			showActionError(error, t("save_error"));
 		}
 	}
 

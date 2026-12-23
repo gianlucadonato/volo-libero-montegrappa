@@ -26,6 +26,7 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import { useActionError } from "@/hooks/use-action-error";
 import { PaymentMethodSchema } from "@/lib/payment-method";
 
 const PaymentFormSchema = z.object({
@@ -54,25 +55,31 @@ export function PaymentForm({
 	});
 	const [isLoading, setIsLoading] = React.useState<boolean>(false);
 	const t = useTranslations("PaymentForm");
+	const showActionError = useActionError();
 
 	async function handleSubmit(data: FormData) {
 		setIsLoading(true);
-		const res = await addPayment({
-			userId,
-			paymentMethod: data.paymentMethod,
-			description: data.description,
-			note: data.note,
-		});
-		setIsLoading(false);
-		if (res?.error) {
-			const description =
-				res.message === "membership_already_exists"
-					? t(res.message)
-					: t("payment_error");
-			return toast.error("Errore", { description });
+		try {
+			const res = await addPayment({
+				userId,
+				paymentMethod: data.paymentMethod,
+				description: data.description,
+				note: data.note,
+			});
+			if (res?.error) {
+				const description =
+					res.message === "membership_already_exists"
+						? t(res.message)
+						: t("payment_error");
+				return toast.error("Errore", { description });
+			}
+			onSubmit?.();
+			return toast.success("OK!", { description: t("payment_success") });
+		} catch (error) {
+			showActionError(error, "Errore", t("payment_error"));
+		} finally {
+			setIsLoading(false);
 		}
-		onSubmit?.();
-		return toast.success("OK!", { description: t("payment_success") });
 	}
 
 	return (

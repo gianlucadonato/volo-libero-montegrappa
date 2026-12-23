@@ -201,6 +201,14 @@ pnpm db:sync --db-sync-from=local --db-sync-to=preview
 
 Production is never a target, and production is never copied to preview.
 
+### Server actions key
+
+The GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (32 random bytes, base64:
+`openssl rand -base64 32`) is used when the image is built, for production and
+preview. It keeps server action ids the same from one build to the next, so a
+page opened before a deploy can still save. Changing it only means that pages
+open at the next deploy have to be reloaded.
+
 ### Preview environment
 
 A second, persistent copy of the app runs at

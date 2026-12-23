@@ -28,6 +28,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { Textarea } from "@/components/ui/textarea";
+import { useActionError } from "@/hooks/use-action-error";
 import { authClient } from "@/lib/auth-client";
 import { todayInRome } from "@/lib/italian-date";
 import { MinutesRequestSchema } from "@/schemas";
@@ -72,6 +73,7 @@ type Member = { name: string; email: string };
  */
 export default function MinutesRequest({ className }: { className?: string }) {
 	const t = useTranslations("ClubPage.documents.minutes");
+	const showActionError = useActionError();
 	const { setShowSignInModal } = useContext(ModalContext);
 	const { data: session } = authClient.useSession();
 	const [checking, setChecking] = useState(false);
@@ -90,8 +92,8 @@ export default function MinutesRequest({ className }: { className?: string }) {
 			}
 			setMember(access.status === "ok" ? access : null);
 			setOpen(true);
-		} catch {
-			toast.error(t("error"));
+		} catch (error) {
+			showActionError(error, t("error"));
 		} finally {
 			setChecking(false);
 		}
@@ -183,6 +185,7 @@ function MinutesRequestForm({
 	onNotMember: () => void;
 }) {
 	const t = useTranslations("ClubPage.documents.minutes");
+	const showActionError = useActionError();
 	const form = useForm<z.infer<typeof MinutesRequestSchema>>({
 		resolver: zodResolver(MinutesRequestSchema),
 		defaultValues: { meetingDate: "", notes: "", privacyPolicy: false },
@@ -201,8 +204,8 @@ function MinutesRequestForm({
 			} else {
 				toast.error(t("error"));
 			}
-		} catch {
-			toast.error(t("error"));
+		} catch (error) {
+			showActionError(error, t("error"));
 		}
 	});
 
