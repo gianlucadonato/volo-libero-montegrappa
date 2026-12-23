@@ -1,25 +1,18 @@
 "use client";
 
 import axios from "axios";
-import { CreditCardIcon } from "lucide-react";
+import { CreditCardIcon, Loader2 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import posthog from "posthog-js";
 import { useState } from "react";
 import { toast } from "sonner";
 import Login from "@/components/auth/Login";
-import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { onboardingErrorRedirect } from "@/helpers/onboarding";
 import type { Locale } from "@/i18n/config";
 
-export default function PurchaseButton({
-	isDisabled,
-	isUser,
-}: {
-	isDisabled?: boolean;
-	isUser?: boolean;
-}) {
+export default function PurchaseButton({ isUser }: { isUser: boolean }) {
 	const t = useTranslations("PurchaseButton");
 	const locale = useLocale();
 	const router = useRouter();
@@ -83,20 +76,19 @@ export default function PurchaseButton({
 
 	return (
 		<>
-			<Button
+			<button
+				type="button"
 				onClick={handlePurchase}
-				disabled={isDisabled || isLoading}
-				size="lg"
-				className="rounded-lg bg-linear-to-r from-amber-500 to-amber-600 px-8 py-4 font-bold text-white shadow-md transition-all duration-200 hover:scale-[1.02] hover:from-amber-600 hover:to-amber-700 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 disabled:hover:scale-100"
+				disabled={isLoading}
+				className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-lime px-6 font-bold text-brand-ink transition-colors hover:bg-white focus-visible:ring-4 focus-visible:ring-brand-lime/50 focus-visible:outline-none disabled:cursor-wait disabled:opacity-70"
 			>
 				{isLoading ? (
-					t("redirecting_to_checkout")
+					<Loader2 className="size-5 animate-spin" aria-hidden="true" />
 				) : (
-					<>
-						<CreditCardIcon className="mr-2 size-4" /> {t("submit")}
-					</>
+					<CreditCardIcon className="size-5" aria-hidden="true" />
 				)}
-			</Button>
+				{t(isLoading ? "redirecting_to_checkout" : "submit")}
+			</button>
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent aria-label="Login dialog">
 					<Login />

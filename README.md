@@ -386,8 +386,8 @@ Example for 2027:
    eye on how many are left (unassigned 2027 rows in
    `pnpm prod db:studio`, filtering `coupon` by `year` and empty `user_id`).
 3. **Code**, only if something changed:
-   - `messages/it.json` and `messages/en.json`, section
-     `PurchaseMembershipCard.info.news`: the Flycard promotion terms (price,
+   - `messages/it.json`, `messages/en.json` and `messages/de.json`, section
+     `MembershipPage.promo` (and `PurchaseConfirmation.coupon.description`): the Flycard promotion terms (price,
      dates), if the agreement with the Consorzio changes. The rest of the
      membership copy takes the year from `membershipYearOnSale()` and the
      price from Stripe.

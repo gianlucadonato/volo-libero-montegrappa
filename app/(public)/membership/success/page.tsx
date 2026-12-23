@@ -1,14 +1,5 @@
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import CouponCodeCard from "@/components/CouponCodeCard";
-import PurchaseSuccessCard from "@/components/PurchaseSuccessCard";
-import TelegramCard from "@/components/TelegramCard";
-import {
-	Card,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
+import PurchaseConfirmation from "@/components/membership/PurchaseConfirmation";
 import { constructMetadata, siteConfig } from "@/config/site";
 import { withCallbackUrl } from "@/helpers/authRedirect";
 import { logger } from "@/lib/logger";
@@ -78,39 +69,19 @@ export default async function MembershipSuccessPage({
 		(result.status === "already_processed" && result.duplicate);
 
 	return (
-		<div className="font-mono">
-			<div className="container mb-6">
-				{result.status === "pending" ? (
-					<PaymentPendingCard />
-				) : (
-					<>
-						<PurchaseSuccessCard alreadyMember={alreadyMember} />
-						<CouponCodeCard
-							couponCode={result.couponCode}
-							couponNotice={result.couponNotice}
-							year={result.payment.year}
-						/>
-					</>
-				)}
-				<div>
-					<TelegramCard />
-				</div>
-			</div>
-		</div>
-	);
-}
-
-/** A delayed method (bank transfer, SEPA): paid later, granted on the webhook. */
-async function PaymentPendingCard() {
-	const t = await getTranslations("PurchaseSuccessCard");
-	return (
-		<Card className="mt-8">
-			<CardHeader className="flex flex-col items-center justify-center text-center">
-				<CardTitle>
-					<div className="text-xl">{t("pending_title")}</div>
-				</CardTitle>
-				<CardDescription>{t("pending_description")}</CardDescription>
-			</CardHeader>
-		</Card>
+		<PurchaseConfirmation
+			purchase={
+				// A delayed method (bank transfer, SEPA) is paid later, and the
+				// membership granted on the webhook.
+				result.status === "pending"
+					? null
+					: {
+							year: result.payment.year,
+							alreadyMember,
+							couponCode: result.couponCode,
+							couponNotice: result.couponNotice,
+						}
+			}
+		/>
 	);
 }

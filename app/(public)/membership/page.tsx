@@ -1,9 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import getUserMembership from "@/actions/getUserMembership";
 import { highlightOnDark } from "@/components/Highlight";
+import MembershipInfo from "@/components/membership/MembershipInfo";
+import MembershipOffer from "@/components/membership/MembershipOffer";
 import PageBanner from "@/components/PageBanner";
-import PurchaseMembershipCard from "@/components/PurchaseMembershipCard";
 import { constructMetadata, siteConfig } from "@/config/site";
+import { isCouponOver } from "@/lib/flycard-coupon";
 import { logger } from "@/lib/logger";
 import {
 	membershipSalesOpen,
@@ -31,27 +33,49 @@ export default async function MembershipPage() {
 	const price = await loadPrice();
 	const deadline = await couponDeadline(year);
 
+	// Joining stays open all year, but past their last valid day the coupons
+	// are no longer handed out: the offer drops them and the page says so.
+	const couponsOver = isCouponOver(deadline);
+
 	return (
-		<div>
+		<div className="bg-slate-50">
 			<PageBanner
 				title={highlightOnDark(t("join_the_club"))}
 				subtitle={t("join_the_club_subtext")}
 				image="/banners/membership.webp"
 			/>
-			<div className="mb-12 font-mono">
-				<div className="container mx-auto mt-10">
-					<PurchaseMembershipCard
-						user={user}
-						membership={membership}
-						year={year}
-						salesOpen={membershipSalesOpen()}
-						price={price}
-						couponDeadline={deadline}
-					/>
-				</div>
+			<div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[1fr_24rem]">
+				{/* First on phones, where the price should not need scrolling. */}
+				<aside className="lg:order-last">
+					<div className="lg:sticky lg:top-24">
+						<MembershipOffer
+							isUser={Boolean(user)}
+							isMember={Boolean(membership)}
+							year={year}
+							salesOpen={membershipSalesOpen()}
+							price={price && (await formatPrice(price))}
+							couponsOver={couponsOver}
+						/>
+					</div>
+				</aside>
+				<MembershipInfo
+					isUser={Boolean(user)}
+					year={year}
+					couponDeadline={deadline}
+					couponsOver={couponsOver}
+				/>
 			</div>
 		</div>
 	);
+}
+
+async function formatPrice({ unitAmount, currency }: MembershipPrice) {
+	const format = await getFormatter();
+	return format.number(unitAmount / 100, {
+		style: "currency",
+		currency: currency.toUpperCase(),
+		maximumFractionDigits: unitAmount % 100 === 0 ? 0 : 2,
+	});
 }
 
 /** The price comes from Stripe: if Stripe fails, the page still renders without it. */
