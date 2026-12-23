@@ -41,3 +41,15 @@ export const GALLERY_PREFIX = "gallery/";
 export const GALLERY_PHOTO_ACCEPTED_TYPES = EVENT_COVER_ACCEPTED_TYPES;
 // Straight from a camera. next.config.ts lets request bodies this big through.
 export const GALLERY_PHOTO_MAX_UPLOAD_MB = 20;
+// The browser turns these into an MP4 before uploading (lib/gallery-video.ts),
+// then sends it straight to S3: it is too big for our own API.
+export const GALLERY_VIDEO_ACCEPTED_TYPES = [
+	"video/mp4",
+	"video/quicktime",
+	"video/webm",
+	"video/x-m4v",
+];
+export const GALLERY_VIDEO_CONTENT_TYPE = "video/mp4";
+export const GALLERY_VIDEO_MAX_MINUTES = 10;
+// Of the converted file: ten minutes at the highest bitrate we keep fit in it.
+export const GALLERY_VIDEO_MAX_UPLOAD_MB = 700;

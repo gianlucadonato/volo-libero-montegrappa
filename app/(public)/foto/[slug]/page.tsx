@@ -39,6 +39,7 @@ export default async function AlbumPage({ params }: { params: Params }) {
 	const isAdmin = user?.role === "ADMIN";
 	const album = await getAlbumBySlug(slug, { includeDrafts: isAdmin });
 	if (!album) notFound();
+	const videos = album.photos.filter(({ videoUrl }) => videoUrl).length;
 
 	return (
 		<div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
@@ -78,7 +79,10 @@ export default async function AlbumPage({ params }: { params: Params }) {
 							year: "numeric",
 							timeZone: "UTC",
 						})} · `}
-					{t("photo_count", { count: album.photos.length })}
+					{t("item_count", {
+						photos: album.photos.length - videos,
+						videos,
+					})}
 				</p>
 				{album.description && (
 					<p className="mt-4 max-w-2xl text-lg leading-relaxed whitespace-pre-line">

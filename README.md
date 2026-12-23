@@ -66,12 +66,28 @@ from `@/env` in code, never `process.env`. There is no `.env.example`: copy
 | `NEXT_PUBLIC_APP_URL` | Public base URL (also used by Stripe redirects) |
 
 Optional groups, each disabling its feature when missing: `AWS_*` (S3: XC
-public assets, ElMeteo maps, news and event images), `R2_*` (Cloudflare R2: IGC
+public assets, ElMeteo maps, news and event images, photo gallery), `R2_*` (Cloudflare R2: IGC
 tracks), `ELMETEO_*` (forecast scraper, see
 [`docs/elmeteo-scraper.md`](docs/elmeteo-scraper.md)), `TELEGRAM_*` (event and
 news announcements), `OTEL_EXPORTER_ENABLED` / `LOG_*` (logs to PostHog),
 `NEXT_PUBLIC_POSTHOG_*` (analytics), `GOOGLE_CLIENT_*` (sign in with
 Google, see below).
+
+Gallery videos go from the admin's browser straight to the public S3 bucket, so
+the bucket's CORS configuration (AWS console, Permissions tab) needs this rule,
+next to the one for reading:
+
+```json
+{
+	"AllowedMethods": ["PUT"],
+	"AllowedOrigins": [
+		"https://www.vololiberomontegrappa.it",
+		"https://preview.vololiberomontegrappa.it",
+		"http://localhost:3000"
+	],
+	"AllowedHeaders": ["content-type", "cache-control"]
+}
+```
 
 ### Sign in with Google
 

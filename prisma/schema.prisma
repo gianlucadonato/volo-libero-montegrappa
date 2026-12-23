@@ -285,16 +285,21 @@ model Album {
 }
 
 model Photo {
-  id        String   @id @default(cuid())
-  albumId   String   @map(name: "album_id")
-  /// Large size, for the lightbox; `width` and `height` are its own.
-  url       String
-  thumbUrl  String   @map(name: "thumb_url")
-  width     Int
-  height    Int
-  caption   String?
-  position  Int      @default(0)
-  createdAt DateTime @default(now()) @map(name: "created_at")
+  id            String   @id @default(cuid())
+  albumId       String   @map(name: "album_id")
+  /// Large size, for the lightbox; `width` and `height` are its own. For a
+  /// video, `url` and `thumbUrl` are its still image.
+  url           String
+  thumbUrl      String   @map(name: "thumb_url")
+  width         Int
+  height        Int
+  /// Set only on videos.
+  videoUrl      String?  @unique @map(name: "video_url")
+  /// In seconds.
+  videoDuration Int?     @map(name: "video_duration")
+  caption       String?
+  position      Int      @default(0)
+  createdAt     DateTime @default(now()) @map(name: "created_at")
 
   // Restrict: deleting an album's row must not orphan its files in the bucket.
   album   Album  @relation("album", fields: [albumId], references: [id], onDelete: Restrict)

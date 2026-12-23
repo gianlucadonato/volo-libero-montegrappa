@@ -8,8 +8,13 @@ import { Button } from "@/components/ui/button";
 import {
 	GALLERY_PHOTO_ACCEPTED_TYPES,
 	GALLERY_PHOTO_MAX_UPLOAD_MB,
+	GALLERY_VIDEO_ACCEPTED_TYPES,
+	GALLERY_VIDEO_MAX_MINUTES,
 } from "@/config/constants";
-import { uploadGalleryPhotoApi } from "@/lib/api-client";
+import {
+	createGalleryVideoUploadApi,
+	uploadGalleryPhotoApi,
+} from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 import type { AlbumPhoto } from "@/store/gallery";
 
@@ -17,10 +22,59 @@ import type { AlbumPhoto } from "@/store/gallery";
 const PARALLEL_UPLOADS = 2;
 
 type Item = { file: File; position: number };
-type Failure = Item & { reason: "invalid_type" | "too_big" | "failed" };
+type Failure = Item & {
+	reason: "invalid_type" | "too_big" | "too_long" | "unsupported" | "failed";
+};
+type VideoProgress = {
+	name: string;
+	stage: "preparing_video" | "sending_video";
+	percent: number;
+};
+
+const isVideo = (file: File) =>
+	GALLERY_VIDEO_ACCEPTED_TYPES.includes(file.type);
 
 /**
- * Uploads many photos, each in its own request, so one failure never loses the
+ * Converts a video here in the browser, sends it straight to S3, then adds it
+ * to the album with its still image.
+ */
+async function uploadVideo(
+	albumId: string,
+	{ file, position }: Item,
+	onProgress: (progress: VideoProgress) => void,
+) {
+	const report = (stage: VideoProgress["stage"]) => (done: number) =>
+		onProgress({ name: file.name, stage, percent: Math.floor(done * 100) });
+	report("preparing_video")(0);
+	const { prepareGalleryVideo, putWithProgress } = await import(
+		"@/lib/gallery-video"
+	);
+	const { video, poster, duration } = await prepareGalleryVideo(
+		file,
+		report("preparing_video"),
+	);
+	report("sending_video")(0);
+	const { data: upload } = await createGalleryVideoUploadApi(
+		albumId,
+		video.size,
+	);
+	if (!upload) throw new Error("Upload refused");
+	await putWithProgress(upload, video, report("sending_video"));
+	return uploadGalleryPhotoApi(albumId, poster, position, {
+		videoId: upload.videoId,
+		videoDuration: duration,
+	});
+}
+
+/** Why a file was refused, when trying again would not help. */
+function failureReason(error: unknown): Failure["reason"] {
+	// Not `instanceof`: the class lives in the file loaded on demand.
+	const reason = error instanceof Error && "reason" in error && error.reason;
+	return reason === "too_long" || reason === "unsupported" ? reason : "failed";
+}
+
+/**
+ * Uploads many photos and videos, each on its own, so one failure never loses the
  * others. The place in the album is set when the files are picked, so they keep
  * their order whichever upload ends first.
  */
@@ -38,6 +92,9 @@ export default function PhotoUploader({
 	const queue = useRef<Item[]>([]);
 	const running = useRef(0);
 	const uploaded = useRef(0);
+	// One video at a time: converting takes a lot of memory and processor.
+	const videos = useRef<Promise<unknown>>(Promise.resolve());
+	const [video, setVideo] = useState<VideoProgress | null>(null);
 	const [progress, setProgress] = useState({ done: 0, total: 0 });
 	const [failures, setFailures] = useState<Failure[]>([]);
 	const [isDragging, setIsDragging] = useState(false);
@@ -51,17 +108,28 @@ export default function PhotoUploader({
 		return () => window.removeEventListener("beforeunload", warn);
 	}, [isUploading]);
 
+	function sendVideo(item: Item) {
+		const result = videos.current
+			.then(() => uploadVideo(albumId, item, setVideo))
+			.finally(() => setVideo(null));
+		videos.current = result.catch(() => {});
+		return result;
+	}
+
 	async function worker() {
 		running.current += 1;
 		for (let item = queue.current.shift(); item; item = queue.current.shift()) {
 			const { file, position } = item;
 			try {
-				const { data } = await uploadGalleryPhotoApi(albumId, file, position);
+				const { data } = await (isVideo(file)
+					? sendVideo(item)
+					: uploadGalleryPhotoApi(albumId, file, position));
 				if (!data) throw new Error("Upload refused");
 				uploaded.current += 1;
 				onUploaded(data);
-			} catch {
-				setFailures((all) => [...all, { file, position, reason: "failed" }]);
+			} catch (error) {
+				const reason = failureReason(error);
+				setFailures((all) => [...all, { file, position, reason }]);
 			}
 			setProgress(({ done, total }) => ({ done: done + 1, total }));
 		}
@@ -87,7 +155,10 @@ export default function PhotoUploader({
 		const refused: Failure[] = [];
 		for (const file of files) {
 			const item = { file, position: nextPosition.current++ };
-			if (!GALLERY_PHOTO_ACCEPTED_TYPES.includes(file.type)) {
+			if (isVideo(file)) {
+				// Its limits are checked while preparing it.
+				accepted.push(item);
+			} else if (!GALLERY_PHOTO_ACCEPTED_TYPES.includes(file.type)) {
 				refused.push({ ...item, reason: "invalid_type" });
 			} else if (file.size > GALLERY_PHOTO_MAX_UPLOAD_MB * 1024 * 1024) {
 				refused.push({ ...item, reason: "too_big" });
@@ -120,12 +191,18 @@ export default function PhotoUploader({
 				<ImagePlus className="size-8 text-brand-navy" aria-hidden="true" />
 				<span className="font-semibold">{t("upload")}</span>
 				<span className="text-sm text-muted-foreground">
-					{t("upload_hint", { max: GALLERY_PHOTO_MAX_UPLOAD_MB })}
+					{t("upload_hint", {
+						max: GALLERY_PHOTO_MAX_UPLOAD_MB,
+						minutes: GALLERY_VIDEO_MAX_MINUTES,
+					})}
 				</span>
 				<input
 					type="file"
 					multiple
-					accept={GALLERY_PHOTO_ACCEPTED_TYPES.join(",")}
+					accept={[
+						...GALLERY_PHOTO_ACCEPTED_TYPES,
+						...GALLERY_VIDEO_ACCEPTED_TYPES,
+					].join(",")}
 					className="sr-only"
 					onChange={(event) => {
 						addFiles(Array.from(event.target.files ?? []));
@@ -147,6 +224,11 @@ export default function PhotoUploader({
 							style={{ width: `${(progress.done / progress.total) * 100}%` }}
 						/>
 					</div>
+					{video && (
+						<p className="mt-2 text-sm break-all text-muted-foreground tabular-nums">
+							{t(video.stage, { name: video.name, percent: video.percent })}
+						</p>
+					)}
 				</div>
 			)}
 
@@ -161,7 +243,11 @@ export default function PhotoUploader({
 					<ul className="mt-1 max-h-40 list-disc overflow-y-auto pl-5">
 						{failures.map(({ file, position, reason }) => (
 							<li key={position} className="break-all">
-								{file.name}: {t(reason, { max: GALLERY_PHOTO_MAX_UPLOAD_MB })}
+								{file.name}:{" "}
+								{t(reason, {
+									max: GALLERY_PHOTO_MAX_UPLOAD_MB,
+									minutes: GALLERY_VIDEO_MAX_MINUTES,
+								})}
 							</li>
 						))}
 					</ul>

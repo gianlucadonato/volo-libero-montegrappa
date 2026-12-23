@@ -1,13 +1,22 @@
 import { randomUUID } from "node:crypto";
 import Boom from "@hapi/boom";
 import sharp, { type Sharp } from "sharp";
-import { GALLERY_PREFIX, XC_PUBLIC_ASSETS_BASE_URL } from "@/config/constants";
+import {
+	GALLERY_PREFIX,
+	GALLERY_VIDEO_CONTENT_TYPE,
+	XC_PUBLIC_ASSETS_BASE_URL,
+} from "@/config/constants";
 import {
 	publicImageCacheControl,
 	publicImageContentType,
 	publicImageQuality,
 } from "@/lib/public-images";
-import { deleteObjects, putObject } from "@/lib/s3";
+import {
+	createUploadUrl,
+	deleteObjects,
+	getObjectInfo,
+	putObject,
+} from "@/lib/s3";
 import { getXcPublicBucket } from "@/lib/xc-assets";
 
 /**
@@ -82,19 +91,54 @@ export async function uploadGalleryPhoto(input: Uint8Array) {
 	const failed = results.find((result) => result.status === "rejected");
 	if (failed) {
 		// One size may be up already: don't leave it public and forgotten.
-		await deleteGalleryFiles([{ url, thumbUrl }]).catch(() => {});
+		await deleteGalleryFiles([{ url, thumbUrl, videoUrl: null }]).catch(
+			() => {},
+		);
 		throw failed.reason;
 	}
 	return { url, thumbUrl, width, height };
 }
 
-/** Deletes both sizes of each photo, so their public URLs stop working. */
+const videoKey = (videoId: string) => `${GALLERY_PREFIX}${videoId}.mp4`;
+
+export const galleryVideoUrl = (videoId: string) =>
+	`${XC_PUBLIC_ASSETS_BASE_URL}/${videoKey(videoId)}`;
+
+/** Where the browser must send a video of `size` bytes, and how. */
+export async function createGalleryVideoUpload(size: number) {
+	const videoId = randomUUID();
+	const { signedUrl } = await createUploadUrl({
+		bucket: getXcPublicBucket(),
+		objectKey: videoKey(videoId),
+		contentType: GALLERY_VIDEO_CONTENT_TYPE,
+		contentLength: size,
+	});
+	return {
+		videoId,
+		uploadUrl: signedUrl,
+		headers: {
+			"Content-Type": GALLERY_VIDEO_CONTENT_TYPE,
+			"Cache-Control": publicImageCacheControl,
+		},
+	};
+}
+
+/** Whether the browser's upload of this video reached the bucket. */
+export async function isGalleryVideoUploaded(videoId: string) {
+	const info = await getObjectInfo({
+		bucket: getXcPublicBucket(),
+		objectKey: videoKey(videoId),
+	});
+	return Boolean(info);
+}
+
+/** Deletes every file of each photo or video: their public URLs stop working. */
 export async function deleteGalleryFiles(
-	photos: { url: string; thumbUrl: string }[],
+	photos: { url: string; thumbUrl: string; videoUrl: string | null }[],
 ) {
 	const base = `${XC_PUBLIC_ASSETS_BASE_URL}/`;
 	const objectKeys = photos
-		.flatMap(({ url, thumbUrl }) => [url, thumbUrl])
+		.flatMap(({ url, thumbUrl, videoUrl }) => [url, thumbUrl, videoUrl ?? ""])
 		// The bucket holds other media too: never touch anything else.
 		.filter((url) => url.startsWith(`${base}${GALLERY_PREFIX}`))
 		.map((url) => url.slice(base.length));

@@ -1,9 +1,11 @@
 import {
 	DeleteObjectsCommand,
 	GetObjectCommand,
+	HeadObjectCommand,
 	ListObjectsV2Command,
 	PutObjectCommand,
 	S3Client,
+	type S3ClientConfig,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { env } from "@/env";
@@ -16,38 +18,50 @@ const maxKeysPerDeleteBatch = 1000;
 let client: S3Client | undefined;
 
 function getS3Client() {
-	if (client) {
-		return client;
-	}
+	client ??= createS3Client();
+	return client;
+}
 
+function createS3Client(options: S3ClientConfig = {}) {
 	if (!env.AWS_REGION || !env.AWS_ACCESS_KEY_ID || !env.AWS_SECRET_ACCESS_KEY) {
 		throw new Error("S3 is not configured: missing AWS credentials or region");
 	}
 
-	client = new S3Client({
+	return new S3Client({
+		...options,
 		region: env.AWS_REGION,
 		credentials: {
 			accessKeyId: env.AWS_ACCESS_KEY_ID,
 			secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
 		},
 	});
-
-	return client;
 }
 
+/**
+ * A link that lets a browser PUT one object, without our credentials. S3
+ * refuses any other content type or size: both are part of the signature.
+ */
 export async function createUploadUrl(params: {
 	bucket: string;
 	objectKey: string;
 	contentType: string;
+	contentLength: number;
 }) {
 	const command = new PutObjectCommand({
 		Bucket: params.bucket,
 		Key: params.objectKey,
 		ContentType: params.contentType,
+		ContentLength: params.contentLength,
 	});
 
-	const signedUrl = await getSignedUrl(getS3Client(), command, {
+	// By default the SDK signs the checksum of the body, which is empty here, and
+	// S3 would then refuse the real file.
+	const signingClient = createS3Client({
+		requestChecksumCalculation: "WHEN_REQUIRED",
+	});
+	const signedUrl = await getSignedUrl(signingClient, command, {
 		expiresIn: maxUploadTtlSeconds,
+		signableHeaders: new Set(["content-type"]),
 	});
 
 	return { signedUrl, expiresIn: maxUploadTtlSeconds };
@@ -169,6 +183,22 @@ export async function deletePrefix(params: { bucket: string; prefix: string }) {
 	} while (continuationToken);
 
 	return deletedCount;
+}
+
+/** An object's size and type, or undefined when the key is missing. */
+export async function getObjectInfo(params: {
+	bucket: string;
+	objectKey: string;
+}) {
+	try {
+		const result = await getS3Client().send(
+			new HeadObjectCommand({ Bucket: params.bucket, Key: params.objectKey }),
+		);
+		return { size: result.ContentLength, contentType: result.ContentType };
+	} catch (error) {
+		if (error instanceof Error && error.name === "NotFound") return undefined;
+		throw error;
+	}
 }
 
 /**

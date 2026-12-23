@@ -29,12 +29,14 @@ export type AggregatePhoto = {
 export type PhotoAvgAggregateOutputType = {
   width: number | null
   height: number | null
+  videoDuration: number | null
   position: number | null
 }
 
 export type PhotoSumAggregateOutputType = {
   width: number | null
   height: number | null
+  videoDuration: number | null
   position: number | null
 }
 
@@ -45,6 +47,8 @@ export type PhotoMinAggregateOutputType = {
   thumbUrl: string | null
   width: number | null
   height: number | null
+  videoUrl: string | null
+  videoDuration: number | null
   caption: string | null
   position: number | null
   createdAt: Date | null
@@ -57,6 +61,8 @@ export type PhotoMaxAggregateOutputType = {
   thumbUrl: string | null
   width: number | null
   height: number | null
+  videoUrl: string | null
+  videoDuration: number | null
   caption: string | null
   position: number | null
   createdAt: Date | null
@@ -69,6 +75,8 @@ export type PhotoCountAggregateOutputType = {
   thumbUrl: number
   width: number
   height: number
+  videoUrl: number
+  videoDuration: number
   caption: number
   position: number
   createdAt: number
@@ -79,12 +87,14 @@ export type PhotoCountAggregateOutputType = {
 export type PhotoAvgAggregateInputType = {
   width?: true
   height?: true
+  videoDuration?: true
   position?: true
 }
 
 export type PhotoSumAggregateInputType = {
   width?: true
   height?: true
+  videoDuration?: true
   position?: true
 }
 
@@ -95,6 +105,8 @@ export type PhotoMinAggregateInputType = {
   thumbUrl?: true
   width?: true
   height?: true
+  videoUrl?: true
+  videoDuration?: true
   caption?: true
   position?: true
   createdAt?: true
@@ -107,6 +119,8 @@ export type PhotoMaxAggregateInputType = {
   thumbUrl?: true
   width?: true
   height?: true
+  videoUrl?: true
+  videoDuration?: true
   caption?: true
   position?: true
   createdAt?: true
@@ -119,6 +133,8 @@ export type PhotoCountAggregateInputType = {
   thumbUrl?: true
   width?: true
   height?: true
+  videoUrl?: true
+  videoDuration?: true
   caption?: true
   position?: true
   createdAt?: true
@@ -218,6 +234,8 @@ export type PhotoGroupByOutputType = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl: string | null
+  videoDuration: number | null
   caption: string | null
   position: number
   createdAt: Date
@@ -253,6 +271,8 @@ export type PhotoWhereInput = {
   thumbUrl?: Prisma.StringFilter<"Photo"> | string
   width?: Prisma.IntFilter<"Photo"> | number
   height?: Prisma.IntFilter<"Photo"> | number
+  videoUrl?: Prisma.StringNullableFilter<"Photo"> | string | null
+  videoDuration?: Prisma.IntNullableFilter<"Photo"> | number | null
   caption?: Prisma.StringNullableFilter<"Photo"> | string | null
   position?: Prisma.IntFilter<"Photo"> | number
   createdAt?: Prisma.DateTimeFilter<"Photo"> | Date | string
@@ -267,6 +287,8 @@ export type PhotoOrderByWithRelationInput = {
   thumbUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  videoDuration?: Prisma.SortOrderInput | Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -276,6 +298,7 @@ export type PhotoOrderByWithRelationInput = {
 
 export type PhotoWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  videoUrl?: string
   AND?: Prisma.PhotoWhereInput | Prisma.PhotoWhereInput[]
   OR?: Prisma.PhotoWhereInput[]
   NOT?: Prisma.PhotoWhereInput | Prisma.PhotoWhereInput[]
@@ -284,12 +307,13 @@ export type PhotoWhereUniqueInput = Prisma.AtLeast<{
   thumbUrl?: Prisma.StringFilter<"Photo"> | string
   width?: Prisma.IntFilter<"Photo"> | number
   height?: Prisma.IntFilter<"Photo"> | number
+  videoDuration?: Prisma.IntNullableFilter<"Photo"> | number | null
   caption?: Prisma.StringNullableFilter<"Photo"> | string | null
   position?: Prisma.IntFilter<"Photo"> | number
   createdAt?: Prisma.DateTimeFilter<"Photo"> | Date | string
   album?: Prisma.XOR<Prisma.AlbumScalarRelationFilter, Prisma.AlbumWhereInput>
   coverOf?: Prisma.XOR<Prisma.AlbumNullableScalarRelationFilter, Prisma.AlbumWhereInput> | null
-}, "id">
+}, "id" | "videoUrl">
 
 export type PhotoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -298,6 +322,8 @@ export type PhotoOrderByWithAggregationInput = {
   thumbUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  videoDuration?: Prisma.SortOrderInput | Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -318,6 +344,8 @@ export type PhotoScalarWhereWithAggregatesInput = {
   thumbUrl?: Prisma.StringWithAggregatesFilter<"Photo"> | string
   width?: Prisma.IntWithAggregatesFilter<"Photo"> | number
   height?: Prisma.IntWithAggregatesFilter<"Photo"> | number
+  videoUrl?: Prisma.StringNullableWithAggregatesFilter<"Photo"> | string | null
+  videoDuration?: Prisma.IntNullableWithAggregatesFilter<"Photo"> | number | null
   caption?: Prisma.StringNullableWithAggregatesFilter<"Photo"> | string | null
   position?: Prisma.IntWithAggregatesFilter<"Photo"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Photo"> | Date | string
@@ -329,6 +357,8 @@ export type PhotoCreateInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -343,6 +373,8 @@ export type PhotoUncheckedCreateInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -355,6 +387,8 @@ export type PhotoUpdateInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -369,6 +403,8 @@ export type PhotoUncheckedUpdateInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +418,8 @@ export type PhotoCreateManyInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -393,6 +431,8 @@ export type PhotoUpdateManyMutationInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,6 +445,8 @@ export type PhotoUncheckedUpdateManyInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -432,6 +474,8 @@ export type PhotoCountOrderByAggregateInput = {
   thumbUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  videoDuration?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -440,6 +484,7 @@ export type PhotoCountOrderByAggregateInput = {
 export type PhotoAvgOrderByAggregateInput = {
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoDuration?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
@@ -450,6 +495,8 @@ export type PhotoMaxOrderByAggregateInput = {
   thumbUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  videoDuration?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -462,6 +509,8 @@ export type PhotoMinOrderByAggregateInput = {
   thumbUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  videoDuration?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -470,6 +519,7 @@ export type PhotoMinOrderByAggregateInput = {
 export type PhotoSumOrderByAggregateInput = {
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  videoDuration?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
@@ -537,6 +587,8 @@ export type PhotoCreateWithoutCoverOfInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -550,6 +602,8 @@ export type PhotoUncheckedCreateWithoutCoverOfInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -566,6 +620,8 @@ export type PhotoCreateWithoutAlbumInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -578,6 +634,8 @@ export type PhotoUncheckedCreateWithoutAlbumInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -611,6 +669,8 @@ export type PhotoUpdateWithoutCoverOfInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -624,6 +684,8 @@ export type PhotoUncheckedUpdateWithoutCoverOfInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -655,6 +717,8 @@ export type PhotoScalarWhereInput = {
   thumbUrl?: Prisma.StringFilter<"Photo"> | string
   width?: Prisma.IntFilter<"Photo"> | number
   height?: Prisma.IntFilter<"Photo"> | number
+  videoUrl?: Prisma.StringNullableFilter<"Photo"> | string | null
+  videoDuration?: Prisma.IntNullableFilter<"Photo"> | number | null
   caption?: Prisma.StringNullableFilter<"Photo"> | string | null
   position?: Prisma.IntFilter<"Photo"> | number
   createdAt?: Prisma.DateTimeFilter<"Photo"> | Date | string
@@ -666,6 +730,8 @@ export type PhotoCreateManyAlbumInput = {
   thumbUrl: string
   width: number
   height: number
+  videoUrl?: string | null
+  videoDuration?: number | null
   caption?: string | null
   position?: number
   createdAt?: Date | string
@@ -677,6 +743,8 @@ export type PhotoUpdateWithoutAlbumInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -689,6 +757,8 @@ export type PhotoUncheckedUpdateWithoutAlbumInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -701,6 +771,8 @@ export type PhotoUncheckedUpdateManyWithoutAlbumInput = {
   thumbUrl?: Prisma.StringFieldUpdateOperationsInput | string
   width?: Prisma.IntFieldUpdateOperationsInput | number
   height?: Prisma.IntFieldUpdateOperationsInput | number
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -715,6 +787,8 @@ export type PhotoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   thumbUrl?: boolean
   width?: boolean
   height?: boolean
+  videoUrl?: boolean
+  videoDuration?: boolean
   caption?: boolean
   position?: boolean
   createdAt?: boolean
@@ -729,6 +803,8 @@ export type PhotoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   thumbUrl?: boolean
   width?: boolean
   height?: boolean
+  videoUrl?: boolean
+  videoDuration?: boolean
   caption?: boolean
   position?: boolean
   createdAt?: boolean
@@ -742,6 +818,8 @@ export type PhotoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   thumbUrl?: boolean
   width?: boolean
   height?: boolean
+  videoUrl?: boolean
+  videoDuration?: boolean
   caption?: boolean
   position?: boolean
   createdAt?: boolean
@@ -755,12 +833,14 @@ export type PhotoSelectScalar = {
   thumbUrl?: boolean
   width?: boolean
   height?: boolean
+  videoUrl?: boolean
+  videoDuration?: boolean
   caption?: boolean
   position?: boolean
   createdAt?: boolean
 }
 
-export type PhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "albumId" | "url" | "thumbUrl" | "width" | "height" | "caption" | "position" | "createdAt", ExtArgs["result"]["photo"]>
+export type PhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "albumId" | "url" | "thumbUrl" | "width" | "height" | "videoUrl" | "videoDuration" | "caption" | "position" | "createdAt", ExtArgs["result"]["photo"]>
 export type PhotoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   album?: boolean | Prisma.AlbumDefaultArgs<ExtArgs>
   coverOf?: boolean | Prisma.Photo$coverOfArgs<ExtArgs>
@@ -782,12 +862,21 @@ export type $PhotoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     albumId: string
     /**
-     * Large size, for the lightbox; `width` and `height` are its own.
+     * Large size, for the lightbox; `width` and `height` are its own. For a
+     * video, `url` and `thumbUrl` are its still image.
      */
     url: string
     thumbUrl: string
     width: number
     height: number
+    /**
+     * Set only on videos.
+     */
+    videoUrl: string | null
+    /**
+     * In seconds.
+     */
+    videoDuration: number | null
     caption: string | null
     position: number
     createdAt: Date
@@ -1222,6 +1311,8 @@ export interface PhotoFieldRefs {
   readonly thumbUrl: Prisma.FieldRef<"Photo", 'String'>
   readonly width: Prisma.FieldRef<"Photo", 'Int'>
   readonly height: Prisma.FieldRef<"Photo", 'Int'>
+  readonly videoUrl: Prisma.FieldRef<"Photo", 'String'>
+  readonly videoDuration: Prisma.FieldRef<"Photo", 'Int'>
   readonly caption: Prisma.FieldRef<"Photo", 'String'>
   readonly position: Prisma.FieldRef<"Photo", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Photo", 'DateTime'>

@@ -7,15 +7,24 @@ import {
 	GALLERY_PHOTO_MAX_UPLOAD_MB,
 } from "@/config/constants";
 import APIErrorResponse from "@/helpers/APIErrorResponse";
-import { deleteGalleryFiles, uploadGalleryPhoto } from "@/lib/gallery-images";
+import {
+	deleteGalleryFiles,
+	galleryVideoUrl,
+	isGalleryVideoUploaded,
+	uploadGalleryPhoto,
+} from "@/lib/gallery-images";
 import { prisma } from "@/lib/prisma";
 import { photoSelect } from "@/store/gallery";
 
 const PositionSchema = z.coerce.number().int().min(0).max(1_000_000);
+const VideoSchema = z.object({
+	videoId: z.uuid(),
+	videoDuration: z.coerce.number().int().min(0).max(86_400),
+});
 
 /**
  * /gallery/albums/[id]/photos
- * @description Upload a photo to a gallery album. Admins only
+ * @description Add a photo to a gallery album, or a video uploaded through /gallery/albums/[id]/videos. Admins only
  * @pathParams IdParamsSchema
  * @body GalleryPhotoUploadBodySchema
  * @contentType multipart/form-data
@@ -63,18 +72,53 @@ export async function POST(
 			return APIErrorResponse(Boom.badRequest("Invalid position"));
 		}
 
+		let video: { videoUrl: string; videoDuration: number } | undefined;
+		if (formData.has("videoId")) {
+			const fields = VideoSchema.safeParse({
+				videoId: formData.get("videoId"),
+				videoDuration: formData.get("videoDuration"),
+			});
+			if (!fields.success) {
+				return APIErrorResponse(Boom.badRequest("Invalid video"));
+			}
+			const { videoId, videoDuration } = fields.data;
+			if (!(await isGalleryVideoUploaded(videoId))) {
+				return APIErrorResponse(Boom.badRequest("The video is not uploaded"));
+			}
+			video = { videoUrl: galleryVideoUrl(videoId), videoDuration };
+			// Its file belongs to that row: a failure below must not delete it.
+			const used = await prisma.photo.findUnique({
+				where: { videoUrl: video.videoUrl },
+				select: { id: true },
+			});
+			if (used) return APIErrorResponse(Boom.conflict("Video already added"));
+		}
+
+		// No row points at the files: don't leave them public and forgotten.
+		const videoUrl = video?.videoUrl ?? null;
 		const uploaded = await uploadGalleryPhoto(
 			new Uint8Array(await file.arrayBuffer()),
-		);
+		).catch(async (error) => {
+			if (videoUrl) {
+				await deleteGalleryFiles([{ url: "", thumbUrl: "", videoUrl }]).catch(
+					() => {},
+				);
+			}
+			throw error;
+		});
 		try {
 			const photo = await prisma.photo.create({
-				data: { ...uploaded, albumId: album.id, position: position.data },
+				data: {
+					...uploaded,
+					...video,
+					albumId: album.id,
+					position: position.data,
+				},
 				select: photoSelect,
 			});
 			return Response.json(photo);
 		} catch (error) {
-			// No row points at the files: don't leave them public and forgotten.
-			await deleteGalleryFiles([uploaded]).catch(() => {});
+			await deleteGalleryFiles([{ ...uploaded, videoUrl }]).catch(() => {});
 			throw error;
 		}
 	} catch (error) {

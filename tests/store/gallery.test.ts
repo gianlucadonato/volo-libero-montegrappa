@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/prisma", () => ({
-	prisma: { album: { findMany: vi.fn(), findFirst: vi.fn() } },
+	prisma: {
+		album: { findMany: vi.fn(), findFirst: vi.fn() },
+		photo: { groupBy: vi.fn() },
+	},
 }));
 
 import { prisma } from "@/lib/prisma";
@@ -13,12 +16,14 @@ import {
 } from "@/store/gallery";
 
 const findMany = prisma.album.findMany as unknown as ReturnType<typeof vi.fn>;
+const groupBy = prisma.photo.groupBy as unknown as ReturnType<typeof vi.fn>;
 const findFirst = prisma.album.findFirst as unknown as ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
 	vi.clearAllMocks();
 	findMany.mockResolvedValue([]);
 	findFirst.mockResolvedValue(null);
+	groupBy.mockResolvedValue([]);
 });
 
 describe("draft albums", () => {
@@ -67,6 +72,21 @@ describe("album cover", () => {
 			null,
 		]);
 	});
+});
+
+it("counts an album's videos apart from its photos", async () => {
+	findMany.mockResolvedValue([
+		{ id: "a", cover: null, photos: [], _count: { photos: 5 } },
+		{ id: "b", cover: null, photos: [], _count: { photos: 3 } },
+	]);
+	groupBy.mockResolvedValue([{ albumId: "a", _count: 2 }]);
+	const albums = await listAlbums();
+	expect(
+		albums.map(({ photoCount, videoCount }) => [photoCount, videoCount]),
+	).toEqual([
+		[3, 2],
+		[3, 0],
+	]);
 });
 
 describe("uniqueAlbumSlug", () => {

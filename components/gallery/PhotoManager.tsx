@@ -13,6 +13,7 @@ import {
 } from "@/actions/gallery/photos";
 import DeleteDialog from "@/components/gallery/DeleteDialog";
 import PhotoUploader from "@/components/gallery/PhotoUploader";
+import VideoBadge from "@/components/gallery/VideoBadge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -20,7 +21,7 @@ import { useActionError } from "@/hooks/use-action-error";
 import { cn } from "@/lib/utils";
 import type { AlbumPhoto } from "@/store/gallery";
 
-/** An album's photos for admins: upload, reorder, caption, cover, delete. */
+/** An album's photos and videos for admins: upload, reorder, caption, cover, delete. */
 export default function PhotoManager({
 	albumId,
 	initialPhotos,
@@ -189,6 +190,9 @@ export default function PhotoManager({
 										draggable={false}
 										className="object-cover"
 									/>
+									{photo.videoUrl && (
+										<VideoBadge duration={photo.videoDuration} />
+									)}
 									{/* The label makes the whole corner a target. */}
 									<label
 										htmlFor={`select-${photo.id}`}

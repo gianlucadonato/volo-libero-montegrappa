@@ -2142,6 +2142,8 @@ export const PhotoScalarFieldEnum = {
   thumbUrl: 'thumbUrl',
   width: 'width',
   height: 'height',
+  videoUrl: 'videoUrl',
+  videoDuration: 'videoDuration',
   caption: 'caption',
   position: 'position',
   createdAt: 'createdAt'

@@ -16,7 +16,11 @@ export default async function deleteAlbum(id: string) {
 
 	const album = await prisma.album.findFirstOrThrow({
 		where: { id, deletedAt: null },
-		select: { photos: { select: { id: true, url: true, thumbUrl: true } } },
+		select: {
+			photos: {
+				select: { id: true, url: true, thumbUrl: true, videoUrl: true },
+			},
+		},
 	});
 	// Files first: if that fails the rows are still there, and the admin can
 	// try again.
