@@ -344,7 +344,8 @@
 		"errors": {
 			"message": "Errore!",
 			"password_dont_match": "Le password non corrispondono!",
-			"already_exists": "L'utente esiste già!",
+			"already_exists": "Esiste già un account con questa email. Accedi, oppure recupera la password se non la ricordi.",
+			"go_to_login": "Accedi",
 			"validation": "Dati non validi"
 		}
 	},

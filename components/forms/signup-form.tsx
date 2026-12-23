@@ -92,6 +92,20 @@ export function SignupForm({ callbackUrl }: { callbackUrl?: string }) {
 					router.push(`/verify-email?${query}`);
 				},
 				onError: (ctx) => {
+					// Refused by the `before` hook in `auth.ts`: point to the login,
+					// which also re-sends the link if the email is still unverified.
+					if (ctx.error.code === "USER_ALREADY_EXISTS") {
+						const message = t("errors.already_exists");
+						form.setError("email", { type: "already_exists", message });
+						toast.error(t("errors.message"), {
+							description: message,
+							action: {
+								label: t("errors.go_to_login"),
+								onClick: () => router.push(withCallbackUrl("/login", target)),
+							},
+						});
+						return;
+					}
 					toast.error(t("errors.message"), {
 						description:
 							ctx.error.message ||
