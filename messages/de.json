@@ -539,7 +539,7 @@
 		},
 		"card": {
 			"title": "Mein Ausweis",
-			"hint": "Tippe auf den Ausweis, um ihn im Vollbild zu öffnen, zu prüfen oder zu drucken.",
+			"hint": "Tippe auf den Ausweis, um den QR-Code zum Scannen anzuzeigen, ihn zu prüfen oder herunterzuladen.",
 			"years": "Jahr des Ausweises",
 			"none_year": "Du hast keinen Ausweis für {year}.",
 			"renew_cta": "Für {year} verlängern",
@@ -1732,16 +1732,20 @@
 		"attiva": "Aktiv",
 		"scaduta": "Abgelaufen",
 		"apri_tessera": "Karte im Vollbild öffnen",
-		"stampa": "Karte drucken",
-		"verifica": "Überprüfen"
+		"verifica": "Überprüfen",
+		"scarica": "Herunterladen",
+		"scarica_tessera": "Ausweis",
+		"scarica_qr": "QR-Code",
+		"scarica_errore": "Der Download ist fehlgeschlagen. Bitte versuche es erneut."
 	},
 	"MembershipVerify": {
 		"title": "Mitgliedschaftsüberprüfung",
 		"subtitle": "Club Volo Libero Montegrappa",
 		"socio_dal": "Mitglied seit",
 		"numero": "Mitgliedsnr.",
-		"tessera_attiva": "{year} Karte: Aktiv",
-		"tessera_non_attiva": "{year} Karte: Nicht aktiv",
+		"tessera_active": "{year} Karte: Aktiv",
+		"tessera_expired": "{year} Karte: Abgelaufen",
+		"tessera_inactive": "{year} Karte: Nicht aktiv",
 		"non_trovata": "Karte nicht gefunden",
 		"non_trovata_desc": "Kein Mitglied entspricht diesem Code.",
 		"anni_iscrizione": "Mitgliedsjahre"

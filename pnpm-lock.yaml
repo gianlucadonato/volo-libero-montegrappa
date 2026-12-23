@@ -341,6 +341,9 @@ importers:
       mediabunny:
         specifier: 1.66.8
         version: 1.66.8
+      modern-screenshot:
+        specifier: 4.7.0
+        version: 4.7.0
       motion:
         specifier: ^15.0.0
         version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -6127,6 +6130,9 @@ packages:
         optional: true
       uglify-js:
         optional: true
+
+  modern-screenshot@4.7.0:
+    resolution: {integrity: sha512-9YxN+ddPSMMlhylOv25VHzXrl9u67QRxoh7+SEewGtgUw7t6hHTrjptSDJUSne9oG4Xk/h2cwG15nIt4Hc9ujg==}
 
   module-details-from-path@1.0.4:
     resolution: {integrity: sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w==}
@@ -13640,6 +13646,8 @@ snapshots:
       lightningcss: 1.33.0
       postcss: 8.5.32
       sharp: 0.35.6(@types/node@26.6.12)
+
+  modern-screenshot@4.7.0: {}
 
   module-details-from-path@1.0.4: {}
 

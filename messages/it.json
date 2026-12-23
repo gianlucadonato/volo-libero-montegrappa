@@ -537,7 +537,7 @@
 		},
 		"card": {
 			"title": "La mia tessera",
-			"hint": "Tocca la tessera per aprirla a schermo intero, verificarla o stamparla.",
+			"hint": "Tocca la tessera per mostrare il QR code da scansionare, verificarla o scaricarla.",
 			"years": "Anno della tessera",
 			"none_year": "Non hai una tessera per il {year}.",
 			"renew_cta": "Rinnova per il {year}",
@@ -1748,16 +1748,20 @@
 		"attiva": "Attiva",
 		"scaduta": "Scaduta",
 		"apri_tessera": "Apri la tessera a schermo intero",
-		"stampa": "Stampa tessera",
-		"verifica": "Verifica"
+		"verifica": "Verifica",
+		"scarica": "Scarica",
+		"scarica_tessera": "Tessera",
+		"scarica_qr": "QR code",
+		"scarica_errore": "Download non riuscito. Riprova."
 	},
 	"MembershipVerify": {
 		"title": "Verifica tessera socio",
 		"subtitle": "Club Volo Libero Montegrappa",
 		"socio_dal": "Socio dal",
 		"numero": "N° socio",
-		"tessera_attiva": "Tessera {year}: Attiva",
-		"tessera_non_attiva": "Tessera {year}: Non attiva",
+		"tessera_active": "Tessera {year}: Attiva",
+		"tessera_expired": "Tessera {year}: Scaduta",
+		"tessera_inactive": "Tessera {year}: Non attiva",
 		"non_trovata": "Tessera non trovata",
 		"non_trovata_desc": "Nessun socio corrisponde a questo codice.",
 		"anni_iscrizione": "Anni di iscrizione"

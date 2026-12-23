@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, ShieldX } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import getMembershipVerification from "@/actions/getMembershipVerification";
@@ -12,12 +12,18 @@ export const metadata = constructMetadata({
 
 export default async function VerifyMembershipPage({
 	params,
+	searchParams,
 }: {
 	params: Promise<{ id: string }>;
+	searchParams: Promise<{ year?: string | string[] }>;
 }) {
 	const { id } = await params;
 	const t = await getTranslations("MembershipVerify");
-	const data = await getMembershipVerification(id);
+	const data = await getMembershipVerification(
+		id,
+		cardYear((await searchParams).year),
+	);
+	const isActive = data?.status === "active";
 
 	return (
 		<div className="flex min-h-[70vh] items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 px-4 py-16">
@@ -60,15 +66,19 @@ export default async function VerifyMembershipPage({
 						<div className="mt-6 flex justify-center">
 							<span
 								className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold ${
-									data.isActive
+									isActive
 										? "border-[#c2e71f]/40 text-[#c2e71f]"
-										: "border-white/20 text-white/60"
+										: data.status === "expired"
+											? "border-red-400/50 text-red-300"
+											: "border-white/20 text-white/60"
 								}`}
 							>
-								<ShieldCheck className="size-4" />
-								{data.isActive
-									? t("tessera_attiva", { year: data.currentYear })
-									: t("tessera_non_attiva", { year: data.currentYear })}
+								{isActive ? (
+									<ShieldCheck className="size-4" />
+								) : (
+									<ShieldX className="size-4" />
+								)}
+								{t(`tessera_${data.status}`, { year: data.currentYear })}
 							</span>
 						</div>
 
@@ -94,4 +104,10 @@ export default async function VerifyMembershipPage({
 			</div>
 		</div>
 	);
+}
+
+/** The card year from the QR's `?year=`, or none for an old or edited link. */
+function cardYear(value: string | string[] | undefined) {
+	if (typeof value !== "string" || !/^\d{4}$/.test(value)) return undefined;
+	return Number(value);
 }

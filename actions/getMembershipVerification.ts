@@ -7,19 +7,29 @@ export interface MembershipVerification {
 	lastName: string;
 	memberId: number;
 	sinceYear: number;
+	/** The card year the page reports on. */
 	currentYear: number;
-	isActive: boolean;
+	/**
+	 * That card's state: `expired` when the member held it and it is over,
+	 * `inactive` when they never held it.
+	 */
+	status: "active" | "expired" | "inactive";
 	years: number[];
 }
 
 /**
  * Public, minimal membership lookup used by the QR verification page
  * (`/verify/[id]`). Exposes only non-sensitive data: name, member number,
- * enrolment years and whether the current-year card is active. Soft-deleted
- * users are excluded.
+ * enrolment years and the state of one card. Soft-deleted users are excluded.
+ *
+ * With `year` (the QR of each card carries its own year) it reports on that
+ * card, so an old card reads as expired even if the member has renewed since.
+ * Without it (QR codes from before cards carried a year) it reports on the
+ * member's current card.
  */
 export default async function getMembershipVerification(
 	userId: string,
+	year?: number,
 ): Promise<MembershipVerification | null> {
 	const user = await prisma.user.findFirst({
 		where: { id: userId, deletedAt: null },
@@ -47,10 +57,18 @@ export default async function getMembershipVerification(
 		(m) => m.type !== "FLYCARD",
 	);
 
-	// The newest membership valid today. Once the next year is on sale that can
-	// be last year's card, still valid until 31 December, or an early renewal.
-	const current = memberships.find((m) => isMembershipValid(m));
-	const isActive = Boolean(current);
+	// Without a year: the newest membership valid today. Once the next year is
+	// on sale that can be last year's card, still valid until 31 December, or
+	// an early renewal.
+	const card =
+		year === undefined
+			? memberships.find((m) => isMembershipValid(m))
+			: memberships.find((m) => m.year === year);
+	const status = !card
+		? "inactive"
+		: isMembershipValid(card)
+			? "active"
+			: "expired";
 
 	const years = Array.from(new Set(memberships.map((m) => m.year))).sort(
 		(a, b) => b - a,
@@ -61,8 +79,8 @@ export default async function getMembershipVerification(
 		lastName: user.lastName,
 		memberId: user.memberId,
 		sinceYear: user.createdAt.getFullYear(),
-		currentYear: current?.year ?? membershipYearOnSale(),
-		isActive,
+		currentYear: year ?? card?.year ?? membershipYearOnSale(),
+		status,
 		years,
 	};
 }

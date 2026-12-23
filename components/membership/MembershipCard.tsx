@@ -55,11 +55,14 @@ export default function MembershipCard({
 				{/* header */}
 				<div className="flex items-start justify-between gap-3">
 					<div className="flex items-center gap-3">
+						{/* Eager: the card is also captured as an image from an off-screen
+						    copy, where a lazy image would never load. */}
 						<Image
 							src="/logo/LOGO_CLUB.png"
 							alt=""
 							width={44}
 							height={44}
+							loading="eager"
 							className={cn("size-9 shrink-0 sm:size-10", isPast && "size-8")}
 						/>
 						<div className="leading-tight">
