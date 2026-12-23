@@ -29,7 +29,6 @@ export function constructMetadata({
 	title = siteConfig.name,
 	description = siteConfig.description,
 	image = siteConfig.ogImage,
-	icons = "/favicon.ico",
 	noIndex = false,
 	path,
 	type = "website",
@@ -37,7 +36,6 @@ export function constructMetadata({
 	title?: string;
 	description?: string;
 	image?: string;
-	icons?: string;
 	noIndex?: boolean;
 	// The page's own path. Shared-link previews treat og:url as the page's
 	// canonical address, so it must never default to the homepage.
@@ -72,7 +70,12 @@ export function constructMetadata({
 			images: [image],
 			creator: "@gianlucadonato",
 		},
-		icons,
+		// iOS fills a transparent icon with black, so the home screen icon is
+		// a flat PNG on white.
+		icons: {
+			icon: "/favicon.ico",
+			apple: "/apple-touch-icon.png",
+		},
 		metadataBase: new URL(siteConfig.url),
 		manifest: `${siteConfig.url}/site.webmanifest`,
 		...(noIndex && {
