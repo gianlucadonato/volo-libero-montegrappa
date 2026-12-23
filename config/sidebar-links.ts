@@ -5,6 +5,7 @@ import {
 	Car,
 	CreditCard,
 	Home,
+	Images,
 	Laptop,
 	LayoutDashboard,
 	Mail,
@@ -105,6 +106,11 @@ export const navbarLinks = [
 		title: "news",
 		url: "/news",
 		icon: Newspaper,
+	},
+	{
+		title: "photos",
+		url: "/foto",
+		icon: Images,
 	},
 	{
 		title: "contacts",

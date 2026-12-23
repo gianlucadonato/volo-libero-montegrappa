@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import AboutSection from "@/components/home/AboutSection";
 import ExploreGrid from "@/components/home/ExploreGrid";
+import GalleryTeaser from "@/components/home/GalleryTeaser";
 import HeroVideo from "@/components/home/HeroVideo";
 import JoinSection from "@/components/home/JoinSection";
 import Powered from "@/components/home/Powered";
@@ -16,6 +17,7 @@ export default async function Home() {
 			<AboutSection />
 			<ExploreGrid />
 			<LatestNews />
+			<GalleryTeaser />
 			<JoinSection />
 			<Powered />
 			<div className="relative h-36 sm:h-56 lg:h-80">

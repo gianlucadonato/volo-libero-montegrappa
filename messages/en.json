@@ -96,7 +96,8 @@
 		"live_map": {
 			"title": "Live",
 			"description": "Live map of the pilots in the air"
-		}
+		},
+		"photos": "Photos"
 	},
 	"NavAuth": {
 		"access": "Access",
@@ -192,6 +193,12 @@
 					"author": "Anonymous"
 				}
 			}
+		},
+		"gallery": {
+			"eyebrow": "From the gallery",
+			"title": "Our <hl>moments</hl>",
+			"view_all": "All photos",
+			"photo_alt": "A photo from the album {album}"
 		}
 	},
 	"SidebarLinks": {
@@ -1829,7 +1836,8 @@
 		"credits_title": "Credits",
 		"made_by": "Website made by",
 		"terms": "Terms and Conditions",
-		"privacy": "Privacy Policy"
+		"privacy": "Privacy Policy",
+		"photos": "Photos"
 	},
 	"LiveMapPage": {
 		"title": "Live",

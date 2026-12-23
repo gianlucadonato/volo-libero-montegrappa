@@ -128,7 +128,8 @@
 		"live_map": {
 			"title": "Live",
 			"description": "Live-Karte der Piloten in der Luft"
-		}
+		},
+		"photos": "Fotos"
 	},
 	"NavAuth": {
 		"access": "Zugang",
@@ -224,6 +225,12 @@
 					"author": "Unbekannt"
 				}
 			}
+		},
+		"gallery": {
+			"eyebrow": "Aus der Galerie",
+			"title": "Unsere <hl>Momente</hl>",
+			"view_all": "Alle Fotos",
+			"photo_alt": "Ein Foto aus dem Album {album}"
 		}
 	},
 	"SidebarLinks": {
@@ -1854,7 +1861,8 @@
 		"credits_title": "Credits",
 		"made_by": "Website erstellt von",
 		"terms": "AGB",
-		"privacy": "Datenschutz"
+		"privacy": "Datenschutz",
+		"photos": "Fotos"
 	},
 	"LiveMapPage": {
 		"title": "Live",

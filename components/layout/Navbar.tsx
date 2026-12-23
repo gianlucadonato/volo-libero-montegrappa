@@ -34,6 +34,9 @@ type NavMainItem = {
 	items?: NavMainItem[];
 };
 
+// Tighter below xl: the German labels don't fit on a small desktop otherwise.
+const compactItem = "px-2 text-xs whitespace-nowrap xl:px-4 xl:text-sm";
+
 export default function Navbar() {
 	const t = useTranslations("NavMain");
 	return (
@@ -41,7 +44,7 @@ export default function Navbar() {
 			<div className="px-4">
 				<nav className="flex items-center justify-between">
 					<div className="flex items-center gap-4 xl:gap-6">
-						<div className="flex items-center gap-2">
+						<div className="flex shrink-0 items-center gap-2">
 							<Link href="/">
 								<Image
 									src="/logo/LOGO_COLOR.png"
@@ -68,7 +71,7 @@ export default function Navbar() {
 										<NavigationMenu key={navbarLink.title}>
 											<NavigationMenuList>
 												<NavigationMenuItem className="text-muted-foreground">
-													<NavigationMenuTrigger>
+													<NavigationMenuTrigger className={compactItem}>
 														<span className="uppercase">
 															{t(navbarLink.title)}
 														</span>
@@ -106,6 +109,7 @@ export default function Navbar() {
 											"uppercase",
 											navigationMenuTriggerStyle,
 											buttonVariants({ variant: "ghost" }),
+											compactItem,
 										)}
 										href={navbarLink.url}
 										key={navbarLink.title}
@@ -165,7 +169,7 @@ function NavbarMenuItem({ item }: { item: NavMainItem }) {
 
 	return (
 		<NavigationMenuItem>
-			<NavigationMenuTrigger>
+			<NavigationMenuTrigger className={compactItem}>
 				<span className="uppercase">{t(item.title)}</span>
 			</NavigationMenuTrigger>
 			<NavigationMenuContent>

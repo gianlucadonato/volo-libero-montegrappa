@@ -1,6 +1,7 @@
 import { withPostHogConfig } from "@posthog/nextjs-config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { legacyRedirects } from "./config/legacy-redirects";
 
 const nextConfig: NextConfig = {
 	// Emit a self-contained server bundle (.next/standalone) so the production
@@ -61,6 +62,9 @@ const nextConfig: NextConfig = {
 		"http://local.infinicloud.net",
 		"https://local.infinicloud.net",
 	],
+	async redirects() {
+		return legacyRedirects;
+	},
 	async headers() {
 		return [
 			{

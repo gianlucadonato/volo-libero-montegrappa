@@ -24,6 +24,12 @@ export const photoSelect = {
 } satisfies Prisma.PhotoSelect;
 
 /** Newest first; albums without a date go last. */
+const albumOrder = [
+	{ date: { sort: "desc", nulls: "last" } },
+	{ createdAt: "desc" },
+	{ id: "desc" },
+] satisfies Prisma.AlbumOrderByWithRelationInput[];
+
 export async function listAlbums({ includeDrafts = false } = {}) {
 	const albums = await prisma.album.findMany({
 		where: visibleAlbumWhere(includeDrafts),
@@ -37,11 +43,7 @@ export async function listAlbums({ includeDrafts = false } = {}) {
 			photos: { select: { thumbUrl: true }, orderBy: photoOrder, take: 1 },
 			_count: { select: { photos: true } },
 		},
-		orderBy: [
-			{ date: { sort: "desc", nulls: "last" } },
-			{ createdAt: "desc" },
-			{ id: "desc" },
-		],
+		orderBy: albumOrder,
 	});
 	return albums.map(({ cover, photos, _count, ...album }) => ({
 		...album,
@@ -51,6 +53,39 @@ export async function listAlbums({ includeDrafts = false } = {}) {
 }
 
 export type AlbumListItem = Awaited<ReturnType<typeof listAlbums>>[number];
+
+const TEASER_PHOTOS = 8;
+
+/**
+ * Photos for the home page, from published albums only. One from each album,
+ * newest album first and starting with its cover, then a second one from each,
+ * and so on, so a big album does not take all the places.
+ */
+export async function listTeaserPhotos() {
+	const select = { id: true, thumbUrl: true } satisfies Prisma.PhotoSelect;
+	const albums = await prisma.album.findMany({
+		where: { ...visibleAlbumWhere(false), photos: { some: {} } },
+		select: {
+			slug: true,
+			title: true,
+			cover: { select },
+			photos: { select, orderBy: photoOrder, take: TEASER_PHOTOS },
+		},
+		orderBy: albumOrder,
+		take: TEASER_PHOTOS,
+	});
+	const queues = albums.map(({ cover, photos, ...album }) =>
+		[
+			...(cover ? [cover] : []),
+			...photos.filter((photo) => photo.id !== cover?.id),
+		].map((photo) => ({ ...photo, album })),
+	);
+	return Array.from({ length: TEASER_PHOTOS }, (_, round) =>
+		queues.flatMap((queue) => queue.slice(round, round + 1)),
+	)
+		.flat()
+		.slice(0, TEASER_PHOTOS);
+}
 
 export async function getAlbumBySlug(
 	slug: string,

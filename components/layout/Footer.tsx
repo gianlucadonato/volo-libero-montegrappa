@@ -43,6 +43,7 @@ const sections: Section[] = [
 			{ name: "club", translate: true, href: "/club" },
 			{ name: "weather", translate: true, href: "/meteo" },
 			{ name: "events", translate: true, href: "/events" },
+			{ name: "photos", translate: true, href: "/foto" },
 		],
 	},
 	{

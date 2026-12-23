@@ -128,7 +128,8 @@
 		"live_map": {
 			"title": "Live",
 			"description": "Mappa live dei piloti in volo"
-		}
+		},
+		"photos": "Foto"
 	},
 	"NavAuth": {
 		"access": "Accesso",
@@ -224,6 +225,12 @@
 					"author": "Anonimo"
 				}
 			}
+		},
+		"gallery": {
+			"eyebrow": "Dalla gallery",
+			"title": "I nostri <hl>momenti</hl>",
+			"view_all": "Tutte le foto",
+			"photo_alt": "Una foto dell’album {album}"
 		}
 	},
 	"SidebarLinks": {
@@ -1870,7 +1877,8 @@
 		"credits_title": "Crediti",
 		"made_by": "Sito web realizzato da",
 		"terms": "Termini e Condizioni",
-		"privacy": "Privacy Policy"
+		"privacy": "Privacy Policy",
+		"photos": "Foto"
 	},
 	"LiveMapPage": {
 		"title": "Live",
