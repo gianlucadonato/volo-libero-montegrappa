@@ -10,7 +10,7 @@ import {
 	membershipSalesOpen,
 	membershipYearOnSale,
 } from "@/lib/membership-sale";
-import { requireOnboardedUser } from "@/lib/onboarding";
+import { getOnboardingStatus } from "@/lib/onboarding";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getSessionUser } from "@/lib/session";
 import { type MembershipPrice, membershipPriceForDisplay } from "@/lib/stripe";
@@ -23,13 +23,18 @@ export async function generateMetadata() {
 	});
 }
 
-export default async function MembershipPage() {
+export default async function MembershipPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ checkout?: string | string[] }>;
+}) {
 	const t = await getTranslations("MembershipPage");
 	const user = await getSessionUser();
-	// Visitors still see the offer and are asked to sign up. A logged-in user
-	// can only buy with a verified email and a complete profile, so finish
-	// those first and come back here.
-	if (user) await requireOnboardedUser("/membership");
+	// Everyone may read the page. Only buying needs a verified email and a
+	// complete profile: the purchase button sends the user to the missing step,
+	// which comes back here with `?checkout=1` to go on to payment.
+	const onboarding = user ? await getOnboardingStatus(user.id) : null;
+	const { checkout } = await searchParams;
 	const year = membershipYearOnSale();
 	const membership = await getUserMembership({ userId: user?.id, year });
 	const price = await loadPrice();
@@ -57,6 +62,8 @@ export default async function MembershipPage() {
 							salesOpen={membershipSalesOpen()}
 							price={price && (await formatPrice(price))}
 							couponsOver={couponsOver}
+							onboarding={onboarding ?? "unverified"}
+							resumeCheckout={Boolean(user) && checkout === "1"}
 						/>
 					</div>
 				</aside>
