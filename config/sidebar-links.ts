@@ -13,7 +13,6 @@ import {
 	MapPinned,
 	MountainSnow,
 	Newspaper,
-	PencilLine,
 	Radar,
 	Settings,
 	SunSnow,
@@ -127,11 +126,6 @@ export const sidebarLinks = {
 			icon: Home,
 		},
 		...navbarLinks,
-		{
-			title: "membership",
-			url: "/membership",
-			icon: PencilLine,
-		},
 	] as NavMainItem[],
 
 	options: [
