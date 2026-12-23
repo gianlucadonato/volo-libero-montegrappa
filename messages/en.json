@@ -367,47 +367,85 @@
 	"MembershipPage": {
 		"join_the_club": "JOIN THE CLUB!",
 		"join_the_club_subtext": "Become a member or renew your club membership!",
-		"signup": "Sign up"
-	},
-	"PurchaseMembershipCard": {
-		"membership": "Membership",
-		"or": "or",
-		"pay_with_bank_transfer": "Pay with bank transfer",
-		"membership_club": "Club Membership {year}",
-		"membership_flycard": "Coupon FlyCard {year}",
-		"alert_title": "Attention!",
-		"alert_description": "You are already a member for the year {year}. It is not possible to purchase more than one membership per year!",
-		"closed_title": "Registrations closed",
-		"closed_description": "Registrations for the new year open on 1 January {year}. Come back then!",
-		"PricingCard": {
-			"selected": "Membership {year}",
-			"membership_price": "Membership price",
-			"includes": "Includes"
+		"offer": {
+			"title": "{year} membership",
+			"per_year": "per year",
+			"includes_title": "What's included",
+			"includes": {
+				"club": "Club membership for {year}",
+				"flycard": "Flycard {year} discount code",
+				"card": "Digital membership card with QR code",
+				"weather": "Members-only weather maps and tables",
+				"live_map": "Live map of pilots in flight",
+				"events": "Members-only events"
+			},
+			"member_title": "You are already a member for {year}",
+			"member_description": "Your card is in your account area.",
+			"view_card": "View your card",
+			"closed_title": "Registrations closed",
+			"closed_description": "Registrations open on 1 January {year}. Come back then!",
+			"create_account": "Create an account meanwhile"
 		},
-		"info": {
-			"membership": {
-				"title": "MEMBERSHIP",
-				"description": "Registrations for Club Volo Libero Montegrappa for <strong>{year}</strong> are open. <br></br>To register, you need to <link1>create an account</link1> (free and without obligations) and proceed with payment of the membership fee. Already registered users can <link2>log in</link2> directly to their account and renew their membership.",
-				"description_closed": "Registrations for Club Volo Libero Montegrappa are currently closed and will reopen on 1 January {year}. <br></br>In the meantime you can <link1>create an account</link1> (free and without obligations), so you can register as soon as they open. Already registered users can <link2>log in</link2> to their account."
+		"steps": {
+			"title": "How to <hl>join</hl>",
+			"account": {
+				"title": "Create your account",
+				"description": "<signup>Sign up</signup>: it's free, with no obligations. Already have an account? <login>Log in</login> and renew.",
+				"done": "You already have an account: all set."
 			},
-			"flycard": {
-				"title": "FLYCARD",
-				"description": "To fly in the Monte Grappa area using the facilities managed by the Tourism Consortium <i>Vivere il Grappa</i> (take-offs and landings), you must have the <strong>Flycard</strong>, which can be purchased according to the methods and costs indicated on the Consortium's official website: <link1>https://flycard.vivereilgrappa.it</link1>"
+			"pay": {
+				"title": "Pay the membership fee",
+				"description": "Online, or by bank transfer."
 			},
-			"news": {
-				"title": "WHAT'S NEW FOR {year}",
-				"description": "Thanks to an exclusive collaboration agreement reserved for members of Club Volo Libero Montegrappa, a promotion is available for purchasing the <strong>annual Flycard at a discounted price of 10€</strong>. The Flycard is <strong>not included</strong> in the membership fee.<br></br><br></br> <span>How it works:</span> <br></br> From <strong>January 1st to March 1st</strong>, upon completing your Club registration, you will receive a <strong>promotional code</strong> to use for purchasing the Flycard at the promotional price reserved for members. <br></br> The code is personal and unique, can be used only once, and is not transferable to third parties. The code will be sent via email upon payment completion and will always remain available in your reserved area on the website."
+			"card": {
+				"title": "Get your card",
+				"description": "If you pay online, your card is in your account area straight away, and the Flycard discount code also reaches you by email. If you pay by bank transfer, we activate it as soon as we get the receipt.",
+				"description_no_coupon": "If you pay online, your card is in your account area straight away. If you pay by bank transfer, we activate it as soon as we get the receipt."
 			},
-			"important": {
-				"title": "ATTENTION!",
-				"description": "Membership to Club Volo Libero Montegrappa does not automatically grant immediate right to use the promotion. It is therefore recommended to purchase the Flycard several days in advance of the expected date of use.<br></br> For purchase conditions and regulations, please refer to the Vivere il Grappa Consortium website <link1>https://flycard.vivereilgrappa.it/rules</link1>.<br></br><br></br>⚠️ For foreign pilots without an Italian Tax Code: to request membership to Club Volo Libero Montegrappa and take advantage of the Flycard promotion, it is necessary to send a request via email to <strong>info@vololiberomontegrappa.it</strong>."
-			}
+			"done": "done"
 		},
-		"flycard_closed_title": "Flycard {year} coupons are no longer available",
-		"flycard_closed": "Flycard {year} discount coupons were available until {date}. You can still join the club: the card is valid for the whole of {year}, but it no longer includes the coupon."
+		"flycard": {
+			"title": "What about the <hl>Flycard</hl>?",
+			"description": "To fly in the Monte Grappa area using the take-offs and landing fields run by the <i>Vivere il Grappa</i> tourism consortium you need the <strong>Flycard</strong>. You buy it from the consortium, and it is <strong>not included</strong> in the membership fee.",
+			"site": "Go to the Flycard website"
+		},
+		"promo": {
+			"title": "For members, the annual Flycard for €10",
+			"description": "Thanks to an exclusive agreement with the consortium, club members can buy the <strong>annual Flycard at the discounted price of €10</strong>.",
+			"when": "If you join <strong>from 1 January to 1 March</strong>, you receive a promotional code to use for the purchase.",
+			"where": "The code is emailed to you after payment and always stays in your account area.",
+			"personal": "It is personal, can be used only once and is not transferable.",
+			"advance": "The promotion may not be active right away: buy the Flycard a few days before you fly.",
+			"rules": "Purchase conditions and rules",
+			"over_title": "Flycard {year} discount codes are no longer available",
+			"over_description": "Flycard {year} discount codes were available until {date}. You can still join the club: the card is valid for the whole of {year}, but it no longer includes the code."
+		},
+		"foreign": {
+			"title": "No Italian tax code (codice fiscale)?",
+			"description": "To join the club and use the Flycard promotion, write to <email></email>."
+		},
+		"transfer": {
+			"open": "Pay by bank transfer",
+			"title": "Bank transfer",
+			"description": "If you prefer not to pay online, follow these steps.",
+			"step_transfer": "Make the transfer to this account:",
+			"holder": "Account holder",
+			"reason": "Payment reference",
+			"full_name": "First and last name",
+			"amount": "Amount",
+			"step_receipt": "Send the transfer receipt to <email></email>.",
+			"step_active": "Once we get your email, we activate your account and add you to the members' list.",
+			"questions": "For any question, write to <email></email>.",
+			"copy": "Copy",
+			"copied": "Copied"
+		},
+		"previous_flycard": {
+			"title": "Do you have the annual Flycard {previousYear}?",
+			"description": "For club members it is valid <strong>until 31 January {year}</strong>: you have the whole of January to renew, and can keep flying in the meantime."
+		}
 	},
 	"PurchaseButton": {
-		"submit": "PAY NOW",
+		"submit": "Pay online",
 		"redirecting_to_checkout": "Redirecting to checkout...",
 		"checkout_error": "We couldn't start the payment. Please try again in a few minutes.",
 		"already_member": "You are already a member for this year.",
@@ -426,16 +464,6 @@
 		"active": "Active",
 		"from": "from",
 		"to": "to"
-	},
-	"PurchaseSuccessCard": {
-		"title": "Payment successful!",
-		"description": "Thank you for joining the Club Montegrappa!",
-		"description_2": "You will receive a confirmation email shortly.",
-		"view_cards_action": "View your membership",
-		"pending_title": "Payment processing",
-		"pending_description": "Your payment has not been confirmed yet. You will receive an email as soon as your membership is active.",
-		"already_member_note": "You were already a member for this year: the club will refund this payment.",
-		"coupon_pending": "The Flycard discount codes have run out: the club will send you yours as soon as possible."
 	},
 	"ProfilePage": {
 		"pilot_profile": "Pilot Details",
@@ -531,13 +559,6 @@
 		"xcontest_id": "XContest Id",
 		"ogn_callsign": "OGN Callsign",
 		"ogn_hex": "OGN Hex"
-	},
-	"TelegramCard": {
-		"title": "Join our Telegram group!",
-		"description": "Stay updated on the latest news and events",
-		"scan_code": "Scan the QR code to access the group",
-		"click_below": "Or click the link below",
-		"join_group_action": "Join the group"
 	},
 	"AdminPage": {
 		"header_title": "Admin Panel",
@@ -2171,5 +2192,28 @@
 		"invalid_type": "Invalid file type. Accepted formats: {types}",
 		"too_large": "The file must be smaller than {size} MB",
 		"duplicate": "You have already uploaded \"{name}\". Choose another file."
+	},
+	"PurchaseConfirmation": {
+		"title": "You're <hl>in</hl>!",
+		"description": "Payment successful: your club membership for {year} is confirmed. You will receive a confirmation email shortly.",
+		"view_card": "View your card",
+		"pending_title": "Payment processing",
+		"pending_description": "Your payment has not been confirmed yet. You will receive an email as soon as your membership is active.",
+		"already_member_title": "Payment received",
+		"already_member_description": "You were already a member for {year}: the club will refund this payment.",
+		"coupon": {
+			"title": "Flycard {year} discount code",
+			"description": "Use it on the Flycard website to buy the card at the members' price: €10.",
+			"copy": "Copy code",
+			"copied": "Copied",
+			"buy": "Buy the Flycard",
+			"saved": "You can always find it in your account area. It is personal and can be used only once."
+		},
+		"telegram": {
+			"title": "Join the Telegram group",
+			"description": "Club news and events, straight to your phone.",
+			"join": "Join the group",
+			"qr_alt": "QR code to join the Telegram group"
+		}
 	}
 }

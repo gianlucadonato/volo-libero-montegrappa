@@ -398,47 +398,85 @@
 	"MembershipPage": {
 		"join_the_club": "Iscrizione al Club",
 		"join_the_club_subtext": "Diventa socio o rinnova la tua iscrizione al club!",
-		"signup": "Iscrizione"
-	},
-	"PurchaseMembershipCard": {
-		"membership": "Tessera Socio",
-		"or": "oppure",
-		"pay_with_bank_transfer": "Paga con bonifico bancario",
-		"membership_club": "Iscrizione al Club {year}",
-		"membership_flycard": "Coupon FlyCard {year}",
-		"alert_title": "Attenzione!",
-		"alert_description": "Sei già socio per l'anno {year}. Non è possibile acquistare più di un'iscrizione per anno!",
-		"closed_title": "Iscrizioni chiuse",
-		"closed_description": "Le iscrizioni per il nuovo anno apriranno il 1 gennaio {year}. Torna a trovarci!",
-		"PricingCard": {
-			"selected": "Tessera {year}",
-			"membership_price": "Quota iscrizione",
-			"includes": "Comprende"
+		"offer": {
+			"title": "Tessera socio {year}",
+			"per_year": "all'anno",
+			"includes_title": "Cosa comprende",
+			"includes": {
+				"club": "Iscrizione al club per il {year}",
+				"flycard": "Codice sconto Flycard {year}",
+				"card": "Tessera digitale con QR code",
+				"weather": "Mappe e tabelle meteo riservate ai soci",
+				"live_map": "Mappa live dei piloti in volo",
+				"events": "Eventi riservati ai soci"
+			},
+			"member_title": "Sei già socio per il {year}",
+			"member_description": "La tua tessera è nella tua area riservata.",
+			"view_card": "Vedi la tua tessera",
+			"closed_title": "Iscrizioni chiuse",
+			"closed_description": "Le iscrizioni apriranno il 1 gennaio {year}. Torna a trovarci!",
+			"create_account": "Crea intanto un account"
 		},
-		"info": {
-			"membership": {
-				"title": "TESSERAMENTO",
-				"description": "Sono aperte le iscrizioni al Club Volo Libero Montegrappa per il <strong>{year}</strong>. <br></br>Per iscriverti è necessario <link1>creare un account</link1> (gratuito e senza vincoli) e procedere al pagamento della quota associativa. Gli utenti già registrati possono <link2>accedere</link2> direttamente al proprio account e rinnovare l'iscrizione.",
-				"description_closed": "Al momento le iscrizioni al Club Volo Libero Montegrappa sono chiuse: riapriranno il 1 gennaio {year}. <br></br>Nel frattempo puoi <link1>creare un account</link1> (gratuito e senza vincoli), così potrai iscriverti appena si aprono. Gli utenti già registrati possono <link2>accedere</link2> al proprio account."
+		"steps": {
+			"title": "Come <hl>iscriversi</hl>",
+			"account": {
+				"title": "Crea il tuo account",
+				"description": "<signup>Registrati</signup>: è gratuito e senza vincoli. Hai già un account? <login>Accedi</login> e rinnova.",
+				"done": "Hai già un account: sei a posto."
 			},
-			"flycard": {
-				"title": "FLYCARD",
-				"description": "Per volare nell'area del Monte Grappa utilizzando le strutture gestite dal Consorzio Turistico <i>Vivere il Grappa</i> (decolli e atterraggi) è necessario essere in possesso della <strong>Flycard</strong>, acquistabile secondo modalità e costi indicati sul sito ufficiale del Consorzio: <link1>https://flycard.vivereilgrappa.it</link1>"
+			"pay": {
+				"title": "Paga la quota associativa",
+				"description": "Online, oppure con bonifico bancario."
 			},
-			"news": {
-				"title": "NOVITÀ {year}",
-				"description": "Grazie a un accordo di collaborazione esclusivo riservato ai soci del Club Volo Libero Montegrappa, è disponibile una promozione per l'acquisto della <strong>Flycard annuale a prezzo agevolato di 10€</strong>. La Flycard <strong>non è inclusa</strong> nella quota associativa.<br></br><br></br> <span>Come funziona:</span> <br></br> Dal <strong>01 gennaio al 01 marzo</strong>, al termine dell'iscrizione al Club riceverai un <strong>codice promozionale</strong> da utilizzare per acquistare la Flycard al prezzo promozionale riservato ai soci. <br></br> Il codice è personale e univoco, utilizzabile una sola volta e non è cedibile a terzi. Il codice verrà inviato via email al completamento del pagamento e resterà sempre disponibile nella tua area riservata sul sito."
+			"card": {
+				"title": "Ricevi la tessera",
+				"description": "Con il pagamento online trovi subito la tessera nella tua area riservata, e il codice sconto Flycard ti arriva anche via email. Con il bonifico la attiviamo noi, appena riceviamo la ricevuta.",
+				"description_no_coupon": "Con il pagamento online trovi subito la tessera nella tua area riservata. Con il bonifico la attiviamo noi, appena riceviamo la ricevuta."
 			},
-			"important": {
-				"title": "ATTENZIONE!",
-				"description": "Il tesseramento al Club Volo Libero Montegrappa non dà automaticamente diritto immediato ad usufruire della promozione. Si consiglia quindi di effettuare l'acquisto della Flycard con alcuni giorni di anticipo rispetto alla data prevista di utilizzo.<br></br> Per condizioni di acquisto e regolamento si rimanda al sito del Consorzio Vivere il Grappa <link1>https://flycard.vivereilgrappa.it/rules</link1>.<br></br><br></br>⚠️ Per i piloti stranieri sprovvisti di Codice Fiscale italiano: per richiedere l'iscrizione al Club Volo Libero Montegrappa e usufruire della promozione Flycard, è necessario inviare una richiesta via email a <strong>info@vololiberomontegrappa.it</strong>."
-			}
+			"done": "fatto"
 		},
-		"flycard_closed_title": "Coupon Flycard {year} non più disponibili",
-		"flycard_closed": "I coupon sconto per la Flycard {year} erano disponibili fino al {date}. Puoi comunque iscriverti al club: la tessera vale per tutto il {year}, ma non comprende più il coupon."
+		"flycard": {
+			"title": "E la <hl>Flycard</hl>?",
+			"description": "Per volare nell'area del Monte Grappa usando decolli e atterraggi gestiti dal Consorzio Turistico <i>Vivere il Grappa</i> serve la <strong>Flycard</strong>. Si acquista dal Consorzio e <strong>non è inclusa</strong> nella quota associativa.",
+			"site": "Vai al sito della Flycard"
+		},
+		"promo": {
+			"title": "Per i soci, Flycard annuale a 10€",
+			"description": "Grazie a un accordo esclusivo con il Consorzio, i soci del club possono acquistare la <strong>Flycard annuale al prezzo agevolato di 10€</strong>.",
+			"when": "Se ti iscrivi <strong>dal 1 gennaio al 1 marzo</strong> ricevi un codice promozionale da usare per l'acquisto.",
+			"where": "Il codice arriva via email dopo il pagamento e resta sempre nella tua area riservata.",
+			"personal": "È personale, si può usare una sola volta e non è cedibile.",
+			"advance": "La promozione potrebbe non essere attiva da subito: acquista la Flycard qualche giorno prima di volare.",
+			"rules": "Condizioni di acquisto e regolamento",
+			"over_title": "Codici sconto Flycard {year} non più disponibili",
+			"over_description": "I codici sconto per la Flycard {year} erano disponibili fino al {date}. Puoi comunque iscriverti al club: la tessera vale per tutto il {year}, ma non comprende più il codice."
+		},
+		"foreign": {
+			"title": "Non hai un codice fiscale italiano?",
+			"description": "Per iscriverti al club e usufruire della promozione Flycard scrivi a <email></email>."
+		},
+		"transfer": {
+			"open": "Paga con bonifico",
+			"title": "Bonifico bancario",
+			"description": "Se preferisci non pagare online, segui questi passaggi.",
+			"step_transfer": "Fai il bonifico a queste coordinate:",
+			"holder": "Intestatario",
+			"reason": "Causale",
+			"full_name": "Nome Cognome",
+			"amount": "Importo",
+			"step_receipt": "Invia la ricevuta del bonifico a <email></email>.",
+			"step_active": "Quando riceviamo l'email attiviamo il tuo account e ti inseriamo nella lista soci.",
+			"questions": "Per qualsiasi domanda scrivi a <email></email>.",
+			"copy": "Copia",
+			"copied": "Copiato"
+		},
+		"previous_flycard": {
+			"title": "Hai la Flycard annuale {previousYear}?",
+			"description": "Per i soci del club vale <strong>fino al 31 gennaio {year}</strong>: hai tutto il mese di gennaio per rinnovare con calma e intanto puoi continuare a volare."
+		}
 	},
 	"PurchaseButton": {
-		"submit": "ESEGUI PAGAMENTO ONLINE",
+		"submit": "Paga online",
 		"redirecting_to_checkout": "Reindirizzamento in corso...",
 		"checkout_error": "Non è stato possibile avviare il pagamento. Riprova tra qualche minuto.",
 		"already_member": "Sei già iscritto per quest'anno.",
@@ -457,16 +495,6 @@
 		"active": "Attiva",
 		"from": "dal",
 		"to": "al"
-	},
-	"PurchaseSuccessCard": {
-		"title": "Pagamento effettuato con successo!",
-		"description": "Grazie per esserti iscritto al Club Montegrappa!",
-		"description_2": "Riceverai una email di conferma a breve.",
-		"view_cards_action": "Visualizza la tua iscrizione",
-		"pending_title": "Pagamento in elaborazione",
-		"pending_description": "Il pagamento non è ancora stato confermato. Riceverai una email appena la tua iscrizione sarà attiva.",
-		"already_member_note": "Risultavi già iscritto per quest'anno: il club ti rimborserà il pagamento.",
-		"coupon_pending": "I codici sconto Flycard sono esauriti: il club ti invierà il tuo appena possibile."
 	},
 	"ProfilePage": {
 		"pilot_profile": "Profilo Pilota",
@@ -562,13 +590,6 @@
 		"xcontest_id": "XContest ID",
 		"ogn_callsign": "OGN Callsign",
 		"ogn_hex": "OGN Hex"
-	},
-	"TelegramCard": {
-		"title": "Unisciti al nostro gruppo Telegram!",
-		"description": "Rimani aggiornato sulle ultime novità ed eventi del club",
-		"scan_code": "Scannerizza il QR code per accedere al gruppo",
-		"click_below": "Oppure clicca sul link sottostante",
-		"join_group_action": "Unisciti al gruppo"
 	},
 	"AdminPage": {
 		"header_title": "Amministrazione",
@@ -2212,5 +2233,28 @@
 		"invalid_type": "Formato non valido. Formati accettati: {types}",
 		"too_large": "Il file deve essere più piccolo di {size} MB",
 		"duplicate": "Hai già caricato il file \"{name}\". Scegline un altro."
+	},
+	"PurchaseConfirmation": {
+		"title": "Sei dei <hl>nostri</hl>!",
+		"description": "Pagamento riuscito: la tua iscrizione al club per il {year} è confermata. Riceverai a breve un'email di conferma.",
+		"view_card": "Vedi la tua tessera",
+		"pending_title": "Pagamento in elaborazione",
+		"pending_description": "Il pagamento non è ancora stato confermato. Riceverai un'email appena la tua iscrizione sarà attiva.",
+		"already_member_title": "Pagamento ricevuto",
+		"already_member_description": "Risultavi già iscritto per il {year}: il club ti rimborserà questo pagamento.",
+		"coupon": {
+			"title": "Codice sconto Flycard {year}",
+			"description": "Usalo sul sito della Flycard per acquistarla al prezzo riservato ai soci: 10€.",
+			"copy": "Copia codice",
+			"copied": "Copiato",
+			"buy": "Acquista la Flycard",
+			"saved": "Lo ritrovi quando vuoi nella tua area riservata. È personale e si può usare una sola volta."
+		},
+		"telegram": {
+			"title": "Entra nel gruppo Telegram",
+			"description": "Novità ed eventi del club, direttamente sul telefono.",
+			"join": "Unisciti al gruppo",
+			"qr_alt": "QR code per entrare nel gruppo Telegram"
+		}
 	}
 }

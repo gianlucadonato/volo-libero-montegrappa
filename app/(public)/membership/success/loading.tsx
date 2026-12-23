@@ -1,10 +1,13 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default async function Loading() {
+export default function Loading() {
 	return (
-		<div className="mb-8 flex flex-col gap-1">
-			<Skeleton className="h-[500px] w-full rounded-lg" />
-			<Skeleton className="h-[500px] w-full rounded-lg" />
+		<div className="bg-slate-50">
+			<Skeleton className="h-96 w-full rounded-none" />
+			<div className="mx-auto max-w-3xl space-y-6 px-4 py-12 md:py-16">
+				<Skeleton className="h-64 rounded-3xl" />
+				<Skeleton className="h-52 rounded-3xl" />
+			</div>
 		</div>
 	);
 }
