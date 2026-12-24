@@ -1954,7 +1954,11 @@
 		"heli_type": "Type",
 		"heli_last_signal": "Last signal",
 		"heli_code": "Code",
-		"heli_source": "Source"
+		"heli_source": "Source",
+		"overlay_sites": "Take-offs and landings",
+		"site_altitude": "Altitude",
+		"site_wind": "Wind",
+		"site_details": "Details"
 	},
 	"Locations": {
 		"takeoffTitle": "{name} take-off",

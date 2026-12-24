@@ -20,6 +20,8 @@ export type LocationPin = {
 	lng: number;
 	/** The location's card: `/decolli#tappeti`, `/atterraggi#garden`. */
 	href: string;
+	/** The field's boundary as [lat, lon] points, when drawn. */
+	outline?: [number, number][];
 };
 
 /** A location's title in the reader's language: "Tappeti take-off". */
@@ -49,6 +51,7 @@ function toPin(
 		lat,
 		lng,
 		href: `${PAGES[kind]}#${location.id}`,
+		outline: location.outline,
 	};
 }
 

@@ -34,6 +34,11 @@ export type LocationType = {
 	/** Shown above the title: "Borso del Grappa - TV". */
 	area: string;
 	image?: string;
+	/**
+	 * The field's boundary as [lat, lon] points, drawn on the live map. Copied
+	 * from the zones the club drew on EasyXCScore's club map (December 2026).
+	 */
+	outline?: [number, number][];
 	table: {
 		location: string;
 		altitude?: string;

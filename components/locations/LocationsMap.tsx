@@ -11,6 +11,7 @@ import {
 	LayersControl,
 	MapContainer,
 	Marker,
+	Polygon,
 	Popup,
 	TileLayer,
 } from "react-leaflet";
@@ -110,8 +111,8 @@ function LocationPopup({ pin }: { pin: LocationPin }) {
 
 /**
  * Every take-off and landing on one map. The page's own kind (`focus`) is drawn
- * in full and on top; the other kind is dimmed, its "details" link leading to
- * the other page.
+ * in full and on top, with its fields outlined where they were drawn; the
+ * other kind is dimmed, its "details" link leading to the other page.
  */
 export default function LocationsMap({
 	pins,
@@ -159,6 +160,29 @@ export default function LocationsMap({
 					/>
 				</LayersControl.BaseLayer>
 			</LayersControl>
+
+			{pins.map((pin) =>
+				pin.kind === focus && pin.outline && pin.outline.length >= 3 ? (
+					<Polygon
+						key={`outline-${pin.kind}-${pin.id}`}
+						positions={pin.outline}
+						pathOptions={{
+							color: PIN_COLORS[pin.kind],
+							weight: 2,
+							opacity: 0.9,
+							fillColor: PIN_COLORS[pin.kind],
+							fillOpacity: 0.3,
+						}}
+					>
+						<Popup
+							autoPanPaddingTopLeft={[10, 60]}
+							autoPanPaddingBottomRight={[10, 10]}
+						>
+							<LocationPopup pin={pin} />
+						</Popup>
+					</Polygon>
+				) : null,
+			)}
 
 			{pins.map((pin) => {
 				const isFocus = pin.kind === focus;

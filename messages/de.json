@@ -1979,7 +1979,11 @@
 		"heli_type": "Typ",
 		"heli_last_signal": "Letztes Signal",
 		"heli_code": "Code",
-		"heli_source": "Quelle"
+		"heli_source": "Quelle",
+		"overlay_sites": "Startplätze und Landeplätze",
+		"site_altitude": "Höhe",
+		"site_wind": "Wind",
+		"site_details": "Details"
 	},
 	"Locations": {
 		"takeoffTitle": "Startplatz {name}",
