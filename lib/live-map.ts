@@ -27,20 +27,26 @@ export type LiveAircraft = TrackPoint & {
 	id: string;
 	// The key EasyXCScore stores this aircraft's recorded track under.
 	historyKey: string;
+	// Callsign or hex id only: the page is public, so it never shows a
+	// pilot's real name (EasyXCScore stopped sending them on 29/10/2026).
 	label: string;
-	name: string | null;
+	// The device hex id, when known. The same EXTK phone is also relayed on
+	// OGN under another callsign; the hex is how the two get merged.
+	hexId: string | null;
 	member: boolean;
 	source: string;
+	// The EXTK app declared the end of the flight: not out of signal.
+	extkStop: boolean;
 };
 
 export type LiveMapMember = {
-	name: string;
 	ognCallsign: string | null;
 	ognHex: string | null;
 };
 
 export type LiveSos = {
 	id: string;
+	// Callsign or hex id, never the pilot's name.
 	name: string | null;
 	keys: string[];
 	lat: number;
@@ -116,7 +122,7 @@ export function memberHistoryKeys(member: LiveMapMember) {
 // A stable id for a member, so their live beacon and their recorded track land
 // on the same map aircraft whichever callsign either was keyed by.
 export function memberAircraftId(member: LiveMapMember) {
-	return `member:${memberKeys(member)[0] ?? member.name}`;
+	return `member:${memberKeys(member)[0] ?? ""}`;
 }
 
 export function memberDisplayCallsign(member: LiveMapMember) {
@@ -161,6 +167,8 @@ export type UpstreamPosition = {
 	speed_kmh?: number | null;
 	vspeed_ms?: number | null;
 	source?: string | null;
+	hex_id?: string | null;
+	extk_stop?: boolean | null;
 	ts?: string | null;
 	age_s?: number | null;
 };
@@ -191,14 +199,16 @@ export function toLiveAircraft(
 	if (alt > LIVE_MAP_MAX_ALT_M) return null;
 
 	const display = position.display_callsign?.trim() || callsign;
-	const member = findMember(index, callsign, display);
+	const hexId = position.hex_id?.trim().toUpperCase() || null;
+	const member = findMember(index, callsign, display, hexId);
 	return {
 		id: member ? memberAircraftId(member) : callsign.toUpperCase(),
 		historyKey: callsign.toUpperCase(),
 		label: member ? memberDisplayCallsign(member) || display : display,
-		name: member?.name ?? null,
+		hexId,
 		member: Boolean(member),
 		source: position.source || "ogn",
+		extkStop: position.extk_stop === true,
 		ts: beaconTime(position, now),
 		lat: position.lat as number,
 		lon: position.lon as number,
@@ -237,4 +247,103 @@ export function toTrackPoints(points: UpstreamTrackPoint[]): TrackPoint[] {
 		});
 	}
 	return track.sort((a, b) => a.ts - b.ts);
+}
+
+// A helicopter in the area, from EasyXCScore's /api/ogn/elicotteri (OGN
+// ADS-B/FLARM/ADS-L plus adsb.fi and adsb.lol). Shown on the rescue layer.
+export type HelicopterCategory =
+	"ems" | "polizia" | "cc" | "gdf" | "vvf" | "militare" | "altro";
+
+export type LiveHelicopter = {
+	hex: string;
+	reg: string | null;
+	type: string | null;
+	description: string | null;
+	country: string | null;
+	category: HelicopterCategory;
+	// A rescue helicopter by its aircraft type, not by a known registry.
+	probable: boolean;
+	operator: string | null;
+	note: string | null;
+	source: string | null;
+	lat: number;
+	lon: number;
+	alt: number;
+	hdg: number;
+	spd: number;
+	vz: number;
+	ageS: number;
+	track: [number, number][];
+};
+
+export type UpstreamHelicopter = {
+	hex?: string;
+	reg?: string | null;
+	tipo?: string | null;
+	descr?: string | null;
+	paese?: string | null;
+	categoria?: string | null;
+	probabile?: boolean | null;
+	operatore?: string | null;
+	nota?: string | null;
+	source?: string | null;
+	lat?: number;
+	lon?: number;
+	alt_m?: number | null;
+	hdg?: number | null;
+	spd_kmh?: number | null;
+	vs_ms?: number | null;
+	age_s?: number | null;
+	// [ts, lat, lon, ...]
+	traccia?: unknown[][] | null;
+};
+
+const HELICOPTER_CATEGORIES = new Set<string>([
+	"ems",
+	"polizia",
+	"cc",
+	"gdf",
+	"vvf",
+	"militare",
+	"altro",
+]);
+
+export function toLiveHelicopter(
+	helicopter: UpstreamHelicopter,
+): LiveHelicopter | null {
+	const hex = helicopter.hex?.trim();
+	if (!hex) return null;
+	if (!Number.isFinite(helicopter.lat) || !Number.isFinite(helicopter.lon)) {
+		return null;
+	}
+	const category = HELICOPTER_CATEGORIES.has(helicopter.categoria ?? "")
+		? (helicopter.categoria as HelicopterCategory)
+		: "altro";
+	const track: [number, number][] = [];
+	for (const point of helicopter.traccia ?? []) {
+		const [, lat, lon] = point;
+		if (typeof lat === "number" && typeof lon === "number") {
+			track.push([lat, lon]);
+		}
+	}
+	return {
+		hex,
+		reg: helicopter.reg || null,
+		type: helicopter.tipo || null,
+		description: helicopter.descr || null,
+		country: helicopter.paese || null,
+		category,
+		probable: helicopter.probabile === true,
+		operator: helicopter.operatore || null,
+		note: helicopter.nota || null,
+		source: helicopter.source || null,
+		lat: helicopter.lat as number,
+		lon: helicopter.lon as number,
+		alt: num(helicopter.alt_m),
+		hdg: num(helicopter.hdg),
+		spd: num(helicopter.spd_kmh),
+		vz: num(helicopter.vs_ms),
+		ageS: num(helicopter.age_s),
+		track,
+	};
 }

@@ -6,12 +6,15 @@ import {
 	LIVE_MAP_HISTORY_MS,
 	LIVE_MAP_RADIUS_DEG,
 	type LiveAircraft,
+	type LiveHelicopter,
 	type LiveMapMember,
 	type LiveSos,
 	memberHistoryKeys,
 	type TrackPoint,
 	toLiveAircraft,
+	toLiveHelicopter,
 	toTrackPoints,
+	type UpstreamHelicopter,
 	type UpstreamPosition,
 	type UpstreamTrackPoint,
 } from "@/lib/live-map";
@@ -52,16 +55,11 @@ export async function getLiveMapMembers(): Promise<LiveMapMember[]> {
 			memberships: { some: validMembershipWhere() },
 			OR: [{ ognCallsign: { not: null } }, { ognHex: { not: null } }],
 		},
-		select: {
-			firstName: true,
-			lastName: true,
-			ognCallsign: true,
-			ognHex: true,
-		},
+		// No names: the page is public and shows callsigns only.
+		select: { ognCallsign: true, ognHex: true },
 	});
 	const members = users
 		.map((user) => ({
-			name: `${user.firstName} ${user.lastName}`.trim(),
 			ognCallsign: user.ognCallsign?.trim() || null,
 			ognHex: user.ognHex?.trim() || null,
 		}))
@@ -70,23 +68,48 @@ export async function getLiveMapMembers(): Promise<LiveMapMember[]> {
 	return members;
 }
 
-export async function getLiveAircraft(): Promise<LiveAircraft[]> {
-	const query = new URLSearchParams({
+// The flying area, in the form every EasyXCScore area query takes.
+function areaQuery() {
+	return new URLSearchParams({
 		lat: String(LIVE_MAP_CENTER.lat),
 		lng: String(LIVE_MAP_CENTER.lon),
 		radius: String(LIVE_MAP_RADIUS_DEG),
 	});
-	const [feed, members] = await Promise.all([
-		fetchUpstream<{ positions?: UpstreamPosition[] }>(
-			`/api/ogn/proxy/livedata?${query}`,
-		),
-		getLiveMapMembers(),
-	]);
-	const index = buildMemberIndex(members);
+}
+
+async function toAircraft(positions: UpstreamPosition[] | undefined) {
+	const index = buildMemberIndex(await getLiveMapMembers());
 	const now = Date.now();
-	return (feed.positions ?? [])
+	return (positions ?? [])
 		.map((position) => toLiveAircraft(position, index, now))
 		.filter((aircraft): aircraft is LiveAircraft => aircraft !== null);
+}
+
+export async function getLiveAircraft(): Promise<LiveAircraft[]> {
+	const feed = await fetchUpstream<{ positions?: UpstreamPosition[] }>(
+		`/api/ogn/proxy/livedata?${areaQuery()}`,
+	);
+	return toAircraft(feed.positions);
+}
+
+// Aircraft seen in the area in the last 8 hours that stopped transmitting
+// more than 4 minutes ago. The live feed only knows the last 5 minutes, so
+// without this list a page reload would forget everyone out of signal.
+export async function getSilentAircraft(): Promise<LiveAircraft[]> {
+	const feed = await fetchUpstream<{ silenti?: UpstreamPosition[] }>(
+		`/api/ogn/silenti?${areaQuery()}`,
+	);
+	return toAircraft(feed.silenti);
+}
+
+// Helicopters within 60 km of Monte Grappa (EasyXCScore limits the area).
+export async function getHelicopters(): Promise<LiveHelicopter[]> {
+	const feed = await fetchUpstream<{ elicotteri?: UpstreamHelicopter[] }>(
+		"/api/ogn/elicotteri",
+	);
+	return (feed.elicotteri ?? [])
+		.map(toLiveHelicopter)
+		.filter((helicopter): helicopter is LiveHelicopter => helicopter !== null);
 }
 
 async function fetchTrack(key: string, since: string) {
@@ -121,7 +144,6 @@ export async function getMemberTracks() {
 type UpstreamSos = {
 	id: number | string;
 	hex_id?: string | null;
-	pilot_name?: string | null;
 	callsign?: string | null;
 	lat?: number;
 	lon?: number;
@@ -130,16 +152,17 @@ type UpstreamSos = {
 	trail?: [number, number][];
 };
 
-// Free-flight SOS alerts raised from the EXTK app, open until resolved.
+// Free-flight SOS alerts raised from the EXTK app inside the flying area,
+// open until resolved.
 export async function getActiveSos(): Promise<LiveSos[]> {
 	const data = await fetchUpstream<{ ok?: boolean; sos?: UpstreamSos[] }>(
-		"/api/tracker/sos-active",
+		`/api/tracker/sos-active?${areaQuery()}`,
 	);
 	return (data.sos ?? [])
 		.filter((sos) => Number.isFinite(sos.lat) && Number.isFinite(sos.lon))
 		.map((sos) => ({
 			id: String(sos.id),
-			name: sos.pilot_name || sos.callsign || sos.hex_id || null,
+			name: sos.callsign || sos.hex_id || null,
 			keys: [sos.hex_id, sos.callsign]
 				.filter((key): key is string => Boolean(key))
 				.map((key) => key.toUpperCase()),

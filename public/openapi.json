@@ -449,9 +449,10 @@
 						"type": "string"
 					},
 					"label": {
-						"type": "string"
+						"type": "string",
+						"description": "Callsign or hex id, never the pilot's name"
 					},
-					"name": {
+					"hexId": {
 						"type": "string",
 						"nullable": true
 					},
@@ -460,6 +461,10 @@
 					},
 					"source": {
 						"type": "string"
+					},
+					"extkStop": {
+						"type": "boolean",
+						"description": "The EXTK app declared the flight over"
 					}
 				},
 				"required": [
@@ -473,10 +478,131 @@
 					"id",
 					"historyKey",
 					"label",
-					"name",
+					"hexId",
 					"member",
-					"source"
+					"source",
+					"extkStop"
 				]
+			},
+			"LiveHelicopterSchema": {
+				"type": "object",
+				"properties": {
+					"hex": {
+						"type": "string"
+					},
+					"reg": {
+						"type": "string",
+						"nullable": true
+					},
+					"type": {
+						"type": "string",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"country": {
+						"type": "string",
+						"nullable": true
+					},
+					"category": {
+						"type": "string",
+						"enum": ["ems", "polizia", "cc", "gdf", "vvf", "militare", "altro"]
+					},
+					"probable": {
+						"type": "boolean",
+						"description": "Rescue helicopter by aircraft type, not by a known registry"
+					},
+					"operator": {
+						"type": "string",
+						"nullable": true
+					},
+					"note": {
+						"type": "string",
+						"nullable": true
+					},
+					"source": {
+						"type": "string",
+						"nullable": true
+					},
+					"lat": {
+						"type": "number"
+					},
+					"lon": {
+						"type": "number"
+					},
+					"alt": {
+						"type": "number",
+						"description": "Altitude in metres"
+					},
+					"hdg": {
+						"type": "number",
+						"description": "Heading in degrees"
+					},
+					"spd": {
+						"type": "number",
+						"description": "Ground speed in km/h"
+					},
+					"vz": {
+						"type": "number",
+						"description": "Vertical speed in m/s"
+					},
+					"ageS": {
+						"type": "number",
+						"description": "Seconds since the last position"
+					},
+					"track": {
+						"type": "array",
+						"items": {
+							"type": "array",
+							"items": {
+								"oneOf": [
+									{
+										"type": "number"
+									},
+									{
+										"type": "number"
+									}
+								]
+							},
+							"minItems": 2,
+							"maxItems": 2
+						}
+					}
+				},
+				"required": [
+					"hex",
+					"reg",
+					"type",
+					"description",
+					"country",
+					"category",
+					"probable",
+					"operator",
+					"note",
+					"source",
+					"lat",
+					"lon",
+					"alt",
+					"hdg",
+					"spd",
+					"vz",
+					"ageS",
+					"track"
+				]
+			},
+			"LiveHelicoptersResponseSchema": {
+				"type": "object",
+				"properties": {
+					"helicopters": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LiveHelicopterSchema"
+						}
+					}
+				},
+				"required": ["helicopters"]
 			},
 			"LiveMemberTrackSchema": {
 				"type": "object",
@@ -485,9 +611,6 @@
 						"type": "string"
 					},
 					"historyKey": {
-						"type": "string"
-					},
-					"name": {
 						"type": "string"
 					},
 					"label": {
@@ -500,7 +623,7 @@
 						}
 					}
 				},
-				"required": ["id", "historyKey", "name", "label", "points"]
+				"required": ["id", "historyKey", "label", "points"]
 			},
 			"LiveMemberTracksResponseSchema": {
 				"type": "object",
@@ -2271,6 +2394,33 @@
 				}
 			}
 		},
+		"/live-map/helicopters": {
+			"get": {
+				"operationId": "get-live-map-helicopters",
+				"summary": "/live-map/helicopters",
+				"description": "Helicopters within 60 km of Monte Grappa, for the rescue layer (data from EasyXCScore, adsb.fi and adsb.lol)",
+				"tags": ["Live-map"],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LiveHelicoptersResponseSchema"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
 		"/live-map/members": {
 			"get": {
 				"operationId": "get-live-map-members",
@@ -2303,6 +2453,33 @@
 				"operationId": "get-live-map-positions",
 				"summary": "/live-map/positions",
 				"description": "Live OGN positions over the Monte Grappa flying area, with club members flagged (data from EasyXCScore)",
+				"tags": ["Live-map"],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LivePositionsResponseSchema"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/400"
+					},
+					"500": {
+						"$ref": "#/components/responses/500"
+					}
+				}
+			}
+		},
+		"/live-map/silent": {
+			"get": {
+				"operationId": "get-live-map-silent",
+				"summary": "/live-map/silent",
+				"description": "Aircraft seen over the flying area in the last 8 hours that stopped transmitting more than 4 minutes ago, for the out-of-signal list (data from EasyXCScore)",
 				"tags": ["Live-map"],
 				"parameters": [],
 				"responses": {

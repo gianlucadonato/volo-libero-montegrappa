@@ -13,10 +13,11 @@ export const LiveTrackPointSchema = z.object({
 export const LiveAircraftSchema = LiveTrackPointSchema.extend({
 	id: z.string(),
 	historyKey: z.string(),
-	label: z.string(),
-	name: z.string().nullable(),
+	label: z.string().describe("Callsign or hex id, never the pilot's name"),
+	hexId: z.string().nullable(),
 	member: z.boolean(),
 	source: z.string(),
+	extkStop: z.boolean().describe("The EXTK app declared the flight over"),
 });
 
 export const LivePositionsResponseSchema = z.object({
@@ -37,7 +38,6 @@ export const LiveTrackResponseSchema = z.object({
 export const LiveMemberTrackSchema = z.object({
 	id: z.string(),
 	historyKey: z.string(),
-	name: z.string(),
 	label: z.string(),
 	points: z.array(LiveTrackPointSchema),
 });
@@ -59,4 +59,31 @@ export const LiveSosSchema = z.object({
 
 export const LiveSosResponseSchema = z.object({
 	sos: z.array(LiveSosSchema),
+});
+
+export const LiveHelicopterSchema = z.object({
+	hex: z.string(),
+	reg: z.string().nullable(),
+	type: z.string().nullable(),
+	description: z.string().nullable(),
+	country: z.string().nullable(),
+	category: z.enum(["ems", "polizia", "cc", "gdf", "vvf", "militare", "altro"]),
+	probable: z
+		.boolean()
+		.describe("Rescue helicopter by aircraft type, not by a known registry"),
+	operator: z.string().nullable(),
+	note: z.string().nullable(),
+	source: z.string().nullable(),
+	lat: z.number(),
+	lon: z.number(),
+	alt: z.number().describe("Altitude in metres"),
+	hdg: z.number().describe("Heading in degrees"),
+	spd: z.number().describe("Ground speed in km/h"),
+	vz: z.number().describe("Vertical speed in m/s"),
+	ageS: z.number().describe("Seconds since the last position"),
+	track: z.array(z.tuple([z.number(), z.number()])),
+});
+
+export const LiveHelicoptersResponseSchema = z.object({
+	helicopters: z.array(LiveHelicopterSchema),
 });

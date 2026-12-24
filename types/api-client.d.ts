@@ -160,6 +160,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/live-map/helicopters": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * /live-map/helicopters
+		 * @description Helicopters within 60 km of Monte Grappa, for the rescue layer (data from EasyXCScore, adsb.fi and adsb.lol)
+		 */
+		get: operations["get-live-map-helicopters"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/live-map/members": {
 		parameters: {
 			query?: never;
@@ -192,6 +212,26 @@ export interface paths {
 		 * @description Live OGN positions over the Monte Grappa flying area, with club members flagged (data from EasyXCScore)
 		 */
 		get: operations["get-live-map-positions"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/live-map/silent": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * /live-map/silent
+		 * @description Aircraft seen over the flying area in the last 8 hours that stopped transmitting more than 4 minutes ago, for the out-of-signal list (data from EasyXCScore)
+		 */
+		get: operations["get-live-map-silent"];
 		put?: never;
 		post?: never;
 		delete?: never;
@@ -662,15 +702,47 @@ export interface components {
 			vz: number;
 			id: string;
 			historyKey: string;
+			/** @description Callsign or hex id, never the pilot's name */
 			label: string;
-			name: string | null;
+			hexId: string | null;
 			member: boolean;
 			source: string;
+			/** @description The EXTK app declared the flight over */
+			extkStop: boolean;
+		};
+		LiveHelicopterSchema: {
+			hex: string;
+			reg: string | null;
+			type: string | null;
+			description: string | null;
+			country: string | null;
+			/** @enum {string} */
+			category: "ems" | "polizia" | "cc" | "gdf" | "vvf" | "militare" | "altro";
+			/** @description Rescue helicopter by aircraft type, not by a known registry */
+			probable: boolean;
+			operator: string | null;
+			note: string | null;
+			source: string | null;
+			lat: number;
+			lon: number;
+			/** @description Altitude in metres */
+			alt: number;
+			/** @description Heading in degrees */
+			hdg: number;
+			/** @description Ground speed in km/h */
+			spd: number;
+			/** @description Vertical speed in m/s */
+			vz: number;
+			/** @description Seconds since the last position */
+			ageS: number;
+			track: number[][];
+		};
+		LiveHelicoptersResponseSchema: {
+			helicopters: components["schemas"]["LiveHelicopterSchema"][];
 		};
 		LiveMemberTrackSchema: {
 			id: string;
 			historyKey: string;
-			name: string;
 			label: string;
 			points: components["schemas"]["LiveTrackPointSchema"][];
 		};
@@ -1333,6 +1405,28 @@ export interface operations {
 			500: components["responses"]["500"];
 		};
 	};
+	"get-live-map-helicopters": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["LiveHelicoptersResponseSchema"];
+				};
+			};
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
 	"get-live-map-members": {
 		parameters: {
 			query?: never;
@@ -1356,6 +1450,28 @@ export interface operations {
 		};
 	};
 	"get-live-map-positions": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["LivePositionsResponseSchema"];
+				};
+			};
+			400: components["responses"]["400"];
+			500: components["responses"]["500"];
+		};
+	};
+	"get-live-map-silent": {
 		parameters: {
 			query?: never;
 			header?: never;
