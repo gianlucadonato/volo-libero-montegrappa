@@ -23,9 +23,12 @@ valid today. Last year's members stay members until their card expires on
   `lib/membership-year.ts`.
 - There is no `MEMBER` role any more (it was a current-state flag that matched
   no single year). Roles are `USER | ADMIN`, and an admin is not a member by role.
-- Gates: `/soci`, members-only events, the live map's members filter, QR card
-  verification.
+- Gates: `/soci`, members-only events, the live map's members filter. The
+  card QR is the exception: it reports on the card's own year, not on whether
+  the person is a member today
+  ([[2026-12-23-membership-qr-verified-per-card-year]]).
 
 ## Related
 
 - [[membership-year]], [[memberships-and-payments]]
+- [[2026-12-24-live-map-shows-callsigns-not-names]]

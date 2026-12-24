@@ -35,4 +35,5 @@ opening day changes every year. Do not reintroduce a date-based season.
 
 ## Related
 
+- [[2026-12-23-membership-qr-verified-per-card-year]]
 - [[memberships-and-payments]], [[membership-data-traps]]

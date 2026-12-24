@@ -13,8 +13,10 @@ sources:
   - app/api/stripe
   - app/(public)/membership
   - components/PurchaseButton.tsx
-verified: 821934c
-updated: 2026-12-23
+  - actions/getMembershipVerification.ts
+  - app/(public)/verify
+verified: b50d9fe
+updated: 2026-12-24
 tags: [payments, membership]
 ---
 # Memberships and payments
@@ -50,6 +52,11 @@ coupon. See [[membership-year]], [[current-member]], [[flycard-coupon]].
   to the payment that bought it (`payment_id`; null on 2025 Flycard rows).
   Payments carry `payment.year`, which admin stats group by.
 
+- **Card and verification**: the profile shows each card with a QR to
+  `/verify/<id>?year=<card year>`, a public page that reports on that card
+  only (active, expired or never held); the card and the QR download as PNGs
+  ([[2026-12-23-membership-qr-verified-per-card-year]]).
+
 ## Invariants
 
 - Never create memberships outside `grantMembership`.
@@ -71,6 +78,7 @@ coupon. See [[membership-year]], [[current-member]], [[flycard-coupon]].
 
 Newest first; add each new decision here.
 
+- [[2026-12-23-membership-qr-verified-per-card-year]]
 - [[2026-12-23-membership-page-open-gate-at-purchase]]
 - [[2026-12-15-flycard-coupons-linked-to-memberships]]
 - [[2026-12-14-retire-member-role-and-lowercase-emails]]
