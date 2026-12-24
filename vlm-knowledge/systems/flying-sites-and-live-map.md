@@ -51,16 +51,27 @@ aircraft currently flying over Monte Grappa.
   client merges entries sharing a callsign, display callsign or hex id.
 - Rescue layer: helicopters within 60 km (EasyXCScore filters the area), on by
   default; adsb.fi must be credited with a link when it is shown.
+- Take-offs and landing fields are drawn on `/live` from the site's own
+  `config/takeoffs.ts` and `config/landings.ts` (more sites than EasyXCScore
+  lists), with EasyXCScore's windsock icon (#364). A site's optional
+  `outline` is its field boundary, drawn on `/live` and on the
+  `/decolli`/`/atterraggi` map. The outlines were copied once from the zones
+  the club drew on EasyXCScore: nothing about the sites is read from there at
+  runtime, and new or changed outlines are edited in our config.
 
 ## Keeping up with EasyXCScore
 
 `/live` is a port of EasyXCScore's club live map (`test/club-live-map.html`
 plus `club-lib/` and `ogn-lib/` in that repo; its active work is not always on
-`main`). It was last synced against the upstream state of 23/12/2026 (#359).
-Deliberately not ported: walking/landed/shuttle/bike phases, rain radar,
-webcams, weather stations, landings and take-offs, zones, club news, sponsors,
-embed mode and the beacon-name admin, which depend on EasyXCScore's club
-configuration or its tile cache.
+`main`). It was last synced against the upstream state of 23/12/2026 (#359,
+#364).
+
+EasyXCScore's club settings (sites, zones, webcams, sponsors, news) are public
+at `/api/club/<slug>`, the same call its page makes; check there before
+assuming a feature can't be ported. Not ported, by choice: the webcam and
+weather station, walking/landed/shuttle/bike phases and rain radar (possible
+later); sponsors, club news, embed mode and the beacon-name admin (specific
+to EasyXCScore's page); its tile cache (only works on its own domain).
 
 ## Related
 

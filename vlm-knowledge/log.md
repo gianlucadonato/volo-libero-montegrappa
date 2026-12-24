@@ -42,3 +42,4 @@ Newest last. `grep "^## \[" vlm-knowledge/log.md | tail -5`
 - [[current-member]], [[membership-year]], [[2026-10-02-live-map-proxies-easyxcscore]]: links to the new decisions
 - #353 (login modal scroll) changed no page; #356, #357, #358, #361 are Renovate updates with no behaviour change
 - re-verified, unchanged: [[2026-11-09-require-email-verification-and-complete-profile]] (plus a link), [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]], [[2026-12-23-membership-page-open-gate-at-purchase]]
+- [[flying-sites-and-live-map]]: take-offs, landing fields and outlines on the maps (#364); corrected the "not ported" list, which wrongly said sites and zones depend on EasyXCScore's private settings
