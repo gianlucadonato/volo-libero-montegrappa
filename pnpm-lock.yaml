@@ -479,7 +479,7 @@ importers:
         version: 17.7.1
       next-openapi-gen:
         specifier: ^1.0.3
-        version: 1.11.0(supports-color@8.1.1)(typescript@7.1.2)
+        version: 1.12.0(supports-color@8.1.1)(typescript@7.1.2)
       pg-dump-restore:
         specifier: ^1.0.15
         version: 1.0.15
@@ -3835,15 +3835,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@tanstack/store@0.11.2':
-    resolution: {integrity: sha512-sJ4mjol8uQsHV0gOJzzjwXfh2Fwm+Sz0+8deqiTm4jGbMdjzNSW+xZCFm0kUa870uhd8yi+DpKnZb5Kc4apa0Q==}
-
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
-
-  '@tanstack/table-core@9.3.1':
-    resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
-    engines: {node: '>=20'}
 
   '@tanstack/table-core@9.3.3':
     resolution: {integrity: sha512-8otYA5iJCimwFp6b/gnZDPCgK8JMAfU6NM3tlAx4Oj25DX6tDQPICdXppD3OHS0Rjj+ILxpO3FFzkb6rDBsi1Q==}
@@ -4658,6 +4651,10 @@ packages:
   chalk@5.6.2:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
+
+  chalk@6.0.1:
+    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
+    engines: {node: '>=22'}
 
   character-entities-html4@2.1.0:
     resolution: {integrity: sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA==}
@@ -6221,8 +6218,8 @@ packages:
       '@types/react':
         optional: true
 
-  next-openapi-gen@1.11.0:
-    resolution: {integrity: sha512-zohmw+sMGkojBI50wIkmLQ9E+BDvfECD7uEln53GJWy2Kb6IA+jeR5V9Oi9FT4KHAalJjMIqyXVLOgSz9e24YQ==}
+  next-openapi-gen@1.12.0:
+    resolution: {integrity: sha512-0TvC1BPMeEMDlSFyRTuzC92Pfx9+Hg2dy/TK3GHVJ044K5YPV23l2klPLT9Ix4lFug9yrpzB0IoAEXA0UNTFbw==}
     engines: {node: '>=24.0.0'}
     hasBin: true
     peerDependencies:
@@ -6329,13 +6326,13 @@ packages:
   openapi-typescript-helpers@0.1.0:
     resolution: {integrity: sha512-OKTGPthhivLw/fHz6c3OPtg72vi86qaMlqbJuVJ23qOvQ+53uw1n7HdmkJFibloF7QEjDrDkzJiOJuockM/ljw==}
 
+  ora@10.0.0:
+    resolution: {integrity: sha512-jlxvSlLi1aKgPUnRf8NMjwyor1CM4K+faxuycHYTvygjjtkM596tQBXGEp/PQAVqzftrCBMRJlw6+RAJS5nOtQ==}
+    engines: {node: '>=22'}
+
   ora@8.2.0:
     resolution: {integrity: sha512-weP+BZ8MVNnlCm8c0Qdc1WSWq4Qn7I+9CJGm7Qali6g44e/PUzbjNqJX5NJ9ljlNMosfJvg1fKEGILklK9cwnw==}
     engines: {node: '>=18'}
-
-  ora@9.4.1:
-    resolution: {integrity: sha512-6VlU9MLXbjVQD04AZCMX28hVtA5bUoadvUqO76MUCVA0ilwJbMiHsITRPfyVm6p/BC0Av/BXMujx39WCe1LEqw==}
-    engines: {node: '>=20'}
 
   orderedmap@2.1.1:
     resolution: {integrity: sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g==}
@@ -11269,13 +11266,7 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@tanstack/store@0.11.2': {}
-
   '@tanstack/store@0.11.3': {}
-
-  '@tanstack/table-core@9.3.1':
-    dependencies:
-      '@tanstack/store': 0.11.2
 
   '@tanstack/table-core@9.3.3':
     dependencies:
@@ -12081,6 +12072,8 @@ snapshots:
   chai@6.3.0: {}
 
   chalk@5.6.2: {}
+
+  chalk@6.0.1: {}
 
   character-entities-html4@2.1.0: {}
 
@@ -13735,7 +13728,7 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  next-openapi-gen@1.11.0(supports-color@8.1.1)(typescript@7.1.2):
+  next-openapi-gen@1.12.0(supports-color@8.1.1)(typescript@7.1.2):
     dependencies:
       '@babel/parser': 7.29.13
       '@babel/traverse': 7.29.13(supports-color@8.1.1)
@@ -13743,8 +13736,9 @@ snapshots:
       commander: 15.1.0
       cross-spawn: 7.0.6
       fs-extra: 11.4.1
+      jiti: 2.7.0
       js-yaml: 5.6.1
-      ora: 9.4.1
+      ora: 10.0.0
     optionalDependencies:
       typescript: 7.1.2
     transitivePeerDependencies:
@@ -13848,6 +13842,17 @@ snapshots:
 
   openapi-typescript-helpers@0.1.0: {}
 
+  ora@10.0.0:
+    dependencies:
+      chalk: 6.0.1
+      cli-cursor: 5.0.0
+      cli-spinners: 3.4.0
+      is-interactive: 2.0.0
+      is-unicode-supported: 2.1.0
+      log-symbols: 7.0.1
+      stdin-discarder: 0.3.2
+      string-width: 8.3.0
+
   ora@8.2.0:
     dependencies:
       chalk: 5.6.2
@@ -13859,17 +13864,6 @@ snapshots:
       stdin-discarder: 0.2.2
       string-width: 7.2.0
       strip-ansi: 7.2.0
-
-  ora@9.4.1:
-    dependencies:
-      chalk: 5.6.2
-      cli-cursor: 5.0.0
-      cli-spinners: 3.4.0
-      is-interactive: 2.0.0
-      is-unicode-supported: 2.1.0
-      log-symbols: 7.0.1
-      stdin-discarder: 0.3.2
-      string-width: 8.3.0
 
   orderedmap@2.1.1: {}
 
