@@ -311,7 +311,8 @@
 		"errors": {
 			"message": "Error!",
 			"password_dont_match": "Passwords do not match",
-			"already_exists": "User already exists!",
+			"already_exists": "An account with this email already exists. Log in, or reset your password if you don't remember it.",
+			"go_to_login": "Log in",
 			"validation": "Invalid data"
 		}
 	},

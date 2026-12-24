@@ -165,6 +165,27 @@ export const auth = betterAuth({
 	},
 	hooks: {
 		before: createAuthMiddleware(async (context) => {
+			// With email verification required, better-auth answers a signup for a
+			// registered email with a fake success and mails nothing, so nobody can
+			// probe which addresses have an account. For a club site we prefer to
+			// tell the user to log in (or reset the password) instead of leaving
+			// them waiting for an email that never comes.
+			if (context.path === "/sign-up/email" && context.body?.email) {
+				const existing = await prisma.user.findUnique({
+					where: { email: (context.body.email as string).toLowerCase() },
+					select: { id: true },
+				});
+				if (existing) {
+					logger.info(
+						{ userId: existing.id },
+						"auth: sign-up refused, email already registered",
+					);
+					throw new APIError("UNPROCESSABLE_ENTITY", {
+						code: "USER_ALREADY_EXISTS",
+						message: "An account with this email already exists",
+					});
+				}
+			}
 			if (context.path === "/sign-in/email") {
 				// Check soft-deleted users during sign-in
 				if (context.body?.email) {
