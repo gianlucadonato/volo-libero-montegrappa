@@ -1,7 +1,7 @@
 ---
 type: index
 summary: Catalog of every page, one line each. Read this first.
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Index
@@ -59,6 +59,9 @@ Start with [[overview]]. Tables: [[decisions.base]], [[knowledge.base]]. History
 
 ## Decisions (newest first)
 
+- [[2026-12-24-live-map-shows-callsigns-not-names]]: The public /live map never shows pilots' real names, members included; it labels everyone by OGN callsign or FLARM hex, as EasyXCScore's public maps do.
+- [[2026-12-24-signup-reveals-existing-email]]: Signing up with an email that already has an account is refused with 422 USER_ALREADY_EXISTS instead of better-auth's silent fake success; the form says so and offers to log in, accepting that it reveals which emails are registered.
+- [[2026-12-23-membership-qr-verified-per-card-year]]: Each membership card's QR carries its year (/verify/<id>?year=YYYY) and the verify page reports on that card (active, expired or inactive); QR codes without a year keep reporting the current card.
 - [[2026-12-23-membership-page-open-gate-at-purchase]]: /membership is readable by everyone; only the purchase button asks for a verified email and a complete profile, and the missing steps come back to /membership?checkout=1, which starts Stripe Checkout by itself.
 - [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]]: A new account always goes verify email → profile form → where the user was headed (default /profile); an existing account that logs in is asked for a missing profile only by the pages and actions that need it.
 - [[2026-12-22-event-location-from-place-search]]: The event form has one location field with Photon place suggestions (admin-only route); the directions link is derived from the picked place's coordinates, or a Maps search for typed text, instead of being pasted by hand.

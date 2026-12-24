@@ -13,8 +13,8 @@ sources:
   - components/forms/signup-form.tsx
   - components/forms/login-form.tsx
   - components/auth
-verified: 821934c
-updated: 2026-12-23
+verified: b50d9fe
+updated: 2026-12-24
 tags: [auth]
 ---
 # Auth and onboarding
@@ -35,6 +35,10 @@ profile**. See [[onboarding-status]].
   enforce auth themselves** (`auth.api.getSession`) and call
   `assertOnboarded()` where the profile must be complete.
 - Soft-deleted users (`deletedAt`) are blocked in a `before` hook.
+- Signing up with an email that already has an account (soft-deleted ones
+  included) is refused with 422 `USER_ALREADY_EXISTS`, instead of
+  better-auth's silent fake success
+  ([[2026-12-24-signup-reveals-existing-email]]).
 - Server code reads the user via `getSessionUser()` (React `cache`d).
 
 ## Where each path ends
@@ -76,6 +80,7 @@ Why: [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]].
 
 Newest first; add each new decision here.
 
+- [[2026-12-24-signup-reveals-existing-email]]
 - [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]]
 - [[2026-12-23-membership-page-open-gate-at-purchase]]
 - [[2026-12-14-soft-delete-and-restore-users]]

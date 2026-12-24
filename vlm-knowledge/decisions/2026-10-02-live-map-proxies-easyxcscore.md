@@ -9,8 +9,8 @@ sources:
   - lib/live-map.ts
   - app/api/live-map
   - components/live-map/LiveMap.tsx
-verified: 5b1dd75
-updated: 2026-12-19
+verified: b50d9fe
+updated: 2026-12-24
 tags: [live-map, ogn, flying-sites]
 ---
 
@@ -47,3 +47,4 @@ members filter. The club wanted the same map on its own site (#13).
 ## Related
 
 - System: [[flying-sites-and-live-map]], [[api-and-client]]
+- [[2026-12-24-live-map-shows-callsigns-not-names]]

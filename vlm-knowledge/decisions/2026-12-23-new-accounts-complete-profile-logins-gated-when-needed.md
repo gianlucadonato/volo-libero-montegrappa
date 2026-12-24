@@ -10,8 +10,8 @@ sources:
   - components/auth/SocialLogin.tsx
   - app/(public)/verify-email/page.tsx
   - app/(public)/(protected)/profile/edit/page.tsx
-verified: 821934c
-updated: 2026-12-23
+verified: b50d9fe
+updated: 2026-12-24
 tags: [auth, onboarding]
 ---
 

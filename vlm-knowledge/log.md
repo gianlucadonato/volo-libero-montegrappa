@@ -31,3 +31,15 @@ Newest last. `grep "^## \[" vlm-knowledge/log.md | tail -5`
 - [[auth-and-onboarding]]: new "Where each path ends" section, sources, decision links
 - [[memberships-and-payments]]: buying flow bullet; re-verified (#331, #348, #350 changed only UI and metadata)
 - [[onboarding-status]], [[2026-11-09-require-email-verification-and-complete-profile]]: links to the new decisions, re-verified
+
+## [2026-12-24] ingest | live map sync, signup, membership QR (#353…#361)
+- [[2026-12-24-live-map-shows-callsigns-not-names]]: new decision, no real names on the public live map (#359)
+- [[flying-sites-and-live-map]]: gap rule, out-of-signal list and markers, duplicate merge, helicopters, and a "Keeping up with EasyXCScore" section (what was synced, what was left out) (#359)
+- [[2026-12-24-signup-reveals-existing-email]]: new decision, 422 on an existing email, enumeration accepted (#354)
+- [[auth-and-onboarding]]: signup refusal bullet and decision link (#354)
+- [[2026-12-23-membership-qr-verified-per-card-year]]: new decision, QR carries the card year (#355)
+- [[memberships-and-payments]]: card and verification bullet, sources (#355)
+- [[current-member]], [[membership-year]], [[2026-10-02-live-map-proxies-easyxcscore]]: links to the new decisions
+- #353 (login modal scroll) changed no page; #356, #357, #358, #361 are Renovate updates with no behaviour change
+- re-verified, unchanged: [[2026-11-09-require-email-verification-and-complete-profile]] (plus a link), [[2026-12-23-new-accounts-complete-profile-logins-gated-when-needed]], [[2026-12-23-membership-page-open-gate-at-purchase]]
+- [[flying-sites-and-live-map]]: take-offs, landing fields and outlines on the maps (#364); corrected the "not ported" list, which wrongly said sites and zones depend on EasyXCScore's private settings

@@ -11,8 +11,8 @@ sources:
   - components/auth/Login.tsx
   - components/forms/login-form.tsx
   - components/auth/AuthLink.tsx
-verified: 821934c
-updated: 2026-12-23
+verified: b50d9fe
+updated: 2026-12-24
 tags: [membership, onboarding]
 ---
 
