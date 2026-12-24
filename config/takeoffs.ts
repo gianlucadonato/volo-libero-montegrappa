@@ -2,7 +2,8 @@ import type { LocationType } from "@/components/LocationCard";
 import { PUBLIC_MEDIA_BASE_URL } from "@/config/constants";
 
 // Take-offs of the Monte Grappa flying area, shown as cards on /decolli and as
-// pins on the locations map. Only language-neutral data lives here: the texts
+// pins on the locations map and the live map, with the field outlined there
+// when `outline` is set. Only language-neutral data lives here: the texts
 // (title, description, warnings) are in messages/*.json under
 // Locations.takeoffs.<id>. `table.direction` ("Direzione vento") stays in
 // Italian ("sud - sud/est"): it feeds the wind rose and is shown as compass
@@ -13,6 +14,14 @@ export const TAKEOFFS: LocationType[] = [
 		name: "Stella Alpina",
 		area: "Borso del Grappa - TV",
 		image: `${PUBLIC_MEDIA_BASE_URL}/locations/decollo-stella-alpina.jpg`,
+		outline: [
+			[45.819587, 11.763025],
+			[45.819082, 11.763433],
+			[45.819243, 11.763911],
+			[45.819639, 11.763605],
+			[45.819602, 11.763347],
+			[45.819654, 11.763251],
+		],
 		table: {
 			location: "Prai di Semonzo",
 			altitude: "702 m",
@@ -29,6 +38,12 @@ export const TAKEOFFS: LocationType[] = [
 		name: "Tappeti",
 		area: "Borso del Grappa - TV",
 		image: `${PUBLIC_MEDIA_BASE_URL}/locations/decollo-tappeti.jpg`,
+		outline: [
+			[45.823582, 11.768498],
+			[45.823212, 11.768648],
+			[45.82338, 11.769185],
+			[45.823687, 11.769136],
+		],
 		table: {
 			location: "Col del Puppolo",
 			altitude: "830 m",
@@ -105,6 +120,12 @@ export const TAKEOFFS: LocationType[] = [
 		name: "Col Campeggia",
 		area: "Col Campeggia",
 		image: `${PUBLIC_MEDIA_BASE_URL}/locations/decollo-col-campeggia.jpg`,
+		outline: [
+			[45.837291, 11.748305],
+			[45.83694, 11.74867],
+			[45.837388, 11.749529],
+			[45.837747, 11.749078],
+		],
 		table: {
 			location: "Col Campeggia",
 			altitude: "1080 m",
@@ -121,6 +142,13 @@ export const TAKEOFFS: LocationType[] = [
 		name: "Antenne",
 		area: "Costalunga",
 		image: `${PUBLIC_MEDIA_BASE_URL}/locations/decollo-antenne.jpg`,
+		outline: [
+			[45.811876, 11.744668],
+			[45.811528, 11.745049],
+			[45.811767, 11.745414],
+			[45.81228, 11.745253],
+			[45.812407, 11.745033],
+		],
 		table: {
 			location: "Costalunga",
 			altitude: "750 m",

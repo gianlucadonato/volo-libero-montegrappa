@@ -1995,7 +1995,11 @@
 		"heli_type": "Tipo",
 		"heli_last_signal": "Ultimo segnale",
 		"heli_code": "Codice",
-		"heli_source": "Fonte"
+		"heli_source": "Fonte",
+		"overlay_sites": "Decolli e atterraggi",
+		"site_altitude": "Quota",
+		"site_wind": "Vento",
+		"site_details": "Dettagli"
 	},
 	"Locations": {
 		"takeoffTitle": "Decollo {name}",

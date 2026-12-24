@@ -32,9 +32,13 @@ import {
 	helicopterIcon,
 	helicopterTextColor,
 	offlineIcon,
+	SITE_OUTLINE_COLORS,
+	SITE_TEXT_COLORS,
+	siteIcon,
 	sosIcon,
 	TRAIL_COLORS,
 } from "@/components/live-map/live-map-icons";
+import type { LocationPin } from "@/components/locations/location-pins";
 import { Badge } from "@/components/ui/badge";
 import {
 	DropdownMenu,
@@ -235,7 +239,7 @@ async function getJson<T>(url: string): Promise<T> {
 	return (await response.json()) as T;
 }
 
-export default function LiveMap() {
+export default function LiveMap({ sites }: { sites: LocationPin[] }) {
 	const t = useTranslations("LiveMapPage");
 	const locale = useLocale();
 
@@ -255,6 +259,7 @@ export default function LiveMap() {
 	const [topoOverlay, setTopoOverlay] = useState(true);
 	const [thermals, setThermals] = useState(false);
 	const [helicoptersOn, setHelicoptersOn] = useState(true);
+	const [sitesOn, setSitesOn] = useState(true);
 	// The preset layers go on one after the other, each once the one below
 	// has loaded: 0 base, 1 hillshade, 2 topographic, 3 helicopters.
 	const [presetStage, setPresetStage] = useState(0);
@@ -576,6 +581,8 @@ export default function LiveMap() {
 			),
 		};
 		map.createPane("sosTrail").style.zIndex = "449";
+		// Field outlines: above the tiles, under the pilots' tracks (400).
+		map.createPane("siteFields").style.zIndex = "350";
 
 		// Panning by hand or clicking the map leaves follow mode.
 		const unfollow = () => {
@@ -847,6 +854,61 @@ export default function LiveMap() {
 		};
 	}, []);
 
+	// ── Take-offs and landing fields ───────────────────────────────────────────
+	// From the site's own config (config/takeoffs.ts, config/landings.ts): a
+	// windsock on each point, the field outlined where it was drawn.
+	useEffect(() => {
+		const map = mapRef.current;
+		if (!map || !sitesOn) return;
+		const tr = tRef.current;
+		const layer = L.layerGroup().addTo(map);
+		for (const site of sites) {
+			const text = SITE_TEXT_COLORS[site.kind];
+			if (site.outline && site.outline.length >= 3) {
+				const color = SITE_OUTLINE_COLORS[site.kind];
+				L.polygon(site.outline, {
+					pane: "siteFields",
+					color,
+					weight: 2,
+					opacity: 0.9,
+					fillColor: color,
+					fillOpacity: 0.3,
+				})
+					.bindTooltip(escapeHtml(site.title), { sticky: true })
+					.addTo(layer);
+			}
+			const row = (label: string, value: string) =>
+				`<tr><td class="live-map-popup-key">${escapeHtml(label)}</td><td class="live-map-popup-value">${value}</td></tr>`;
+			const altitude = site.altitude
+				? Number.parseInt(site.altitude, 10)
+				: null;
+			const popup = `<div class="live-map-popup" style="min-width:190px">
+				<div class="live-map-popup-title" style="color:${text}">${site.kind === "takeoff" ? "🛫" : "🛬"} ${escapeHtml(site.title)}</div>
+				<table>
+					${site.altitude ? row(tr("site_altitude"), escapeHtml(site.altitude)) : ""}
+					${site.directionLabel ? row(tr("site_wind"), `<span style="color:${text}">${escapeHtml(site.directionLabel)}</span>`) : ""}
+				</table>
+				${shareBlock(shareLabels(tr), site.title, { lat: site.lat, lon: site.lng, alt: Number.isFinite(altitude) ? altitude : null })}
+				<div class="live-map-popup-actions">
+					<a class="live-map-popup-link" href="${site.href}">${escapeHtml(tr("site_details"))}</a>
+				</div>
+			</div>`;
+			L.marker([site.lat, site.lng], {
+				icon: siteIcon(site.kind),
+				zIndexOffset: site.kind === "takeoff" ? 410 : 400,
+			})
+				.bindTooltip(
+					`<span style="font:700 10px system-ui;color:${text}">${escapeHtml(site.title)}</span>`,
+					{ direction: "top" },
+				)
+				.bindPopup(popup, { maxWidth: 280 })
+				.addTo(layer);
+		}
+		return () => {
+			layer.remove();
+		};
+	}, [sites, sitesOn]);
+
 	// ── Rescue layer: helicopters in the area ──────────────────────────────────
 	// Not club pilots: they stay out of the lists and the trails.
 	const drawHelicopters = useCallback(
@@ -983,7 +1045,11 @@ export default function LiveMap() {
 				const heading = Math.round(state.base.hdg);
 				const iconKey = `${heading}|${sos}|${entry.label}|${entry.color}`;
 				if (!entry.marker) {
-					const marker = L.marker([state.lat, state.lon]).addTo(map);
+					// An empty icon until the wing is set below: without one Leaflet
+					// requests its default marker image, which this app doesn't serve.
+					const marker = L.marker([state.lat, state.lon], {
+						icon: L.divIcon({ className: "", html: "" }),
+					}).addTo(map);
 					marker.bindPopup("", { maxWidth: 230 });
 					const id = entry.id;
 					marker.on("click", () => select(id, true));
@@ -1480,6 +1546,13 @@ export default function LiveMap() {
 									onSelect={(e) => e.preventDefault()}
 								>
 									{t("overlay_thermals")}
+								</DropdownMenuCheckboxItem>
+								<DropdownMenuCheckboxItem
+									checked={sitesOn}
+									onCheckedChange={setSitesOn}
+									onSelect={(e) => e.preventDefault()}
+								>
+									{t("overlay_sites")}
 								</DropdownMenuCheckboxItem>
 								<DropdownMenuCheckboxItem
 									checked={helicoptersOn}

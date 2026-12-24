@@ -1,4 +1,5 @@
 import L from "leaflet";
+import type { LocationKind } from "@/components/locations/location-kinds";
 import type { HelicopterCategory, LiveHelicopter } from "@/lib/live-map";
 
 export const MARKER_SIZE = 44;
@@ -163,4 +164,48 @@ export function helicopterIcon(helicopter: LiveHelicopter) {
 	return markerIcon(
 		`<svg width="${MARKER_SIZE}" height="${MARKER_SIZE}" viewBox="0 0 44 44" style="overflow:visible;opacity:${opacity}"><g transform="translate(22,22) scale(${scale.toFixed(3)}) translate(-22,-22)">${body}${rotor}</g>${text}</svg>`,
 	);
+}
+
+// Take-offs and landing fields: a pole with a windsock, its base on the
+// point. Green and white for a take-off, red and white for a landing field,
+// with a dark outline and shadow so it reads on satellite, topo and white
+// alike. The same icon as EasyXCScore's club map.
+const SITE_COLORS: Record<LocationKind, string> = {
+	takeoff: "#16a34a",
+	landing: "#ef4444",
+};
+
+export const SITE_TEXT_COLORS: Record<LocationKind, string> = {
+	takeoff: "#15803d",
+	landing: "#b91c1c",
+};
+
+// Field outlines: blue for take-offs, green for landing fields.
+export const SITE_OUTLINE_COLORS: Record<LocationKind, string> = {
+	takeoff: "#2563eb",
+	landing: "#16a34a",
+};
+
+export function siteIcon(kind: LocationKind) {
+	const color = SITE_COLORS[kind];
+	const x0 = 7;
+	const x1 = 25;
+	const stripes = 5;
+	let sock = "";
+	for (let i = 0; i < stripes; i++) {
+		const a = x0 + ((x1 - x0) * i) / stripes;
+		const b = x0 + ((x1 - x0) * (i + 1)) / stripes;
+		// The top edge slopes down from the pole to the tip.
+		const ta = 5 + (3 * (a - x0)) / (x1 - x0);
+		const tb = 5 + (3 * (b - x0)) / (x1 - x0);
+		sock += `<polygon points="${a},${ta} ${b},${tb} ${b},${20 - tb} ${a},${20 - ta}" fill="${i % 2 ? "#ffffff" : color}"/>`;
+	}
+	return L.divIcon({
+		html: `<svg width="28" height="36" viewBox="0 0 28 36" style="display:block;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"><line x1="6" y1="3" x2="6" y2="34" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>${sock}<polygon points="7,5 25,8 25,12 7,15" fill="none" stroke="#1f2937" stroke-width="1"/><ellipse cx="6" cy="34" rx="4" ry="1.4" fill="#1f2937"/></svg>`,
+		iconSize: [28, 36],
+		iconAnchor: [6, 34],
+		popupAnchor: [8, -30],
+		tooltipAnchor: [8, -30],
+		className: "",
+	});
 }
