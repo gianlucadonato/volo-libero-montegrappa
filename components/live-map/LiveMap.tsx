@@ -10,10 +10,16 @@ import { MdOutlineParagliding } from "react-icons/md";
 import { toast } from "sonner";
 import {
 	dropOlderThan,
+	fadeOutMs,
+	formatAgeShort,
 	formatClock,
 	formatCoords,
 	formatDuration,
 	googleMapsUrl,
+	OFFLINE_BAND_COLORS,
+	OFFLINE_BANDS,
+	type OfflineBand,
+	offlineBand,
 	PLAYBACK_DELAY_MS,
 	playbackAt,
 	pushPoint,
@@ -22,7 +28,10 @@ import {
 import {
 	aircraftIcon,
 	escapeHtml,
-	markerLines,
+	helicopterColor,
+	helicopterIcon,
+	helicopterTextColor,
+	offlineIcon,
 	sosIcon,
 	TRAIL_COLORS,
 } from "@/components/live-map/live-map-icons";
@@ -43,6 +52,7 @@ import {
 	LIVE_MAP_CENTER,
 	LIVE_MAP_HISTORY_MS,
 	type LiveAircraft,
+	type LiveHelicopter,
 	type LiveMapScope,
 	type LiveSos,
 	normalizeCallsign,
@@ -53,22 +63,40 @@ import { cn } from "@/lib/utils";
 const POSITIONS_POLL_MS = 5000;
 const MEMBERS_POLL_MS = 5 * 60 * 1000;
 const SOS_POLL_MS = 10_000;
+const SILENT_POLL_MS = 60_000;
+const SILENT_FIRST_POLL_MS = 2500;
+// Histories of the silent aircraft load a few per second, most recent first,
+// not hundreds at once.
+const HISTORY_QUEUE_MS = 350;
+const HELICOPTERS_POLL_MS = 8000;
 const TICK_MS = 200;
 const LIST_REFRESH_MS = 2000;
+// A layer of the opening preset waits for the one below to load its tiles,
+// or this long if a tile never arrives.
+const LAYER_LOAD_WAIT_MS = 1500;
 const TRAILS_STORAGE_KEY = "vlm-live-map-trails";
+const BANDS_STORAGE_KEY = "vlm-live-map-offline-bands";
+
+const MAX_ZOOM = 19;
+// At zoom 13 the 140 px scale bar reads 1 km at these latitudes: the map
+// opens there and "Recenter" goes back there.
+const OPENING_ZOOM = 13;
 
 const SCOPE_ITEM =
 	"px-3 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground";
 
 type BaseLayer = "satellite" | "osm" | "topo" | "none";
+type Tab = "flying" | "offline";
+type Bands = Record<OfflineBand, boolean>;
 
 type Entry = {
 	id: string;
 	historyKey: string;
 	label: string;
-	name: string | null;
+	hexId: string | null;
 	member: boolean;
 	source: string;
+	extkStop: boolean;
 	color: string;
 	track: TrackPoint[];
 	historyRequested: boolean;
@@ -84,7 +112,8 @@ type Entry = {
 type Row = {
 	id: string;
 	label: string;
-	name: string | null;
+	historyKey: string;
+	hexId: string | null;
 	color: string;
 	member: boolean;
 	source: string;
@@ -94,32 +123,48 @@ type Row = {
 	arrival: number;
 };
 
+type HelicopterLayers = {
+	marker: L.Marker;
+	track: L.Polyline | null;
+	signature: string;
+};
+
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
-const TILE_OPTIONS = { maxNativeZoom: 17, maxZoom: 17 };
 
 function baseTileLayer(base: Exclude<BaseLayer, "none">) {
 	if (base === "satellite") {
 		return L.tileLayer(`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, {
-			...TILE_OPTIONS,
+			maxNativeZoom: 19,
+			maxZoom: MAX_ZOOM,
 			attribution: "© Esri",
 		});
 	}
 	if (base === "osm") {
 		return L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-			...TILE_OPTIONS,
+			maxNativeZoom: 19,
+			maxZoom: MAX_ZOOM,
 			attribution: "© OpenStreetMap",
 		});
 	}
 	return L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-		...TILE_OPTIONS,
+		maxNativeZoom: 17,
+		maxZoom: MAX_ZOOM,
 		attribution: "© OpenTopoMap",
 	});
 }
 
-function entryKeys(entry: Entry) {
-	return [entry.id, entry.historyKey, entry.label]
-		.flatMap((key) => [key.toUpperCase(), normalizeCallsign(key)])
-		.filter(Boolean);
+function sourceLabel(source: string) {
+	if (source === "extk") return "EXTK";
+	if (source === "xcontest") return "XCTrack";
+	return source.toUpperCase();
+}
+
+function entryKeys(
+	entry: Pick<Entry, "id" | "historyKey" | "label" | "hexId">,
+) {
+	return [entry.id, entry.historyKey, entry.label, entry.hexId ?? ""]
+		.filter(Boolean)
+		.flatMap((key) => [key.toUpperCase(), normalizeCallsign(key)]);
 }
 
 function readStoredTrails() {
@@ -129,6 +174,36 @@ function readStoredTrails() {
 	} catch {
 		return new Set<string>();
 	}
+}
+
+function storeTrails(trails: Set<string>) {
+	try {
+		localStorage.setItem(TRAILS_STORAGE_KEY, JSON.stringify([...trails]));
+	} catch {
+		// Private mode: the choice just isn't remembered.
+	}
+}
+
+const ALL_BANDS: Bands = { recent: true, medium: true, old: true };
+
+function readStoredBands(): Bands {
+	try {
+		const stored = JSON.parse(localStorage.getItem(BANDS_STORAGE_KEY) ?? "{}");
+		const bands = { ...ALL_BANDS };
+		for (const band of OFFLINE_BANDS) {
+			if (stored?.[band] === false) bands[band] = false;
+		}
+		return bands;
+	} catch {
+		return { ...ALL_BANDS };
+	}
+}
+
+function rowMatches(row: Row, query: string) {
+	if (!query) return true;
+	return [row.label, row.historyKey, row.hexId ?? ""].some((value) =>
+		value.toLowerCase().includes(query),
+	);
 }
 
 type Translator = ReturnType<typeof useTranslations<"LiveMapPage">>;
@@ -171,13 +246,20 @@ export default function LiveMap() {
 			? "members"
 			: "all",
 	);
-	const [tab, setTab] = useState<"flying" | "offline">("flying");
+	const [tab, setTab] = useState<Tab>("flying");
 	const [query, setQuery] = useState("");
-	const [base, setBase] = useState<BaseLayer>("topo");
+	// The opening preset: satellite, hillshade and topographic overlay,
+	// helicopters on.
+	const [base, setBase] = useState<BaseLayer>("satellite");
 	const [hillshade, setHillshade] = useState(true);
-	const [topoOverlay, setTopoOverlay] = useState(false);
+	const [topoOverlay, setTopoOverlay] = useState(true);
 	const [thermals, setThermals] = useState(false);
+	const [helicoptersOn, setHelicoptersOn] = useState(true);
+	// The preset layers go on one after the other, each once the one below
+	// has loaded: 0 base, 1 hillshade, 2 topographic, 3 helicopters.
+	const [presetStage, setPresetStage] = useState(0);
 	const [trails, setTrails] = useState<Set<string>>(() => new Set());
+	const [bands, setBands] = useState<Bands>(ALL_BANDS);
 	const [followed, setFollowed] = useState<string | null>(null);
 	const [rows, setRows] = useState<{ flying: Row[]; offline: Row[] }>({
 		flying: [],
@@ -188,8 +270,13 @@ export default function LiveMap() {
 	const [clock, setClock] = useState<number | null>(null);
 
 	const containerRef = useRef<HTMLDivElement>(null);
+	const listRef = useRef<HTMLDivElement>(null);
 	const mapRef = useRef<L.Map | null>(null);
 	const entriesRef = useRef(new Map<string, Entry>());
+	// Every callsign, display name and hex id seen → the entry it belongs to,
+	// so the same device arriving under another key lands on the same entry.
+	const aliasRef = useRef(new Map<string, string>());
+	const historyQueueRef = useRef<string[]>([]);
 	const colorIndexRef = useRef(0);
 	const arrivalRef = useRef(0);
 	const scopeRef = useRef(scope);
@@ -200,7 +287,10 @@ export default function LiveMap() {
 	const sosLayersRef = useRef(
 		new Map<string, { marker: L.Marker; trail: L.LayerGroup | null }>(),
 	);
-	const lastSeenMarkerRef = useRef<L.CircleMarker | null>(null);
+	const offlineMarkersRef = useRef(
+		new Map<string, { marker: L.Marker; signature: string }>(),
+	);
+	const helicoptersRef = useRef(new Map<string, HelicopterLayers>());
 	const layersRef = useRef<{
 		base: L.TileLayer | null;
 		hillshade: L.TileLayer;
@@ -224,12 +314,55 @@ export default function LiveMap() {
 				: "—";
 		const row = (label: string, value: string) =>
 			`<tr><td class="live-map-popup-key">${label}</td><td class="live-map-popup-value">${value}</td></tr>`;
-		const title = entry.name ?? entry.label;
 		return `<div class="live-map-popup">
-			<div class="live-map-popup-title" style="color:${entry.color}">${escapeHtml(title)}</div>
+			<div class="live-map-popup-title" style="color:${entry.color}">${escapeHtml(entry.label)}</div>
 			<table>${row("ALT", `${Math.round(point.alt)} m`)}${row("GND", `${Math.round(point.spd)} km/h`)}${row("HDG", `${Math.round(point.hdg)}°`)}${row("Vz", `${vz >= 0 ? "+" : ""}${vz} m/s`)}${row("L/D", glide)}</table>
-			${shareBlock(shareLabels(tRef.current), title, point)}
-			<div class="live-map-popup-meta">${escapeHtml(entry.label)} · ${escapeHtml(entry.source.toUpperCase())} · ${escapeHtml(tr("ago", { time: formatDuration(Date.now() - point.ts) }))}</div>
+			${shareBlock(shareLabels(tr), entry.label, point)}
+			<div class="live-map-popup-meta">${escapeHtml(entry.hexId && entry.hexId !== entry.label ? `${entry.hexId} · ` : "")}${escapeHtml(sourceLabel(entry.source))} · ${escapeHtml(tr("ago", { time: formatDuration(Date.now() - point.ts) }))}</div>
+		</div>`;
+	}, []);
+
+	const offlinePopupHtml = useCallback((row: Row) => {
+		const tr = tRef.current;
+		const { last } = row;
+		return `<div class="live-map-popup">
+			<div class="live-map-popup-title" style="color:${row.color}">${escapeHtml(row.label)}</div>
+			${row.hexId && row.hexId !== row.label ? `<div class="live-map-popup-meta">${escapeHtml(row.hexId)}</div>` : ""}
+			<div class="live-map-popup-meta">${escapeHtml(tr("ago", { time: formatDuration(Date.now() - last.ts) }))} · ${formatClock(last.ts)}</div>
+			<div class="live-map-popup-meta">${Math.round(last.alt)} m · ${formatCoords(last.lat, last.lon)}</div>
+			${shareBlock(shareLabels(tr), row.label, last)}
+		</div>`;
+	}, []);
+
+	const helicopterPopupHtml = useCallback((helicopter: LiveHelicopter) => {
+		const tr = tRef.current;
+		const row = (label: string, value: string) =>
+			`<tr><td class="live-map-popup-key">${escapeHtml(label)}</td><td class="live-map-popup-value">${value}</td></tr>`;
+		const category = helicopter.probable
+			? tr("heli_probable")
+			: tr(`heli_${helicopter.category}`);
+		const age =
+			helicopter.ageS < 60
+				? `${helicopter.ageS}s`
+				: `${Math.round(helicopter.ageS / 60)}m`;
+		const source =
+			helicopter.source === "adsb.fi"
+				? '<a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>'
+				: escapeHtml(helicopter.source ?? "—");
+		return `<div class="live-map-popup" style="min-width:200px">
+			<div class="live-map-popup-title" style="color:${helicopterTextColor(helicopter.category)}">🚁 ${escapeHtml(helicopter.reg || helicopter.hex)}</div>
+			<div class="live-map-popup-meta">${escapeHtml(category)}${helicopter.operator ? ` · ${escapeHtml(helicopter.operator)}` : ""}</div>
+			<table>
+				${row(tr("heli_type"), escapeHtml(helicopter.description || helicopter.type || "—"))}
+				${row("ALT", `${Math.round(helicopter.alt)} m`)}
+				${row("GND", `${Math.round(helicopter.spd)} km/h`)}
+				${row("Vz", `${helicopter.vz > 0 ? "+" : ""}${helicopter.vz} m/s`)}
+				${row("HDG", `${Math.round(helicopter.hdg)}°`)}
+				${row(tr("heli_last_signal"), escapeHtml(tr("ago", { time: age })))}
+				${row(tr("heli_code"), escapeHtml(helicopter.hex + (helicopter.country ? ` · ${helicopter.country}` : "")))}
+				${row(tr("heli_source"), source)}
+			</table>
+			${helicopter.note ? `<div class="live-map-popup-meta">${escapeHtml(helicopter.note)}</div>` : ""}
 		</div>`;
 	}, []);
 
@@ -262,6 +395,15 @@ export default function LiveMap() {
 		[],
 	);
 
+	const select = useCallback((id: string, follow: boolean) => {
+		followRef.current = follow ? id : null;
+		clickOrderRef.current = [
+			id,
+			...clickOrderRef.current.filter((x) => x !== id),
+		];
+		setFollowed(id);
+	}, []);
+
 	const ensureEntry = useCallback(
 		(id: string, init: Pick<Entry, "historyKey" | "label">) => {
 			let entry = entriesRef.current.get(id);
@@ -270,9 +412,10 @@ export default function LiveMap() {
 					id,
 					historyKey: init.historyKey,
 					label: init.label,
-					name: null,
+					hexId: null,
 					member: false,
 					source: "ogn",
+					extkStop: false,
 					color: TRAIL_COLORS[colorIndexRef.current++ % TRAIL_COLORS.length],
 					track: [],
 					historyRequested: false,
@@ -289,6 +432,68 @@ export default function LiveMap() {
 			return entry;
 		},
 		[],
+	);
+
+	// Folds a duplicate entry into the one it is the same device as. The entry
+	// seen first keeps its colour and its place in the list.
+	const mergeEntry = useCallback((fromId: string, toId: string) => {
+		const entries = entriesRef.current;
+		const from = entries.get(fromId);
+		const to = entries.get(toId);
+		if (!from || !to || from === to) return;
+		for (const point of from.track) pushPoint(to.track, point);
+		if (from.arrival < to.arrival) {
+			to.color = from.color;
+			to.arrival = from.arrival;
+			to.iconKey = "";
+		}
+		to.trailIndex = -1;
+		to.popupIndex = -1;
+		from.marker?.remove();
+		from.trail?.remove();
+		entries.delete(fromId);
+		for (const [key, id] of aliasRef.current) {
+			if (id === fromId) aliasRef.current.set(key, toId);
+		}
+		if (trailsRef.current.has(fromId)) {
+			const next = new Set(trailsRef.current);
+			next.delete(fromId);
+			next.add(toId);
+			trailsRef.current = next;
+			storeTrails(next);
+			setTrails(next);
+		}
+		if (followRef.current === fromId) followRef.current = toId;
+		clickOrderRef.current = clickOrderRef.current.map((id) =>
+			id === fromId ? toId : id,
+		);
+		setFollowed((current) => (current === fromId ? toId : current));
+	}, []);
+
+	// The entry an aircraft belongs to: its own id, or the entry one of its
+	// keys (callsign, display name, hex id) already belongs to. The same EXTK
+	// phone is relayed on OGN under another callsign; without this the map
+	// showed it twice.
+	const resolveEntry = useCallback(
+		(aircraft: Pick<LiveAircraft, "id" | "historyKey" | "label" | "hexId">) => {
+			const entries = entriesRef.current;
+			const keys = [aircraft.id, aircraft.label, aircraft.hexId ?? ""]
+				.filter(Boolean)
+				.map((key) => key.toUpperCase());
+			const known = keys
+				.map((key) => aliasRef.current.get(key))
+				.find((id): id is string => Boolean(id && entries.has(id)));
+			const id = known ?? aircraft.id;
+			if (id !== aircraft.id && entries.has(aircraft.id)) {
+				mergeEntry(aircraft.id, id);
+			}
+			for (const key of [...keys, aircraft.historyKey.toUpperCase()]) {
+				const owner = aliasRef.current.get(key);
+				if (!owner || !entries.has(owner)) aliasRef.current.set(key, id);
+			}
+			return id;
+		},
+		[mergeEntry],
 	);
 
 	// Recorded track of an aircraft seen for the first time, so its trail
@@ -308,35 +513,52 @@ export default function LiveMap() {
 	}, []);
 
 	const ingestPositions = useCallback(
-		(aircraft: LiveAircraft[]) => {
+		(aircraft: LiveAircraft[], queueHistory = false) => {
 			for (const a of aircraft) {
-				const entry = ensureEntry(a.id, a);
+				const entry = ensureEntry(resolveEntry(a), a);
 				entry.historyKey = a.historyKey;
 				entry.label = a.label;
-				entry.name = a.name;
-				entry.member = a.member;
+				entry.hexId = a.hexId ?? entry.hexId;
+				entry.member = entry.member || a.member;
 				entry.source = a.source;
+				entry.extkStop = a.extkStop;
 				pushPoint(entry.track, a);
-				if (scopeRef.current === "all" || entry.member) loadHistory(entry);
+				if (scopeRef.current !== "all" && !entry.member) continue;
+				if (queueHistory) {
+					if (!entry.historyRequested) historyQueueRef.current.push(entry.id);
+				} else {
+					loadHistory(entry);
+				}
 			}
 		},
-		[ensureEntry, loadHistory],
+		[ensureEntry, resolveEntry, loadHistory],
 	);
 
 	// ── Map setup ────────────────────────────────────────────────────────────
 	useEffect(() => {
 		if (!containerRef.current || mapRef.current) return;
-		const map = L.map(containerRef.current, { zoomControl: true, maxZoom: 17 });
-		map.setView([LIVE_MAP_CENTER.lat, LIVE_MAP_CENTER.lon], 11);
-		L.control.scale({ imperial: false }).addTo(map);
+		const map = L.map(containerRef.current, {
+			zoomControl: true,
+			maxZoom: MAX_ZOOM,
+		});
+		map.setView([LIVE_MAP_CENTER.lat, LIVE_MAP_CENTER.lon], OPENING_ZOOM);
+		L.control.scale({ imperial: false, maxWidth: 140 }).addTo(map);
 		layersRef.current = {
 			base: null,
+			// Esri has real hillshade only up to z16: at z17 it answers with a
+			// grey "not yet available" tile, so higher zooms enlarge z16.
 			hillshade: L.tileLayer(
 				`${ESRI}/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}`,
-				{ ...TILE_OPTIONS, opacity: 0.5, attribution: "© Esri Hillshade" },
+				{
+					maxNativeZoom: 16,
+					maxZoom: MAX_ZOOM,
+					opacity: 0.5,
+					attribution: "© Esri Hillshade",
+				},
 			),
 			topo: L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-				...TILE_OPTIONS,
+				maxNativeZoom: 17,
+				maxZoom: MAX_ZOOM,
 				opacity: 0.4,
 				attribution: "© OpenTopoMap",
 			}),
@@ -346,7 +568,7 @@ export default function LiveMap() {
 				{
 					tms: true,
 					maxNativeZoom: 12,
-					maxZoom: 17,
+					maxZoom: MAX_ZOOM,
 					opacity: 0.55,
 					attribution:
 						'Termiche © <a href="https://thermal.kk7.ch">thermal.kk7.ch</a> (CC-BY-NC-SA)',
@@ -355,21 +577,14 @@ export default function LiveMap() {
 		};
 		map.createPane("sosTrail").style.zIndex = "449";
 
+		// Panning by hand or clicking the map leaves follow mode.
 		const unfollow = () => {
 			followRef.current = null;
 			clickOrderRef.current = [];
 			setFollowed(null);
 		};
-		// Panning by hand leaves follow mode. Pinch-zooming fires dragstart too,
-		// so the last-seen pin stays.
 		map.on("dragstart", unfollow);
-		map.on("click", () => {
-			unfollow();
-			if (lastSeenMarkerRef.current) {
-				lastSeenMarkerRef.current.remove();
-				lastSeenMarkerRef.current = null;
-			}
-		});
+		map.on("click", unfollow);
 
 		// Popup buttons are delegated: popup content is replaced as the pilot
 		// moves, so a handler bound to the button itself would be lost.
@@ -403,7 +618,8 @@ export default function LiveMap() {
 				entry.trail = null;
 			}
 			sosLayersRef.current.clear();
-			lastSeenMarkerRef.current = null;
+			offlineMarkersRef.current.clear();
+			helicoptersRef.current.clear();
 		};
 	}, [sharePosition]);
 
@@ -422,15 +638,46 @@ export default function LiveMap() {
 		if (!map || !layers) return;
 		const toggle = (layer: L.TileLayer, on: boolean) =>
 			on ? layer.addTo(map) : layer.remove();
-		toggle(layers.hillshade, hillshade);
-		toggle(layers.topo, topoOverlay);
+		toggle(layers.hillshade, hillshade && presetStage >= 1);
+		toggle(layers.topo, topoOverlay && presetStage >= 2);
 		toggle(layers.thermals, thermals);
 		if (thermals) layers.thermals.bringToFront();
-	}, [hillshade, topoOverlay, thermals]);
+	}, [hillshade, topoOverlay, thermals, presetStage]);
+
+	// Opening preset: satellite first, then hillshade over it, then the
+	// topographic overlay, then the helicopters on a map already drawn.
+	useEffect(() => {
+		const map = mapRef.current;
+		const layers = layersRef.current;
+		if (!map || !layers || presetStage >= 3) return;
+		const layer = [layers.base, layers.hillshade, layers.topo][presetStage];
+		const next = () =>
+			setPresetStage((stage) => Math.max(stage, presetStage + 1));
+		if (!layer || !map.hasLayer(layer)) {
+			next();
+			return;
+		}
+		let done = false;
+		const go = () => {
+			if (done) return;
+			done = true;
+			next();
+		};
+		layer.once("load", go);
+		const timer = setTimeout(go, LAYER_LOAD_WAIT_MS);
+		return () => {
+			done = true;
+			layer.off("load", go);
+			clearTimeout(timer);
+		};
+	}, [presetStage]);
 
 	// ── Preferences ─────────────────────────────────────────────────────────
 	useEffect(() => {
-		setTrails(readStoredTrails());
+		const stored = readStoredTrails();
+		trailsRef.current = stored;
+		setTrails(stored);
+		setBands(readStoredBands());
 	}, []);
 
 	useEffect(() => {
@@ -440,9 +687,11 @@ export default function LiveMap() {
 	useEffect(() => {
 		scopeRef.current = scope;
 		if (scope === "all") {
-			for (const entry of entriesRef.current.values()) loadHistory(entry);
+			for (const entry of entriesRef.current.values()) {
+				if (!entry.historyRequested) historyQueueRef.current.push(entry.id);
+			}
 		}
-	}, [scope, loadHistory]);
+	}, [scope]);
 
 	// ── Polling ─────────────────────────────────────────────────────────────
 	useEffect(() => {
@@ -464,6 +713,40 @@ export default function LiveMap() {
 		};
 	}, [ingestPositions]);
 
+	// Who stopped transmitting in the last 8 hours, from the server: the live
+	// feed only knows the last 5 minutes, so after a reload the "out of
+	// signal" list would otherwise forget them.
+	useEffect(() => {
+		let cancelled = false;
+		const poll = () =>
+			getJson<{ aircraft: LiveAircraft[] }>("/api/live-map/silent")
+				.then(({ aircraft }) => {
+					if (!cancelled) ingestPositions(aircraft, true);
+				})
+				.catch(() => {});
+		const first = setTimeout(poll, SILENT_FIRST_POLL_MS);
+		const timer = setInterval(poll, SILENT_POLL_MS);
+		return () => {
+			cancelled = true;
+			clearTimeout(first);
+			clearInterval(timer);
+		};
+	}, [ingestPositions]);
+
+	useEffect(() => {
+		const timer = setInterval(() => {
+			const queue = historyQueueRef.current;
+			while (queue.length) {
+				const entry = entriesRef.current.get(queue.shift() as string);
+				if (!entry || entry.historyRequested) continue;
+				if (scopeRef.current !== "all" && !entry.member) continue;
+				loadHistory(entry);
+				break;
+			}
+		}, HISTORY_QUEUE_MS);
+		return () => clearInterval(timer);
+	}, [loadHistory]);
+
 	// Members' recorded tracks, so a member who landed or lost signal before
 	// the page was opened still shows up under "out of signal".
 	useEffect(() => {
@@ -471,7 +754,6 @@ export default function LiveMap() {
 		type MemberTrack = {
 			id: string;
 			historyKey: string;
-			name: string;
 			label: string;
 			points: TrackPoint[];
 		};
@@ -480,8 +762,7 @@ export default function LiveMap() {
 				.then(({ members }) => {
 					if (cancelled) return;
 					for (const m of members) {
-						const entry = ensureEntry(m.id, m);
-						entry.name = m.name;
+						const entry = ensureEntry(resolveEntry({ ...m, hexId: null }), m);
 						entry.member = true;
 						entry.historyRequested = true;
 						for (const point of m.points) pushPoint(entry.track, point);
@@ -494,7 +775,7 @@ export default function LiveMap() {
 			cancelled = true;
 			clearInterval(timer);
 		};
-	}, [ensureEntry]);
+	}, [ensureEntry, resolveEntry]);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -517,7 +798,7 @@ export default function LiveMap() {
 							<div class="live-map-popup-title">${escapeHtml(s.name ?? "—")}</div>
 							${s.ts ? `<div class="live-map-popup-meta">${escapeHtml(tr("ago", { time: formatDuration(Date.now() - s.ts) }))} · ${formatClock(s.ts)}</div>` : ""}
 							<div class="live-map-popup-meta">${s.alt == null ? "—" : `${Math.round(s.alt)} m`} · ${formatCoords(s.lat, s.lon)}</div>
-							${shareBlock(shareLabels(tRef.current), s.name ?? "", s)}
+							${shareBlock(shareLabels(tr), s.name ?? "", s)}
 						</div>`;
 						const existing = sosLayersRef.current.get(s.id);
 						if (existing) {
@@ -566,6 +847,96 @@ export default function LiveMap() {
 		};
 	}, []);
 
+	// ── Rescue layer: helicopters in the area ──────────────────────────────────
+	// Not club pilots: they stay out of the lists and the trails.
+	const drawHelicopters = useCallback(
+		(helicopters: LiveHelicopter[]) => {
+			const map = mapRef.current;
+			const layers = helicoptersRef.current;
+			const seen = new Set<string>();
+			for (const helicopter of helicopters) {
+				if (!map) break;
+				seen.add(helicopter.hex);
+				const position: L.LatLngTuple = [helicopter.lat, helicopter.lon];
+				// Redrawn only when something visible changes: heading in 5° steps,
+				// label, colour, staleness.
+				const signature = [
+					Math.round(helicopter.hdg / 5),
+					helicopter.reg,
+					helicopter.type,
+					helicopter.category,
+					helicopter.probable,
+					helicopter.ageS > 180,
+				].join("|");
+				let item = layers.get(helicopter.hex);
+				if (!item) {
+					item = {
+						marker: L.marker(position, {
+							icon: helicopterIcon(helicopter),
+							zIndexOffset: 1500,
+						})
+							.bindPopup("", { maxWidth: 260 })
+							.addTo(map),
+						track: null,
+						signature,
+					};
+					layers.set(helicopter.hex, item);
+				} else {
+					item.marker.setLatLng(position);
+					if (item.signature !== signature) {
+						item.marker.setIcon(helicopterIcon(helicopter));
+						item.signature = signature;
+					}
+				}
+				item.marker.setPopupContent(helicopterPopupHtml(helicopter));
+				if (helicopter.track.length > 1) {
+					if (item.track) item.track.setLatLngs(helicopter.track);
+					else {
+						item.track = L.polyline(helicopter.track, {
+							color: helicopterColor(helicopter.category),
+							weight: 2.5,
+							opacity: 0.8,
+							dashArray: "6 5",
+							interactive: false,
+						}).addTo(map);
+					}
+				}
+			}
+			for (const [hex, item] of layers) {
+				if (seen.has(hex)) continue;
+				item.marker.remove();
+				item.track?.remove();
+				layers.delete(hex);
+			}
+		},
+		[helicopterPopupHtml],
+	);
+
+	useEffect(() => {
+		const map = mapRef.current;
+		if (!map || !helicoptersOn || presetStage < 3) return;
+		// adsb.fi asks to be credited with a link (non-commercial use).
+		const attribution = `${escapeHtml(tRef.current("helicopters_attribution"))}: <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> · adsb.lol · OGN`;
+		map.attributionControl?.addAttribution(attribution);
+		let cancelled = false;
+		const poll = () =>
+			getJson<{ helicopters: LiveHelicopter[] }>("/api/live-map/helicopters")
+				.then(({ helicopters }) => {
+					if (!cancelled) drawHelicopters(helicopters);
+				})
+				.catch(() => {});
+		poll();
+		const timer = setInterval(poll, HELICOPTERS_POLL_MS);
+		return () => {
+			cancelled = true;
+			clearInterval(timer);
+			drawHelicopters([]);
+			if (mapRef.current) {
+				mapRef.current.attributionControl?.removeAttribution(attribution);
+			}
+		};
+	}, [helicoptersOn, presetStage, drawHelicopters]);
+
 	// ── Playback tick: move markers and trails ─────────────────────────────────
 	useEffect(() => {
 		const tick = () => {
@@ -577,7 +948,9 @@ export default function LiveMap() {
 			for (const entry of entriesRef.current.values()) {
 				dropOlderThan(entry.track, now - LIVE_MAP_HISTORY_MS);
 				const inScope = showAll || entry.member;
-				const state = inScope ? playbackAt(entry.track, cursor) : null;
+				const state = inScope
+					? playbackAt(entry.track, cursor, fadeOutMs(entry.source))
+					: null;
 				const trailOn = inScope && trailsRef.current.has(entry.id);
 
 				if (!state) {
@@ -608,19 +981,12 @@ export default function LiveMap() {
 				entry.visible = true;
 				const sos = hasSos(entry);
 				const heading = Math.round(state.base.hdg);
-				const iconKey = `${heading}|${sos}|${entry.label}|${entry.name}`;
+				const iconKey = `${heading}|${sos}|${entry.label}|${entry.color}`;
 				if (!entry.marker) {
 					const marker = L.marker([state.lat, state.lon]).addTo(map);
 					marker.bindPopup("", { maxWidth: 230 });
 					const id = entry.id;
-					marker.on("click", () => {
-						followRef.current = id;
-						clickOrderRef.current = [
-							id,
-							...clickOrderRef.current.filter((x) => x !== id),
-						];
-						setFollowed(id);
-					});
+					marker.on("click", () => select(id, true));
 					entry.marker = marker;
 					entry.iconKey = "";
 					entry.popupIndex = -1;
@@ -631,7 +997,7 @@ export default function LiveMap() {
 						aircraftIcon({
 							color: entry.color,
 							heading,
-							lines: markerLines(entry.label, entry.name),
+							lines: [entry.label, null],
 							sosLabel: sos ? tRef.current("sos_label") : null,
 						}),
 					);
@@ -673,7 +1039,7 @@ export default function LiveMap() {
 		};
 		const timer = setInterval(tick, TICK_MS);
 		return () => clearInterval(timer);
-	}, [hasSos, popupHtml]);
+	}, [hasSos, popupHtml, select]);
 
 	// ── Lists and clock ───────────────────────────────────────────────────────
 	useEffect(() => {
@@ -683,10 +1049,14 @@ export default function LiveMap() {
 			const offline: Row[] = [];
 			for (const entry of entriesRef.current.values()) {
 				if (!(showAll || entry.member) || !entry.track.length) continue;
+				// A flight the EXTK app declared over is not out of signal: the
+				// pilot finished and said so.
+				if (!entry.visible && entry.extkStop) continue;
 				const row: Row = {
 					id: entry.id,
 					label: entry.label,
-					name: entry.name,
+					historyKey: entry.historyKey,
+					hexId: entry.hexId,
 					color: entry.color,
 					member: entry.member,
 					source: entry.source,
@@ -719,18 +1089,106 @@ export default function LiveMap() {
 		return () => clearInterval(timer);
 	}, [hasSos]);
 
+	// The search covers callsign, track key and hex id, in both tabs: who looks
+	// for a code shouldn't have to know which tab it is in.
+	const list = useMemo(() => {
+		const q = query.trim().toLowerCase();
+		const flying = rows.flying.filter((row) => rowMatches(row, q));
+		const offline = rows.offline.filter((row) => rowMatches(row, q));
+		// The age bands hide markers and rows, except while searching: whoever
+		// searches for a code wants to find it anyway.
+		const now = Date.now();
+		const offlineShown = q
+			? offline
+			: offline.filter((row) => bands[offlineBand(now - row.last.ts)]);
+		return { q, flying, offline, offlineShown };
+	}, [rows, query, bands]);
+
+	const visibleRows = tab === "flying" ? list.flying : list.offlineShown;
+
+	// ── Out of signal: everyone's last known position on the map ──────────────
+	// Meant for "a paraglider is in trouble on the slopes of the Grappa": open
+	// the tab and look at that area, without clicking one name at a time. The
+	// ring colour says how fresh the loss is, the label its exact age.
+	useEffect(() => {
+		const map = mapRef.current;
+		if (!map) return;
+		const markers = offlineMarkersRef.current;
+		const wanted = tab === "offline" ? list.offlineShown : [];
+		const keep = new Set(wanted.map((row) => row.id));
+		for (const [id, item] of markers) {
+			if (keep.has(id)) continue;
+			item.marker.remove();
+			markers.delete(id);
+		}
+		const now = Date.now();
+		for (const row of wanted) {
+			const { last } = row;
+			const age = now - last.ts;
+			const ageText = `⏱ ${formatAgeShort(age)}`;
+			const band = offlineBand(age);
+			const signature = [
+				ageText,
+				band,
+				row.sos,
+				Math.round(last.hdg),
+				row.color,
+				row.label,
+				last.ts,
+			].join("|");
+			const icon = () =>
+				offlineIcon({
+					color: row.color,
+					heading: Math.round(last.hdg),
+					lines: [row.label, ageText],
+					sosLabel: row.sos ? tRef.current("sos_label") : null,
+					ringColor: OFFLINE_BAND_COLORS[band],
+				});
+			const item = markers.get(row.id);
+			if (!item) {
+				const marker = L.marker([last.lat, last.lon], {
+					icon: icon(),
+					zIndexOffset: 400,
+				})
+					.bindPopup(offlinePopupHtml(row), { maxWidth: 230 })
+					.addTo(map);
+				const id = row.id;
+				marker.on("click", () => {
+					select(id, false);
+					listRef.current
+						?.querySelector(`[data-pid="${CSS.escape(id)}"]`)
+						?.scrollIntoView({ block: "nearest" });
+				});
+				markers.set(row.id, { marker, signature });
+			} else if (item.signature !== signature) {
+				item.signature = signature;
+				item.marker.setLatLng([last.lat, last.lon]);
+				item.marker.setIcon(icon());
+				item.marker.setPopupContent(offlinePopupHtml(row));
+			}
+		}
+	}, [tab, list, offlinePopupHtml, select]);
+
 	// ── Actions ─────────────────────────────────────────────────────────────
 	const toggleTrail = (id: string, on: boolean) => {
 		setTrails((current) => {
 			const next = new Set(current);
 			if (on) next.add(id);
 			else next.delete(id);
+			storeTrails(next);
+			trailsRef.current = next;
+			return next;
+		});
+	};
+
+	const toggleBand = (band: OfflineBand, on: boolean) => {
+		setBands((current) => {
+			const next = { ...current, [band]: on };
 			try {
-				localStorage.setItem(TRAILS_STORAGE_KEY, JSON.stringify([...next]));
+				localStorage.setItem(BANDS_STORAGE_KEY, JSON.stringify(next));
 			} catch {
 				// Private mode: the choice just isn't remembered.
 			}
-			trailsRef.current = next;
 			return next;
 		});
 	};
@@ -739,12 +1197,7 @@ export default function LiveMap() {
 		const map = mapRef.current;
 		const entry = entriesRef.current.get(id);
 		if (!map || !entry?.marker) return;
-		followRef.current = id;
-		clickOrderRef.current = [
-			id,
-			...clickOrderRef.current.filter((x) => x !== id),
-		];
-		setFollowed(id);
+		select(id, true);
 		map.closePopup();
 		map.flyTo(entry.marker.getLatLng(), 14, { duration: 0.8 });
 	};
@@ -752,45 +1205,19 @@ export default function LiveMap() {
 	const focusOffline = (row: Row) => {
 		const map = mapRef.current;
 		if (!map) return;
-		const tr = tRef.current;
-		followRef.current = null;
-		setFollowed(row.id);
-		map.closePopup();
-		lastSeenMarkerRef.current?.remove();
-		const { last } = row;
-		const title = row.name ?? row.label;
-		lastSeenMarkerRef.current = L.circleMarker([last.lat, last.lon], {
-			radius: 10,
-			color: "#fff",
-			weight: 2.5,
-			fillColor: row.color,
-			fillOpacity: 0.92,
-			pane: "markerPane",
-		})
-			.bindPopup(
-				`<div class="live-map-popup">
-					<div class="live-map-popup-title" style="color:${row.color}">${escapeHtml(title)}</div>
-					<div class="live-map-popup-meta">${escapeHtml(tr("ago", { time: formatDuration(Date.now() - last.ts) }))} · ${formatClock(last.ts)}</div>
-					<div class="live-map-popup-meta">${Math.round(last.alt)} m · ${formatCoords(last.lat, last.lon)}</div>
-					${shareBlock(shareLabels(tRef.current), title, last)}
-				</div>`,
-				{ maxWidth: 230 },
-			)
-			.addTo(map)
-			.openPopup();
-		map.flyTo([last.lat, last.lon], 13, { duration: 0.8 });
+		select(row.id, false);
+		offlineMarkersRef.current.get(row.id)?.marker.openPopup();
+		map.flyTo([row.last.lat, row.last.lon], 13, { duration: 0.8 });
 	};
 
 	const recenter = () => {
 		followRef.current = null;
 		setFollowed(null);
-		const dLat = 10 / 111.32;
-		const dLon =
-			10 / (111.32 * Math.cos((LIVE_MAP_CENTER.lat * Math.PI) / 180));
-		mapRef.current?.fitBounds([
-			[LIVE_MAP_CENTER.lat - dLat, LIVE_MAP_CENTER.lon - dLon],
-			[LIVE_MAP_CENTER.lat + dLat, LIVE_MAP_CENTER.lon + dLon],
-		]);
+		mapRef.current?.setView(
+			[LIVE_MAP_CENTER.lat, LIVE_MAP_CENTER.lon],
+			OPENING_ZOOM,
+			{ animate: true },
+		);
 	};
 
 	const changeScope = (value: string) => {
@@ -802,22 +1229,19 @@ export default function LiveMap() {
 		setScope(value);
 	};
 
-	const visibleRows = useMemo(() => {
-		const list = tab === "flying" ? rows.flying : rows.offline;
-		const q = query.trim().toLowerCase();
-		if (!q) return list;
-		return list.filter(
-			(row) =>
-				row.label.toLowerCase().includes(q) ||
-				(row.name ?? "").toLowerCase().includes(q),
-		);
-	}, [rows, tab, query]);
+	const otherTab: Tab = tab === "flying" ? "offline" : "flying";
+	const otherCount =
+		otherTab === "flying" ? list.flying.length : list.offline.length;
+	const offlineTotal = list.offline.length;
 
-	const emptyText = query.trim()
-		? t("no_results", { query: query.trim() })
-		: tab === "flying"
-			? t("no_flying")
-			: t("no_offline");
+	const emptyText =
+		tab === "offline" && offlineTotal > 0
+			? t("no_band")
+			: list.q
+				? t("no_results", { query: query.trim() })
+				: tab === "flying"
+					? t("no_flying")
+					: t("no_offline");
 
 	return (
 		<div className="flex h-[calc(100dvh-4.5rem)] min-h-[560px] flex-col">
@@ -852,7 +1276,7 @@ export default function LiveMap() {
 									day: "2-digit",
 									month: "short",
 								})
-							: " "}
+							: " "}
 					</div>
 					<div className="font-bold text-lg tabular-nums leading-none">
 						{clock ? formatClock(clock) : "--:--:--"}
@@ -889,7 +1313,7 @@ export default function LiveMap() {
 										: t("tab_flying")
 									: t("tab_offline")}
 								<span className="rounded-full bg-muted px-1.5 text-[10px]">
-									{key === "flying" ? rows.flying.length : rows.offline.length}
+									{key === "flying" ? list.flying.length : list.offline.length}
 								</span>
 							</button>
 						))}
@@ -904,7 +1328,56 @@ export default function LiveMap() {
 							className="h-8 pl-8 text-sm"
 						/>
 					</div>
-					<div className="min-h-0 flex-1 overflow-y-auto">
+					<div ref={listRef} className="min-h-0 flex-1 overflow-y-auto">
+						{tab === "offline" && offlineTotal > 0 && (
+							<div className="border-b bg-slate-50 px-3 py-1.5 text-[10.5px] leading-normal text-slate-600">
+								<span className="font-bold text-slate-900">
+									{t("offline_legend")}
+								</span>
+								<div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+									{OFFLINE_BANDS.map((band) => (
+										<label
+											key={band}
+											className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap font-extrabold"
+											style={{ color: OFFLINE_BAND_COLORS[band] }}
+										>
+											<input
+												type="checkbox"
+												checked={bands[band]}
+												onChange={(e) => toggleBand(band, e.target.checked)}
+												className="m-0 size-3"
+												style={{ accentColor: OFFLINE_BAND_COLORS[band] }}
+											/>
+											● {t(`band_${band}`)}
+										</label>
+									))}
+									{list.offlineShown.length !== offlineTotal && (
+										<span className="font-semibold text-slate-500">
+											·{" "}
+											{t("shown_of", {
+												shown: list.offlineShown.length,
+												total: offlineTotal,
+											})}
+										</span>
+									)}
+								</div>
+							</div>
+						)}
+						{list.q && otherCount > 0 && (
+							<button
+								type="button"
+								onClick={() => setTab(otherTab)}
+								className="w-full border-amber-200 border-b bg-amber-50 px-3 py-2 text-left text-xs font-bold text-amber-800"
+							>
+								🔎{" "}
+								{t("also_in", {
+									count: otherCount,
+									tab:
+										otherTab === "offline" ? t("tab_offline") : t("tab_flying"),
+								})}{" "}
+								›
+							</button>
+						)}
 						{visibleRows.length === 0 ? (
 							<p className="text-muted-foreground px-4 py-6 text-center text-xs">
 								{emptyText}
@@ -1008,6 +1481,13 @@ export default function LiveMap() {
 								>
 									{t("overlay_thermals")}
 								</DropdownMenuCheckboxItem>
+								<DropdownMenuCheckboxItem
+									checked={helicoptersOn}
+									onCheckedChange={setHelicoptersOn}
+									onSelect={(e) => e.preventDefault()}
+								>
+									{t("overlay_helicopters")}
+								</DropdownMenuCheckboxItem>
 							</DropdownMenuContent>
 						</DropdownMenu>
 					</div>
@@ -1049,10 +1529,14 @@ function PilotRow({
 			: vz > 0
 				? "text-green-600"
 				: "text-red-600";
-	const title = row.name ?? row.label;
+	const sourceBadge =
+		row.source === "extk" || row.source === "xcontest"
+			? sourceLabel(row.source)
+			: null;
 
 	return (
 		<div
+			data-pid={row.id}
 			className={cn(
 				"flex items-start gap-2 border-b border-l-[3px] border-l-transparent py-2 pl-3 hover:bg-slate-50",
 				selected && "border-l-blue-500 bg-blue-50",
@@ -1078,16 +1562,23 @@ function PilotRow({
 					/>
 					<div className="min-w-0 flex-1">
 						<div className="truncate text-sm font-bold">
-							{title}
-							{row.source === "extk" && (
-								<span className="ml-1 rounded border border-orange-200 bg-orange-50 px-1 text-[8px] font-extrabold text-orange-500">
-									EXTK
+							{row.label}
+							{sourceBadge && (
+								<span
+									className={cn(
+										"ml-1 rounded border px-1 text-[8px] font-extrabold",
+										row.source === "extk"
+											? "border-orange-200 bg-orange-50 text-orange-500"
+											: "border-lime-200 bg-lime-50 text-lime-600",
+									)}
+								>
+									{sourceBadge}
 								</span>
 							)}
 						</div>
-						{row.name && row.label && row.label !== row.name && (
-							<div className="text-muted-foreground truncate text-[10px] font-semibold">
-								{row.label}
+						{row.hexId && row.hexId !== row.label && (
+							<div className="text-muted-foreground truncate font-mono text-[10px] font-semibold">
+								{row.hexId}
 							</div>
 						)}
 					</div>

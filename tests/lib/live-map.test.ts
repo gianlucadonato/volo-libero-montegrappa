@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+	formatAgeShort,
+	offlineBand,
 	playbackAt,
 	pushPoint,
 	toDMS,
+	XCONTEST_FADE_OUT_MS,
 } from "@/components/live-map/live-map-geo";
 import {
 	buildMemberIndex,
@@ -13,12 +16,13 @@ import {
 	normalizeCallsign,
 	type TrackPoint,
 	toLiveAircraft,
+	toLiveHelicopter,
 	toTrackPoints,
 } from "@/lib/live-map";
 
 const members = [
-	{ name: "Mario Rossi", ognCallsign: "BBK01", ognHex: "75ccde" },
-	{ name: "Anna Bianchi", ognCallsign: null, ognHex: "FLR2C74AF" },
+	{ ognCallsign: "BBK01", ognHex: "75ccde" },
+	{ ognCallsign: null, ognHex: "FLR2C74AF" },
 ];
 
 function point(ts: number, lat = 45.8, lon = 11.7): TrackPoint {
@@ -40,10 +44,10 @@ describe("member matching", () => {
 	const index = buildMemberIndex(members);
 
 	it("matches the callsign or the hex id, with or without a prefix", () => {
-		expect(findMember(index, "BBK01")?.name).toBe("Mario Rossi");
-		expect(findMember(index, "FLR75CCDE")?.name).toBe("Mario Rossi");
-		expect(findMember(index, "2c74af")?.name).toBe("Anna Bianchi");
-		expect(findMember(index, "OGN2C74AF")?.name).toBe("Anna Bianchi");
+		expect(findMember(index, "BBK01")).toBe(members[0]);
+		expect(findMember(index, "FLR75CCDE")).toBe(members[0]);
+		expect(findMember(index, "2c74af")).toBe(members[1]);
+		expect(findMember(index, "OGN2C74AF")).toBe(members[1]);
 	});
 
 	it("does not match strangers", () => {
@@ -74,7 +78,6 @@ describe("toLiveAircraft", () => {
 			id: memberAircraftId(members[0]),
 			historyKey: "FLR75CCDE",
 			label: "BBK01",
-			name: "Mario Rossi",
 			member: true,
 			ts: now - 10_000,
 		});
@@ -94,8 +97,29 @@ describe("toLiveAircraft", () => {
 		expect(aircraft).toMatchObject({
 			id: "NAVFD0E77",
 			member: false,
-			name: null,
+			extkStop: false,
 			ts: Date.parse("2026-10-01T11:59:00Z"),
+		});
+	});
+
+	it("matches a member by the hex id of an EXTK beacon", () => {
+		const aircraft = toLiveAircraft(
+			{
+				callsign: "SCOX74",
+				hex_id: "75ccde",
+				source: "extk",
+				extk_stop: true,
+				lat: 45.8,
+				lon: 11.7,
+			},
+			index,
+			now,
+		);
+		expect(aircraft).toMatchObject({
+			id: memberAircraftId(members[0]),
+			hexId: "75CCDE",
+			member: true,
+			extkStop: true,
 		});
 	});
 
@@ -150,8 +174,73 @@ describe("playbackAt", () => {
 		expect(playbackAt(track, 80_000)).toBeNull();
 	});
 
+	it("does not estimate a position across a long gap", () => {
+		const gap = [point(0, 45.8, 11.7), point(3_600_000, 46.1, 12)];
+		const state = playbackAt(gap, 1_800_000);
+		expect(state?.lat).toBe(46.1);
+		expect(state?.lon).toBe(12);
+	});
+
+	it("fades XCTrack positions over three minutes", () => {
+		expect(
+			playbackAt(track, 100_000, XCONTEST_FADE_OUT_MS)?.opacity,
+		).toBeCloseTo(0.5);
+	});
+
 	it("shows nothing before the first beacon", () => {
 		expect(playbackAt(track, -1)).toBeNull();
+	});
+});
+
+describe("out of signal", () => {
+	it("sorts the age of the last signal into bands", () => {
+		expect(offlineBand(14 * 60_000)).toBe("recent");
+		expect(offlineBand(59 * 60_000)).toBe("medium");
+		expect(offlineBand(61 * 60_000)).toBe("old");
+	});
+
+	it("formats a compact age", () => {
+		expect(formatAgeShort(45_000)).toBe("45s");
+		expect(formatAgeShort(12 * 60_000)).toBe("12m");
+		expect(formatAgeShort(125 * 60_000)).toBe("2h05");
+	});
+});
+
+describe("toLiveHelicopter", () => {
+	it("maps the upstream fields and the track", () => {
+		expect(
+			toLiveHelicopter({
+				hex: "320053",
+				reg: "I-EITC",
+				categoria: "ems",
+				lat: 45.8,
+				lon: 11.7,
+				alt_m: 900,
+				age_s: 12,
+				traccia: [
+					[1, 45.7, 11.6],
+					[2, 45.8, 11.7],
+				],
+			}),
+		).toMatchObject({
+			hex: "320053",
+			category: "ems",
+			probable: false,
+			alt: 900,
+			ageS: 12,
+			track: [
+				[45.7, 11.6],
+				[45.8, 11.7],
+			],
+		});
+	});
+
+	it("falls back to 'altro' and drops entries without a position", () => {
+		expect(
+			toLiveHelicopter({ hex: "1", categoria: "boh", lat: 1, lon: 2 })
+				?.category,
+		).toBe("altro");
+		expect(toLiveHelicopter({ hex: "1" })).toBeNull();
 	});
 });
 

@@ -8,22 +8,34 @@
 	}
 }
 
-.live-map-sos-badge {
-	position: absolute;
-	left: 50%;
-	top: -2px;
-	translate: -50% -100%;
-	background: #dc2626;
-	color: #fff;
-	font: 900 9px / 1 system-ui;
-	letter-spacing: 0.5px;
-	padding: 2px 5px;
-	border-radius: 4px;
-	border: 2px solid #fff;
-	box-shadow: 0 1px 5px rgb(0 0 0 / 0.55);
-	white-space: nowrap;
-	animation: live-map-pulse 1.2s ease-in-out infinite;
-	pointer-events: none;
+@keyframes live-map-sos-ring {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.5;
+		transform: scale(1.18);
+	}
+}
+
+.live-map-sos-ring {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: live-map-sos-ring 1.2s ease-in-out infinite;
+}
+
+@keyframes live-map-heli-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.live-map-heli-rotor {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: live-map-heli-spin 0.4s linear infinite;
 }
 
 .live-map-sos-pill {

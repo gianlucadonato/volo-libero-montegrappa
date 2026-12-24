@@ -7,6 +7,20 @@ export const PLAYBACK_DELAY_MS = 60_000;
 // After its last beacon an aircraft fades out over this long, then moves to the
 // "out of signal" list.
 export const FADE_OUT_MS = 60_000;
+// XCTrack positions come through XContest in batches about once a minute, up
+// to two minutes late, so they fade out over three minutes.
+export const XCONTEST_FADE_OUT_MS = 180_000;
+// Between two beacons further apart than this the position is not estimated:
+// the marker shows where the new beacon says the pilot is. It is the same
+// threshold at which the list calls a pilot out of signal (playback delay plus
+// fade out). An estimated position is worse than none for whoever is looking
+// for someone: a pilot back after an hour's gap used to be drawn tens of
+// kilometres off for a minute.
+export const MAX_ESTIMATE_GAP_MS = PLAYBACK_DELAY_MS + FADE_OUT_MS;
+
+export function fadeOutMs(source: string) {
+	return source === "xcontest" ? XCONTEST_FADE_OUT_MS : FADE_OUT_MS;
+}
 
 // Inserts a point keeping the track sorted by time. A point at the same time,
 // or the same fix seen again a moment later, is a duplicate: the OGN snapshot
@@ -49,10 +63,12 @@ export type PlaybackState = {
 };
 
 // Where the aircraft is at `cursor`: interpolated between the two beacons
-// around it, or held at the last one and fading out once the track ends.
+// around it, at the next one across a long gap, or held at the last one and
+// fading out once the track ends.
 export function playbackAt(
 	track: TrackPoint[],
 	cursor: number,
+	fadeMs = FADE_OUT_MS,
 ): PlaybackState | null {
 	let index = -1;
 	for (let i = track.length - 1; i >= 0; i--) {
@@ -66,6 +82,9 @@ export function playbackAt(
 	const next = track[index + 1];
 	if (next) {
 		const span = next.ts - base.ts;
+		if (span > MAX_ESTIMATE_GAP_MS) {
+			return { lat: next.lat, lon: next.lon, base, opacity: 1, index };
+		}
 		const f = span > 0 ? (cursor - base.ts) / span : 0;
 		return {
 			lat: base.lat + (next.lat - base.lat) * f,
@@ -75,7 +94,7 @@ export function playbackAt(
 			index,
 		};
 	}
-	const opacity = 1 - (cursor - base.ts) / FADE_OUT_MS;
+	const opacity = 1 - (cursor - base.ts) / fadeMs;
 	if (opacity <= 0) return null;
 	return { lat: base.lat, lon: base.lon, base, opacity, index };
 }
@@ -113,6 +132,35 @@ export function formatDuration(ms: number) {
 	const h = Math.floor(s / 3600);
 	const m = Math.floor((s % 3600) / 60);
 	return m ? `${h}h ${m}m` : `${h}h`;
+}
+
+// Compact age for a map label: 45s, 12m, 2h05.
+export function formatAgeShort(ms: number) {
+	const s = Math.max(0, Math.round(ms / 1000));
+	if (s < 60) return `${s}s`;
+	if (s < 3600) return `${Math.floor(s / 60)}m`;
+	const h = Math.floor(s / 3600);
+	const m = Math.floor((s % 3600) / 60);
+	return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
+}
+
+// How long ago an out-of-signal pilot was last heard: under 15 minutes,
+// under an hour, or older.
+export type OfflineBand = "recent" | "medium" | "old";
+
+export const OFFLINE_BANDS: OfflineBand[] = ["recent", "medium", "old"];
+
+export const OFFLINE_BAND_COLORS: Record<OfflineBand, string> = {
+	recent: "#dc2626",
+	medium: "#f59e0b",
+	old: "#94a3b8",
+};
+
+export function offlineBand(ageMs: number): OfflineBand {
+	const minutes = ageMs / 60_000;
+	if (minutes < 15) return "recent";
+	if (minutes < 60) return "medium";
+	return "old";
 }
 
 export function formatClock(ts: number) {

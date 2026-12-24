@@ -15,7 +15,6 @@ export const GET = async () => {
 		const members = tracks.map(({ member, key, points }) => ({
 			id: memberAircraftId(member),
 			historyKey: key,
-			name: member.name,
 			label: memberDisplayCallsign(member),
 			points,
 		}));
