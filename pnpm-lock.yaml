@@ -449,7 +449,7 @@ importers:
         version: 0.5.20(tailwindcss@4.3.5)
       '@tanstack/table-core':
         specifier: ^9.3.1
-        version: 9.3.4
+        version: 9.3.5
       '@types/leaflet':
         specifier: ^1.9.21
         version: 1.9.23
