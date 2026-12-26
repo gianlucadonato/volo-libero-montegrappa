@@ -122,7 +122,7 @@
 		"zod": "^4.0.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@inquirer/prompts": "^10.0.0",
 		"@posthog/nextjs-config": "^2.0.0",
 		"@tailwindcss/postcss": "^4",
